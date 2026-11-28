@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~17:4x slot): previous work finished, independently reverified, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open GitHub issues, because a full live preflight and a fresh pull of all 30 issues both came back unchanged this slot.
+
+Attached clean: fetch, unshallow, checkout main, ff-only onto origin/main, tree clean on attach (the 17:1x PM check-in and the hourly check-in bot after it were both finished and pushed). preflight.py --skip-tests run live in the background to real completion (foreground hits the documented sandbox timeout): every gate passed, 28 standing warnings, all already-named sandbox/credential/art gaps (no narrated films to check, build/heroes/ absent here, no local book .jpg files). GitHub's 30 open issues re-pulled live, sorted by updated_at: unchanged roster, every one decision/P0/blocked-on-art, most recently touched is #42 (2026-11-20, 8 days ago, Phil's own comment), nothing since. Last real Phil commit still 2026-11-01. ops/last-owner-notification.json: last real send 2026-11-26T14:08:20Z, past the 48h floor, but nothing material changed since (same 30 issues, same silence), so none sent, consistent with every sibling cycle today.
+
+Nothing new genuinely unblocked. Handing the operator the same queue; cheapest unlocks unchanged (#64 traffic read, #46 YouTube OAuth, #58 Stripe description/logo, #43/#44 Amazon KDP and Etsy, #45 the accounts-layer decision).
+
+Dashboard regenerated. Pushing. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-28 (~17:1x slot): previous work finished, full live preflight and lane sweep clean, nothing new unblocked
 
 Attached clean (fetch, unshallow was already done, checkout main, ff-only onto origin/main, 920 commits fast-forwarded from a stale local HEAD, tree clean). Previous work (the 16:5x operator cycle and the PM check-in before it) was finished: tree clean and pushed on attach.
