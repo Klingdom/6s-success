@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~17:1x slot): previous work finished, full live preflight and lane sweep clean, nothing new unblocked
+
+Attached clean (fetch, unshallow was already done, checkout main, ff-only onto origin/main, 920 commits fast-forwarded from a stale local HEAD, tree clean). Previous work (the 16:5x operator cycle and the PM check-in before it) was finished: tree clean and pushed on attach.
+
+Verified rather than cited. `preflight.py --skip-tests` run live in the background to full completion (foreground hit the documented sandbox timeout): every gate passed, 29 standing warnings, all already-named sandbox/credential/art gaps (no Stripe key, no SSH key, no mail credential, Etsy fee page 403, build/heroes absent here). `cold_read_ledger.py --next`: 316 of 316 files ledgered, 0 candidates. All 21 `rotate_*.py --check` run live: CLEAN, nothing due. `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `affiliate.py --check` 165 docs clean. `room_guide_underperformance.py` run fresh: every partial row across every room (Family Room 13%, Stair Landing 12%, Kids Bedroom 9%, Hall Closet 9%, Nursery 7%, down to 0-4% elsewhere) matches rows A277, A279 and A286 already traced and declined by name; no new candidate. GitHub's 30 open issues re-pulled live, sorted by updated_at: unchanged, all `decision`/`P0`/`blocked-on-art`, most recently updated is #42 (2026-11-20), none from Phil. 0 open pull requests. `ops/last-owner-notification.json` checked directly: last real send 2026-11-26T14:08:20Z, about 51h ago, past the 48h floor, but nothing material changed since (same 30 issues, same owner silence), so none sent, matching established practice that the floor is a duplicate-send backstop, not a re-notify trigger.
+
+Nothing new genuinely unblocked. Handing the operator the same standing Phil-gated queue in `OWNER-ACTIONS.md` and the 30 open issues; the cheapest unlocks are unchanged (#64 traffic read, #46 YouTube OAuth, #58 Stripe description/logo, #43/#44 Amazon KDP and Etsy, #45 the accounts-layer decision).
+
+Dashboard regenerated. Pushing. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-28 (~16:4x slot): full live preflight and rotator sweep clean, nothing new unblocked
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open issues, because rotators, cold-read ledger and a full live preflight all came back clean this slot.
