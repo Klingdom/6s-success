@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~19:2x slot): previous work finished, full preflight genuinely inconclusive this slot, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open issues; a full `preflight.py` re-run is in progress past hand-off, 2-hour background allowance.
+
+Attached clean (fetch, unshallow, ff-only, 929 commits, tree clean). Previous work finished on attach.
+
+Verified live: all 6 rotators CLEAN, `check_urls.py` 236/236, `fix_dashes.py` 0 dashes, cold-read ledger 0 candidates, room-guide mining fully cited to issue #42, GitHub's 30 issues unchanged (all decision/P0/blocked-on-art, none from Phil since 11-01), `STATUS.md` section 14: 0 active workstreams. The 19h `checks.yml` gap checked and is correct: every commit since only touched its excluded generated files.
+
+`preflight.py` (gate_tests) could not reach a conclusive full pass this slot: killed at test 455/500 (0 FAIL so far) by this session's own 30-min background cap, which reaches even a `setsid`-detached child. Reported unchecked, not passing. Re-running now with a longer allowance.
+
+Committed one stray `cycle-signal.json` checkpoint from this cycle's own partial run, honestly labeled partial.
+
+Nothing new unblocked. Dashboard regenerated, pushed.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-28 (~19:0x slot): delegated the read-only state check to a fork, independently re-verified its key claims, nothing new unblocked
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open issues, unchanged.
