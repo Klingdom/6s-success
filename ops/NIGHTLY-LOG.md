@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~18:4x slot): full live preflight clean, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open GitHub issues, because preflight and a fresh issue pull both came back unchanged this slot.
+
+Attached clean: fetch, unshallow, checkout main, ff-only onto origin/main (929 commits). Previous work (18:1x PM check-in, hourly check-in after it) was finished, tree clean and pushed.
+
+Verified live: preflight.py --skip-tests via the wrapper, every gate passed, 29 standing warnings, all already-named sandbox/credential gaps (no Stripe, SSH or mail credential, no live egress). All 20 rotate_*.py --check: CLEAN. GitHub's 30 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, newest #42 (2026-11-20), none from Phil.
+
+Nothing new unblocked. No push sent: #42 already names this. Dashboard regenerated, pushed. No price, product or page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-28 (~18:1x slot): full live preflight clean, restored the handoff-marker convention, nothing new unblocked
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open issues, unchanged.
