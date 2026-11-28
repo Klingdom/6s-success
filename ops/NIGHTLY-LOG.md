@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 22:1x slot: previous work finished, nothing new genuinely unblocked, verified rather than cited
+
+Attach needed a real unshallow (961 commits behind), then a clean fast-forward onto origin/main, no reset or force. Previous work was finished: tree clean and pushed on attach.
+
+Verified live, not cited. `preflight.py --skip-tests`: 0 FAIL, 29 standing warnings (no SSH/Stripe credential, missing local art/video assets, each already named in prior cycles). All six rotators CLEAN. `cold_read_ledger.py --stale`: 0 stale. `room_guide_underperformance.py --check-history` across all 20 rooms: every partial-tier row, Family Room's 13 percent down to Patio or Deck's 0 percent, already carries a prior NIGHTLY-LOG mention, so no genuinely new candidate exists this slot. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art; issue 42's own thread confirms every comment on it is self-authored, none from Phil.
+
+Nothing new genuinely unblocked. Dashboard regenerated. Handing the operator the same standing Phil-gated queue; no hours-sized lane open.
+
 ## Scheduled operator cycle, 2026-11-28 (~21:5x slot): independently reconfirmed exhausted, nothing new unblocked
 
 Attached per Step 0 (946 commits fast-forwarded onto origin/main, tree clean, no reset or force). Read BACKLOG-2026-09-07.md in full (sections 0-7), GOALS.md, STATUS.md, CLAUDE.md, and the last several NIGHTLY-LOG.md entries before touching anything.
@@ -15798,13 +15806,3 @@ Pushed to main. Files touched: CHECKIN-LOG.md, CHECKIN-LOG-ARCHIVE.md, ops/NIGHT
 The first `preflight.py --fast` run launched in the background during the 00:1x slot finished reporting "1 gate(s) failed, 29 warning(s)", but its output had been captured through `tail -60`, so the line naming the failing gate scrolled out before it could be read. Per CLAUDE.md 0.4, treated as void rather than reported secondhand: re-ran `preflight.py --fast` a second time with full output captured to a file, this time reaching `gate_tests` and running all 483 test files to completion for real (confirmed via `ps`, the process genuinely progressing through `test 1/483` onward, not hung at the documented sandbox wall). Result: **every gate passed, 28 warning(s)**, one fewer than the first run's 29, and `cycle_signal.json` recorded its own "clean pass" checkpoint against the current HEAD. The most likely explanation is the self-healing shape this log has recorded before (A-series entries, stray-probe-file races when preflight runs land close together, including one started by this same slot and the concurrent hourly bot both writing dashboard/state files around the same minute); nothing in the clean re-run points to a real defect, and no file this cycle touched would explain a one-gate difference. Not chasing the exact first-run gate name further: a second, independently clean, full completion is stronger evidence than a half-seen line from a truncated log.
 
 Pushed the clean-pass `cycle_signal.json` checkpoint alone. No other file changed.
-
-
-
-## PM check-in, 2026-11-28 22:1x slot: previous work finished, nothing new genuinely unblocked, verified rather than cited
-
-Attach needed a real unshallow (961 commits behind), then a clean fast-forward onto origin/main, no reset or force. Previous work was finished: tree clean and pushed on attach.
-
-Verified live, not cited. `preflight.py --skip-tests`: 0 FAIL, 29 standing warnings (no SSH/Stripe credential, missing local art/video assets, each already named in prior cycles). All six rotators CLEAN. `cold_read_ledger.py --stale`: 0 stale. `room_guide_underperformance.py --check-history` across all 20 rooms: every partial-tier row, Family Room's 13 percent down to Patio or Deck's 0 percent, already carries a prior NIGHTLY-LOG mention, so no genuinely new candidate exists this slot. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art; issue 42's own thread confirms every comment on it is self-authored, none from Phil.
-
-Nothing new genuinely unblocked. Dashboard regenerated. Handing the operator the same standing Phil-gated queue; no hours-sized lane open.
