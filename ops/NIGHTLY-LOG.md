@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~15:4x slot): previous work finished, independently reconfirmed, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open GitHub issues, because every rotator, the cold-read ledger and a full live preflight pass all came back clean this slot and none of the 30 issues has moved since Phil's own comment on #65 (14 days silent there; last real commit from Phil is still 2026-11-01, 27 days).
+
+Attached clean: fetch, unshallow (905 commits), checkout main, ff-only onto origin/main, no reset or force. Previous work (the ~15:2x PM check-in just above) was finished: tree clean and pushed on attach.
+
+Verified rather than cited. `preflight.py --skip-tests` run live in the background to real completion (foreground hits this sandbox's documented timeout): every gate passed, 29 warnings, all standing sandbox/credential/art gaps already named in prior cycles (no Stripe/.env.secrets, no SSH deploy key, no mail credential, no live egress to 6s-success.com, 7/88 card heroes rejected, 11/20 room pages leading on a diagram not a photo); `gate_nightly_log_cycle_saturation` itself reports only 9 of 45 of today's entries as no-op, well under its own saturation framing. All 21 `rotate_*.py --check` run live: CLEAN, nothing due. `cold_read_ledger.py --next`: 316 of 316 files ledgered, 0 un-ledgered candidates. GitHub's 30 open issues re-pulled live via the API, sorted by updated_at: unchanged in substance, all `decision`/`P0`/`blocked-on-art`, every comment on #42 and #65 self-authored by a prior cycle via this repo's own token, none from Phil. `ops/last-owner-notification.json` checked directly: last real push 2026-11-26T14:08:20Z, about 49.6h ago, past the 48h floor, but nothing material changed since (same 30 issues, same owner silence), so none sent this cycle, matching established practice that the floor is a duplicate-send backstop, not a re-notify trigger.
+
+Nothing new genuinely unblocked beyond the standing Phil-gated queue (cheapest unlocks unchanged: #64 traffic read ~2min, #46 YouTube OAuth ~5min for 114 built videos, #58 Stripe description/logo ~2min, #43/#44 Amazon KDP and Etsy ~30-40min, #45 the accounts-layer decision, the largest named revenue gap). No push notification sent: same state issue #42 already names, reconfirmed rather than news.
+
+Dashboard regenerated. Pushed to main. Files touched: `ops/cycle-signal.json` (this slot's own clean-pass checkpoint), `ops/NIGHTLY-LOG.md`, dashboard regen. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-28 (~15:2x slot): previous work finished, caught and discarded a self-inflicted PDF artifact before a false preflight FAIL, nothing new unblocked
 
 Previous work finished: tree clean and pushed at attach (5d261cb95). Re-verified preflight.py --skip-tests live rather than cite it: the first pass hit 2 false FAILs (gate_etsy_pdfs_current, gate_generator_ownership) caused by a self-inflicted Chromium PDF re-render, a 26-byte producer/timestamp diff on the Etsy Moving-In Kit PDF, same shape A276 already named. Discarded with git checkout --, re-ran clean: every gate passed, 28 warnings. All 21 rotate_*.py --check clean. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65. 0 open PRs. STATUS.md workstreams 1/2 still BLOCKED on Phil, 3 CLOSED, nothing newly unblocked and workstream-sized. Owner-notification floor elapsed but nothing material changed; not resent, per established practice. Handing the operator the same standing Phil-gated queue, unchanged.
