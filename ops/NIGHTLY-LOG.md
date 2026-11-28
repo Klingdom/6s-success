@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 ~23:0x slot: previous work finished, chased down and closed a self-inflicted preflight FAIL rather than cite it, nothing new genuinely unblocked
+
+Attach needed a real `fetch --unshallow` (970 commits) plus ff-only onto `origin/main`, tree clean, no reset or force. Previous work (the ~22:5x operator cycle above) was finished: tree clean and pushed on attach.
+
+My own first `preflight.py --skip-tests` attempt used a short foreground `timeout 110` wrapper and was killed mid-run (exit 143) on this sandbox's standing egress refusal to `6s-success.com`/`redirector.gvt1.com`. Re-ran it in the background with no cutoff to reach a real conclusion, and it surfaced a genuine FAIL this time: `gate_generator_ownership` refused to run because `site/articles/what-is-6s.html` and `...how-long-does-it-take-to-organise-a-room.html` were dirty in the working tree. Checked before believing it was a real generator regression (CLAUDE.md 5d): stashed the diff, ran `ops/build_articles.py` standalone on the clean, restored tree, and it reproduced both files byte-for-byte against `HEAD`, 0 diff. So the generator itself is correct; the dirt was leftover from my own earlier killed foreground run writing partway through the same files before being terminated, the same self-inflicted shape A281 and others have already named for a short-timeout kill. Restored both files plus the stray `ops/cycle-signal.json` checkpoint to `HEAD`, then ran `preflight.py --skip-tests` a third time, clean start to finish in the background: 0 real FAIL, 28 warnings, all standing sandbox/credential/art gaps (no `build/heroes/` photographs, no local book jpgs, no Stripe/SSH/mail credential here).
+
+GitHub's 30 open issues re-pulled live via the API, sorted by `updated_at`: unchanged, every one `decision`/P0/blocked-on-art, newest touch still #42 (2026-11-20, now 8 days unanswered), none from Phil. `git log HEAD..origin/main` empty, so this was not a concurrent-session collision; the dirt was mine alone.
+
+**Nothing new genuinely unblocked** beyond the standing Phil-gated queue in `OWNER-ACTIONS.md` and the 30 issues. No push notification: `ops/last-owner-notification.json` shows the last real send 2026-11-26T14:08:20Z, and nothing material has changed since (same $0 trailing-30-day revenue, same 30 issues, same owner-gated queue), so a repeat now would be noise, not news.
+
+**Lesson for the next cycle that reaches for a short `timeout` wrapper on preflight in this sandbox: don't.** Use the background run from the start; a mid-write kill leaves exactly this shape of stray dirt for the next gate to (correctly) refuse to trust.
+
+Dashboard regenerated. Pushed to main. No price, product or page touched; `IndexNow` not applicable.
+
 ## Scheduled operator cycle, 2026-11-28 (~22:5x slot): independently reconfirmed exhausted, nothing new unblocked
 
 Did. Attached per Step 0 (shallow, detached, real `fetch --unshallow`, 964 commits, ff-only onto `origin/main`, tree clean). Read the backlog, `GOALS.md`, `STATUS.md`, `CLAUDE.md`, `OWNER-ACTIONS.md` and recent `NIGHTLY-LOG.md` entries first.
