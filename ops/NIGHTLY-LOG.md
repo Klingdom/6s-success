@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~15:2x slot): previous work finished, caught and discarded a self-inflicted PDF artifact before a false preflight FAIL, nothing new unblocked
+
+Previous work finished: tree clean and pushed at attach (5d261cb95). Re-verified preflight.py --skip-tests live rather than cite it: the first pass hit 2 false FAILs (gate_etsy_pdfs_current, gate_generator_ownership) caused by a self-inflicted Chromium PDF re-render, a 26-byte producer/timestamp diff on the Etsy Moving-In Kit PDF, same shape A276 already named. Discarded with git checkout --, re-ran clean: every gate passed, 28 warnings. All 21 rotate_*.py --check clean. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65. 0 open PRs. STATUS.md workstreams 1/2 still BLOCKED on Phil, 3 CLOSED, nothing newly unblocked and workstream-sized. Owner-notification floor elapsed but nothing material changed; not resent, per established practice. Handing the operator the same standing Phil-gated queue, unchanged.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-28 (~14:5x slot): independently reconfirmed full exhaustion, including the cold-read fallback lane, resolved the 14:4x slot's own open preflight thread, no new work, no notification
 
 Resolved the ~14:4x PM check-in's own open thread (its backgrounded `preflight.py --skip-tests`, pid 2688) rather than leaving it for the next cycle: it finished clean on its own, 0 FAIL every gate.
