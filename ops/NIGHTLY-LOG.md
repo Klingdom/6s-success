@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~18:1x slot): full live preflight clean, restored the handoff-marker convention, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open issues, unchanged.
+
+Attach needed fetch, unshallow, checkout main, ff-only (927 commits), tree clean. Previous work (~18:0x operator cycle) finished: clean on attach.
+
+Verified live: preflight.py --skip-tests to real completion, every gate passed, 29 standing warnings. All 20 rotate_*.py --check: CLEAN. GitHub's 30 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, newest touch still #42 (2026-11-20), none from Phil.
+
+Fixed, not just noted: gate_nightly_log_handoff_marker_present warned the prior entry was hand-edited with no HANDOFF-FILES line. Written through ops/nightly_log.py --handoff to restore that. Saturation gate: 9 of 51 today's entries are no-op, down from yesterday's 30 of 47.
+
+No push notification: issue #42 already names this. Dashboard regenerated, pushed. No price/product/page touched.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-28 (~18:0x slot): independently re-verified every lane fresh, no new defect found
 
 Attached per Step 0 to a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, repeated twice more as concurrent sessions pushed mid-cycle; no reset or force). Ran `ops/preflight.py --skip-tests` via `ops/run_preflight.sh` (avoids the documented foreground-timeout kill; a first direct foreground attempt was killed mid `gate_generator_ownership` as expected) to real completion: every gate passed, 30 warnings, all standing sandbox/credential/art gaps already named in prior cycles (no Stripe/`.env.secrets`, no SSH deploy key, no mail credential, no live egress to `6s-success.com`, `build/heroes/` absent here). GitHub's 30 open issues re-pulled live via the API, sorted by `updated_at`: unchanged, all `decision`/`P0`/`blocked-on-art`, most recently updated is #42 (2026-11-20, 8 days), every comment on it self-authored by a prior cycle, none from Phil; his last real commit is still 2026-11-01 (27 days). 0 open PRs. `inbox_agent.py --apply`: no mail credential here. `cold_read_ledger.py --next`: 316 of 316 files ledgered, 0 candidates. All 20 `rotate_*.py --check`: CLEAN, nothing due. `room_guide_underperformance.py --check-history` run fresh: every remaining partial row across every room already cites a prior investigation in this log by line; no new candidate. `ops/owner_notify_claim.py --check`: 48h floor elapsed (last sent 2026-11-26T14:08:20Z) but nothing material changed since (same 30 issues, same owner silence), so none sent, matching established practice that the floor is a duplicate-send backstop, not a re-notify trigger. Dashboard regenerated (one real commit had landed since its last self-citation). No price, product or page touched; `IndexNow` not applicable.
