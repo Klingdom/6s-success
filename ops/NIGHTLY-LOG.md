@@ -2,7 +2,17 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Addendum to the 2026-11-28 ~19:2x PM check-in: the re-run preflight finished clean
+## PM check-in, 2026-11-28 (~19:4x slot): previous work finished and verified, room-guide lane independently re-confirmed exhausted, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open issues, unchanged, because every row the room-guide miner still lists carries its own "prior mention, check history" note (issue #42) and none of the 30 issues has moved since #42 itself on 2026-11-20.
+
+Attached clean (fetch, unshallow, ff-only, 940 commits, tree clean). Previous work (the 19:2x PM cycle and its addendum) was finished: `preflight.py` full run already completed clean, exit 0, 26 warnings, against HEAD `afeaea1f7`, re-confirmed by my own partial `--fast` run against current HEAD before the sandbox's own background cap killed it, 0 FAIL through every gate reached.
+
+Ran `room_guide_underperformance.py --check-history` myself rather than cite "exhausted": every remaining gap/partial row across all 20 rooms carries a prior-mention citation; none is new. GitHub's 30 open issues re-pulled live, newest update still #42 (2026-11-20), none from Phil since 2026-11-01.
+
+Nothing new genuinely unblocked. No small closing job found cheap and safe enough to do in this slot.
+
+Pushed to main.
 
 The full `preflight.py` re-run left running past hand-off in the previous entry has now finished for real: exit code 0, every gate passed, 26 standing warnings, all already-named sandbox/credential gaps (no analytics SSH key, no Stripe credential, no local narrated films, known art-quality gaps). `cycle_signal.json` recorded its own clean-pass checkpoint against HEAD `afeaea1f7`, the exact commit this cycle shipped. No FAIL anywhere, confirming the 455/500 zero-FAIL partial from the killed first attempt. Nothing else changed; still nothing new unblocked beyond the standing Phil-gated queue.
 
