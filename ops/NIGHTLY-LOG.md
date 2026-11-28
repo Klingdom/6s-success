@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~16:1x slot): previous work finished, caught and discarded a self-inflicted preflight artifact, nothing new unblocked
+
+Attached clean (fetch, checkout main, ff-only onto origin/main, tree clean). Previous work (the ~15:5x operator cycle and the hourly check-in just above) was finished: tree clean and pushed on attach.
+
+Ran preflight.py --skip-tests live rather than cite a prior pass. First run FAILed gate_generator_ownership: my own earlier foreground invocation had been killed at its 180s timeout mid fingerprint write, leaving site/mudroom-deck.html with a lone, partial asset-fingerprint bump. Checked before discarding (CLAUDE.md 5d): 45+ other pages and the source CSS/JS themselves were untouched, so nothing real had changed, only a stray mid-run artifact. Discarded with git checkout --, re-ran: every gate passed, 28 warnings, all standing sandbox/credential/art gaps already named in prior cycles.
+
+Verified rather than cited. All rotate_*.py --check run live: CLEAN. cold_read_ledger.py --next: 316 of 316, 0 candidates. GitHub's 30 open issues re-pulled live, sorted by updated_at: unchanged, all decision/P0/blocked-on-art, every comment on #42 and #65 self-authored by this repo's own token, none from Phil since #65 (14 days); last real Phil commit still 2026-11-01 (27 days). STATUS.md section 14 unchanged: Workstreams 1 and 2 BLOCKED on Phil, 3 CLOSED, no replacement opened. Owner-notification floor elapsed (last send 2026-11-26T14:08:20Z) but nothing material changed since, same 30 issues and same silence; none sent, matching established practice.
+
+Nothing new genuinely unblocked. Handing the operator the same standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open issues.
+
+Dashboard regenerated. Pushed to main. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-11-28 (~15:4x slot): previous work finished, independently reconfirmed, nothing new unblocked
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open GitHub issues, because every rotator, the cold-read ledger and a full live preflight pass all came back clean this slot and none of the 30 issues has moved since Phil's own comment on #65 (14 days silent there; last real commit from Phil is still 2026-11-01, 27 days).
