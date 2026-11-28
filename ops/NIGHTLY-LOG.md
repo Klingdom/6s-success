@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-28 (~22:5x slot): independently reconfirmed exhausted, nothing new unblocked
+
+Did. Attached per Step 0 (shallow, detached, real `fetch --unshallow`, 964 commits, ff-only onto `origin/main`, tree clean). Read the backlog, `GOALS.md`, `STATUS.md`, `CLAUDE.md`, `OWNER-ACTIONS.md` and recent `NIGHTLY-LOG.md` entries first.
+
+Verified, not cited. `preflight.py` run live to full completion in the background (slow sandbox): every gate passed, 27 warnings, all standing sandbox/credential gaps plus the known `gate_nightly_log_cycle_saturation`/handoff-marker warnings. Independently re-ran rather than trusted: `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `affiliate.py --check` 165 docs clean, `check_sellable.py` 124/126 (2 person-delivered services), `cold_read_ledger.py --next` 316/316 ledgered 0 stale 0 new, all 21 rotators CLEAN, `room_guide_underperformance.py --check-history`: every partial row, every room, already cited. Re-pulled all 30 GitHub issues and read issue #42's full thread directly: every comment is self-authored by a prior agent cycle, none from Phil, unchanged since 2026-11-20. Checked `ops/deploy-verdict.json` against `HEAD` directly: 0 commits pending despite 964 landing, BLOCKER-001 stays closed. No mail credential. `ops/traffic-summary.json` still absent: issue #64 still undone.
+
+Went well. Every claim re-checked independently held up; nothing stale found.
+
+Did not go well. At least the fifteenth near-identical reconfirmation cycle today; the existing saturation gate and issue #42 already name this cost.
+
+Changing next cycle. Nothing; standing recommendation unchanged.
+
+Next. `OWNER-ACTIONS.md` "Start here" (traffic read #64, YouTube OAuth #46, Stripe description #58), Amazon KDP (#43) and Etsy (#44), both fully built, waiting only on Phil's account/tax/bank action.
+
+No push notification: last real send 2026-11-26T14:08:20Z, nothing material changed. Dashboard regenerated, pushed. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-28 ~22:4x slot: previous work finished, independently re-verified live, nothing new genuinely unblocked
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open GitHub issues, unchanged, because every one carries decision/P0/blocked-on-art and none has moved since issue #42 (2026-11-20), and this slot's own live checks found 0 real FAIL anywhere reached.
@@ -13,8 +31,6 @@ Verified live, not cited. Ran `preflight.py --skip-tests` in the background to a
 **Nothing new genuinely unblocked.** No push notification sent: `ops/last-owner-notification.json` shows the last real send 2026-11-26T14:08:20Z (past its own 48h floor), but nothing material has changed since (same $0 trailing-30-day revenue, same 30 issues, same owner-gated queue), so a repeat now would be noise, not news, matching the judgment recent cycles have already made.
 
 Dashboard regenerated. Pushed to main. No price, product or page touched; IndexNow not applicable.
-
-HANDOFF-FILES: none
 
 ## PM check-in, 2026-11-28 22:1x slot: previous work finished, nothing new genuinely unblocked, verified rather than cited
 
