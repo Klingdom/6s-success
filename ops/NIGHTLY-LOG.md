@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~16:4x slot): full live preflight and rotator sweep clean, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open issues, because rotators, cold-read ledger and a full live preflight all came back clean this slot.
+
+Attached clean (fetch --unshallow, ff-only, 0 drift); previous work finished, tree clean on attach. Verified live: 21 rotate_*.py CLEAN; check_urls 236/236; fix_dashes 0/0; cold_read_ledger 316/316, 0 candidates; preflight.py --skip-tests ran to completion, every gate passed, 30 standing warnings (no Stripe key, no SSH key, no mail credential, no live egress). GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art; read #42's thread directly, all 12 comments self-authored status updates, none is Phil deciding. Workstreams and backlog sections 2-4 unchanged, nothing left unarchived.
+
+No push sent: unchanged since 2026-11-26. Dashboard regenerated, pushing.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-28 (~16:1x slot): previous work finished, caught and discarded a self-inflicted preflight artifact, nothing new unblocked
 
 Attached clean (fetch, checkout main, ff-only onto origin/main, tree clean). Previous work (the ~15:5x operator cycle and the hourly check-in just above) was finished: tree clean and pushed on attach.
