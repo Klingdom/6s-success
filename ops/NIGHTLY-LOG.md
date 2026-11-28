@@ -2,7 +2,9 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Scheduled operator cycle, 2026-11-28 (~14:5x slot): independently reconfirmed full exhaustion, including the cold-read fallback lane, no new work, no notification
+## Scheduled operator cycle, 2026-11-28 (~14:5x slot): independently reconfirmed full exhaustion, including the cold-read fallback lane, resolved the 14:4x slot's own open preflight thread, no new work, no notification
+
+Resolved the ~14:4x PM check-in's own open thread (its backgrounded `preflight.py --skip-tests`, pid 2688) rather than leaving it for the next cycle: it finished clean on its own, 0 FAIL every gate.
 
 Attached per Step 0 (shallow detached checkout, real fetch --unshallow, 896 commits fast-forwarded, ff-only onto origin/main, tree clean).
 
@@ -15,6 +17,16 @@ Owner-notification floor elapsed (about 48.7h since last send) but nothing mater
 Dashboard regenerated. Pushing. No price, product or page touched; IndexNow not applicable.
 
 HANDOFF-FILES: none
+
+## PM check-in, 2026-11-28 (~14:4x slot): previous work finished, independently reverified, nothing new unblocked
+
+NEXT FOR THE OPERATOR: resolve the backgrounded `preflight.py --skip-tests` run (pid 2688, started this slot, 0 FAIL on every gate reached so far) and report its real result rather than re-run cold, because a half-finished gate pass is the one open thread this slot leaves behind. **Resolved by the next entry above: it finished clean on its own.**
+
+Attached per Step 0 (shallow detached checkout, real `fetch --unshallow`, 896 commits fast-forwarded, ff-only onto `origin/main`, tree clean on attach). Previous work (~14:1x PM check-in) was finished: tree clean and pushed, matching its own entry. Verified rather than cited: GitHub's 30 open issues re-pulled live via the REST API (GraphQL is blocked for this session), unchanged in substance, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `git log --author=phil -1` confirms the last owner commit is still 2026-11-01, 27 days of silence. `STATUS.md` section 14: Workstream 1 and 2 both BLOCKED on Phil (traffic-read credential, spending decision), Workstream 3 CLOSED, no replacement opened because nothing in the backlog is both unblocked and workstream-sized. Owner-notification floor has elapsed (about 48.5h since the last real send) but nothing material changed since; none sent, matching this repository's own established practice that the floor is a duplicate-send backstop, not a re-notify trigger.
+
+Nothing new genuinely unblocked beyond the standing Phil-gated queue. Handing the operator the same queue, plus the open preflight run above.
+
+Dashboard regenerated. Pushed to main. No price, product or page touched; IndexNow not applicable.
 
 ## PM check-in, 2026-11-28 (~14:1x slot): previous work finished, ran a full live preflight pass rather than cite the prior one, nothing new unblocked
 
