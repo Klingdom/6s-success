@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-28 (~21:4x slot): previous work finished, preflight killed mid-run by the same network-bound gate, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 30 open GitHub issues, unchanged, because every tool run live this slot came back clean and no issue has moved since #42's own update on 2026-11-20.
+
+Attach needed a real `git fetch --unshallow` plus ff-only merge (956 commits), clean, no reset or force. Previous work (the 21:1x PM cycle and the hourly check-in above it) was finished: tree was clean and pushed on attach.
+
+Verified directly, not cited. All 20 `rotate_*.py --check` scripts: CLEAN, nothing due. `check_urls.py`: 236/236 sitemap URLs resolve. `fix_dashes.py --check`: 0 em/en dashes. `cold_read_ledger.py --stale`: 0 stale. `room_guide_underperformance.py --check-history`: 0 gap rows anywhere, every partial row across every room already carries a prior-mention citation against issue #42, nothing genuinely new to mine. Re-pulled all 30 open GitHub issues live, sorted by `updated_at`: unchanged, every one `decision`/P0/blocked-on-art, newest touch still #42 (2026-11-20), none from Phil.
+
+**`preflight.py --skip-tests` did not reach a conclusion this slot, reported as unchecked rather than assumed clean.** Ran it in the background (not a short `timeout` wrapper, learning the prior cycle's own lesson about killing mid-run and leaving stray state) so it could run past this sandbox's foreground limit. It passed through the large majority of gates with 0 FAIL in every section observed, then stalled for several minutes at `gate_generator_ownership` using real CPU but producing no further output; the earlier short run in this same slot had hit `connect_rejected` from the egress proxy against `6s-success.com` and `redirector.gvt1.com`, so a network-bound gate stalling is the likely cause, not a new defect. Killed it rather than let it run indefinitely past this slot's own window (exit 143). Per CLAUDE.md 0.4, `gate_generator_ownership` onward, including `gate_tests`, is unchecked this slot, not passing.
+
+**No push notification sent.** `ops/last-owner-notification.json` shows the last real push at 2026-11-26T14:08:20Z (~55.6h ago, past its own 48h floor), but nothing material has changed since: same 30 issues, same $0 trailing-30-day revenue, same owner-gated queue. A repeat now would be noise, not news, matching the judgment the 20:4x/20:5x cycles already made earlier today.
+
+**Nothing new genuinely unblocked.** Dashboard regenerated. Pushed to main. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-28 (~21:1x slot): previous work finished and verified, nothing new genuinely unblocked
 
 Previous work (the ~20:5x operator cycle and the hourly check-in above) was finished, not cited: tree was clean and pushed on attach (ff-only onto origin/main, no reset or force).
