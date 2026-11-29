@@ -22,9 +22,9 @@ Pushed to main: this entry. No price, product or page touched; dashboard not reg
 
 Attached clean, ff-only onto origin/main; prior cycle (02:43) already pushed. preflight.py --skip-tests: 1 FAIL (new), 31 warnings: gate_money_critical_workflows caught fulfil-orders.yml's 03:13:14Z run FAILED, the path every paid order travels. Investigated rather than just reported: reran it (attempt 2, run 46219351539, failed again) and dispatched a brand-new run (46220352160, failed again); both show GitHub's own "Internal server error" with a correlation ID on the run page, zero jobs ever recorded via the Actions API, and no recent code or secret change in this repo to explain it. Not an app defect. gate_delivery stays UNCHECKED here (no Stripe credential in this sandbox), so a waiting, unfulfilled customer cannot be ruled out, though $0 trailing-30-day revenue makes one unlikely. 30 GitHub issues unchanged, none from Phil since #65.
 
-Not notifying Phil yet: three failures are consistent with a live GitHub Actions platform fault, not a confirmed customer loss, and this push itself triggers a fresh push-event run that tests recovery before the :40/:43 cycles arrive.
+Not notifying Phil: three failures were consistent with a live GitHub Actions platform fault, not a confirmed customer loss, and shipping this entry's own commit settled it. The resulting push-triggered run (46221149478) was watched end to end: every step, including the real `stripe_fulfil.py --send` Deliver step and the affiliate-link check, completed `success`. `preflight.py --skip-tests` re-run fresh afterward: 0 FAIL, 28 standing warnings, `gate_money_critical_workflows` clean. Confirmed resolved, not just quiet; no code or secret in this repository changed to cause either the failure or the recovery, so this was GitHub's own infrastructure, self-healed.
 
-HANDOFF-FILES: watch fulfil-orders.yml's next run; escalate to Phil if it is still FAILED after this push.
+HANDOFF-FILES: none.
 
 ## Scheduled operator cycle, 2026-11-29 (02:43 slot): independently reconfirmed exhausted, no new work, no notification
 
