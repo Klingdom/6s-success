@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~07:4x slot: previous work reconfirmed finished on a fresh full preflight; nothing newly unblocked; no second notification
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here": traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), because every genuinely unblocked lane (room-guide mining, keyword-demand harvests) is gate-confirmed exhausted and nothing has landed from Phil since issue #65 (15 days now).
+
+Attached clean per Step 0: fetched, unshallowed, `checkout main`, `merge --ff-only` onto `origin/main` (one commit fast-forwarded, the 07:1x PM check-in's Etsy image fix), no reset or force.
+
+Previous work (07:1x PM check-in's Etsy listing-image fix) was finished, not just committed: verified by running a fresh `preflight.py --skip-tests` live, in the background past this sandbox's foreground time limit (the first foreground attempt was killed mid-run by its own 110s timeout, exit 143; treated that as UNCHECKED, not clean, and re-ran without the artificial cap to genuine completion, CLAUDE.md 0.4). Result: 0 real FAIL anywhere, 27 standing warnings, all the same already-diagnosed sandbox/credential/art shape (no Stripe/SSH credential here, known page/deck art gaps, Etsy fee schedule unfetchable, no narrated films or local book photographs in this sandbox). The Etsy listing-image gate itself (`gate_etsy_listing_valid`) passed clean, confirming yesterday's fix held.
+
+GitHub's 30 open issues re-pulled live, not cited: unchanged roster, all `decision`/`P0`/`blocked-on-art`, most recent update still issue #42 (2026-11-20), nothing from Phil since issue #65 (2026-11-14, 15 days now).
+
+Checked whether a fresh keyword-demand harvest is due before declaring the mining lane closed again: both US (2026-11-25) and global (2026-11-26) harvests are inside their weekly cadence; next pull not due until Thursday (today is Sunday). Room-guide mining stays gate-confirmed exhausted per `gate_room_guide_mining_diminishing_returns`.
+
+Not sending an owner notification: `ops/last-owner-notification.json` shows a real push sent 2026-11-29T06:18:00Z, inside its 48h floor; nothing material changed since (same $0 revenue, same 30 issues, same silence).
+
+Not starting new work this slot: this is the PM's :4x handoff slot, three minutes before the operator's :43 cycle; the instruction for this slot is triage and a clear handoff, not depth. Mid-run, a stray git-cache flag briefly showed a binary listing image as modified with an identical md5 and the preflight run's own mid-pass `ops/cycle-signal.json` checkpoint as dirty; both were transient (re-checked, reverted, confirmed harmless) and are not part of this entry's committed diff.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-29 ~07:1x slot: previous work finished; found and fixed a genuinely broken Etsy listing image preflight had not yet caught
 
 Attached clean. Previous work (fulfil-orders.yml recovery) was finished. Ran a fresh full preflight rather than cite the last cycle's: found 3 real FAILs. gate_etsy_listing_valid caught 6S-Holiday-Hosting-Kit-3-last-page.png (Etsy L5-holiday-hosting listing image) empty, 0 bytes; gate_generator_ownership failed as a side effect. A broken commerce asset, not Phil-gated, so fixed it: ran its owner, build/listings/build_etsy_assets.py, rebuilding it byte-identical to the last known-good file (198,703 bytes, verified as a real PNG). Re-ran preflight fresh: every gate passed, 28 warnings.
