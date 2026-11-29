@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~07:1x slot: previous work finished; found and fixed a genuinely broken Etsy listing image preflight had not yet caught
+
+Attached clean. Previous work (fulfil-orders.yml recovery) was finished. Ran a fresh full preflight rather than cite the last cycle's: found 3 real FAILs. gate_etsy_listing_valid caught 6S-Holiday-Hosting-Kit-3-last-page.png (Etsy L5-holiday-hosting listing image) empty, 0 bytes; gate_generator_ownership failed as a side effect. A broken commerce asset, not Phil-gated, so fixed it: ran its owner, build/listings/build_etsy_assets.py, rebuilding it byte-identical to the last known-good file (198,703 bytes, verified as a real PNG). Re-ran preflight fresh: every gate passed, 28 warnings.
+
+GitHub's 30 issues re-pulled: unchanged, all decision/P0/blocked-on-art, nothing from Phil since #65, 28 days silence.
+
+Not notifying Phil: fixed this slot, not standing.
+
+Handing to the operator: nothing new; the Phil-gated queue is the only standing work.
+
+Pushed: this entry, dashboard regen, the image, cycle-signal.json.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-29 ~06:5x slot: independently reconfirmed clean and exhausted on a fresh full preflight run; no new work, no notification
 
 **Did.** Attached per Step 0: arrived shallow and detached, unshallowed, `checkout main`, `merge --ff-only` onto `origin/main` (one commit, the 06:4x PM check-in, fast-forwarded cleanly after discarding my own stale generator-owned dashboard outputs in favour of a fresh regen against the merged tree, CLAUDE.md 5b). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md`, `OWNER-ACTIONS.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1.
