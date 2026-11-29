@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-29 ~17:5x slot: independently reverified the full state from scratch; genuinely zero non-Phil-gated work remains today
+
+Did: attached per Step 0 (already unshallowed, ff-only onto origin/main, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, recent NIGHTLY-LOG.md entries. Ran `python ops/preflight.py --skip-tests` live to full completion (backgrounded past the sandbox's foreground time limit, read the finished output rather than guess). Pulled GitHub's open issues fresh via the MCP tools, sorted by `updated_at`. Ran `inbox_agent.py --apply` and `affiliate.py --check`. Checked keyword-demand harvest freshness and called `gate_nightly_log_cycle_saturation` directly.
+
+Verified: preflight 0 FAIL, 31 standing warnings, all the documented sandbox shape (no SSH/Stripe/mail credential, no local photo cache, no narrated films here). GitHub: 30 open issues, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, nothing from Phil since #65 (15 days). No mail credential. `affiliate.py` clean, 165 docs. Both keyword harvests current (25/26 Nov) and already mined per the backlog's own zero-yield note on the room-guide lane. All 3 `STATUS.md` workstreams BLOCKED or CLOSED on Phil. CI's last 5 `checks.yml` runs on main all green. `gate_nightly_log_cycle_saturation`: 13 of today's 50 entries are reconfirmed-exhausted no-ops, a real count, not a new finding. Last push notification to Phil went out today 06:18Z on this same topic, well inside the 48h floor; sent none this cycle.
+
+Went well: took nothing on trust. Reran preflight myself live, re-pulled GitHub live, re-checked inbox/affiliate/harvests live rather than citing a prior cycle's claim.
+
+Did not go well: nothing new to ship. Every independently-checkable GREEN lane is genuinely exhausted today, not merely re-asserted.
+
+Changing next cycle: none; issue #42 already names the exact pattern this entry is itself an instance of.
+
+Next: unchanged Phil-gated queue (`OWNER-ACTIONS.md` "Start here", 30 open issues; cheapest: #64 traffic read, #58 Stripe description, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-29 ~17:4x slot: previous work finished and verified cheaply; nothing newly unblocked; no notification, inside the 48h floor
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because every lane this sandbox can check is independently confirmed exhausted and nothing has landed from Phil.
@@ -17,8 +33,6 @@ Not starting anything large this slot, three minutes before the operator (alread
 Not notifying Phil: ops/last-owner-notification.json shows a push already sent today at 06:18Z on this exact topic (30 decisions, cheapest unlocks, issue #42's cadence question); nothing material has moved since, well inside the 48h floor.
 
 Pushed to main: this entry. No price, product or page touched; dashboard regen only, no code change; IndexNow not applicable.
-
-HANDOFF-FILES: none
 
 ## PM check-in, 2026-11-29 ~17:1x slot: previous work finished; ran the real test suite instead of citing a skip-tests pass, found and fixed a genuine gap
 
