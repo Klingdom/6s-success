@@ -588,8 +588,8 @@
     },
     "check_affiliate_trigger.py": {
       "status": "clean",
-      "date": "2026-10-12",
-      "note": "Fourth-pass cold read, 2026-10-12 scheduled operator cycle: re-read in full (156 lines). Ran directly: correctly reports T2 NOT EVALUATED (no ssh key here) rather than a false zero, matching the file's own stated contract that unreadable must never read as zero. retailer_hosts() reads live from product_links.MERCHANTS rather than a second hardcoded list, confirmed by reading that import. No defect found."
+      "date": "2026-11-29",
+      "note": "Re-read after this morning's _clip() word-boundary fix (10:1x PM slot, commit 52c9080db): the file is otherwise unchanged, logic correct, preflight clean."
     },
     "check_also_called_digital_collision_fast.py": {
       "status": "clean",
