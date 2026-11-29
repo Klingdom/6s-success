@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~06:1x slot: previous work finished; sent a real owner notification, then found a sibling cycle had just reasoned against one for the same state
+
+Previous work finished: attached clean (ff-only onto origin/main), preflight run live in the background to full completion, 0 FAIL, 27 standing warnings, no regression. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (15 days now).
+
+Claimed and sent a real owner push notification: `owner_notify_claim.py --claim` succeeded (48h floor elapsed, ~64h since 2026-11-26T14:08). Content: the five cheapest unlocks (#64, #58, #46, #44, #43) and issue #42's own unanswered cadence question.
+
+**Caught after sending, not before:** this file's own immediately-prior entry (05:5x operator cycle) had explicitly declined to notify for this exact state, reasoning a repeat would be "noise, not news." The floor-based claim guards against two cycles racing to send the *same* content, not against one cycle's "notify" verdict colliding with another's very recent "hold" verdict on the same underlying facts. Recording this plainly as a process gap rather than smoothing over it; a future cycle should read the last few log entries for an explicit no-notify rationale before claiming, not just check the floor state file.
+
+Handing the operator: nothing newly unblocked; hold the Phil-gated queue.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-29 ~05:5x slot: full preflight run to genuine completion (not killed mid-run), issue #42's full thread read directly, nothing newly unblocked
 
 Did. Attached per Step 0: arrived shallow and detached, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`. Read `GOALS.md`, `BACKLOG-2026-09-07.md` (all 7 sections), `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1.
