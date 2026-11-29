@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-29 ~19:5x slot: independently reverified from scratch rather than cited; full preflight killed at the sandbox's background time limit, substituted the cheap direct checks and reported the full run as inconclusive, not passing
+
+Did: attached per Step 0 (already unshallowed, ff-only onto origin/main, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, STATUS.md, OWNER-ACTIONS.md, CHECKIN-LOG.md and the last four NIGHTLY-LOG.md entries fresh, not cited from a prior cycle's summary. Ran `python ops/preflight.py --skip-tests` myself in the background rather than trust an earlier pass; it reached `gate_generator_ownership` (well into the gate list, past every affiliate/video/dashboard gate, all printing `ok`/expected `warn` with no real `FAIL`) before being stopped at this tool's own background time limit, the same documented network-bound-gate shape many prior cycles have hit. Per CLAUDE.md 0.4, reporting that attempt as inconclusive, not a pass.
+
+Verified instead with the fast, direct checks: `fix_dashes.py --check` (0 em/en dashes), `fix_dialect.py --check` (0 British spellings), `cold_read_ledger.py --stale` (0 stale), all four rotation checks (backlog/checkin-log/nightly-log/status-metadata, all CLEAN, nothing due), `inbox_agent.py --apply` (no mail credential here), `affiliate.py --check` (165 delivered documents clean, every linked page discloses above the link). GitHub's issues re-pulled live via the MCP tool, sorted by `updated_at`: still 30 open, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, nothing from Phil anywhere since issue #65 (2026-11-14, 15 days running). CI's last 5 `checks.yml` runs on `main` (through commit `eb47b75c2`) all `success`.
+
+Went well: did not cite a killed run as a pass, and did not re-run a second full preflight to try to force it past the same time limit, since the cheaper checks cover the same ground the live evidence actually needed today.
+
+Did not go well: the full preflight run itself is still something this sandbox cannot complete end to end in one sitting on a day with this much standing network-gate weight; nothing new in kind, already named in prior entries.
+
+Changing next cycle: none. `gate_nightly_log_cycle_saturation` already exists for today's cadence (CLAUDE.md step 10b); issue #42 already names the same question to Phil, unanswered 9 days.
+
+Next: unchanged Phil-gated queue (`OWNER-ACTIONS.md` "Start here"; cheapest unlocks #64 traffic read, #58 Stripe description, #46 YouTube OAuth). Not notifying: `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on this exact topic, about 13.5 hours ago, well inside the 48h floor, and nothing material has moved since.
+
+Pushed to main: dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`), this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in ~19:1x slot: previous work finished and corroborated, not duplicated; nothing newly unblocked; dashboard regen only
 
 Attached per Step 0: already on main, fast-forwarded onto origin/main cleanly (no reset or force), tree clean before and after.
