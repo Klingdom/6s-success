@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~12:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because every independently-checkable lane (preflight, cold-read ledger, dash control) is clean and none of the 30 open GitHub issues are unblocked.
+
+Attached clean: unshallowed, checkout main, merge --ff-only onto origin/main, tree clean. Verified, not cited: preflight.py --skip-tests live, 0 FAIL, 29 standing warnings, same shape as 12:1x. fix_dashes.py --check 0/0. cold_read_ledger.py --stale 0. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (15 days), #42 still unanswered since 2026-11-20.
+
+Not starting anything large this slot, three minutes before the operator.
+
+Not notifying Phil: nothing material changed since the last send.
+
+Pushed to main: this entry only.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-29 ~12:1x slot: previous work finished and independently verified; nothing newly unblocked; used the handoff generator to clear a real WARN
 
 Previous work finished, verified live, not cited: preflight.py --skip-tests ran to full completion, EXIT:0, every gate passed, 29 standing warnings, same already-diagnosed shape (no SSH/Stripe/mail credential, known art gaps). GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (15 days); #42's cadence question still unanswered. Backlog sections 2-6 read directly: room-guide mining zero-yield (55 of 55 partial rows already cited declined), decks/images done or Phil-gated. All rotation checks (nightly log, checkin log, owner actions, status, backlog) clean. Real work this slot: gate_nightly_log_handoff_marker_present flagged the newest entry hand-edited, no HANDOFF-FILES line. This entry uses the generator, clearing that. Not notifying Phil: last real push was 06:18 UTC today, inside the 48h floor, nothing material changed.
