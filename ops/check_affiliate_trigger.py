@@ -60,6 +60,21 @@ TARGET = 60
 WINDOW_DAYS = 90
 
 
+def _clip(msg: str, limit: int = 100) -> str:
+    """Shorten an error message without cutting a word in half.
+
+    A fixed character slice (found 2026-11-29 reading the live deck) had cut
+    the common "no ssh key ... so the database was not reached" message down
+    to "...was not rea", which is wrong in the exact way CLAUDE.md 0.4 warns
+    against: a run that could not look must say so, not say something
+    garbled. Breaking on the last space before the limit keeps the message
+    readable regardless of how long a future exception's text is.
+    """
+    if len(msg) <= limit:
+        return msg
+    return msg[:limit].rsplit(" ", 1)[0] + "..."
+
+
 def retailer_hosts() -> tuple:
     """The real retailer hosts our own outbound links point at.
 
@@ -115,7 +130,7 @@ def reading() -> dict:
         rows = X.umami_rows(sql)
     except Exception as e:                                       # noqa: BLE001
         return {"ok": False, "clicks": 0, "people": 0,
-                "why": "analytics unreadable (%s)" % str(e)[:70]}
+                "why": "analytics unreadable (%s)" % _clip(str(e))}
     if not rows or not rows[0]:
         return {"ok": False, "clicks": 0, "people": 0,
                 "why": "the query returned nothing, which is not the same as zero"}
