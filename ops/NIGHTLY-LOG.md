@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~05:1x slot: previous work (operator's room-guide zero-yield closure) finished and independently reconfirmed; CI health checked directly; nothing newly unblocked
+
+Attached clean, ff-only onto origin/main (merged a concurrent operator push mid-check), tree clean.
+
+Independently reconfirmed, not cited: ran room_guide_underperformance.py --check-history myself and got the same result the operator just closed, every remaining partial row carries a prior-decline citation, 0 genuine gaps anywhere. preflight.py --skip-tests: 0 FAIL, 28 standing warnings. fix_dashes.py --check: 0/0.
+
+Checked CI directly, not assumed: fulfil-orders.yml's last 5 runs all success; deploy.yml's last run (Nov 26) success, with 0 site/** commits since, so that is not a stall.
+
+GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art, nothing from Phil since #64.
+
+Nothing newly unblocked; holding the Phil-gated queue for the operator. Not notifying Phil: nothing here is new.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-29 ~05:0x slot: closed out the room-guide partial-tier mining lane as genuinely zero-yield, not just low-yield; no other new work
 
 Did. Attached per Step 0: arrived shallow and detached, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, then two further real `fetch`/merge cycles mid-run as concurrent sessions pushed bookkeeping commits, each resolved by merging (once a trivial `ops/cycle-signal.json` conflict, discarded in favour of the newer committed value) rather than reset or force. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1. Ran `preflight.py --skip-tests` live to completion before touching anything: 0 real FAIL, 29 standing warnings (same already-diagnosed sandbox/credential/art gaps).
