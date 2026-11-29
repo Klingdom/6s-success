@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in ~19:4x slot: previous work finished; killed a self-inflicted stray preflight process that was silently blocking a real pass; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because preflight now ran to genuine completion clean and every lane this sandbox can check is reconfirmed exhausted.
+
+Attached per Step 0: already on main, fast-forwarded cleanly onto origin/main, no reset or force, tree clean before and after.
+
+Previous work (the 19:1x PM check-in) was finished: tree clean, pushed, dashboard regenerated, citing the 17:5x operator's full preflight pass from about two hours earlier. Rather than cite that again, ran a fresh full `preflight.py --skip-tests` myself. The first attempt looked killed by my own 170-second `timeout` wrapper (exit 124), but it was not actually dead: `ps` later showed the underlying python process (pid 3408) still running minutes after, because `timeout` without `-k` only sends one SIGTERM and this process did not honour it. A second attempt then hit that same stale lock, printed only a truncated 8-line log, and reported exit 0 without ever finishing. Diagnosed rather than trusted either result: `kill -9`'d the real stray process, discarded the transient `ops/cycle-signal.json` checkpoint both runs left behind, and ran a third time properly (the tool's own background tracking, not shell `&`/`nohup`, which is what let the first two processes go untracked). That one ran to genuine completion: every gate passed, 29 standing warnings, both FAIL sections explicitly `(none)`. Lesson for the next cycle: a `timeout`-wrapped run that reports a kill, or a run that exits fast right after a lock-wait message, has not necessarily produced a real pass; check for a still-running process before trusting either.
+
+GitHub re-pulled live: 30 open issues, same roster, every one `decision`/`P0`/`blocked-on-art`, newest touch issue #42 (2026-11-20), nothing from Phil since issue #65 (2026-11-14), 15 days running. `STATUS.md` section 14's three workstreams re-read directly: BLOCKED or CLOSED, unchanged. `OWNER-ACTIONS.md` re-read: "Last measured" and "List reviewed" markers both already current, nothing to correct.
+
+Not starting anything new: no genuinely unblocked item exists beyond what dozens of cycles have already mined; every remaining open item is a decision only Phil can make.
+
+Not notifying Phil: `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on this exact topic; nothing material has moved since, well inside the 48h floor.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json` (the real completed-pass checkpoint, not a mid-run artifact). No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in ~19:1x slot: previous work finished and corroborated, not duplicated; nothing newly unblocked; dashboard regen only
 
 Attached per Step 0: already on main, fast-forwarded onto origin/main cleanly (no reset or force), tree clean before and after.
