@@ -295,10 +295,23 @@ def main() -> int:
     # 1. Scrolled to center #diagnosis: at least one of the three blocks was
     #    genuinely on screen, so at least one must report, and it must name
     #    a real block.
-    v, err = run_case(exe, args, scroll=True)
-    if err:
-        print("  UNCHECKED: " + err)
-        return 0
+    #
+    #    Measured 2026-11-29: under real CPU contention (several concurrent
+    #    preflight/gate processes on this sandbox), headless Chrome under
+    #    --virtual-time-budget sometimes skips the post-scroll render frame
+    #    entirely, the same documented class as the module docstring's "1,
+    #    1, 2 and 3 blocks across four identical runs" finding, just pushed
+    #    to zero this time. A genuinely broken observer fails every attempt;
+    #    a missed frame does not. Retrying before failing tells those apart
+    #    without weakening what the test actually proves.
+    v = None
+    for attempt in range(3):
+        v, err = run_case(exe, args, scroll=True)
+        if err:
+            print("  UNCHECKED: " + err)
+            return 0
+        if blocks_in(v["sent"]):
+            break
     got = blocks_in(v["sent"])
     if not got:
         fails.append("the page was scrolled to center #diagnosis, where at "
