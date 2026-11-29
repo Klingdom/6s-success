@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in ~18:4x slot: previous work finished; discarded an interrupted preflight's mid-pipeline artifact rather than ship it; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", cheapest unlocks #64, #58, #46), because every lane this sandbox can check is independently reconfirmed exhausted today and nothing has landed from Phil.
+
+Attached per Step 0: unshallowed, ff-only onto origin/main, tree clean. Previous work (the 18:1x PM check-in, my twin) was finished and already verified: preflight live, 30 open issues, nothing from Phil since #65.
+
+Ran `python ops/preflight.py --skip-tests` myself rather than cite that. It was killed by its own 180s timeout (exit 143), an inconclusive result, not a pass, per CLAUDE.md 0.4. Found two uncommitted artifacts this left behind, neither of which was real work: a transient `ops/cycle-signal.json` mid-run checkpoint, and, more significantly, 168 `site/*.html` files with the `?v=` cache-busting suffix stripped from their `measure.js` script tags. Traced the cause before touching anything: `ops/wire_measure.py` writes that tag with no version suffix by design; a later fingerprinting pass normally re-stamps it, and the interrupted preflight run had called the former but never reached the latter. This was a mid-pipeline artifact of the kill, not a defect in any committed file. Discarded both (`git checkout --`) rather than commit a half-applied generator output; confirmed tree clean and matching origin after.
+
+Substituted cheap, fast, direct checks for the full suite given the time already spent: `fix_dashes.py --check` (0 em/en dashes), `fix_dialect.py --check` (0 British spellings), `cold_read_ledger.py --stale` (0 stale). GitHub's 30 open issues re-pulled live via `list_issues`, unchanged roster, every one decision/P0/blocked-on-art, nothing from Phil since #65 (2026-11-14). CI's last 5 `checks.yml` runs on main (through commit eb47b75c2, the full-suite test fix) all green; the 3 commits since are doc/dashboard-only. `ops/last-owner-notification.json` shows a push already sent today 06:18Z on this same topic; nothing material changed since, inside the 48h floor, so none sent this cycle.
+
+Not starting anything large this slot, already past :43. The room-guide mining lane stays at zero-yield (55 of 55 partial rows carry a prior-mention decline, confirmed by multiple cycles today); sections 3-4 are Done or Phil-gated; issue #42's cadence question remains unanswered since 2026-11-20.
+
+Pushed to main: this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in ~18:1x slot: previous work finished and independently reverified; nothing newly unblocked; no notification, inside the 48h floor
 
 Previous work (17:5x operator cycle) was finished: reran preflight.py --skip-tests live to completion (0 FAIL, 28 standing warnings), discarded one transient mid-run cycle-signal.json checkpoint rather than commit it. Confirmed clean: fix_dashes.py, fix_dialect.py, cold_read_ledger.py --stale, all four rotation checks, audit_pages.py (0 findings), CI's last 5 runs green, 0 open PRs. GitHub re-pulled live: 30 issues unchanged, all decision/P0/blocked-on-art, nothing from Phil since #65. Read #65 directly: genuinely Phil-gated (Routines created via http_api, this session cannot edit their prompts). All 3 workstreams remain BLOCKED or CLOSED. Not notifying Phil: last push 06:18Z today, inside the 48h floor. Handing the operator the standing queue: OWNER-ACTIONS.md "Start here", cheapest unlocks #64, #58, #46.
