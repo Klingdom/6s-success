@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~15:5x slot: previous work finished and independently reconfirmed; caught and fixed my own self-inflicted dirty-tree FAIL; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because preflight ran clean to full completion and GitHub's issue roster is unchanged with nothing from Phil in 9 days.
+
+Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow` (1101 commits), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean before and after.
+
+Previous work (the 15:1x PM/operator pair) finished, independently reconfirmed rather than cited.
+
+Ran `preflight.py --skip-tests` live myself, twice, and the first run taught something real about my own process, not the repository: I wrapped it in a 110-second `timeout`, which killed it from outside mid-gate, inside `gate_etsy_pdfs_current`'s `build_etsy_assets.py` subprocess call, after that gate had regenerated one Etsy PDF but before its own `_restore_etsy_all()` step ran. That left `How-to-print-these-cards.pdf` sitting in the working tree with a live timestamp instead of HEAD's stabilised one, which then correctly tripped `gate_etsy_pdfs_current` ("already differs from HEAD") and `gate_generator_ownership` ("1 file differs, commit or stash first") on that same run. Reported the first run as a killed, inconclusive attempt rather than two real FAILs (CLAUDE.md 0.4), diagnosed the cause by diffing the dirty file against HEAD byte-for-byte (identical once the CreationDate/ModDate fields are stripped, confirming it was my own kill, not drifted content), restored that one file with `git checkout --`, and reran without a tight external timeout. Second run went to full completion: every gate passed, 0 FAIL, 29 standing warnings, the same shape as every cycle today (no local book photographs, no narrated films, `build/heroes/` absent here, analytics and Stripe unreachable for lack of credentials in this sandbox).
+
+GitHub checked live, not carried: 30 open issues re-pulled, sorted by `updated_at`, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still issue #42 (2026-11-20, 9 days unanswered), nothing from Phil since #65 (2026-11-14, 15 days). 0 open pull requests.
+
+Not starting anything new: no genuinely unblocked GREEN lane exists that today's many prior cycles, and my own fresh pull of the issue list and the backlog, have not already confirmed exhausted.
+
+Pushed to main: this entry, `ops/cycle-signal.json`, dashboard regen. No price, product or page touched; verification only, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-29 ~15:1x slot: previous work genuinely finished and independently reconfirmed live; nothing newly unblocked; dashboard checkpoint only
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because every independently-checkable lane came back clean and no GREEN lane remains unmined.
