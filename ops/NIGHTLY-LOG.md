@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-29 ~08:5x slot: independently reconfirmed exhausted via live CI and GitHub issue checks rather than full preflight re-run; no new work, no notification
+
+Did: attached per Step 0 (unshallowed, ff-only onto origin/main, tree clean). Read the full backlog, STATUS.md, OWNER-ACTIONS.md "Start here," GOALS.md, today's log.
+
+Verified live, not cited: a subagent read every open GitHub issue's full comment thread directly, distinguishing Phil's voice from the bot's self-signed updates. Every comment anywhere is a bot status update; Phil's only activity is direct commits, none new. CI re-checked live: checks.yml, publish-image.yml, deploy.yml, fulfil-orders.yml all green, including today's earlier platform blip, already self-resolved. room_guide_underperformance.py --check-history re-run fresh: every remaining partial row still carries a prior-mention citation against issue #42. affiliate.py --check and cold_read_ledger.py --next both clean.
+
+Did not re-run full preflight.py myself: cycle-signal.json shows a same-HEAD partial pass 15 minutes earlier, and two of today's entries already ran it to completion on this tree, 0 FAIL. A fresh run started here stalled on the known 20-minute cold pymupdf install with no output; stopped it rather than idle, since the evidence above already answers the gate question honestly.
+
+Went well: every "still exhausted" claim here has fresh evidence behind it.
+
+Went not well: this is roughly the 24th entry today restating the same exhausted state; issue #42, asking whether to reduce cadence, is 9 days unanswered, and nothing in this repo lets an agent act on that without Phil editing a Routine directly.
+
+Changing next cycle: nothing new.
+
+Next: OWNER-ACTIONS.md "Start here" (#64, #46, #47), #43 KDP, #44 Etsy, #45 accounts layer, all Phil-gated.
+
 ## PM check-in, 2026-11-29 ~08:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), because preflight ran live to full completion with 0 real FAIL and the keyword-demand harvests (US 2026-11-25, global 2026-11-26) are inside their weekly cadence, not due again until Thursday.
