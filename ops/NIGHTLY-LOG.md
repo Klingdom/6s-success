@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~12:1x slot: previous work finished and independently verified; nothing newly unblocked; used the handoff generator to clear a real WARN
+
+Previous work finished, verified live, not cited: preflight.py --skip-tests ran to full completion, EXIT:0, every gate passed, 29 standing warnings, same already-diagnosed shape (no SSH/Stripe/mail credential, known art gaps). GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (15 days); #42's cadence question still unanswered. Backlog sections 2-6 read directly: room-guide mining zero-yield (55 of 55 partial rows already cited declined), decks/images done or Phil-gated. All rotation checks (nightly log, checkin log, owner actions, status, backlog) clean. Real work this slot: gate_nightly_log_handoff_marker_present flagged the newest entry hand-edited, no HANDOFF-FILES line. This entry uses the generator, clearing that. Not notifying Phil: last real push was 06:18 UTC today, inside the 48h floor, nothing material changed.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-29: preflight clean, state independently reconfirmed exhausted, no new work found, kept this entry short on purpose
 
 Did: attached clean (unshallowed, checkout main, merge --ff-only onto origin/main, 1067 commits, no reset/force, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, STATUS.md, OWNER-ACTIONS.md and the log tail directly.
