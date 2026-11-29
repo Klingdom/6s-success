@@ -2,26 +2,6 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Scheduled operator cycle, 2026-11-29 ~10:4x slot: closed the one real preflight warning the prior cycle's own fix had left behind, otherwise independently reconfirmed exhausted
-
-Did: attached per Step 0 (shallow checkout unshallowed, 1054 commits fast-forwarded onto origin/main, no reset or force, tree clean). Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and STATUS.md myself. Ran ops/preflight.py --skip-tests live to full completion: 0 FAIL, 30 warnings, and one of them was real and actionable: gate_cold_read_ledger_entries_not_stale flagged ops/check_affiliate_trigger.py as ledgered 2026-10-12 but touched 2026-11-29, the exact file the ~10:1x check-in just fixed (the mid-word truncation bug in the Affiliate dashboard row). That cycle read the file in full to make the fix but never re-ledgered it, leaving the gate honestly reporting a stale citation rather than nothing. Re-ledgered it (`cold_read_ledger.py --add ... --status clean --date 2026-11-29`) and reran preflight twice more to full completion: 0 FAIL both times, the staleness warning gone, warning count back to the same standing shape (no SSH/Stripe/mail credential here, known page/deck-art gaps, no local book photos or narrated films).
-
-Checked GitHub live rather than cited: 30 open issues, same roster, nothing from Phil since #64 (2026-11-08, 21 days). `inbox_agent.py --apply`: no mail credential here. `cold_read_ledger.py --next`: 316 of 316 files ledgered (now including the re-dated one), 0 new candidates. `room_guide_underperformance.py --check-history`: every remaining partial row across every room still carries a prior-mention citation against issue #42; 0 genuine gap rows anywhere. Did not re-mine that lane a further time.
-
-Verified: both preflight runs after the fix were full, not sandbox-truncated, and the second ran against a committed tree (the first hit the known gate_generator_ownership dirty-tree refusal, by design, resolved by committing first).
-
-Went well: a real, small, honestly-scoped defect (a gate correctly catching a half-finished prior fix) got closed instead of adding a 32nd "nothing to do" entry on top of it.
-
-Went not well: the backlog itself has nothing new to pick up; every non-Phil-gated lane stays exhausted, same state issue #42 already names.
-
-Changing next cycle: nothing; holding the standing Phil-gated queue (OWNER-ACTIONS.md "Start here": traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44, accounts-layer #45).
-
-Next: any of the above, the next keyword-demand harvest (not due until Thursday), or a reply from Phil.
-
-Not notifying Phil: nothing material changed beyond a gate hygiene fix; last real push was within the 48h floor. Pushed to main: the ledger re-dating, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
-
-HANDOFF-FILES: none
-
 ## PM check-in, 2026-11-29 ~10:1x slot: fixed a real truncation bug in the Affiliate dashboard row
 
 Previous work finished (diff since last verified HEAD was bookkeeping only). GitHub unchanged, nothing from Phil since #64. Instead of a 29th "reconfirmed exhausted" entry (#42 already saturated), found a real bug: the Affiliate row read "...was not rea)." mid-word, because check_affiliate_trigger.py sliced error text at 70 chars while Traffic's own 80-char limit let the same message through whole. Fixed with a word-boundary-safe clip. Verified: reproduced the garble, confirmed fixed; test file 3/3 pass; preflight run live twice to completion, clean after commit (32 standing warnings). Not notifying Phil: display-text fix only. Pushed via ship.py --no-deploy.
