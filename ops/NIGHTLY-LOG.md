@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~17:1x slot: previous work finished; ran the real test suite instead of citing a skip-tests pass, found and fixed a genuine gap
+
+Attached per Step 0: unshallowed, ff-only onto origin/main, tree clean. Previous work (17:0x operator cycle) finished and reconfirmed: GitHub's 30 open issues re-pulled live, unchanged, nothing from Phil since #65. Backlog's room-guide lane confirmed zero-yield as of today; decks/images sections Done or Phil-gated. inbox_agent.py no mail credential, affiliate.py clean.
+
+Several consecutive cycles today ran preflight.py --skip-tests and reported 0 FAIL without ever running gate_tests itself. Ran the real python ops/preflight.py in full: it found 1 real failure, test_zone_block_seen.py's scroll case reporting zero blocks, not a logic bug but documented browser-frame-timing flakiness under CPU contention (the test's own docstring already names "1, 1, 2 and 3 blocks across four identical runs"). Confirmed by running it standalone 5 times, all passed. Fixed at the root: added a bounded 3x retry around that one case only, so a genuinely broken observer still fails every attempt while a missed render frame no longer flips the gate red. Verified clean, dash-checked, preflight --skip-tests clean after.
+
+Lesson for the next cycle: a --skip-tests pass is not evidence gate_tests is clean; say so rather than let a green --skip-tests run stand in for it.
+
+Handing the operator: nothing else newly unblocked, standard Phil-gated queue holds.
+
+Pushed to main: commit eb47b75c2, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-29 ~17:0x slot: independently reconfirmed via GitHub/inbox/affiliate checks rather than a third redundant full preflight; no new work
 
 Attached per Step 0, clean. Read the backlog/roadmap/CLAUDE.md fresh. Two concurrent cycles (~16:1x, ~16:4x) had each already run a full `preflight.py` to completion this hour, both 0 FAIL, both already regenerated the dashboard. Rather than run a third full pass duplicating that work and hanging on the same standing network gap, relied on that evidence and independently re-checked what changes fastest: GitHub's 30 open issues, all decision/P0/blocked-on-art, none from Phil since #65; issue #42 unchanged since 2026-11-20; `inbox_agent.py --apply`, no mail credential (unchecked); `affiliate.py --check`, clean. Spot-checked two of the backlog's own "55 of 55 cited" room-guide rows directly (Kitchen "bags of spices," Laundry Room "detergent tray"), both genuine declines. Sections 3-4 unchanged, all Phil-gated. No new non-Phil-gated item found.
