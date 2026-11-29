@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~04:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked; room-guide partial tier is the only low-yield lane left
+
+NEXT FOR THE OPERATOR: mine the remaining room-guide partial tier (now 9 rooms at 2-4% uncovered: Primary Bathroom, Living Room, Guest Bathroom, Entryway, Workshop, Laundry Room, Home Office, Kitchen, Pantry), because it is the one lane with any genuinely unblocked, non-Phil-gated work left, even though it is now very low yield (0 true gap rows anywhere, only partials); otherwise hold the Phil-gated queue.
+
+Attached clean per Step 0: arrived shallow and detached, fetch --unshallow, checkout main, merge --ff-only onto origin/main (1009 commits fast-forwarded), no reset or force, tree clean before and after.
+
+Previous work (the prior PM check-in and the ~08:0x operator cycle) genuinely finished, independently reconfirmed rather than cited. Ran `preflight.py --skip-tests` fresh and live to full completion (waited out a concurrent run rather than force a second one): every gate passed, 27 standing warnings, same sandbox/credential/art gaps already named (no SSH key for traffic/Stripe, no local photographs, no narrated films here). All rotation checks (backlog, checkin-log, nightly-log, owner-actions, status-metadata) re-run live: CLEAN.
+
+GitHub re-pulled live, not carried: 30 open issues, same roster, every one `decision` or `blocked-on-art`. Issue #42 (the cadence-value question) and #65 both unchanged since 2026-11-20 and 2026-11-14; nothing from Phil since issue #64, 2026-11-08, 21 days running.
+
+Ran `room_guide_underperformance.py` fresh rather than cite the standing figure: confirmed 0 genuine on-topic gap rows anywhere, only partial rows, now down to 2-4% uncovered in the 9 rooms above (was 12-14% a fortnight ago, closed by many intervening A-series cycles). This is real, unblocked, non-Phil-gated work, just low value per the backlog's own ordering; naming it precisely rather than writing another "nothing to do" entry.
+
+Not starting the partial-tier mining myself this slot: it is real but low-yield, sized for the operator's longer window, not this routine's three-minutes-before triage.
+
+Not notifying Phil: nothing here is new information beyond issue #42 and the standing OWNER-ACTIONS.md queue.
+
+Pushed to main: dashboard regen, `ops/cycle-signal.json`, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-29: previous work finished and independently reconfirmed; nothing newly unblocked; no new work started
 
 Attached clean per Step 0: arrived shallow and detached, fetch --unshallow, checkout main, merge --ff-only onto origin/main (1007 commits fast-forwarded), no reset or force, tree clean before and after.
