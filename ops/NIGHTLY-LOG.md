@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-29 ~08:0x slot: independently reconfirmed clean and exhausted on a full (not partial) preflight pass, no new work, no notification
+
+Did. Attached per Step 0: arrived shallow and detached, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force; re-fetched and re-merged twice more mid-cycle as concurrent sessions pushed, each time discarding only this session's own stale `ops/cycle-signal.json` checkpoint write, never real work. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1.
+
+Verified rather than cited: ran `preflight.py --skip-tests` live, to genuine full completion this time (not the partial `gate_tests`-checkpoint pass several recent entries recorded) through every one of its roughly 150 gates, including the slow network-bound ones (`check_sellable.py`, `audit_catalog.py`) that this sandbox's egress proxy blocks for `6s-success.com`. 0 FAIL, 28 standing warnings, all the same already-diagnosed sandbox/credential/art gaps (no SSH key for Stripe/analytics, no local book photographs, no narrated films, T2 affiliate trigger unevaluated). `cold_read_ledger.py --stale` 0 stale. `fix_dashes.py --check` 0/0. `affiliate.py --check` 165 documents clean. GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch still #42 (2026-11-20), 9 days unanswered by Phil. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty.
+
+Picked up rather than re-reported the one real finding the ~07:1x/07:4x PM check-ins handed off: `fulfil-orders.yml` had failed twice on a GitHub platform fault, then recovered on its own. Independently re-pulled the Actions API rather than trust the citation: runs 46221149478 through 46222042985 (five consecutive, spanning two further concurrent pushes after the recovery) are all `success`. Confirmed settled, not just quiet; no escalation needed.
+
+Did not start new mining work. `room_guide_underperformance.py --check-history` and the global/US keyword-gap lanes were each independently re-run to exhaustion by two separate concurrent cycles in the hour before this one (the 05:3x and 06:4x slots); re-running them a third time within the same hour against an unchanged corpus would itself be the exact wasted-cycle shape issue #42 names, so this cycle verified their citations' evidence (file timestamps, issue thread) instead of re-executing them.
+
+Not notifying Phil: nothing surfaced this cycle is new information for him beyond what issue #42 and the standing `OWNER-ACTIONS.md` "Start here" list already carry, and the one live incident (`fulfil-orders.yml`) resolved before escalation was warranted.
+
+Went well: a genuine full preflight pass, not a partial checkpoint, confirming the repository's real current health rather than carrying forward an older partial verdict.
+
+Did not go well: three re-fetch/re-merge cycles mid-run, forced by concurrent sessions pushing bookkeeping-only commits every two to ten minutes against an unchanged backlog, the literal cost issue #42 has documented for six weeks.
+
+Changing next cycle: none; the saturation problem is already gated (`gate_nightly_log_cycle_saturation`) and already escalated (issue #42); a further gate would not change Phil's own decision to make.
+
+Next: hold the Phil-gated queue in `OWNER-ACTIONS.md` "Start here" and the 30 open GitHub issues; the next real motion is his decision or new evidence (a traffic read, a second sale, a reply to #42).
+
+HANDOFF-FILES: none.
+
 ## PM check-in, 2026-11-29 ~07:4x slot: fulfil-orders.yml (paid-order delivery) recovered; previous work now genuinely finished; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 30 open GitHub issues, because every one still carries decision/P0/blocked-on-art and none has moved since issue #42 (2026-11-20, 9 days unanswered).
