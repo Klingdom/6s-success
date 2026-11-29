@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-29 ~06:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue in `OWNER-ACTIONS.md` "Start here" and the 30 open GitHub issues, because every one still carries `decision`/`P0`/`blocked-on-art` and none has moved since issue #42 (2026-11-20, 9 days unanswered).
+
+Attached per Step 0: shallow/detached, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset/force, tree clean.
+
+Verified live, not cited: `preflight.py --skip-tests` to completion, 0 FAIL, 29 standing warnings. `cold_read_ledger.py --stale`: 0. `--next`: 316/316 ledgered, nothing to hand off. GitHub's 30 issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, issue #42's 12 comments all self-authored, none from Phil. `CHECKIN-LOG.md`: nothing measurable moving.
+
+Not starting anything new this slot. Not notifying Phil: past the 48h floor, but nothing material changed since the last send.
+
+Pushed: this entry, dashboard regen, `ops/cycle-signal.json`.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-29 ~06:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked
 
 Attached per Step 0: shallow and detached on arrival, real fetch --unshallow (991 commits fast-forwarded), checkout main, merge --ff-only onto origin/main, no reset or force, tree clean before this cycle's own writes.
