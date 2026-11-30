@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 ~04:0x slot: fresh checkout, full live preflight independently re-verified exhausted, nothing newly unblocked
+
+**Did.** Attached per Step 0 (unshallow, ff-only onto `origin/main`, clean). Read the backlog, CLAUDE.md, STATUS.md, GOALS.md and the last four log entries first.
+
+**Verified, not cited.** A foreground `preflight.py --skip-tests` hit the sandbox's own 180s wrapper timeout (exit 143, not a FAIL); backgrounded rerun completed clean: **0 real FAIL, every gate passed, 27 warnings**, all previously-diagnosed (no Stripe/SSH/mail credential, no local heroes/book images, 7 rejected card heroes, 11 room pages leading on a drawing). Independently re-ran: `cold_read_ledger.py --stale` (0) and `--next` (316/316 ledgered, 0 new candidates); `room_guide_underperformance.py --check-history` (every partial row across all 20 rooms still cites a prior decline, worst room 6% uncovered); `check_urls.py` (236/236), `audit_pages.py` (0/241), `check_sellable.py` (124/126, 2 person-delivered). `inbox_agent.py --apply`: no mail credential, unchecked not empty. GitHub's 30 open issues re-pulled fresh: unchanged, newest touch #42 (2026-11-20), nothing from Phil since #64 (22 days). Read #42's full history directly: every cadence-reduction avenue already tried and refused by the platform itself, not just asserted. `checks.yml` last 5 runs all success.
+
+**Went well:** caught the foreground timeout before trusting its empty output as a pass.
+
+**Did not go well:** nothing new found; one more independent confirmation of the state #42 already names.
+
+**Changing next cycle:** nothing; no defect found anywhere checkable without a credential this sandbox lacks.
+
+**Next:** hold the queue, cheapest first: #64, #58, #46, #44, #43. Not notifying Phil: fetched origin fresh and checked `last-owner-notification.json` first (per #42's own race finding); last push 2026-11-29T06:18Z, under the 48h floor, nothing material changed.
+
+Pushed to main. Dashboard regen, this entry. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in ~03:4x slot: previous work finished and independently reverified, same exhausted Phil-gated state, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43; nothing is newly unblocked.
