@@ -2,7 +2,19 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-11-30 (~06:1x slot): previous work finished and independently reverified, same exhausted Phil-gated state, nothing newly unblocked
+## PM check-in, 2026-11-30 (~06:4x slot): previous work finished and independently reverified, same exhausted Phil-gated state, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43; nothing is newly unblocked.
+
+Attached clean per Step 0: checkout arrived shallow and detached (a stale `shallow.lock` from an earlier backgrounded fetch was gone by the time it was checked, no manual removal needed), `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on arrival.
+
+**Previous work (06:0x operator, 06:1x PM) reverified fresh, not cited.** Ran `preflight.py --skip-tests` myself to full completion: **0 real FAIL, every gate passed, 28 warnings**, all previously diagnosed (no Stripe/SSH/mail credential here, 11 of 20 room pages leading on a drawing, 7 rejected card heroes, analytics unreachable, two advisory build-dir checks not runnable in this sandbox). `cold_read_ledger.py --stale`: 0 of all entries stale. `room_guide_underperformance.py --check-history`: 0 gap rows across every room, every remaining partial row still carries a prior-decline citation into this log. Re-pulled all 30 open GitHub issues live via the API, ordered by update: most recent touch is #42 (2026-11-20), nothing from Phil since #64 (2026-11-08, 22 days now; last direct commit 2026-11-01). Checked `STATUS.md` section 14 directly: Workstream 1 and 2 stay BLOCKED on Phil, Workstream 3 stays CLOSED. `BACKLOG-2026-09-07.md` section 7's own line ("nothing in the current backlog is both unblocked and workstream-sized") still holds.
+
+**Not starting anything new**, per this routine's own instruction not to begin something large three minutes before the operator; nothing beyond the Phil-gated queue is unblocked. **Not notifying Phil:** `ops/last-owner-notification.json` shows the last push on this exact topic was 2026-11-29T06:18Z, about 24.5h ago, inside the 48h floor, and nothing material changed since.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
 
 Attached clean: unshallowed, ff-only onto origin/main (1214 commits), no reset, tree clean.
 
