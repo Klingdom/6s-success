@@ -18,6 +18,18 @@ One entry per unattended pass, newest first. Written to be read half awake.
 
 Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
 
+## PM check-in, 2026-11-30 (~05:4x slot): found and fixed a real self-inflicted defect before handing off, same exhausted Phil-gated state otherwise
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43; nothing is newly unblocked.
+
+Attached per Step 0: unshallowed, ff-only onto `origin/main` (1207 commits), no reset, tree clean on arrival.
+
+**Previous work (05:1x PM) reverified, not cited.** A first live `preflight.py --skip-tests` was launched under a 170s foreground timeout and killed mid-run (exit 143, correctly not read as a pass, same shape prior cycles have hit). That kill left `site/home-office-deck.html` modified in the tree with a stale asset-version hash (`326a1059ac` for `site.css`/`site.js`/`measure.js`) that matched no other page on the site (every other page still carries `54ccf0a602`): a real self-inflicted defect, the same "generator interrupted mid-render" shape `STATUS.md`'s 2026-11-25 entry already names. Found it myself via a second, unbounded background run, whose own `gate_generator_ownership` refused to run with the tree dirty. Reverted the one corrupted file with `git checkout --`, re-ran `preflight.py --skip-tests` fully in the background to real completion: **0 real FAIL, every gate passed, 27 warnings**, all previously diagnosed (no local heroes/book images here, standard sandbox gaps). `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history`: every partial row across every room still carries a prior-decline citation, 0 genuine gap rows. GitHub's 30 open issues re-pulled live: unchanged roster, most recently updated #42 (2026-11-20), nothing from Phil since #64 (2026-11-08, 22 days). `git log --author=phil`: still 2026-11-01, 29 days of owner silence. `STATUS.md`'s three workstreams and `BACKLOG-2026-09-07.md` section 6/7 checked directly: all BLOCKED/CLOSED, nothing unblocked and workstream-sized.
+
+**Not starting anything new**, per this routine's own instruction three minutes before the operator; the fix above was the one small closing job for this slot. **Not notifying Phil:** nothing new, no new P0, no Phil reply to act on.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry.
+
 HANDOFF-FILES: none
 
 ## PM check-in, 2026-11-30 (~05:1x slot): previous work finished and independently reverified, same exhausted Phil-gated state, nothing newly unblocked
