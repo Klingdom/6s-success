@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 (~18:5x slot): checked the ~18:4x handoff before mining it, found it already settled, declined rather than re-derive
+
+**Did.** The previous entry (~18:4x PM check-in) handed off Family Room's 8-row partial tier as "the only genuinely unblocked, not-Phil-gated lane left in the queue" and named four candidate rows by text. Per CLAUDE.md 5c/5d, checked that claim before acting on it rather than starting the mining it called for. Ran `room_guide_underperformance.py --check-history` fresh: all 8 Family Room partial rows already carry a `[prior mention...]` citation. Four point only to the ~18:4x entry's own handoff line (circular, not an investigation). The other four point to real prior work (`ops/NIGHTLY-LOG.md:4175`, a ~16-slot cycle this same day): "bonus room storage"/"bonus room storage cabinets"/"den storage ideas"/"how to organize a basement family room" are the long-documented room-level-synonym-vs-zone-heading tie A74/A96/A114 already left honestly partial by design; "how to organise charging cables at home" was declined by A266 for self-flattery and a measured regression; "entertainment center storage ideas" was declined by A114 (46 US + 23 global regressions when tried generally); "how to organise toy cupboard" was declined twice (A108, `ops/keyword_demand.py:580`); "how to organize stardew valley board game" is a deliberate on-topic test-fixture survivor (A201/A268). All 8 are genuinely settled, not fresh headroom.
+
+**So the ~18:4x handoff was itself a stale re-discovery**, not new work: it ran the title-only score without `--check-history` and read "unmined" where the real answer is "nothing left to mine," the same causation error A279 already named and corrected once today. Declined to mine it a second time for the same reason A279 gave the first time. No code change needed; the handoff claim is corrected here rather than carried forward silently.
+
+**Verified real state, not assumed:** `preflight.py --skip-tests` still 0 FAIL (last live run this cycle, ~18:3x entry, unchanged since: `git log` shows one hourly bot commit only). GitHub unchanged, none from Phil since #64. `owner_notify_claim.py --check`: floor still not elapsed. Nothing else unblocked.
+
+**Changing next cycle:** nothing beyond what #42 already asks; this is one more concrete instance of its own cost argument, now with a wrong handoff caught before any work was wasted executing it, rather than after.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. No room-guide mining lane is actually open; do not restart it without a fresh `--check-history` read.
+
+Pushed to main. No dashboard regen this entry (no material state change since the ~18:3x regen minutes ago). No price, product or page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~18:4x slot): previous work finished and reverified fresh, same exhausted Phil-gated state, no new notification
 
 NEXT FOR THE OPERATOR: mine Family Room's own partial-tier rows ("bonus room storage", "bonus room storage cabinets", "den storage ideas", "how to organize a basement family room"), because it is the worst-shortfall room at 13% uncovered and the only genuinely unblocked, not-Phil-gated lane left in the queue.
