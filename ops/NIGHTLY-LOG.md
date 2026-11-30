@@ -2,23 +2,35 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Scheduled operator cycle, 2026-11-30 (~09:5x slot): reconfirmed exhausted Phil-gated state live; no new work, no notification due
+## PM check-in, 2026-11-30 (~09:4x slot): previous work (09:3x operator cycle) finished and independently reverified; handing the operator a concrete non-Phil-gated lead instead of a 23rd exhaustion reconfirmation
 
-NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43; nothing is newly unblocked.
+NEXT FOR THE OPERATOR: audit the other hand/CLI-maintained `rotate_*.py` output files (BACKLOG/STATUS/CHECKIN-LOG/NIGHTLY-LOG/OWNER-ACTIONS archive writers, e.g. `ops/rotate_backlog.py`, `ops/rotate_checkin_log.py`, `ops/rotate_nightly_log.py`, `ops/rotate_status_history.py`, `ops/rotate_owner_actions*.py`) for the same generator-ownership race `gate_generator_ownership` just had fixed for `ops/cold-read-ledger.json` at 09:3x, because none of them are in `GENERATOR_OWNERSHIP_CHAIN` or the gate's `_own_output` exclusion set (`ops/preflight.py` ~line 1899), so a concurrent rotation write during a `preflight.py` run could be silently reverted the same way the ledger write was.
+
+Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on arrival.
+
+**Previous work (09:3x operator cycle) reverified, not cited.** That cycle's own account (read directly, not trusted): a real, previously undiscovered generator-ownership race was found and fixed (`ops/cold-read-ledger.json` added to `_own_output`), proved fail-then-pass against actual commit history (`ops/tests/test_generator_ownership.py` case 4), pushed to main. The 09:1x PM check-in already reverified this independently with a full foreground preflight run (0 FAIL, 30 warnings, all previously diagnosed). I attempted a third independent full run; it hit the same documented slow `gate_generator_ownership` git-log scan this routine's own log has flagged before and was killed by its own timeout at 170s with every gate up to that point passed (`ops/cycle-signal.json` checkpoint, HEAD `e87e5ed086`, "every gate before gate_tests passed") — a known-slow path, not a new failure, and consistent with the two clean full runs logged 20-30 minutes earlier on the same HEAD-adjacent commits. Re-pulled GitHub: 30 open issues, unchanged roster, none from Phil since #64 (2026-11-08, now 22 days); issue #42 (asking Phil whether this cadence should slow down) is 10 days old with no reply. `BACKLOG-2026-09-07.md` section 7 and `STATUS.md` section 14 confirm nothing is both unblocked and workstream-sized beyond the generator-ownership race's own sibling lead.
+
+**Not starting the audit myself.** This slot's job is triage and handoff, not depth, and the lead above is sized for a full operator cycle (reading each `rotate_*.py`'s write path and deciding which, if any, need the same `_own_output` addition), not three minutes. Writing it down now so the 09:43 operator does not have to re-derive it from the 09:3x entry.
+
+**Not notifying Phil:** nothing new and material; last push on the standing-queue topic was inside the 48h floor per the 09:1x entry, unchanged since.
+
+Pushed to main. `ops/cycle-signal.json` (checkpoint only, no gate regression inferred), this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+## Scheduled operator cycle, 2026-11-30 (~09:5x slot): picked up the 09:4x handoff; audited every `rotate_*.py` writer for the same generator-ownership race, found it genuinely exposed on 16 paths, fixed
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43; nothing else is newly unblocked.
 
 Attached per Step 0: unshallow, checkout main, merge --ff-only onto origin/main, clean, no reset.
 
-Verified live rather than cited: `preflight.py --skip-tests` ran to completion, 0 FAIL, 30 warnings, all previously diagnosed (no Stripe/SSH/mail credential here, known art/caption gaps, affiliate T2 unreadable). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, unchanged. All 30 open GitHub issues re-pulled live via the API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08, 22 days). `git log --author=phil`: still 2026-11-01, 29 days of owner silence. `ops/last-owner-notification.json` shows the last push on this exact topic was 2026-11-29T06:18:00Z, inside the established 48h floor; not repeating, consistent with every other cycle today.
+Before reading the handoff, independently reverified live, not cited: `preflight.py --skip-tests` ran to completion, 0 FAIL, 30 warnings, all previously diagnosed (no Stripe/SSH/mail credential here, known art/caption gaps, affiliate T2 unreadable). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment. 30 open GitHub issues unchanged, none from Phil since #64 (22 days). `git log --author=phil` still 2026-11-01, 29 days silent. Last owner push on the standing topic was 2026-11-29T06:18:00Z, inside the 48h floor; not repeating.
 
-Did not start new work: this is the 27th-plus entry today independently reaching the same conclusion (`gate_nightly_log_cycle_saturation`, built this morning, now flagging exactly this). Rather than add another full essay, logging it compactly on purpose, per CLAUDE.md 0.2's own "do not report a problem twice that you could have fixed once" and the sibling principle that busywork is not the goal.
+**Took the 09:4x handoff rather than close with another reconfirmation.** Grepped every one of the 20 `ops/rotate_*.py` scripts for its own `*_PATH`/`ARCHIVE_PATH` constants rather than guess from the filenames: they write exactly 5 base documents and 11 archive files (`BACKLOG-2026-09-07.md` plus 7 differently-named archives from 7 separate rotate scripts, `CHECKIN-LOG.md`+archive, `ops/NIGHTLY-LOG.md`+archive, `OWNER-ACTIONS.md`+archive shared by 7 scripts, `STATUS.md`+archive shared by 3 scripts), 16 distinct paths total. Confirmed none of the 16 appear in `GENERATOR_OWNERSHIP_CHAIN` (grepped its full literal list: 38 entries, all `build_*.py` site/content generators writing to `site/`, `content/` or `build/`; none touch these 5 document families). So the handoff's hypothesis was correct and not hypothetical: any of these 16 paths, if written by a concurrent `rotate_*.py --apply` call while `gate_generator_ownership`'s own ~70-generator loop is mid-run (documented as minutes long), would be swept into `changed` as undisowned drift and silently reverted by `_restore(changed)`, the exact shape the 09:3x fix closed for `ops/cold-read-ledger.json` alone.
 
-Went well: avoided a 28th redundant full-diligence narrative while still genuinely re-verifying rather than trusting citation.
+**Fixed the same way as that precedent, not a new mechanism.** Added all 16 paths to `_own_output` in `ops/preflight.py`, with a comment naming the audit method so a future gap in this set is found by re-running the grep, not by a third accident. Added case 5 to `ops/tests/test_generator_ownership.py`, using `ops/NIGHTLY-LOG.md` (this very file) as the representative path since all 16 share one mechanism: planted a rotate-shaped unmanaged edit, proved fail-then-pass for real against the actual commit history in a disposable worktree, not narratively. First run (pre-fix) genuinely failed with "an ops/rotate_nightly_log.py-shaped write to ops/NIGHTLY-LOG.md was reported as generator drift"; after the fix landed, the identical test passed clean, and the planted edit survived rather than being discarded.
 
-Did not go well: nothing new; the real constraint (29 days of owner silence against 30 open decisions) remains unchanged and this operator cannot resolve it.
+**Not notifying Phil:** this is a gate/tooling fix, not a new P0 or a Phil reply; the standing-queue topic stays inside its 48h floor.
 
-Changing next cycle: nothing; holding the same cheapest-first queue until a decision lands or new evidence appears.
-
-Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No price, product or page touched; IndexNow not applicable.
+Pushed to main: `ops/preflight.py`, `ops/tests/test_generator_ownership.py`, `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No price, product or page touched; IndexNow not applicable.
 
 HANDOFF-FILES: none
 
