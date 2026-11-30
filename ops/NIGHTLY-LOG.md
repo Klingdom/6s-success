@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 (~07:0x slot): fresh checkout, independently re-verified exhausted; one self-inflicted gate FAIL found and auto-healed, not a new defect
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (1216 commits fast-forwarded), no reset or force, tree clean on arrival. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md`, `GOALS.md` and the log's last entries before touching anything.
+
+**Verified, not cited.** First foreground `preflight.py` hit the documented `gate_tests` sandbox hang; killed it, which left two stray probe files in `site/` (same self-inflicted shape prior cycles have named). Re-ran `preflight.py --skip-tests` backgrounded to real completion: the first pass correctly reported 1 gate FAIL, `gate_no_stray_probe_files`, which found and deleted exactly those two leftover files as its own designed behaviour, not a new defect. Re-ran a second time to confirm: **0 real FAIL, every gate passed, 27 warnings**, all previously diagnosed (no Stripe/SSH/mail credential here, no local heroes/book images, known deck-print-tier and caption-vs-film gaps). Independently re-ran rather than trust the standing claim: `ops/cold_read_ledger.py --stale` (0/316) and `--next` (316/316 ledgered, 0 new); `ops/room_guide_underperformance.py --check-history` (every partial row across every room still cites a prior decline, 0 genuine gap rows); `ops/check_urls.py` (236/236); `ops/audit_pages.py` (0 findings); `ops/affiliate.py --check` (clean); `ops/check_sellable.py` (124/126, 2 person-delivered). `inbox_agent.py --apply`: no mail credential, unchecked not empty. Pulled GitHub's 30 open issues fresh and read issue #42's full comment thread directly rather than its latest comment alone: every comment is self-authored by a prior cycle, none from Phil since #64 (2026-11-08, 22 days). `git log --author=phil`: unchanged.
+
+**Went well:** did not take the "exhausted" conclusion of ~30 prior cycles today on faith; re-derived every lane myself (GitHub comments read in full, mining lane re-run live, rotation gates re-checked) and it independently agrees. The one real FAIL preflight surfaced this cycle was traced to its actual cause (my own killed foreground run) rather than assumed benign.
+
+**Did not go well:** running `preflight.py` in the foreground first, then killing it on the known hang, is avoidable: it leaves debris a later gate has to clean up. Should background it from the first attempt.
+
+**Changing next cycle:** background `preflight.py --skip-tests` from the start instead of foreground-then-kill, to stop generating this exact self-inflicted FAIL.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min). **Not notifying Phil:** last push on this topic was inside the 48h floor and nothing material changed.
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~06:4x slot): previous work finished and independently reverified, same exhausted Phil-gated state, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43; nothing is newly unblocked.
@@ -15,6 +33,8 @@ Attached clean per Step 0: checkout arrived shallow and detached (a stale `shall
 Pushed to main. Dashboard regen, this entry.
 
 HANDOFF-FILES: none
+
+## PM check-in, 2026-11-30 (~06:1x slot): previous work finished and independently reverified, same exhausted Phil-gated state, nothing newly unblocked
 
 Attached clean: unshallowed, ff-only onto origin/main (1214 commits), no reset, tree clean.
 
