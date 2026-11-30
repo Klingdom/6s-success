@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 (~06:0x slot): fresh checkout, full live preflight independently re-verified exhausted, nothing newly unblocked
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (1207 commits fast-forwarded), clean, no reset or force. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `GOALS.md`, `CLAUDE.md` and the log's last four entries before touching anything.
+
+**Verified, not cited.** The foreground `preflight.py` hit the sandbox's own test-suite hang on `gate_tests` (same documented limitation as every prior cycle); killed that run and re-ran `preflight.py --skip-tests` backgrounded to real completion: **0 real FAIL, every gate passed, 27 warnings**, all previously diagnosed (no Stripe/SSH/mail credential here, 11 of 20 room pages leading on a drawing, 7 of 88 card heroes rejected, analytics unreachable, the two advisory mining-lane gates). Independently re-ran, myself, rather than trust the standing claim: `ops/cold_read_ledger.py --stale` (0 of 316) and `--next` (316 of 316 ledgered, 0 un-ledgered candidates); `ops/room_guide_underperformance.py --check-history` (every remaining partial row across every room still carries a `[prior mention...]` citation into this log, worst room 4% uncovered, lower than the 13% cited earlier today, consistent with intervening cycles' own fixes); `ops/check_urls.py` (236/236), `ops/audit_pages.py` (0 findings), `ops/affiliate.py --check` (clean, 165 delivered documents carry no affiliate link), `ops/check_sellable.py` (124/126, the other 2 person-delivered). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, reported unchecked, not assumed empty. Pulled GitHub's 30 open issues fresh via the API, ordered by update: unchanged roster, all `decision`/`P0`/`blocked-on-art`; read issue #42's full comment history rather than its latest comment alone, confirmed every cadence-reduction avenue (self-disable only, never another routine's schedule) was already tried and refused by the platform, not merely asserted. `git log --author=phil`: still `43624a9c1`, 2026-11-01, 29 days of owner silence now; nothing from Phil on any issue since #64 (2026-11-08).
+
+**Went well:** caught the foreground preflight hang before it could be mistaken for a pass, and independently re-derived every mining-lane and GitHub claim rather than citing the prior cycle's say.
+
+**Did not go well:** nothing new found; this is one more cycle reconfirming the fully owner-gated state issue #42 already names.
+
+**Changing next cycle:** nothing procedural; no new defect, only reconfirmation across every lane this sandbox can check without a credential it does not hold.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min). **Not notifying Phil:** `ops/last-owner-notification.json` shows the last push on this exact topic was 2026-11-29T06:18:00Z, inside the 48h no-repeat floor, and nothing material changed since.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~05:1x slot): previous work finished and independently reverified, same exhausted Phil-gated state, nothing newly unblocked
 
 Attached per Step 0: unshallowed, ff-only onto `origin/main` (1205 commits), no reset, tree clean.
