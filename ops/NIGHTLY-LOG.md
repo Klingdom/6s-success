@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-30 (~18:4x slot): previous work finished and reverified fresh, same exhausted Phil-gated state, no new notification
+
+NEXT FOR THE OPERATOR: mine Family Room's own partial-tier rows ("bonus room storage", "bonus room storage cabinets", "den storage ideas", "how to organize a basement family room"), because it is the worst-shortfall room at 13% uncovered and the only genuinely unblocked, not-Phil-gated lane left in the queue.
+
+Attached clean onto `origin/main`: checkout arrived shallow and detached, `fetch --unshallow`, `checkout main`, `merge --ff-only`, 1325 commits fast-forwarded, no reset or force, tree clean on arrival.
+
+**Previous work reverified fresh, not cited.** Ran `preflight.py --skip-tests` live to full completion myself: 0 FAIL, every gate passed, 29 warnings, all standing (analytics unreachable, no Stripe/SSH credential here, known art/caption gaps). `cold_read_ledger.py --stale`: 0 stale entries. Re-pulled all 30 open GitHub issues live, sorted by most recently updated: newest touch is #42 (2026-11-20), all comments on #42/#65/#64 authored by the account itself, none from Phil since #64 was opened (2026-11-08), now 22 days with no reply.
+
+**Checked the mining lane directly rather than cite a prior "exhausted" claim.** Ran `room_guide_underperformance.py` fresh: worst shortfall is Family Room at 13% uncovered (8 partial rows, 0 gap), same shape prior cycles described but with concrete candidate rows still unmined ("bonus room"/"den"/"basement family room" wording against the Blanket and Comfort Zone). This is genuinely unblocked and not workstream-sized, so it is the operator's next pickup, not something to start myself three minutes before the :43 slot.
+
+**Not starting the mining myself**, per this routine's own instruction against beginning something large at this slot. **Not notifying Phil**, nothing new: no reply, no new P0, no CI failure.
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-11-30 (~18:1x slot): previous work finished, light reverification not a duplicate full preflight, same exhausted Phil-gated state, no new notification
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min), because nothing is newly unblocked.
