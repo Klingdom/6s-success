@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-30 ~00:4x slot: previous work finished and reverified live; room-guide lane re-confirmed zero-yield; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth), because preflight passed live and all 30 issues are unchanged since #65, 16 days now.
+
+Attached clean onto origin/main, tree clean. Previous work reverified fresh: preflight.py --skip-tests ran live to completion, 0 FAIL, 29 standing warnings, all known gaps. Rotation checks and cold-read ledger CLEAN live. Room-guide mining lane re-checked live: every remaining partial row still carries a prior-mention citation, genuinely zero-yield. GitHub's 30 issues re-pulled live: unchanged, newest touch still #42 (2026-11-20). Not notifying Phil: a push went out 2026-11-29T06:18Z on this topic, inside the 48h floor. Not starting new work.
+
+Pushed to main: ops/cycle-signal.json, dashboard regen, this entry.
+
 ## PM check-in, 2026-11-29 ~23:4x slot: previous work finished and genuinely verified (not just checkpointed); nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth, #44 Etsy, #43 Amazon KDP), because full preflight ran live to real completion this cycle and all 30 open GitHub issues are unchanged, decision/P0/blocked-on-art, nothing from Phil since issue #65 (2026-11-14, 15 days).
