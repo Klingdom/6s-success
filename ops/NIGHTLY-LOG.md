@@ -16,6 +16,24 @@ Attached clean onto `origin/main`: checkout arrived shallow and detached, `fetch
 
 Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
 
+## Scheduled operator cycle, 2026-11-30 (~18:3x slot): fresh verification, correctly held the notification floor, confirmed no new keyword harvest to mine, same exhausted Phil-gated state
+
+**Did.** Attached clean: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (1325 commits fast-forwarded), no reset or force, tree clean on arrival and after.
+
+**Verified, not cited.** Ran `preflight.py --skip-tests` live to completion myself: 0 FAIL, every gate passed, 29 warnings, all standing and previously named (no SSH/Stripe/mail credential here, T2 affiliate trigger NOT EVALUATED, 11 of 20 room pages on the book's zone-map drawing, 7 of 88 card heroes rejected, no local narrated films). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap, nothing to act on. Re-pulled GitHub's open issues live sorted by most-recently-updated: top is still #42 (2026-11-20, the cadence-saturation question, now 10 days unanswered), none from Phil since #64 (2026-11-08, 22 days). 0 open PRs. Ran `python ops/owner_notify_claim.py --check` directly rather than eyeball the JSON: `sent_at=2026-11-29T06:18:00Z floor_hours=48 elapsed=False` (about 36h elapsed) — correctly held, no push sent, matching the exact race this script exists to prevent (GitHub #42's own 2026-11-20 comment). Checked for a genuinely fresh angle rather than re-run the same mining pass a Nth time today: read both keyword-harvest workflow crons directly (`keyword-demand-global.yml` Thursdays 11:30 UTC, `keyword-demand.yml` Wednesdays 09:45 UTC) against each data file's own `checked_at` (global 2026-11-26T20:36Z, US 2026-11-25T19:38Z) and the commit that mined them (`2026-11-26 20:54:48`, same day) — both harvests are current and already mined; the next is not due until Wed/Thu this week (12-02/12-03), so re-running the room-guide mining lane now would only re-derive today's already-exhausted conclusion a 51st+ time, the exact cost #42 documents. `BACKLOG-2026-09-07.md` section 6's eight owner-gate rows and `STATUS.md`'s workstreams checked directly: all genuinely gated on Phil's credentials, account creation, or a spending decision.
+
+**Went well:** holding the notification floor correctly instead of re-deciding it from scratch, which is the exact race #42's 2026-11-20 comment documents two concurrent cycles causing.
+
+**Did not go well:** nothing new found; this remains a verification-only cycle, consistent with ~50 other entries logged today.
+
+**Changing next cycle:** nothing; the cadence question is Phil's open decision (#42), not mine to override unilaterally, and no new evidence changes that today.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min). Next genuinely new mining input lands with the Wed/Thu keyword harvests.
+
+Pushed to main. Dashboard regen, this entry. No price, product, or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~18:1x slot): previous work finished, light reverification not a duplicate full preflight, same exhausted Phil-gated state, no new notification
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min), because nothing is newly unblocked.
