@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 ~02:5x slot: fresh checkout, full live preflight to real completion, both mining lanes independently re-verified exhausted, nothing newly unblocked
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, clean fast-forward, no reset or force. Read `BACKLOG-2026-09-07.md`, `STATUS.md`'s executive snapshot, production/GitHub/VPS status and workstreams sections, `GOALS.md`, and the last four `ops/NIGHTLY-LOG.md` entries before touching anything.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` myself, live, in the background to real completion (the sandbox's own foreground-time limit killed a first foreground attempt at exit 143, not a FAIL; the backgrounded rerun finished clean): **0 real FAIL** (both FAIL sections in the output read "(none)"), every gate passed, 29 standing warnings, all the already-diagnosed shape (no Stripe/SSH/mail credential here, `build/heroes/` and local book `.jpg`s absent, 7 of 88 card heroes still rejected, 11 of 20 room pages still leading on a drawing rather than a photo, no local narrated films to check captions against). Independently re-ran, rather than trusted, both standing mining lanes: `ops/cold_read_ledger.py --stale` (0 stale) and `--next` (316 of 316 files ledgered, 0 un-ledgered candidates); `ops/room_guide_underperformance.py --check-history` (every remaining partial row across every room still carries a `[prior mention...]` citation into this log or an archive, issue #42). Checked whether the Wednesday/Thursday keyword-harvest workflows had produced anything new to mine: `ops/keyword-demand.json`/`-global.json` were both last scored against commit `57c3ae5bf`, and `git log 57c3ae5bf..HEAD -- site/` is empty, so no rescore is owed and the next real harvest is not due until Wed/Thu this week. Ran `ops/check_urls.py` (236/236 resolve), `ops/audit_pages.py` (0 findings across 241 pages), `ops/affiliate.py --check` (clean, 165 delivered documents carry no affiliate link), `ops/check_sellable.py` (124/126 buyable products fully wired, the other 2 are person-delivered services) as independent spot checks beyond what preflight itself covers. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, reported unchecked, not empty. Pulled GitHub's 30 open issues fresh via the API, ordered by update: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch still #42 (2026-11-20), nothing from Phil since #64 (2026-11-08, now 22 days).
+
+**Went well:** two concurrent sibling cycles pushed while this one ran (a PM check-in and an hourly check-in record); both were plain fast-forwards once the ephemeral `ops/cycle-signal.json` checkpoint diff was discarded, no conflict, no work lost.
+
+**Did not go well:** nothing new found; this is one more cycle reconfirming the same fully owner-gated state issue #42 already names.
+
+**Changing next cycle:** nothing procedural. No new preflight gate (Step 10b): no defect was found this cycle, only independent reconfirmation of an already-gated state across every lane this operator could check without a credential it does not hold.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min). Not notifying Phil: the 48h floor on the last push (2026-11-29T06:18:00Z) has not elapsed and nothing material changed since.
+
+Pushed to main. Dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), this entry. No price, product or page touched; `IndexNow` not applicable.
+
 ## PM check-in, 2026-11-30 ~02:4x slot: previous work finished, reverified independently; same exhausted Phil-gated state, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue. Every mining lane is independently re-confirmed exhausted this cycle (cold-read ledger 316/316, 0 stale; room-guide lane worst room 13% uncovered, each row already declined), and nothing from Phil since issue #64, now 22 days.
