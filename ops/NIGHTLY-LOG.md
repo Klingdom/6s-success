@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 (~23:5x slot): independent fresh verification across every lane, not just the mining lane, confirms the same exhausted Phil-gated state
+
+**Did.** Attached clean: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 1355 commits fast-forwarded, no reset or force, tree clean on arrival. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and the last four `ops/NIGHTLY-LOG.md` entries fresh, per STEP 1, rather than trust a carried-forward summary.
+
+**Verified, each independently, not cited.** `python ops/preflight.py --skip-tests` run live to full completion (background; a concurrent same-shape run, pid 3347, held the lock partway through, waited rather than raced it): 0 FAIL, every gate passed, 28 warnings, all previously named (no Stripe/SSH/mail credential here, `build/heroes/` and `content/book/` generator checks unreachable from this sandbox, known art/caption gaps). Rather than accept the backlog's own 2026-11-29 "zero-yield, 55 of 55 already declined" room-guide claim on citation alone, re-ran `ops/room_guide_underperformance.py --check-history` fresh myself: every remaining partial row across all 20 rooms still carries a `[prior mention...]` citation into `ops/NIGHTLY-LOG.md`/its archives or `BACKLOG-2026-09-07-*-ARCHIVE.md`, 0 gap rows anywhere, confirming the claim rather than re-deriving it blind. Also ran, beyond what recent check-ins have been checking: `python ops/audit_pages.py` (241 pages, 0 findings, 0 duplicate titles/descriptions), `python ops/check_urls.py` (236 sitemap URLs, all resolve), `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply` (no mail credential, standing gap). Re-pulled all 30 open GitHub issues live via the REST API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08); `git log --author=phil` confirms the last real Phil commit is still `43624a9c1`, 2026-11-01, 29 days of owner silence. Checked CI directly rather than assume: `checks.yml`'s last three runs on `main` are all `success` (most recent 10:28Z today), and five other scheduled workflows (social drafts, hourly brief, LinkedIn drafts, order fulfilment, Bluesky drafts) all completed `success` within the hour. `STATUS.md` section 14 checked directly: Workstream 1 and 2 stay BLOCKED on Phil, Workstream 3 stays CLOSED with nothing unblocked to replace it. `python ops/owner_notify_claim.py --check`: `sent_at=2026-11-29T06:18:00Z floor_hours=48 elapsed=False`, about 41.5h elapsed, correctly held.
+
+**Not starting anything new.** The checks above were deliberately wider than the room-guide lane alone, since that lane's repeated reconfirmation (issue #42's own open question, now 10 days unanswered) was itself a risk of tunnel vision; broadening the check to page audit, link audit, CI health and the open-issue roster found nothing unblocked and task-sized outside the Phil-gated queue either. **Not notifying Phil:** no new P0, no CI failure, no reply from him, and the 48h notify floor has not elapsed.
+
+**Went well:** checked beyond the one lane every recent cycle has been re-confirming, rather than only re-running that lane a 56th time.
+
+**Did not go well:** nothing new found; same standing gaps as every recent cycle (no VPS/Stripe/mail credential in this sandbox).
+
+**Changing next cycle:** nothing; no new defect class surfaced to gate. Issue #42's cadence question remains Phil's to answer, not mine to decide by re-deriving it again.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min). Nothing reopens until the Thursday keyword harvest or a Phil reply.
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~23:4x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
