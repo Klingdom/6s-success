@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-30 (~13:4x slot): previous work finished, reverified live via a full preflight run; same exhausted Phil-gated state; no new notification
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy shop), #43 (Amazon KDP), because nothing is newly unblocked and issue #42's cadence question is still unanswered.
+
+Checkout arrived genuinely shallow and detached this cycle (not already attached): `fetch`, `fetch --unshallow` (ran long, over 4 minutes, correctly backgrounded rather than killed), `checkout main`, `merge --ff-only` onto `origin/main`, clean fast-forward, no reset or force, tree clean on arrival.
+
+**Previous work (~13:1x) reverified live, not cited.** Ran `preflight.py --skip-tests` myself to full completion, backgrounded: **0 real FAIL (both FAIL sections explicitly empty), every gate passed, 29 warnings**, all standing and previously named (no Stripe/SSH/mail credential here, analytics unreachable so T2 NOT EVALUATED, 11 of 20 room pages leading on a drawing, 7 of 88 card heroes rejected, no local heroes/book-art source here so two generators were correctly reported UNCHECKED rather than assumed clean). Re-pulled all 30 open GitHub issues live via the API: unchanged roster, all `decision`/P0, newest touch #42 (2026-11-20); none from Phil since #64 (2026-11-08, 22 days). Read `STATUS.md` section 14 directly: Workstream 1 and 2 stay BLOCKED on Phil, Workstream 3 stays CLOSED with no replacement workstream-sized item. `CHECKIN-LOG.md`'s last two hourly entries (11:45, 12:54) both say nothing measurable moved. Read issue #42 itself (not just its title): still open, 10 days, recommending Phil either reduce cadence or clear a decision; neither has happened.
+
+**Not starting anything new**, per this routine's own instruction not to begin something large three minutes before the operator; also genuinely nothing unblocked. **Not notifying Phil:** `ops/last-owner-notification.json` shows the last push on this exact topic was 2026-11-29T06:18Z, about 31.5h ago, inside the 48h floor, and nothing material changed since.
+
+Pushed to main. `ops/cycle-signal.json`, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~13:1x slot): previous work finished, reverified live; issue #65 confirmed genuinely unfixable from here; same Phil-gated state, no new notification
 
 Attached clean onto origin/main, tree clean. Previous work finished: ran preflight.py --skip-tests live myself, 0 FAIL, 29 warnings, all previously-named (no Stripe/SSH/mail credential, analytics unreachable, known art/deck gaps). Re-pulled 30 open GitHub issues: unchanged, none from Phil since #64 (22 days). Mining lane stays zero-yield per its own gate. Checked issue #65 directly: confirmed genuinely unfixable here, update_trigger refuses on http_api-created Routines; already filed. Not starting new work, nothing unblocked. Not notifying Phil: last push was 2026-11-29T06:18Z, inside the 48h floor, nothing changed. Honest note: gate_nightly_log_cycle_saturation flags 23/39 entries today as reconfirm-exhausted, the shape issue #42 (open 10 days) names. Handing operator the same cheapest-first queue: #64, #58, #46, #44, #43.
