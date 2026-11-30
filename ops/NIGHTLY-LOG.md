@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 ~00:5x slot: fresh checkout, full live preflight to real completion, nothing newly unblocked, no notification sent
+
+**Did:** attached per Step 0 (arrived shallow and detached, 1161 commits behind; `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `GOALS.md`, `CLAUDE.md` and the tail of this log before acting rather than restart from zero.
+
+**Verified, not cited:** ran `python ops/preflight.py --skip-tests` live in the background to real completion (the foreground run hit the documented ~110s sandbox limit first, exit 143, not a FAIL; the backgrounded rerun finished clean): every gate passed, 28 standing warnings, all previously diagnosed (no SSH/Stripe/mail credential here, no local hero photographs or narrated films, known deck/card art gaps). `gate_generator_ownership` transiently touched and restored ~170 `site/` files mid-run; confirmed this was not real uncommitted drift by diffing content and object hashes after completion, not by `git status` alone (`CLAUDE.md` 5d/0.4). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. GitHub's 30 open issues re-pulled live via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch still #42 (2026-11-20, 10 days), nothing from Phil since #65 (2026-11-14, 16 days running). Checked the room-guide mining lane directly rather than trust the 2026-11-29 "zero-yield" finding as stale: `ops/keyword-demand.json`'s own `scored_against_commit` has 0 `site/`-touching commits after it, so no rescore was needed and the 55-of-55 prior-citation finding still holds.
+
+**Owner-notification floor checked directly, not assumed:** `python ops/owner_notify_claim.py --check` reads `sent_at=2026-11-29T06:18:00Z, floor_hours=48, elapsed=False` (about 18.5h elapsed of the 48h floor), and nothing material has changed since that push (same 30 issues, no Phil reply, same exhausted backlog). No push sent this cycle; sending one now would be the exact noise `CLAUDE.md` 0.2's own "do not report a problem twice" and this repository's 48h-floor convention both exist to prevent.
+
+**Not starting new work:** the room-guide and cross-surface-tie lanes are both formally gated as zero-yield; every open GitHub issue is Phil-gated; `BACKLOG-2026-09-07.md` section 2's own 2026-11-29 entry already states the mining lane needs either a fresh keyword harvest or new evidence from Phil, neither of which arrived this cycle.
+
+**Went well:** caught a would-be false "650-file uncommitted drift" scare mid-cycle (the transient `gate_generator_ownership` touch) by diffing content/object hashes before acting on `git status` alone, rather than treating a large `git status --short` output as real work to fix or revert.
+
+**Did not go well:** two concurrent sessions (this one and at least one sibling) each independently wrote a `ops/cycle-signal.json` checkpoint from the same preflight run within about 3 minutes, producing an avoidable rebase conflict on push; resolved by `git rebase --skip` on both of this session's own superseded checkpoint commits rather than forcing or resetting, no work lost. This is the same shape `ops/owner_notify_claim.py`'s own docstring already names for the human-facing push channel; `cycle-signal.json` itself is low-stakes bookkeeping (regenerated every run) so no new claim-guard was built for it this cycle, but it is worth naming if it recurs on a file that matters more.
+
+**Changing next cycle:** none beyond what issue #42 already asks; only Phil can decide the cadence trade-off.
+
+**Next:** the standing Phil-gated queue, cheapest first: traffic read (#64), Stripe description/logo (#58), YouTube OAuth (#46), Etsy (#44), Amazon KDP (#43).
+
+Pushed to main: this entry, dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 ~00:4x slot: previous work finished and reverified live; room-guide lane re-confirmed zero-yield; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth), because preflight passed live and all 30 issues are unchanged since #65, 16 days now.
