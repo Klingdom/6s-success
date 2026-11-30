@@ -177,6 +177,30 @@ def main() -> int:
         if ledger_marker not in after_ledger:
             bad.append("an uncommitted ops/cold-read-ledger.json edit was "
                        "silently discarded by this gate")
+
+        # 5. Found live 2026-11-30, same cycle as case 4: the same race
+        #    applies to every rotate_*.py output, not only the cold-read
+        #    ledger. ops/NIGHTLY-LOG.md stands in for all sixteen (it is
+        #    one of the five base documents the twenty rotate_*.py scripts
+        #    write, listed alongside BACKLOG-2026-09-07.md, CHECKIN-LOG.md,
+        #    OWNER-ACTIONS.md and STATUS.md plus their eleven archives in
+        #    the same `_own_output` set). A `rotate_nightly_log.py --apply`
+        #    call landing mid-loop would write this exact file.
+        nlog = os.path.join(wt, "ops", "NIGHTLY-LOG.md")
+        nlog_marker = "<!-- planted by test_generator_ownership.py case 5 -->\n"
+        nlog_src = io.open(nlog, encoding="utf-8").read()
+        io.open(nlog, "w", encoding="utf-8", newline="").write(
+            nlog_marker + nlog_src)
+        out = preflight(wt)
+        line = ownership_line(out)
+        if line and "NIGHTLY-LOG" in line:
+            bad.append("an ops/rotate_nightly_log.py-shaped write to "
+                       "ops/NIGHTLY-LOG.md was reported as generator "
+                       "drift: %s" % line[:200])
+        after_nlog = io.open(nlog, encoding="utf-8").read()
+        if nlog_marker not in after_nlog:
+            bad.append("an uncommitted ops/NIGHTLY-LOG.md edit was "
+                       "silently discarded by this gate")
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", wt],
                        cwd=ROOT, capture_output=True, timeout=300)

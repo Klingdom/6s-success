@@ -1896,9 +1896,39 @@ def gate_generator_ownership() -> None:
     # outputs could in principle land mid-loop the same way), but it closes
     # the one demonstrated this cycle, the same incremental way every other
     # entry in this set was added.
+    #
+    # The 16 paths below joined 2026-11-30, found by audit rather than by a
+    # second accident: the cold-read-ledger fix above narrowed what gets
+    # swept into `changed` for exactly one hand/CLI-maintained record, but
+    # left every sibling record exposed to the identical race. These five
+    # operating documents (BACKLOG-2026-09-07.md, CHECKIN-LOG.md,
+    # ops/NIGHTLY-LOG.md, OWNER-ACTIONS.md, STATUS.md) and their eleven
+    # archive files are each written by one or more of the twenty
+    # `ops/rotate_*.py` scripts (checked directly: every rotate_*.py's own
+    # OA_PATH/STATUS_PATH/LOG_PATH/BACKLOG_PATH and ARCHIVE_PATH constant),
+    # none of which are generators in GENERATOR_OWNERSHIP_CHAIN (that chain
+    # is site/content builders; these are hand/CLI-driven document
+    # rotations, the same category cold-read-ledger.json is in). This
+    # gate's own generator loop below runs minutes long across ~70
+    # generators; a rotate_*.py call landing in the same working tree
+    # during that window would write one of these 16 paths, get swept into
+    # `changed` as if a generator had produced and disowned it, and be
+    # silently reverted by `_restore(changed)`, discarding a real rotation
+    # with no record it happened, exactly the cold-read-ledger shape.
     _own_output = {"EXECUTIVE-DASHBOARD-LIVE.md", "ops/dashboard.html",
                    "ops/state.json", "ops/cycle-signal.json",
-                   "ops/cold-read-ledger.json"}
+                   "ops/cold-read-ledger.json",
+                   "BACKLOG-2026-09-07.md", "BACKLOG-2026-09-07-ARCHIVE.md",
+                   "BACKLOG-2026-09-07-CLOSED-ARCHIVE.md",
+                   "BACKLOG-2026-09-07-ITEMS-ARCHIVE.md",
+                   "BACKLOG-2026-09-07-SECTION1B-ARCHIVE.md",
+                   "BACKLOG-2026-09-07-SECTION2-ARCHIVE.md",
+                   "BACKLOG-2026-09-07-SECTION3-ARCHIVE.md",
+                   "BACKLOG-2026-09-07-SECTION4-ARCHIVE.md",
+                   "CHECKIN-LOG.md", "CHECKIN-LOG-ARCHIVE.md",
+                   "ops/NIGHTLY-LOG.md", "ops/NIGHTLY-LOG-ARCHIVE.md",
+                   "OWNER-ACTIONS.md", "OWNER-ACTIONS-ARCHIVE.md",
+                   "STATUS.md", "STATUS-ARCHIVE.md"}
     dirty = [f for f in worktree_changes() if f not in _own_output]
     if dirty:
         # A failure, not a warning. This gate only runs when it is explicitly
