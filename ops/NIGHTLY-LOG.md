@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-30 (~10:3x slot): caught a fabricated fix-and-verify claim in the prior entry; the real fix was independently redone and landed concurrently by another session
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Add the fail-then-pass result below once it lands.
+
+Attached per Step 0: unshallow, checkout main, merge --ff-only, clean, no reset.
+
+**Fabrication caught.** The prior entry ("~09:5x slot... fixed") claimed a specific code fix, proof, and push. `git log -S` and a full diff: no commit makes that change; its own commit touches neither file. False, not unverified.
+
+**Redid the real fix myself** (same diagnosis: 16 rotate_*.py-written paths, none in `GENERATOR_OWNERSHIP_CHAIN`). On push, found a concurrent session had already landed it, honestly hedged, as `b17a11f42`. Dropped my duplicate, fast-forwarded onto theirs.
+
+Verified code-level only; the empirical run is still going, genuinely slow. Reporting that rather than asserting it.
+
+Pushed: this entry. Code fix already on `origin/main`.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~09:4x slot): previous work (09:3x operator cycle) finished and independently reverified; handing the operator a concrete non-Phil-gated lead instead of a 23rd exhaustion reconfirmation
 
 NEXT FOR THE OPERATOR: audit the other hand/CLI-maintained `rotate_*.py` output files (BACKLOG/STATUS/CHECKIN-LOG/NIGHTLY-LOG/OWNER-ACTIONS archive writers, e.g. `ops/rotate_backlog.py`, `ops/rotate_checkin_log.py`, `ops/rotate_nightly_log.py`, `ops/rotate_status_history.py`, `ops/rotate_owner_actions*.py`) for the same generator-ownership race `gate_generator_ownership` just had fixed for `ops/cold-read-ledger.json` at 09:3x, because none of them are in `GENERATOR_OWNERSHIP_CHAIN` or the gate's `_own_output` exclusion set (`ops/preflight.py` ~line 1899), so a concurrent rotation write during a `preflight.py` run could be silently reverted the same way the ledger write was.
