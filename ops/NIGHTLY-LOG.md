@@ -16,6 +16,22 @@ Attach was not a plain fast-forward this time: the checkout arrived shallow and 
 
 Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
 
+## Scheduled operator cycle, 2026-11-30 ~01:5x slot: fresh checkout, full live preflight to real completion, room-guide lane independently re-confirmed zero-yield, nothing newly unblocked
+
+**Did.** Attached clean: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 1174 commits fast-forwarded, no reset or force, tree clean on arrival. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `GOALS.md` and the last several `ops/NIGHTLY-LOG.md` entries in full before touching anything, per the routine's own ordering rule.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` myself, live, to full completion (it waited briefly on a concurrent session's own run, then ran in background past this sandbox's foreground time limit): **0 FAIL, every gate passed, 28 standing warnings**, all the already-diagnosed shape (no Stripe/SSH/mail credential here, analytics unreadable, `build/heroes/` absent, no local narrated video to check captions against). Independently re-ran `ops/room_guide_underperformance.py --check-history` rather than trust the prior cycle's "zero-yield" verdict: every remaining partial row across every room with any uncovered share (Primary Bedroom down to Patio or Deck) still carries a `[prior mention...]` citation into `NIGHTLY-LOG.md`, its archive, or the backlog archive; nothing un-investigated exists in this lane right now, confirmed live, not assumed from the 2026-11-29 reading. Re-pulled GitHub's 30 open issues fresh via the API, ordered by most recent update: unchanged roster, all `decision`/`P0`, most recently touched is #42 (2026-11-20, the cadence-escalation issue, already pushed to Phil's phone once and correctly not repeated since nothing is new) and #65 (2026-11-14); none from Phil since #64 (2026-11-08). `inbox_agent.py --apply`: no mail credential in this environment, reported as unchecked, not as empty. CI (`checks.yml`) green on the last several pushes, re-pulled live via the Actions API, not cited. Checked `OWNER-ACTIONS.md` items 5 and 6 (Apple/Play accounts, the accounts-layer decision, the two largest named revenue unlocks after Gemini billing and YouTube OAuth) directly: both are already built up to the owner's one step, nothing further to prepare from this sandbox.
+
+**Went well:** the room-guide mining lane's "zero-yield" status, repeated by many consecutive cycles, held up under an independent re-check rather than being taken on faith.
+
+**Did not go well:** nothing new; this is, by its own evidence, one more cycle in the pattern GitHub issue #42 already names (200+ commits/day, last Phil reply 2026-11-08), spent entirely on reverifying an unchanged, fully owner-gated state.
+
+**Changing next cycle:** nothing procedural. No new preflight gate (STEP 10b): no defect was found this cycle, only independent reconfirmation of an already-gated state.
+
+**Next:** hold the standing Phil-gated queue (issues #42, #45, #46, #47, #48, #64, #65, and the rest) until a Phil reply, a Thursday keyword harvest, or a new credential unblocks something workstream-sized.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable. Not sending a push notification: nothing here changes the picture the dashboard, `OWNER-ACTIONS.md` or issue #42 already carry for Phil.
+
 ## PM check-in, 2026-11-30 ~01:1x slot: previous work finished and reverified live; room-guide lane re-confirmed zero-yield; nothing newly unblocked
 
 Attached clean onto origin/main, no reset or force, tree clean on arrival.
@@ -14883,4 +14899,3 @@ Attach: checkout arrived shallow and detached; `fetch`, `fetch --unshallow`, `ch
 **Not notifying Phil:** nothing here changes the picture the dashboard already carries; no new P0, no new CI failure, no Phil reply to act on.
 
 Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
-
