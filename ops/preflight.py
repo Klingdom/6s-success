@@ -19791,7 +19791,7 @@ def gate_nightly_log_notification_claim_verified() -> None:
 
 _NIGHTLY_LOG_NO_OP_HEADER_RE = re.compile(
     r"no new work|no new workstream|reconfirmed (?:fully )?exhausted|"
-    r"nothing new to ship",
+    r"nothing new to ship|nothing (?:is )?newly unblocked",
     re.IGNORECASE)
 _NIGHTLY_LOG_HEADER_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -19826,10 +19826,17 @@ def nightly_log_cycle_saturation(
     contain one of a short list of phrases this file's own authors
     already use to say nothing shipped ("no new work", "no new
     workstream", "reconfirmed exhausted"/"reconfirmed fully exhausted",
-    "nothing new to ship"). This is deliberately a textual signal, not a
-    semantic one: it will undercount a no-op cycle that phrases itself
-    differently, and that is fine, because this gate's job is to catch the
-    pattern becoming common, not to audit every entry.
+    "nothing new to ship", "nothing newly unblocked"/"nothing is newly
+    unblocked"). Found live 2026-11-30: by the ~07:1x slot, today alone
+    had already produced 21 entries, 19 of them phrased "...nothing
+    newly unblocked", and this gate stayed silent through all of them
+    because that exact phrase was missing from the list; the first four
+    phrases were tuned to 2026-11-27's wording and had already drifted
+    one dialect behind the log's own current convention. This is
+    deliberately a textual signal, not a semantic one: it will undercount
+    a no-op cycle that phrases itself differently, and that is fine,
+    because this gate's job is to catch the pattern becoming common, not
+    to audit every entry.
 
     If at least `threshold` of today's entries are no-op by that measure,
     returns a problem string naming the real count and the date. This is

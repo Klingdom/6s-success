@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-30 (~07:1x slot): fixed the nightly-log saturation gate's own blind spot; same exhausted Phil-gated state otherwise
+
+Attached clean onto `origin/main` (1220 commits). Preflight reverified live: 0 FAIL, 28 standing warnings. GitHub's 30 issues unchanged, none from Phil since #64 (22 days). Last notification inside the 48h floor; not repeating.
+
+Fixed, not re-reported: `gate_nightly_log_cycle_saturation` exists to flag this repetition mechanically, but its phrase list missed "nothing newly unblocked" and stayed silent through 19 of today's 21 no-op entries. Fixed the regex in `ops/preflight.py`, test still 7/7, now correctly reports "18 of the 21" live. Preflight re-run clean after.
+
+Not starting a new workstream; all issues stay Phil-gated. Operator queue unchanged: #64, #58, #46, #44, #43.
+
+Pushed to main. `ops/preflight.py`, this entry.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-30 (~07:0x slot): fresh checkout, independently re-verified exhausted; one self-inflicted gate FAIL found and auto-healed, not a new defect
 
 **Did.** Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (1216 commits fast-forwarded), no reset or force, tree clean on arrival. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md`, `GOALS.md` and the log's last entries before touching anything.
