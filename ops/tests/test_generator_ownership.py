@@ -148,6 +148,35 @@ def main() -> int:
         if marker not in after:
             bad.append("an unrelated, uncommitted hand edit (CLAUDE.md) was "
                        "silently discarded by this gate's own restore step")
+
+        # 4. Found live 2026-11-30: a `python ops/cold_read_ledger.py --add`
+        #    call landed in this same working tree while this gate's own
+        #    generator loop was mid-run (minutes long, ~70 generators).
+        #    ops/cold-read-ledger.json is a hand/CLI-maintained record, not
+        #    the output of anything in GENERATOR_OWNERSHIP_CHAIN, so it was
+        #    swept into `changed` as if some generator had produced and
+        #    then disowned it, reported as drift, and silently reverted:
+        #    a real ledger write discarded with no record it ever existed.
+        #    Fixed by adding it to the same `_own_output` exclusion set
+        #    CLAUDE.md's own case 3 above exists to protect; git's own
+        #    revert of the real CLAUDE.md hand-edit at that point already
+        #    proved that set works for a file dirty before the gate starts,
+        #    so this case checks the same mechanism for the newly-added
+        #    path rather than re-proving the general shape.
+        ledger = os.path.join(wt, "ops", "cold-read-ledger.json")
+        ledger_marker = '"__test_generator_ownership_marker__": true'
+        ledger_src = io.open(ledger, encoding="utf-8").read()
+        io.open(ledger, "w", encoding="utf-8", newline="").write(
+            ledger_src.replace("{", "{\n  " + ledger_marker + ",", 1))
+        out = preflight(wt)
+        line = ownership_line(out)
+        if line and "cold-read-ledger" in line:
+            bad.append("a ops/cold_read_ledger.py --add write was reported "
+                       "as generator drift: %s" % line[:200])
+        after_ledger = io.open(ledger, encoding="utf-8").read()
+        if ledger_marker not in after_ledger:
+            bad.append("an uncommitted ops/cold-read-ledger.json edit was "
+                       "silently discarded by this gate")
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", wt],
                        cwd=ROOT, capture_output=True, timeout=300)

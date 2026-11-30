@@ -1873,8 +1873,32 @@ def gate_generator_ownership() -> None:
     # this file's own checkpoint earlier in this same main() run, before
     # gate_tests, same as the dashboard trio above; it had just never been
     # added to this set.
+    #
+    # ops/cold-read-ledger.json joined this list 2026-11-30, found live, not
+    # theorised: a `python ops/cold_read_ledger.py --add` call landed in this
+    # same working tree while this gate's own generator loop (below) was
+    # still running, minutes long across ~70 generators. The pre-check just
+    # below only looks at the instant the gate starts, so it could not see
+    # a write that happens mid-loop; by the time `changed` was computed
+    # after the loop, the ledger edit was sitting there with no generator
+    # in GENERATOR_OWNERSHIP_CHAIN anywhere near it (cold_read_ledger.py is
+    # a hand/CLI-driven record, never in that chain), got swept into
+    # `changed` as if some generator had produced and then disowned it, was
+    # reported as "differ from what their generator produces", and was then
+    # silently reverted by the `_restore(changed)` call below: a real
+    # ledger write discarded with no record it had ever happened, the exact
+    # "destroyed with no trace" shape the restore-scope comment lower in
+    # this function already names for ops/preflight.py itself on
+    # 2026-11-26, just for a second file that fix never covered because it
+    # narrowed the restore list, not the set of paths eligible to be
+    # swept into it in the first place. Excluding it here does not close
+    # the general race (any file outside GENERATOR_OWNERSHIP_CHAIN's own
+    # outputs could in principle land mid-loop the same way), but it closes
+    # the one demonstrated this cycle, the same incremental way every other
+    # entry in this set was added.
     _own_output = {"EXECUTIVE-DASHBOARD-LIVE.md", "ops/dashboard.html",
-                   "ops/state.json", "ops/cycle-signal.json"}
+                   "ops/state.json", "ops/cycle-signal.json",
+                   "ops/cold-read-ledger.json"}
     dirty = [f for f in worktree_changes() if f not in _own_output]
     if dirty:
         # A failure, not a warning. This gate only runs when it is explicitly
