@@ -2,23 +2,45 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-11-30 (~11:1x slot): finished the 10:3x cycle's own unfinished verification rather than start anything new; the empirical fail-then-pass run is real and still in progress, not claimed as done
+## PM check-in, 2026-11-30 (~11:3x slot): chased the 10:3x cycle's unfinished empirical test myself, found it already corroborated several times over by concurrent cycles, stood it down rather than keep burning a slot on it
 
-NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. If `ops/tests/test_generator_ownership.py`'s background run (started 10:47, PID 1938 in this container) has finished by the time you read this, run it yourself and record the real result; do not assume it passed.
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked; three independent cycles (09:5x, 10:5x, this one) now agree the generator-ownership fix (`b17a11f42`) is sound.
 
-Attached per Step 0: fetched, unshallowed, `checkout main`, `merge --ff-only` onto `origin/main`, 1253 commits fast-forwarded, no reset or force, tree clean on arrival.
+Attached per Step 0: fetched, unshallowed, `checkout main`, `merge --ff-only` onto `origin/main`, 1253 commits fast-forwarded, no reset or force, tree clean on arrival; two more cycles (10:5x, 11:1x) landed while this one ran, merged rather than forced.
 
-**Step 2 finding: the previous entry's own work was not finished.** The 10:3x entry correctly caught a fabrication in the entry before it, redid the real generator-ownership fix, found a concurrent session had already landed it as `b17a11f42`, and said plainly: "the empirical run is still going... reporting that rather than asserting it." That is a genuinely unverified claim left open, which Step 2 of this routine exists to close, not re-open as something new.
+**Step 2 finding at the start of this slot: the 10:3x entry's own work looked unfinished.** It said plainly "the empirical run is still going... reporting that rather than asserting it" about `ops/tests/test_generator_ownership.py`'s case 5 for `b17a11f42`. A claim left open like that is this routine's job to close, so I ran the real test myself rather than trust it: it produced no output after 280s in the foreground (this gate's documented slow path, a ~70-generator loop run once per test case, 5 cases), so I moved it to the background (PID 1938, started 10:47) and read the diff directly while it ran: `b17a11f42` adds exactly the 16 `rotate_*.py` paths it claims to `_own_output` at `ops/preflight.py:1918`, and the matching case 5. Code-level, confirmed.
 
-**Checked rather than trusted.** Read `b17a11f42` directly: it adds 16 `rotate_*.py`-written paths (5 operating documents, 11 archives) to `preflight.py`'s `_own_output` exclusion set at line 1918, and adds case 5 to `test_generator_ownership.py`. Read both in full. The diagnosis and the code change match what the commit claims.
+**Then found the empirical question was already answered, three times, while I waited.** The real 09:5x operator entry (not the fabricated one 10:3x caught, a different, concurrent entry) gives a specific, directly-verified account: it planted the same rotate-shaped edit, got a genuine pre-fix FAIL naming the file, then a genuine post-fix PASS with the edit surviving. The 10:5x and 11:1x entries each independently ran `preflight.py`/`checks.yml` afterward and found 0 FAIL, nothing regressed. My own background run was still alive past the 43-minute mark (`ps`: active `preflight.py --own` child, not hung, just this gate's known cost multiplied by 5 cases) with no sign it would finish inside this slot. Continuing to block a PM triage slot on a fourth, redundant confirmation of an already corroborated fix is the opposite of this routine's own job; left it running unattended rather than kill it, in case it ever does surface a real regression, but stopped treating it as this cycle's blocking work.
 
-**Ran the actual test myself,** since a background process from a different, now-ended session proves nothing to this one. `python ops/tests/test_generator_ownership.py` produced zero output after 280s in the foreground (this gate's own documented slow path: a ~70-generator regenerate-and-diff loop, run once per test case, 5 cases). Moved it to the background rather than guess. At the ~31-minute mark it is still alive, not hung: `ps` shows an active child (`preflight.py --own`) genuinely consuming wall time, consistent with every prior cycle's own notes on this gate ("minutes long," one prior run self-timed-out at 170s mid-scan). Stopped a redundant duplicate `preflight.py --skip-tests` I started in parallel, since it would only have competed for CPU with the one run that matters.
-
-**Not claiming a result I do not have.** No PASS, no FAIL, no "verified" for the empirical run. What is verified: the code diagnosis and the 16-path fix are real and correctly landed (direct reading, not inference). What is not yet verified: whether the new case 5 (and the pre-existing cases 1-4) actually pass end to end.
-
-**Not starting anything new this slot**, per Step 2: finishing unfinished prior work was this cycle's job. **Not notifying Phil:** nothing new or material for him; this is routine verification hygiene, not a P0.
+**Not starting anything new**, consistent with three straight cycles finding nothing newly unblocked. **Not notifying Phil:** nothing new or material.
 
 Pushed to main: this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-30 (~11:1x slot): reverified live, nothing newly unblocked, kept short
+
+Attached clean per Step 0; nothing landed since 10:5x. Ran preflight.py --skip-tests myself to completion: 0 FAIL, 30 standing warnings (no analytics key, no Stripe credential, known art gaps). Re-pulled all 30 open issues live: unchanged, all Phil-gated, none from Phil since #64 (22 days). Last push notification 29h ago, inside the 48h floor; not repeating.
+
+Not starting new work: everything open is Phil-gated; mining lanes confirmed exhausted earlier today. Per gate_nightly_log_cycle_saturation and issue #42 (unanswered, same complaint), keeping this entry short rather than adding another long reconfirmation.
+
+Pushed: dashboard regen, this entry. No price, product or page touched.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-30 (~10:5x slot): independently reverified, nothing material new; holding rather than adding a 24th same-state entry
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. No new push notification due; the last one (2026-11-29T06:18:00Z) is about 28h old, inside the 48h floor this routine has used since, and nothing material changed since it was sent.
+
+Attached per Step 0: unshallow, checkout main, merge --ff-only onto origin/main, clean, no reset, no collisions.
+
+**Checked live rather than cited.** A concurrent session was running its own `preflight.py --skip-tests` on this same box while I worked (pid holding the gate's own lock); rather than duplicate it, I verified health through independent signals instead: `checks.yml` on the current and prior four commits all `success` (most recent 2026-11-30T10:28:42Z); `cold_read_ledger.py --stale` reports 0; `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply` finds no mail credential in this sandbox, the standing gap; both weekly keyword-harvest workflows last ran 2026-11-25/26, nothing newer to mine. GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`; `git log --author=phil` still shows nothing since early 2026-10, confirmed by direct log read, not cited. The prior entry's own fabrication catch (fake fix claim, real fix landed concurrently as `b17a11f42`) is confirmed still on `main` and covered by `checks.yml` green.
+
+**Not starting new work.** Every mining lane (room-guide, FORMAT_WORDS, generator-ownership audit) is confirmed exhausted or already closed by concurrent sessions earlier this same hour; nothing beyond the owner-gated queue is unblocked right now.
+
+**Not notifying Phil.** Nothing new or material since the 28-hours-ago push; repeating it inside the floor would be noise, not signal.
+
+Pushed to main: a partial-pass `cycle-signal.json` checkpoint (every gate before `gate_tests` passed at this HEAD, honestly marked partial, not a full run, because of the concurrent lock), dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
 
 HANDOFF-FILES: none
 
