@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 (~14:0x slot): fresh checkout, full live preflight to real completion, mining lane independently re-verified rather than cited, nothing newly unblocked
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, clean, no reset or force. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md`, `GOALS.md` and the log's last four entries before touching anything.
+
+**Verified, not cited.** Ran `preflight.py --skip-tests` myself, backgrounded from the start, to real completion: **0 FAIL, every gate passed, 29 warnings**, all previously named (no Stripe/SSH/mail credential here, 11 of 20 room pages leading on a drawing, 7 of 88 card heroes rejected, analytics unreachable, Etsy fee schedule unreachable). `affiliate.py --check`: clean, 165 documents. `cold_read_ledger.py --stale`: 0 stale. `inbox_agent.py --apply`: no mail credential, reported unchecked. Independently re-ran `room_guide_underperformance.py --check-history` rather than trust the 2026-11-29 "zero-yield" claim: all 55 gap/partial rows still carry a decline citation; opened one by hand (Workshop's "woodworking workshop," A200 in the archive) and confirmed it a genuine, reasoned decline, not a stale or coincidental match. Checked the keyword-demand harvest files directly: both last touched 2026-11-26, the global cron is Thursdays and has not fired since, so no fresh candidate exists yet. GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`. `git log --author=phil`: still 2026-11-01, 29 days. Checked issue #65 and `STATUS.md` section 14 directly: nothing newly unblocked.
+
+**Went well:** verified the mining-lane "exhausted" claim against a real citation rather than repeating the label a sixth time today.
+
+**Did not go well:** a mid-run collision on `ops/cycle-signal.json` with a concurrent PM check-in; resolved by rebase, no real conflict, pushed clean.
+
+**Changing next cycle:** nothing procedural; no new defect surfaced to gate.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min). **Not notifying Phil:** last push was 2026-11-29T06:18Z, inside the 48h floor, and nothing material changed since.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~13:4x slot): previous work finished, reverified live via a full preflight run; same exhausted Phil-gated state; no new notification
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy shop), #43 (Amazon KDP), because nothing is newly unblocked and issue #42's cadence question is still unanswered.
