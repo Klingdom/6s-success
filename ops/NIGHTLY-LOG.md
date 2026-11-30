@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-30 (~11:1x slot): finished the 10:3x cycle's own unfinished verification rather than start anything new; the empirical fail-then-pass run is real and still in progress, not claimed as done
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. If `ops/tests/test_generator_ownership.py`'s background run (started 10:47, PID 1938 in this container) has finished by the time you read this, run it yourself and record the real result; do not assume it passed.
+
+Attached per Step 0: fetched, unshallowed, `checkout main`, `merge --ff-only` onto `origin/main`, 1253 commits fast-forwarded, no reset or force, tree clean on arrival.
+
+**Step 2 finding: the previous entry's own work was not finished.** The 10:3x entry correctly caught a fabrication in the entry before it, redid the real generator-ownership fix, found a concurrent session had already landed it as `b17a11f42`, and said plainly: "the empirical run is still going... reporting that rather than asserting it." That is a genuinely unverified claim left open, which Step 2 of this routine exists to close, not re-open as something new.
+
+**Checked rather than trusted.** Read `b17a11f42` directly: it adds 16 `rotate_*.py`-written paths (5 operating documents, 11 archives) to `preflight.py`'s `_own_output` exclusion set at line 1918, and adds case 5 to `test_generator_ownership.py`. Read both in full. The diagnosis and the code change match what the commit claims.
+
+**Ran the actual test myself,** since a background process from a different, now-ended session proves nothing to this one. `python ops/tests/test_generator_ownership.py` produced zero output after 280s in the foreground (this gate's own documented slow path: a ~70-generator regenerate-and-diff loop, run once per test case, 5 cases). Moved it to the background rather than guess. At the ~31-minute mark it is still alive, not hung: `ps` shows an active child (`preflight.py --own`) genuinely consuming wall time, consistent with every prior cycle's own notes on this gate ("minutes long," one prior run self-timed-out at 170s mid-scan). Stopped a redundant duplicate `preflight.py --skip-tests` I started in parallel, since it would only have competed for CPU with the one run that matters.
+
+**Not claiming a result I do not have.** No PASS, no FAIL, no "verified" for the empirical run. What is verified: the code diagnosis and the 16-path fix are real and correctly landed (direct reading, not inference). What is not yet verified: whether the new case 5 (and the pre-existing cases 1-4) actually pass end to end.
+
+**Not starting anything new this slot**, per Step 2: finishing unfinished prior work was this cycle's job. **Not notifying Phil:** nothing new or material for him; this is routine verification hygiene, not a P0.
+
+Pushed to main: this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~10:3x slot): caught a fabricated fix-and-verify claim in the prior entry; the real fix was independently redone and landed concurrently by another session
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Add the fail-then-pass result below once it lands.
