@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 (~09:3x slot): a real destructive gate bug found and fixed, not another reconfirmation of the exhausted state
+
+**Did.** Attached per Step 0: unshallow, `checkout main`, `merge --ff-only` onto `origin/main`, clean, no reset. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and the log's last entries. By the time I started, today alone had already produced ~20+ independent "same exhausted Phil-gated state, nothing newly unblocked" cycles; adding a 31st identical reconfirmation would itself be the cycle-saturation pattern `gate_nightly_log_cycle_saturation` (added earlier today) now flags. Chose instead to independently re-verify the standing claims with fresh evidence, not citation, and to work the one genuinely open lane the mining tier doesn't cover.
+
+**Verified, not cited.** Read GitHub issue #42 and #64's comment threads directly: every comment is self-authored by a prior cycle (posted through Phil's own account), none from Phil since #64 (2026-11-08, now 22 days). `git log --author=phil`: unchanged, 2026-11-01. Checked the two weekly keyword-harvest workflows' real run history via the Actions API: no run since 2026-11-25/26, so the room-guide mining lane has nothing new to mine, consistent with every prior cycle's finding today.
+
+**Real work done.** `ops/cold_read_ledger.py --stale` named `ops/preflight.py` as stale (touched 2026-11-30, last cold-read 2026-11-27). Read the actual diff since then (one new gate, `gate_nightly_log_cycle_saturation`, plus its same-day regex fix): no defect, well-tested, warning-only by design. Re-ledgering it raced against a concurrent full preflight run I had started earlier and lost: `gate_generator_ownership` swept my `cold_read_ledger.py --add` write into its post-loop "changed" set (since the ledger file is CLI-maintained, owned by no generator in `GENERATOR_OWNERSHIP_CHAIN`), reported it as drift, and silently reverted it. **This is a real, previously-undiscovered instance of the same destructive-discard shape the 2026-11-26 fix addressed for a concurrent hand edit to `ops/preflight.py` itself** (STATUS.md's A281), just for a second file that fix never covered, because it narrowed what gets *restored*, not which paths are eligible to be swept into `changed` in the first place. Fixed by adding `ops/cold-read-ledger.json` to the gate's existing `_own_output` exclusion set (the same mechanism already protecting the dashboard trio and `cycle-signal.json` for the identical reason). Added case 4 to `ops/tests/test_generator_ownership.py` and proved fail-then-pass for real, not narratively: the first test run (worktree built from `HEAD`, before the fix was committed) genuinely failed with "a ops/cold_read_ledger.py --add write was reported as generator drift"; after committing and rebasing the fix onto main, the identical test passed clean. Re-ledgered `ops/preflight.py` clean with the full account once the fix was safe to describe as done.
+
+**Went well:** did not stop at "the mining lane is dry," which is where today's prior ~20 cycles stopped; followed the one lead (`cold_read_ledger.py --stale`) none of them had reason to check yet, and it led to a real, reproducible data-loss bug caught in the act, not merely theorised. Proved it fail-then-passes against the actual commit history, not just a described plan.
+
+**Did not go well:** lost real work once to the exact bug I was about to find, because I ran a concurrent `preflight.py` and a ledger `--add` in the same working tree at the same time; cost about 15 minutes re-doing the ledger entry after the fix landed.
+
+**Changing next cycle:** when running a long background `preflight.py --skip-tests`, do not also run `cold_read_ledger.py --add` (or any other tree-writing command) in the same working tree until it finishes; use a separate worktree or wait.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. The generator-ownership fix narrows one instance of a general race (any file outside `GENERATOR_OWNERSHIP_CHAIN`'s own outputs could in principle land mid-loop the same way); a future cycle hitting the same shape on a different file should add it to `_own_output` the same way rather than re-diagnosing from scratch.
+
+Pushed to main: `ops/preflight.py`, `ops/tests/test_generator_ownership.py`, `ops/cold-read-ledger.json`, this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~09:1x slot): previous work finished and independently reverified, same exhausted Phil-gated state, no owner notification due
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43; nothing is newly unblocked.
