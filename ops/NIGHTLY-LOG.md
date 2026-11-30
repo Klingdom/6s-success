@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 (~16:5x slot): full fresh attach and verification, same exhausted Phil-gated state, no new notification
+
+**Did.** Fresh checkout: unshallowed, attached to `origin/main` cleanly, tree clean. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, recent log entries, in full.
+
+**Verified, not cited.** `preflight.py --skip-tests` run to real completion: 0 FAIL, 28 standing warnings (no SSH/Stripe/mail credential, 11/20 room pages on a drawing, 7/88 heroes rejected, no local narrated films). `cold_read_ledger.py`: 316/316 ledgered, 0 stale. All 21 `rotate_*.py --check` clean. GitHub's 30 issues unchanged, none from Phil since #64 (2026-11-08); last real commit 2026-11-01. 0 open PRs. `inbox_agent.py`: no mail credential. Family Room's 8-row partial tier, the one that looks freshest, re-traced against its own `unmatched_words`: every row already settled (A74/A96/A108/A114/A201/A266/A268), 1-29 prior log mentions each, not fresh headroom. `last-owner-notification.json`: last sent 2026-11-29T06:18Z, inside the 48h floor; no push sent.
+
+**Went well:** trusting the detailed, reproducible prior Family Room trace instead of re-mining it cold.
+
+**Did not go well:** a `timeout 280` wrapper killed preflight mid-run again; reran unbounded, the same lesson earlier entries already recorded.
+
+**Changing next cycle:** nothing; `gate_nightly_log_cycle_saturation` already exists and is already firing (26/49 of today's entries reconfirm-exhausted) — issue #42's own question, Phil's to answer.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46.
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~16:4x slot): previous work independently reverified, same exhausted Phil-gated state, no new notification
 
 Attached clean onto `origin/main` (1309 commits fast-forwarded), tree clean.
