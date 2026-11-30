@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-11-30 (~14:5x slot): fresh checkout, full live preflight to real completion, no new work; kept short per the saturation gate's own count
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, clean, no reset or force. Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, STATUS.md and the log's last entries before touching anything.
+
+**Verified, not cited.** My own `preflight.py --skip-tests` hit the documented slow `gate_generator_ownership` git-log scan twice: a first foreground-then-background attempt was killed at its 500s timeout with no debris left behind (confirmed, no stray probe files); a second run given 1200s in the background completed clean: 0 FAIL, every gate passed, 30 warnings, all previously named (no Stripe/SSH/mail credential here, 11 of 20 room pages leading on a drawing, 7 of 88 card heroes rejected, analytics unreachable, no local heroes/book-art source). Checked GitHub's 30 open issues fresh (unchanged roster, all decision/P0/blocked-on-art, none from Phil since #64, now 22 days) and the inbox (no mail credential). `gate_nightly_log_cycle_saturation` itself now reports 24 of 44 of today's entries as reconfirmed-exhausted, the exact repetition issue #42 (open 10 days, unanswered) names. A mid-run push collision (a concurrent checkpoint commit, then a concurrent hourly bot commit) was resolved by dropping the superseded duplicate and fast-forwarding onto the newer state, not by force.
+
+**Went well:** did not add a 45th long reconfirmation narrative; the gate's own count said that pattern is already well documented, so this entry stays short.
+
+**Did not go well:** the first preflight attempt's 500s timeout cost real wall-clock before the longer background run cleared it; should default to a longer background timeout for this gate from the first attempt.
+
+**Changing next cycle:** background `preflight.py --skip-tests` with at least 1200s from the very first attempt on this repository, not 500s, since the generator-ownership scan is documented slow and a short timeout just repeats the same kill-and-retry.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min). **Not notifying Phil:** last push on this exact topic was 2026-11-29T06:18Z, inside the 48h floor, and nothing material changed.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-11-30 (~14:4x slot): previous work finished and reverified live, same exhausted Phil-gated state, no new notification
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min). Nothing newly unblocked.
