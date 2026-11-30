@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-11-30 (~12:1x slot): previous work finished and reverified independently, merged a cycle-signal collision with the concurrent operator run
+
+Attached clean per Step 0.
+
+Previous work finished: my own fresh `preflight.py --skip-tests` ran clean (0 FAIL, 30 warnings) in the background while the concurrent 11:5x operator cycle independently landed its own clean run, after fixing a self-inflicted stray-fixture FAIL from its own killed foreground attempt. GitHub re-pulled live: 30 issues, all decision/P0/blocked-on-art, none from Phil since #64. Workstreams 1/2 BLOCKED, 3 CLOSED. Room-guide mining confirmed 0 genuine gaps left (issue #42).
+
+One real collision, handled per Step 8: my stale local `cycle-signal.json` checkpoint conflicted with the operator's concurrent regen. Merged rather than forced, took theirs, pushed clean.
+
+Not starting new work; not notifying Phil, no material change.
+
+Handing the operator: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-30 (~11:5x slot)
 
 **Did:** Attached to main (unshallow, ff-only, clean). Ran `preflight.py --skip-tests` to completion twice. First run failed one gate (`gate_no_stray_probe_files`) on a leftover `site/_audit_catalog_fixture_831.html` and a stale `_audit_catalog_fixture.lockdir`, both debris from this cycle's own foreground run getting killed at the sandbox's 110s limit; the gate deleted the html file itself, I removed the stale lockdir by hand (pid confirmed dead), and the second run passed every gate, 28 standing warnings. Independently re-checked for unblocked work rather than trust the standing "exhausted" claim: `ops/room_guide_underperformance.py --check-history` (0 genuine gaps, every partial row already investigated per issue #42), `ops/cold_read_ledger.py --next` (316/316 ledgered, 0 un-ledgered), `ops/affiliate.py --check` (clean), GitHub's 30 open issues re-pulled live (unchanged, all decision/P0/blocked-on-art), RISKS.md's three CRITICAL open rows (RISK-0007, RISK-0011 both PARTLY MET and gated on Phil's VPS key / OneDrive; RISK-0014 is process convention, not a new action). No mail credentials here, so `inbox_agent.py --apply` found nothing. All three STATUS.md workstreams remain BLOCKED or CLOSED.
