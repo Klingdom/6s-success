@@ -18,6 +18,16 @@ One entry per unattended pass, newest first. Written to be read half awake.
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-01 (~21:4x slot): previous work confirmed finished after self-correcting an interrupted first preflight run; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), because epics 1-6 are all independently reconfirmed exhausted or owner-gated this cycle.
+
+Attached clean (149 commits, ff-only). First preflight run timed out at 280s and was killed; treated that as void, re-checked, and found the kill left 40 zone pages mid-regeneration with a bare measure.js src. Restored via the owning generator (wire_measure.py), not by hand. Re-ran preflight clean: 0 FAIL, 28 warnings, all standing. GitHub's 30 open issues re-pulled live: unchanged, decision/P0/blocked-on-art; Phil's last commit still 2026-11-01. BACKLOG section 2 zero-yield since 2026-11-29; sections 3-6 owner-gated/Hold. Nothing new unblocked.
+
+Pushed to main. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~21:1x slot): previous work confirmed finished by independent live preflight; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
 
 Attached clean onto origin/main (unshallowed, ff-only, 147 commits fast-forwarded). Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live to a genuine exit 0, 29 warnings, all already-diagnosed. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art; checked #64/#58/#46 directly, zero comments from anyone; #42 last comment still 2026-11-20, no new evidence. Phil's last commit still 2026-11-01. BACKLOG-2026-09-07.md sections 2-6 confirmed zero-yield/owner-gated/Hold. Nothing new unblocked. Issue #65's fix (prepend via the generator, not literal "append") already applied in practice this cycle; issue stays open pending Phil's access to the Routine prompts. CHECKIN-LOG shows 171 commits/24h, no outcome moved, matching #42's standing concern, no new evidence to add.
