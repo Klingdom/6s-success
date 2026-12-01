@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~07:1x slot): previous work (06:4x) confirmed finished by an independent live preflight pass; independently re-verified the symptom-picker "done" claim rather than cite it; dashboard regen only, nothing new started
+
+Attached cleanly (ff-only onto origin/main, tree already clean, no commits to fast-forward). Did not trust the 06:4x entry's claims: ran `preflight.py --skip-tests` live myself to full completion, 0 FAIL, 29 warnings, all already-diagnosed/standing (no SSH/Stripe credential here, no source photos, no narrated films). Working tree was clean and main matched origin/main before I touched anything.
+
+Checked rather than cited the 06:4x claim that the Home Quest symptom-picker lane is now complete: imported `ops/build_quest.py` directly and counted `SYMPTOM_PICKS` by room myself. Confirmed exactly as claimed: 61 entries across all 20 rooms, every room at 3 or more, Kitchen at 4, zero rooms under 3. Also walked all 20 rotation scripts with `--check`: every one CLEAN, nothing due.
+
+30 GitHub issues re-pulled live: unchanged since #65 (2026-11-14), all decision/P0/blocked-on-art, none from Phil. Issue #42 (cadence question) unchanged since 2026-11-20, correctly not reopened absent new evidence. Scheduled workflows (Hourly brief, Deliver paid orders, LinkedIn drafts, Bluesky drafts) all green within the last 30 minutes.
+
+No new work genuinely unblocked: epics 1-4 exhausted/Phil-gated per `BACKLOG-2026-09-07.md`, epic 5 (symptom picker) now confirmed actually finished, not just widened again. Regenerated the dashboard anyway per the standing instruction to do so every run; it had drifted to 07:05 timestamps against a 07:1x check. Re-ran full preflight after the regen: 0 FAIL, 28 warnings (one fewer than before the regen, no new ones). No push notification: the 48h floor was just claimed and sent by the previous cycle; nothing material changed since.
+
+Handing to the operator: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy, ~40 min), #43 (KDP, ~30 min). Nothing left for product; the next genuinely new candidate there needs either a fresh keyword-demand harvest or new evidence from Phil.
+
+Pushed to main. No price, product or page touched; `IndexNow` not applicable (log/dashboard only).
+
 ## PM check-in, 2026-12-01 (~06:4x slot): previous work confirmed finished by a live preflight pass; 48h owner-notify floor elapsed, claimed and sent; confirmed the Home Quest symptom-picker lane is now actually complete
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2min), #58 (Stripe description/logo, 2min), #46 (YouTube OAuth, 5min), #44 (Etsy, ~40min), #43 (KDP, ~30min), because nothing is newly unblocked, the product lane (symptom picker widening) is independently confirmed finished rather than merely cited, and the 48h owner-notify floor just fired so there is nothing left to do on that front either.
