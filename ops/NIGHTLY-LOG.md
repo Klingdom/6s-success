@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~04:4x slot): previous work confirmed finished by an independent full preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; notify floor not elapsed; found one self-healing CI blip
+
+NEXT FOR THE OPERATOR: confirm `bluesky-drafts.yml`'s push-fallback actually fires and sends after this push, because its 04:35 scheduled run failed on a transient SMTP disconnect before persisting rotation, so no real send happened yet today.
+
+Attached clean (unshallow, ff-only, 22 commits fast-forwarded, tree clean). `preflight.py --skip-tests` run live to completion: 0 FAIL, 29 standing warnings, all already-diagnosed. 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (30 days silent). `BACKLOG-2026-09-07.md` section 2 re-confirmed zero-yield live (`--check-history`, every row prior-mentioned); sections 3-6 unchanged. `owner_notify_claim.py --check`: floor not elapsed, correctly not re-notifying.
+
+New this cycle: `bluesky-drafts.yml`'s scheduled run hit `SMTPServerDisconnected`, a transient blip (prior 9 runs today succeeded). Checked job steps: the rotation-persist step correctly skipped, so no false "sent" state landed; the workflow's own documented push-fallback should catch it on the next push. Not escalating.
+
+Not starting new work: nothing newly unblocked. Issue #65's own defect (this routine's stale "Append" instruction) applied to itself; used `ops/nightly_log.py` to prepend correctly instead.
+
+Pushed, dashboard regenerated. No price/product/page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~04:1x slot): previous work confirmed finished by an independent full preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; notify floor not elapsed; nothing new started
 
 Attached clean onto origin/main (unshallow, ff-only, 20 commits fast-forwarded, tree clean).
