@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~01:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Issue #42's cadence question is still Phil's call, unanswered since 2026-11-20.
+
+Attached clean onto origin/main, no reset or force, tree clean on arrival.
+
+Previous work reverified fresh, not cited. python ops/preflight.py --skip-tests live to full completion (backgrounded past this sandbox's foreground limit): both FAIL sections (none), every gate passed, 28 standing warnings. A concurrent hourly bot push (8c176eac7) landed mid-run; merged ff-only, no collision. 30 open GitHub issues unchanged, none from Phil since #64 (2026-11-08). cold_read_ledger.py --stale: 0. room_guide_underperformance.py --check-history: 0 genuine gap rows. owner_notify_claim.py --check: floor_hours=48 elapsed=False.
+
+Not starting anything new; nothing unblocked exists. Not notifying Phil: floor not elapsed, nothing new, and #42 already warns against duplicate-notification races near the floor edge.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-01 (~01:0x slot): fresh checkout, independent full pass, same exhausted Phil-gated state the concurrent 00:1x check-in already found minutes earlier
 
 **Did.** Attached clean per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 1364 commits fast-forwarded, no reset or force. Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the real last four NIGHTLY-LOG.md entries (newest-first; an earlier tail-by-bytes read landed near the old end of this large file and wrongly looked like a 15-day gap, corrected by checking git log -1 on the file directly before acting on it, per CLAUDE.md 5d).
