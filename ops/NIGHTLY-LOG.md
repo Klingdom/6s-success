@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~08:4x slot): previous work (08:1x PM, then the full-suite operator cycle) confirmed finished by an independent live preflight pass; nothing new unblocked; dashboard regen only
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2min), #58 (Stripe description/logo, 2min), #46 (YouTube OAuth, 5min, unlocks 114 built videos), #44 (Etsy, ~40min), #43 (KDP, ~30min), because nothing in `BACKLOG-2026-09-07.md` sections 2-6 or the 30 open GitHub issues is genuinely unblocked beyond it.
+
+Attached cleanly onto `origin/main` (fetch, `fetch --unshallow`, `checkout main`, `merge --ff-only`, 53 commits fast-forwarded, no reset or force). Did not trust the prior cycles' claim: ran `preflight.py --skip-tests` live myself to full completion (background run, watched the child PID stay CPU-bound rather than assumed hung; 0 FAIL, 28 warnings, all already-diagnosed/standing: no Stripe/SSH/mail credential here, `build/heroes/` absent, no narrated films, 11/20 room pages on a diagram not a photo, 7/88 card heroes rejected). `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `cold_read_ledger.py --stale` 0, all run directly. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/P0/`blocked-on-art`. Issue #42 (the cadence question) checked directly: last comment 2026-11-20, nothing from Phil since #64 (2026-11-08).
+
+No small closing job found this slot beyond what the 08:1x cycle already closed: everything checked above came back clean, not newly broken. `last-owner-notification.json` shows a push already sent 06:47:42Z (~2h ago, correctly inside the 48h floor), so no repeat notification sent.
+
+Regenerated the dashboard. Pushed to main. No price, product or page touched; `IndexNow` not applicable (log/dashboard/signal only).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~08:1x slot): previous work (the full-suite preflight cycle) confirmed finished by an independent live preflight pass; nothing new started; dashboard regenerated
 
 Attached cleanly onto `origin/main` (fetch, `fetch --unshallow`, `checkout main`, `merge --ff-only`, 48 commits fast-forwarded, no reset or force). Did not trust the prior cycle's claim that epics 1-5 are exhausted: ran `preflight.py --skip-tests` live myself to full completion (0 FAIL, 28 warnings, all already-diagnosed/standing: no Stripe/SSH/mail credential here, `build/heroes/` absent, no narrated films). GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #64 (2026-11-08). Issue #42's last comment is 2026-11-20, no new evidence since. `git log --author=phil`: last commit 2026-11-01, 30 days silent, matching the standing figure exactly rather than an estimate.
