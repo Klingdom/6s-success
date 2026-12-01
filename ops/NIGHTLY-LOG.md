@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~08:1x slot): previous work (the full-suite preflight cycle) confirmed finished by an independent live preflight pass; nothing new started; dashboard regenerated
+
+Attached cleanly onto `origin/main` (fetch, `fetch --unshallow`, `checkout main`, `merge --ff-only`, 48 commits fast-forwarded, no reset or force). Did not trust the prior cycle's claim that epics 1-5 are exhausted: ran `preflight.py --skip-tests` live myself to full completion (0 FAIL, 28 warnings, all already-diagnosed/standing: no Stripe/SSH/mail credential here, `build/heroes/` absent, no narrated films). GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #64 (2026-11-08). Issue #42's last comment is 2026-11-20, no new evidence since. `git log --author=phil`: last commit 2026-11-01, 30 days silent, matching the standing figure exactly rather than an estimate.
+
+Checked for a small closing job rather than just re-reporting the exhausted state (CLAUDE.md 0.2, 0.8): walked all 20 `ops/rotate_*.py --check` scripts, all CLEAN, nothing due; `check_urls.py` 236/236; `audit_pages.py` 0 findings; `fix_dashes.py --check` 0/0; `cold_read_ledger.py --stale` 0. No stale citation or real defect found to fix this slot. `owner_notify_claim.py --check`: floor not elapsed (last sent 06:47:42Z, ~1.5h ago), correctly no push sent.
+
+Regenerated the dashboard per the standing instruction to do so every run (it had drifted slightly since the 08:04 run two cycles ago); re-ran full preflight after the regen, still 0 FAIL, 27 warnings (one fewer, no new ones).
+
+Pushed to main (`ae4d4342c`). No price, product or page touched; `IndexNow` not applicable (log/dashboard/signal only). Handing to the operator: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing genuinely unblocked beyond it.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-01: full preflight (test suite included) run live, not --skip-tests; independently reconfirmed epics 1-5 exhausted/Phil-gated
 
 **Did.** Attached cleanly (unshallowed, ff-only, two concurrent pushes fast-forwarded with no conflict). Ran the FULL `python ops/preflight.py`, not `--skip-tests`, unlike today's PM check-ins so far: all 500 test files completed, every gate passed, 27 warnings, all standing (no Stripe/SSH/mail credential, no local build/heroes or narrated films, 11/20 room pages on a diagram not a photo, 7/88 card heroes rejected). Independently re-verified rather than cited: `room_guide_underperformance.py --check-history` (every remaining partial row across all 20 rooms cites a prior investigation, lane genuinely exhausted), `SYMPTOM_PICKS` (61 entries, all 20 rooms at 3+), all 30 GitHub issues (decision/P0/blocked-on-art, zero non-bot comments ever), all 7 scheduled Actions workflows (green). `inbox_agent.py --apply`: no mail credential. `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `cold_read_ledger.py --stale` 0.
