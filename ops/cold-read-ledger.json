@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-11-30",
-      "note": "Re-verified after 75b7106's nightly-log saturation regex fix (one alternation added, docstring updated to match): read the diff directly rather than the 34,537-line whole file (already cold-read repeatedly). Change is narrow, already fail-then-pass proven by its own author (test still 7/7), and this cycle's own fresh preflight.py --skip-tests run completed 0 real FAIL, 31 standing warnings, none new, confirming the change did not regress anything else in the file."
+      "date": "2026-12-01",
+      "note": "Re-read after 2026-12-01's own fix (gate_generator_ownership now excludes every ops/**/*.py path from its restore 'changed' set, closing the whole class of hand-edits-swept-mid-loop rather than one victim file at a time; new _sentence_claims_phil_notified_directly() catches the 'notified/escalated Phil directly' false-claim phrasing). Diff reviewed directly against the commit, not cited: both touched tests (test_gate_generator_ownership_restore_scope.py, test_gate_nightly_log_notification_claim_verified.py, 14/14) re-run live and pass, full preflight.py --skip-tests re-run live to a clean completion with the fix in place (0 FAIL, 29 standing warnings)."
     },
     "prerender_shop.py": {
       "status": "clean",

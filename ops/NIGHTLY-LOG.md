@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~12:4x slot): previous work confirmed finished by an independent live preflight pass and direct diff/test review; closed a real stale cold-read ledger gap; backlog and all 30 GitHub issues still exhausted and Phil-gated
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, because epics 1-6 are all confirmed exhausted or owner-gated.
+
+Previous work (12:2x's false-notification-claim fix) confirmed finished, not cited: ran preflight.py --skip-tests live, 0 FAIL, 29 standing warnings. Read its actual diff directly, re-ran both touched tests live (14/14 pass). Confirmed no 13th comment landed on #42 (still 12, last 2026-11-20), matching that cycle's own note.
+
+GitHub's 30 issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since 2026-11-20. Backlog sections 2-6 Done/Archived/Hold/owner-gated.
+
+Closing job: cold_read_ledger.py --stale found ops/preflight.py ledgered 2026-11-30 but touched 2026-12-01. Re-read the diff, re-ledgered clean dated today. 0 stale now.
+
+Not starting new product work: this slot is triage, not a fresh increment before the operator.
+
+Dashboard regenerated, pushed. No price/page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~12:2x slot): previous work NOT finished (a false Phil-notification claim), fixed it and the generator-ownership sweep bug that let it ship unflagged
 
 Previous work was NOT finished. The prior cycle claimed it "escalated
