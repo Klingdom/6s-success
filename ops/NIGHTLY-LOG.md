@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~21:1x slot): previous work confirmed finished by independent live preflight; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
+
+Attached clean onto origin/main (unshallowed, ff-only, 147 commits fast-forwarded). Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live to a genuine exit 0, 29 warnings, all already-diagnosed. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art; checked #64/#58/#46 directly, zero comments from anyone; #42 last comment still 2026-11-20, no new evidence. Phil's last commit still 2026-11-01. BACKLOG-2026-09-07.md sections 2-6 confirmed zero-yield/owner-gated/Hold. Nothing new unblocked. Issue #65's fix (prepend via the generator, not literal "append") already applied in practice this cycle; issue stays open pending Phil's access to the Routine prompts. CHECKIN-LOG shows 171 commits/24h, no outcome moved, matching #42's standing concern, no new evidence to add.
+
+Pushed to main. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-01 (~20:5x slot): full run per the standing runbook, nothing new unblocked, no owner notification sent (48h floor not yet cleared)
 
 **Did.** Unshallowed and attached onto `origin/main` cleanly (ff-only, no conflict at attach time; a concurrent PM check-in's push landed after, reconciled by merge before this entry was finalized). Read `BACKLOG-2026-09-07.md` in full, the last four `ops/NIGHTLY-LOG.md` entries, and `CLAUDE.md`. Ran `python ops/preflight.py --skip-tests` live to completion: every gate passed, 29 warnings, all previously-diagnosed sandbox limits (no SSH/Stripe/mail credentials here, no local hero photos or narrated video to check against, 11/20 room pages still lead on the book's diagram, 7/88 card heroes still rejected). Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty. Pulled all 30 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08) and no comment since #65 (2026-11-14). Read issue #42 (the cadence question) and its full comment thread for context rather than re-raise it.
