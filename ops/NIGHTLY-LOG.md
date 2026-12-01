@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~11:0x slot): confirmed epics 1-5 still exhausted via a fresh live preflight and direct CI/GitHub checks; rebased cleanly onto a concurrent cycle's push; no new work found
+
+**Did.** Unshallowed and attached onto `origin/main` cleanly (ff-only). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `STATUS.md`, `OWNER-ACTIONS.md` and this log's tail. Ran `preflight.py --skip-tests` live to a clean completion (`gate_tests` hangs in this sandbox, documented, not assumed): 0 FAIL, 28 warnings, all standing. Pulled GitHub's 29 open issues live: all `decision`/P0/`blocked-on-art`, none from Phil since #64. Checked CI directly: `checks.yml` green; `publish-image.yml`/`deploy.yml` both last ran 2026-11-26, unchanged since because no `site/` content has shipped since. `inbox_agent.py --apply`: no mail credential here, unchecked. A concurrent PM check-in (10:4x slot) pushed its own equivalent confirmation and dashboard regen mid-cycle; fast-forwarded onto it rather than force a conflicting push of generated files, then confirmed `cycle_signal.py --check` SAME before regenerating the dashboard again for freshness only.
+
+**Verified.** Room-guide mining lane: 0 genuine on-topic gaps site-wide. Cold-read ledger fully consumed. `check_urls.py` 236/236, `fix_dashes.py --check` 0/0.
+
+**Went well.** Rebasing onto a concurrent cycle's push instead of force-pushing over it.
+
+**Did not go well.** Duplicated a concurrent cycle's own preflight in the same ten-minute window, the exact cadence waste issue #42 already names.
+
+**Changing next cycle:** none new.
+
+**Next:** the standing Phil-gated queue (traffic read #64, Stripe description #58, YouTube OAuth #46, Etsy #44, KDP #43).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~10:4x slot): previous work confirmed finished via a genuine live preflight pass; symptom-picker lane and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, because epics 1-6 are all confirmed exhausted or owner-gated.
