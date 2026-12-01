@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~04:1x slot): previous work confirmed finished by an independent full preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; notify floor not elapsed; nothing new started
+
+Attached clean onto origin/main (unshallow, ff-only, 20 commits fast-forwarded, tree clean).
+
+Previous work confirmed finished live, not cited: preflight.py --skip-tests 0 FAIL, 31 standing warnings. check_urls.py (236/236), fix_dashes.py --check (0/0), cold_read_ledger.py --stale (0), rotate_nightly_log.py --check all clean.
+
+30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #64. git log --author=phil: 43624a9c1, 2026-11-01, 30 days silent. BACKLOG-2026-09-07.md: section 2 zero-yield (55/55 declined, 2026-11-29), 3-6 Done/Hold/owner-gated. Issue #42's own numbers (9 issues) are now stale against today's 30. owner_notify_claim.py --check: last send 2026-11-29T06:18Z, 48h floor not elapsed (~46h), correctly not notifying again.
+
+Not starting new work: nothing genuinely unblocked beyond the standing queue.
+
+Pushed to main, dashboard regen. No price/product/page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~03:4x slot): previous work confirmed finished by an independent full preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
