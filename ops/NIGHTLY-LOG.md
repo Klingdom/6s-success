@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~01:0x slot): fresh checkout, independent full pass, same exhausted Phil-gated state the concurrent 00:1x check-in already found minutes earlier
+
+**Did.** Attached clean per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 1364 commits fast-forwarded, no reset or force. Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the real last four NIGHTLY-LOG.md entries (newest-first; an earlier tail-by-bytes read landed near the old end of this large file and wrongly looked like a 15-day gap, corrected by checking git log -1 on the file directly before acting on it, per CLAUDE.md 5d).
+
+**Verified, not cited.** Ran ops/preflight.py --skip-tests live to full completion (backgrounded past the foreground limit, polled for real exit): 0 FAIL, every gate passed, 28 warnings, all previously diagnosed (no Stripe/SSH/mail credential here, build/heroes/ and content/book/ generator checks unreachable, known art/caption gaps). ops/inbox_agent.py --apply: no mail credential. ops/room_guide_underperformance.py --check-history run fresh: 0 gap rows across all 20 rooms, every remaining partial row carries a prior-mention citation (issue #42's own check-history discipline). ops/cold_read_ledger.py --stale and --next 3: 0 stale, 0 un-ledgered files, 316/316 covered. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (2026-11-14), confirmed by git log --author=phil (last real commit 43624a9c1, 2026-11-01). The five scheduled workflows all completed success within the hour. ops/owner_notify_claim.py --check: elapsed=False against the 48h floor (last sent 2026-11-29T06:18Z).
+
+**Went well:** caught my own misreading of NIGHTLY-LOG.md's structure before building a gate for a problem that did not exist.
+
+**Did not go well:** this cycle's own full-pass verification duplicates the 00:1x PM check-in's identical findings from under an hour earlier, the exact waste issue #42 names.
+
+**Changing next cycle:** none new. No gate added; no defect was found anywhere this pass, only a correct, independently-reconfirmed exhausted state.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Issue #42's own cadence question is still the right lever to end this duplication and remains Phil's call, unanswered since 2026-11-20.
+
+Pushed to main. ops/cycle-signal.json, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~00:4x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
