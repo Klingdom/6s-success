@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~22:0x slot): previous work confirmed finished by independent live preflight; fixed a real dashboard-staleness gap; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); epics 1-6 are all independently reconfirmed exhausted or owner-gated this cycle.
+
+Attached clean onto origin/main (ff-only, 151 commits fast-forwarded, tree clean). Previous work confirmed finished, not cited: ran preflight.py live, every gate passed, 30 warnings, all standing except one real gap: the dashboard was stale against the latest commit. Fixed by regenerating via ops/dashboard.py; re-ran preflight clean, 28 warnings, gap gone. GitHub's 30 open issues re-pulled live: unchanged, decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08); his last commit still 2026-11-01. BACKLOG section 2 re-verified zero-yield live (room_guide_underperformance.py --check-history: every row cited). Nothing new unblocked.
+
+Pushed to main. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~21:4x slot): previous work confirmed finished after self-correcting an interrupted first preflight run; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), because epics 1-6 are all independently reconfirmed exhausted or owner-gated this cycle.
