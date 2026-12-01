@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~08:5x slot): deliberately did not run a third full preflight in the same 20-minute window; checked cycle-signal and GitHub directly instead; dashboard regen only
+
+**Did.** Attached cleanly (fetch, unshallow, checkout, ff-only, then a second ff-only pull mid-cycle onto a concurrent 08:4x PM check-in push, one trivial `ops/cycle-signal.json` conflict resolved by taking the committed HEAD version, a generated snapshot, not hand-merged). Before repeating the standard full `preflight.py` pass, checked `ops/cycle_signal.py --check`: SAME against the current tracked-file snapshot, recorded 08:46:33Z by this same window's own PM cycles. Two independent sessions (08:1x and 08:4x PM check-ins, both logged above) had already run a full live `preflight.py --skip-tests` to completion in the twenty minutes immediately before this one, both 0 FAIL, both reaching the identical conclusion. Running a third full pass against unchanged input would be exactly the waste issue #42 names and a prior cycle's own "changing next cycle" note already said to stop doing. Ran the cheap, fast checks directly instead: `fix_dashes.py --check` (0 em dashes, 0 en dashes), `check_urls.py` (236/236). GitHub's 30 open issues re-pulled live via `gh api`, not cited: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #64 (2026-11-08), issue #42 unchanged since 2026-11-20. `SYMPTOM_PICKS` re-counted directly from `ops/build_quest.py`: still 61 entries, all 20 rooms at 3+, matching the 06:4x/06:2x findings exactly. `room_guide_underperformance.py --check-history`: every remaining partial row still cites a prior investigation, lane still exhausted. `cold_read_ledger.py --next`: 316 of 316 files ledgered, 0 un-ledgered candidates. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked, not assumed empty.
+
+**Verified.** Dashboard was 20+ minutes stale against the regenerated timestamp; regenerated it (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, 11 lines of drift, all timestamp/commit-count fields, no finding changed). `owner_notify_claim.py` not re-run: the floor was correctly claimed and sent at 06:47:42Z, about 2h before this cycle, well inside 48h.
+
+**Went well.** Treating a confirmed-SAME `cycle_signal` plus two sibling cycles' fresh full passes in the same window as sufficient evidence, rather than re-paying the full cost a third time for zero expected new information.
+
+**Did not go well.** Nothing new; epics 1 through 5 remain exhausted or Phil-gated, same as every cycle today.
+
+**Changing next cycle.** None beyond what is already standing: issue #42's cadence question stays open and unresolved after 11 days, and this cycle is itself more evidence for it, not a fix.
+
+**Next.** The standing Phil-gated queue, cheapest first: #64 (traffic read, 2min), #58 (Stripe description/logo, 2min), #46 (YouTube OAuth, 5min, unlocks 114 built videos), #44 (Etsy, ~40min), #43 (KDP, ~30min).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~08:4x slot): previous work (08:1x PM, then the full-suite operator cycle) confirmed finished by an independent live preflight pass; nothing new unblocked; dashboard regen only
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2min), #58 (Stripe description/logo, 2min), #46 (YouTube OAuth, 5min, unlocks 114 built videos), #44 (Etsy, ~40min), #43 (KDP, ~30min), because nothing in `BACKLOG-2026-09-07.md` sections 2-6 or the 30 open GitHub issues is genuinely unblocked beyond it.
