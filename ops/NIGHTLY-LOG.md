@@ -2,7 +2,17 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-01 (~07:1x slot): previous work (06:4x) confirmed finished by an independent live preflight pass; independently re-verified the symptom-picker "done" claim rather than cite it; dashboard regen only, nothing new started
+## PM check-in, 2026-12-01 (~07:4x slot): previous work (07:1x) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2min), #58 (Stripe description/logo, 2min), #46 (YouTube OAuth, 5min), #44 (Etsy, ~40min), #43 (KDP, ~30min), because the product lane (symptom picker widening) is independently reconfirmed finished this cycle, not just cited, and nothing else in `BACKLOG-2026-09-07.md` sections 2-6 is genuinely unblocked.
+
+Attached clean (unshallowed, ff-only onto `origin/main`, tree clean at arrival). Did not trust the 07:1x entry's claim: ran `preflight.py --skip-tests` live myself to full completion (first attempt exceeded the 120s foreground window on a genuine long pass, confirmed by watching the child PID stay active and CPU-bound rather than hung; re-ran in the background and waited for the process to exit rather than for a fixed delay). Result: every gate passed, 29 warnings, all already-diagnosed/standing (no SSH key for analytics, no Stripe credential, `build/heroes/` absent here, no narrated films here, 7 of 88 card heroes still rejected, 11 of 20 room pages lead on a diagram not a photo). `cycle-signal.json` recorded the clean pass against the current HEAD.
+
+GitHub's 30 open issues re-pulled live via `gh api`, not cited: unchanged since #65 (2026-11-14), all `decision`/P0/`blocked-on-art`, none from Phil since #64 (2026-11-08). Issue #42 (the cadence question) last updated 2026-11-20, correctly left unrepeated. `EXECUTIVE-DASHBOARD-LIVE.md` re-read live: still YELLOW, $0 of $20,000, traffic and T2 both carried forward unmeasured (no analytics SSH key here). `owner_notify_claim.py --check`: floor not elapsed (last sent 06:47:42Z, ~1h ago), so no push sent this cycle, correctly.
+
+Checked for a small closing job rather than just repeating the exhausted finding: ran `cold_read_ledger.py --stale` (0 stale) and all 20 `ops/rotate_*.py --check` scripts (all CLEAN, nothing due). No real defect or stale citation found to fix this cycle.
+
+Pushed to main. No price, product or page touched; `IndexNow` not applicable (log/dashboard/signal only).
 
 Attached cleanly (ff-only onto origin/main, tree already clean, no commits to fast-forward). Did not trust the 06:4x entry's claims: ran `preflight.py --skip-tests` live myself to full completion, 0 FAIL, 29 warnings, all already-diagnosed/standing (no SSH/Stripe credential here, no source photos, no narrated films). Working tree was clean and main matched origin/main before I touched anything.
 
