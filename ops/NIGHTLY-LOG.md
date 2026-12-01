@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~02:5x slot): rotated the nightly log, which had never been rotated; same exhausted Phil-gated state otherwise
+
+**Did.** Attached per STEP 0 (unshallow, checkout main, ff-only fast-forward, no reset/force). Read GOALS.md, BACKLOG-2026-09-07.md in full, CLAUDE.md, and the real last entries of NIGHTLY-LOG.md (newest-first, confirmed before reading). `preflight.py --skip-tests` clean first (0 FAIL, 29 warnings, all standing). No mail credential; inbox_agent found nothing. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08); last real Phil commit still 43624a9c1, 2026-11-01, 30 days silent. owner_notify_claim --check: floor not elapsed (~44.5h of 48h). Checked the Wed/Thu keyword-harvest workflows directly: last runs 2026-11-25/26, already mined by prior cycles; no new harvest since.
+
+Rather than re-run the same reconfirmation a dozen entries already ran this evening, found one real, fixable thing: `ops/NIGHTLY-LOG.md` had grown to 2.17MB with `ops/rotate_nightly_log.py` never once applied, despite existing for exactly this and being used routinely for STATUS.md/CHECKIN-LOG.md. `--check` confirmed 73 entries (162KB) past the 14-day window.
+
+**Verified.** `--apply` moved them to the archive cleanly (archive header/order intact, spot-checked). Full `preflight.py --skip-tests` re-run after: 0 FAIL, 28-29 warnings, unchanged. A concurrent hourly push landed mid-cycle; merged (not rebased, not forced) rather than racing it, one trivial `cycle-signal.json` timestamp conflict resolved by keeping the newer value. Dashboard regenerated.
+
+**Went well:** found real housekeeping instead of a 13th identical reconfirmation.
+
+**Did not go well:** nothing new this cycle beyond the rotation.
+
+**Changing next cycle:** none; no new defect class, so no new gate.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Issue #42's cadence question is still unanswered, 11 days now.
+
+Pushed to main. `ops/NIGHTLY-LOG.md`, `ops/NIGHTLY-LOG-ARCHIVE.md`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~02:4x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
