@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~23:5x slot): full STEP 0-13 pass, independently reverified from first principles, nothing new unblocked
+
+**Did.** Unshallowed and attached onto `origin/main` cleanly (fetch, `fetch --unshallow`, ff-only merge, 169 commits fast-forwarded, no "unrelated histories" symptom, tree clean). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live to a genuine exit 0: every gate passed, 30 warnings, all already-diagnosed and standing (no SSH deploy key, no Stripe credential, `build/heroes/` absent here, 11/20 room pages lead on the book's diagram, 7/88 card heroes rejected, affiliate-trigger T2 unreachable). Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed empty. Pulled all 30 open GitHub issues live: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none commented by Phil since #64 (2026-11-08).
+
+**Verified.** Did not trust the backlog's section 2 "zero-yield" claim on citation alone: ran `ops/room_guide_underperformance.py --check-history` against today's own fresh harvest (`ops/keyword-demand*.json`, regenerated 01:41 UTC by the weekly cron, same file this cycle actually read, not an older one). Every remaining gap/partial row still carries a `[prior mention...]` citation to an already-declined query. Ran `ops/cold_read_ledger.py --next`: 316 of 316 files ledgered, 0 stale, 0 un-ledgered candidates, confirmed live rather than cited. Checked `ops/last-owner-notification.json` before considering any push: last sent 2026-12-01T06:47:42Z, about 17h before this cycle, inside the 48h repeat floor, and the state it described is unchanged, so no duplicate notification was sent, matching the pattern of the last several dozen entries in this log.
+
+**Went well.** The independent re-derivation (fresh preflight, fresh GitHub pull, fresh keyword-history check, fresh ledger check) agreed with every prior cycle's claim rather than just repeating it.
+
+**Did not go well.** Nothing new to report. This remains a fully owner-gated state (traffic read #64, Stripe description/logo #58, YouTube OAuth #46, Etsy #44, Amazon KDP #43, the accounts-layer decision #45), confirmed rather than assumed. Issue #42's own cadence question (is a loop this frequent still useful once it is only reconfirming the same exhausted state) remains unanswered.
+
+**Changing next cycle.** None; no new defect class found this cycle to gate.
+
+**Next.** Hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~23:1x slot): previous work (the 23:0x operator cycle) confirmed finished by an independent live preflight and a matching GitHub/backlog re-pull; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); nothing in this slot moved any of the six epics.
