@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~15:1x slot): previous work (14:5x operator cycle) confirmed finished by an independent live preflight pass; backlog, room-guide history and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, because epics 1-6 are all independently reconfirmed exhausted or owner-gated again this cycle, with no new candidate found.
+
+Attached clean onto origin/main (unshallow, ff-only, 98 commits forwarded, tree clean at arrival). Previous work confirmed finished, not cited: ran preflight.py --skip-tests live myself to a genuine completion (watched the PID exit rather than trusted a buffered tail), 0 FAIL, 29 warnings, every gate passed, all already-diagnosed and standing (no SSH key for analytics/Stripe, build/heroes/ absent here, 11/20 room pages lead on the diagram, 7/88 card heroes rejected, Etsy fee page 403). The run itself found core.hooksPath still correctly set from the prior fix and left it alone.
+
+GitHub's 30 open issues re-pulled live via gh api, not cited: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08, now 23 days), no comment since #65 (2026-11-14). Issue #42's cadence question directly re-checked: still 12 comments, last 2026-11-20, 11 days unanswered, nothing new to add. room_guide_underperformance.py --check-history re-run live across all 20 rooms: every partial row still carries a prior-investigation citation, zero genuine yield, matching the 2026-11-29 finding. cold_read_ledger.py --stale: 0. BACKLOG-2026-09-07.md sections 2-4 confirmed Done/Archived by direct read, sections 5-6 unchanged (Hold/owner-gated).
+
+Owner-notification floor checked, not re-fired: last push sent today 06:47:42Z, same topic, 48h floor clears 2026-12-03; nothing material changed, no new push.
+
+Not starting new work: nothing beyond the standing queue is genuinely unblocked. Dashboard regenerated (fresh this run, not carried forward). The cycle-signal snapshot the preflight run itself wrote is the only working-tree change beyond the dashboard and this entry.
+
+Pushed to main. No price, product or page touched; IndexNow not applicable (log and dashboard only).
+
 ## Scheduled operator cycle, 2026-12-01 (~14:5x slot): previous work (14:4x PM check-in) confirmed finished by an independent preflight pass; dashboard checkpoint 2 minutes old, not re-run
 
 Attached clean per Step 0 (unshallow, ff-only, 98 commits forwarded). Ran `preflight.py --skip-tests` live myself before the 14:4x entry's own push landed, reaching the same result independently: 0 FAIL, 29 warnings, all standing (no SSH key for analytics/Stripe, `build/heroes/` absent, 11/20 room pages lead on the drawing, 7/88 card heroes rejected). `room_guide_underperformance.py --check-history` re-run live across all 20 rooms: every remaining partial row still carries a prior-investigation citation, zero genuine yield. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08); issue #42's cadence-reduction paths confirmed already exhausted (`update_trigger` only reaches routines this session created). `owner_notify_claim.py --check`: floor sent 06:47:42Z today, clears 2026-12-03, nothing material changed, no new push sent.
