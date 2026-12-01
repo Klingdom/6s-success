@@ -8,7 +8,23 @@ NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (
 
 Attached clean onto origin/main (ff-only, 151 commits fast-forwarded, tree clean). Previous work confirmed finished, not cited: ran preflight.py live, every gate passed, 30 warnings, all standing except one real gap: the dashboard was stale against the latest commit. Fixed by regenerating via ops/dashboard.py; re-ran preflight clean, 28 warnings, gap gone. GitHub's 30 open issues re-pulled live: unchanged, decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08); his last commit still 2026-11-01. BACKLOG section 2 re-verified zero-yield live (room_guide_underperformance.py --check-history: every row cited). Nothing new unblocked.
 
-Pushed to main. No price/product/page touched; IndexNow not applicable.
+Pushed to main (rebased onto a concurrent operator cycle below, 21:5x slot). No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-12-01 (~21:5x slot): full run per the standing runbook, nothing new unblocked, no owner notification sent (48h floor not yet cleared)
+
+**Did.** Unshallowed and attached onto `origin/main` cleanly (fetch, `fetch --unshallow`, ff-only merge, 149 commits fast-forwarded, no "unrelated histories" symptom). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, `CLAUDE.md`, and the tail of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py` in the foreground first; it hung at the documented `gate_tests` sandbox limitation (killed after ~6 minutes flat CPU), so re-ran with `--skip-tests` per the established practice and got a genuine completion: 0 real FAIL (both FAIL sections read `(none)`), 29 warnings, all previously-diagnosed (no Stripe/.env.secrets, no SSH deploy key, no mail credential, no local hero photos or narrated video, 7/88 card heroes rejected, 11/20 room pages lead on the book's diagram, `core.hooksPath` found unset and self-corrected by the gate). Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty. Pulled all 30 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`; opened #42 (the cadence question) and read its full thread, last comment 2026-11-20, no reply from Phil. `git log` confirms Phil's last real commit is still 2026-11-01, one month silent.
+
+**Verified.** Did not take the backlog's section 2 "zero-yield" keyword-mining claim on citation: ran `python ops/room_guide_underperformance.py --check-history` live against today's fresh harvest (`ops/keyword-demand*.json`, regenerated 01:41 UTC by the weekly cron). Every gap/partial row across all 20 rooms still carries a `[prior mention...]` citation to an already-investigated, already-declined query; confirms the lane is genuinely zero-yield today, not just by an 11-29 citation. Checked `ops/last-owner-notification.json` before considering any push: last sent 2026-12-01T06:47:42Z, about 15 hours before this cycle, inside the 48h repeat floor; the state it described (30 open decision issues, same four cheapest unlocks, 30-day owner silence) is unchanged, so sending another now would be the exact duplicate-ping race issue #42 already documented. Did not send one. `git status` showed only `ops/cycle-signal.json` touched by preflight's own clean-pass snapshot.
+
+**Went well.** Verified the keyword-mining "zero-yield" claim against today's actual fresh harvest rather than citing the 11-29 note, which is exactly the "source corrected, sibling never told" defect class this repository's own gates exist to catch.
+
+**Did not go well.** Nothing new to report; this remains a fully owner-gated state (traffic read, Stripe description, YouTube OAuth, Etsy, Amazon KDP, accounts-layer decision, cadence question), confirmed rather than assumed.
+
+**Changing next cycle.** None; no new defect class found this cycle to gate.
+
+**Next.** Continue holding the Phil-gated queue. Cheapest unlocks unchanged: #64 traffic read (~2min), #58 Stripe description/logo (~2min), #46 YouTube OAuth (~5min, unlocks 114 built videos), #44 Etsy shop, #43 Amazon KDP. Issue #42's cadence question is now 6 weeks unanswered.
 
 HANDOFF-FILES: none
 
