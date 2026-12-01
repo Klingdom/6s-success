@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~23:0x slot): full STEP 0-13 pass, independently reverified from first principles, cold-read ledger confirmed fully exhausted too; nothing new started
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); nothing in this run moved any of the six epics.
+
+**Did.** Unshallowed and attached cleanly onto `origin/main` (fetch, `fetch --unshallow`, ff-only merge, 159 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, `CLAUDE.md`, and the tail/head of `ops/NIGHTLY-LOG.md` (the file is newest-first; the true tail is 2026-11-17, not stale, just old). Ran `python ops/preflight.py` (no `--skip-tests`) to a genuine completion this time: a first attempt was killed at a 540s wrapper timeout with its output lost to `tail` buffering, so it was treated as void rather than a pass or a fail, and re-run unbuffered to a real exit 0: every gate passed, 26 warnings, all already-diagnosed and standing (no SSH deploy key, no Stripe credential, no narrated films here, 11/20 room pages lead on a diagram, 7/88 card heroes rejected, 132 cross-surface scoring ties, the cycle-saturation warning itself).
+
+**Verified.** Checked, not cited: GitHub's 30 open issues re-pulled live, unchanged since #65 (2026-11-14), none commented by Phil; `git log --author=phil` still 2026-11-01, one month silent; the 2026-11-25/26 keyword harvest confirmed already mined (A280 and the childrens-bedroom misattribution fix landed same day). One check not visible in recent entries: ran `python ops/cold_read_ledger.py --next`, confirming 316 of 316 files ledgered, 0 stale, 0 un-ledgered candidates, so the cold-read lane is as exhausted as the keyword lane. `ops/last-owner-notification.json` shows the backlog-exhausted topic already sent at 06:47:42Z today inside its 48h repeat floor and nothing material has changed since, so no duplicate push sent.
+
+**Went well.** Caught my own false negative: the first preflight attempt looked like silence, not a pass, because `tail` held its buffer until the kill; re-ran unbuffered to a real result instead of either trusting the silence or giving up on the gate.
+
+**Did not go well.** Hit a real merge collision on `ops/cycle-signal.json` against two concurrent cycles mid-run; resolved by keeping the newer timestamped checkpoint, no content lost.
+
+**Changing next cycle.** None; no new defect class found.
+
+**Next.** Hold the Phil-gated queue. Issue #42's cadence question is unanswered.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~22:4x slot): previous work confirmed finished by independent live preflight and a direct CI check; backlog and all 30 GitHub issues reconfirmed exhausted/Phil gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); epics 1 to 6 are all independently reconfirmed exhausted or owner gated this cycle.
