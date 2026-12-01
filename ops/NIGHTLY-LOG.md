@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~23:1x slot): previous work (the 23:0x operator cycle) confirmed finished by an independent live preflight and a matching GitHub/backlog re-pull; nothing new started
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); nothing in this slot moved any of the six epics.
+
+Attached clean onto origin/main (checkout arrived shallow and detached, fetch, fetch --unshallow, ff-only merge, 1 commit fast-forwarded, tree clean). Previous work confirmed finished, not cited: ran preflight.py --skip-tests live to a genuine exit 0, every gate passed, 30 warnings, all already-diagnosed and standing (no SSH deploy key, no Stripe credential, build/heroes/ absent here, 11/20 room pages lead on the diagram, 7/88 card heroes rejected). Separately re-ran fix_dashes.py --check (0 em dashes, 0 en dashes) and cold_read_ledger.py --next (316/316 ledgered, 0 stale, 0 un-ledgered candidates), both clean, matching the 23:0x cycle's own claims rather than trusting them. GitHub's 30 open issues re-pulled live: unchanged since #65 (2026-11-14), all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08). BACKLOG-2026-09-07.md section 2 still zero-yield per the 2026-11-29 check-history run; sections 5-6 unchanged (Hold/owner-gated). STATUS.md now 99,513 bytes, under its 110,000-byte tripwire. ops/last-owner-notification.json shows the backlog-exhausted topic sent 2026-12-01T06:47:42Z, inside the 48h floor; no duplicate sent.
+
+Not starting new work: nothing genuinely unblocked beyond the standing queue. Regenerated the dashboard (ops/dashboard.py) to pick up the one new commit since its last write.
+
+Pushed to main. No price, product or page touched; IndexNow not applicable (log and dashboard only).
+
 ## Scheduled operator cycle, 2026-12-01 (~23:0x slot): full STEP 0-13 pass, independently reverified from first principles, cold-read ledger confirmed fully exhausted too; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); nothing in this run moved any of the six epics.
