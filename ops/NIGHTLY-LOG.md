@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~17:5x slot): full live verification, nothing new unblocked, dashboard honestly degraded rather than stale
+
+**Did:** Attached cleanly onto origin/main (unshallow, ff-only, clean). Ran `preflight.py` live to real process exit, not a buffered tail: every gate passed, 28 warnings, all already-diagnosed and standing (no SSH key for analytics/Stripe, 11/20 room pages lead on the diagram, 7/88 card heroes rejected). Also ran `affiliate.py --check`, `check_sellable.py`, and `cold_read_ledger.py --stale` directly: all clean. Pulled GitHub's 30 open issues fresh via `gh api`: unchanged, all `decision`/`blocked-on-art`, none from Phil since #64 (2026-11-08); his last commit is still 2026-11-01. Read issue #42 (autonomous cadence re-verifying an exhausted queue) and its full comment thread directly rather than cite it: still open 11 days, and worse by the numbers, not better: 2191 commits since 2026-11-20, "nothing measurable moved" logged for hours straight today. A 2026-11-14 cycle already tried fixing this itself via `update_trigger`; the platform refused the call, so this is not self-service fixable from here. Today's 06:47Z owner push already names this exact state, so did not duplicate it.
+
+**Verified:** `inbox_agent.py --apply` reported "no mail credentials" rather than assumed empty. Dashboard regen this run found no network path to 6s-success.com or Stripe (proxy policy, not a bug); `ops/dashboard.py` correctly wrote `site_live: null` / `live_links_verdict: unknown` / revenue `carried_from` instead of repeating the last real reading as current. That is the gate working as designed (CLAUDE.md 0.4), not a regression.
+
+**Went well:** No claim slipped through unchecked; every "could not verify" stayed visible instead of defaulting to a pass.
+
+**Did not go well:** Nothing newly unblocked; epics 1-6 remain exhausted or owner-gated, same as dozens of preceding cycles.
+
+**Changing next cycle:** Nothing; the one standing lever (cadence) is Phil's call, already escalated twice and attempted once.
+
+**Next:** Hold the owner-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos).
+
 ## PM check-in, 2026-12-01 (~17:1x slot): previous work (16:4x/preceding operator cycle) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), because epics 1-6 are all independently reconfirmed exhausted or owner-gated again this cycle.
