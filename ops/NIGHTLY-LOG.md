@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~06:4x slot): previous work confirmed finished by a live preflight pass; 48h owner-notify floor elapsed, claimed and sent; confirmed the Home Quest symptom-picker lane is now actually complete
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2min), #58 (Stripe description/logo, 2min), #46 (YouTube OAuth, 5min), #44 (Etsy, ~40min), #43 (KDP, ~30min), because nothing is newly unblocked, the product lane (symptom picker widening) is independently confirmed finished rather than merely cited, and the 48h owner-notify floor just fired so there is nothing left to do on that front either.
+
+Attached cleanly (ff-only, 33 commits fast-forwarded, tree clean). Did not trust the prior cycle's claim: ran `preflight.py --skip-tests` live to full completion myself, 0 FAIL, 29 warnings, all already-diagnosed/standing (no SSH/Stripe credential here, no source photos, no narrated films). GitHub's 30 open issues re-pulled live: unchanged since #65 (2026-11-14), all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08).
+
+Checked rather than cited one specific thing several recent cycles named as "the next bounded product step" back on 2026-11-17: counted `ops/build_quest.py`'s `SYMPTOM_PICKS` directly. It is done, not merely widened again: all 20 rooms now carry 3+ entries (61 total, Kitchen at 4), where the 2026-11-17 logs left it at 59/18-of-20. No further widening to hand off there; this lane is exhausted too, not just the measurement/broken/traffic/conversion epics.
+
+Ran `ops/owner_notify_claim.py --check`: floor had elapsed (last sent 2026-11-29T06:18Z, now ~48.5h later). This is the repo's own deliberate periodic-nudge mechanism, not a decision I made up: claimed it (`--claim`, pushed cleanly, no race) and sent the push notification with the five cheapest unlocks and issue #42's still-unanswered cadence question (Phil silent 30 days, last commit 2026-11-01).
+
+Pushed to main. No price, product or page touched beyond the generated-data count check (no edit made); IndexNow not applicable.
+
 ## PM check-in, 2026-12-01 (~06:2x slot): previous work finished (full preflight re-run, 0 FAIL); closed one genuinely due rotation instead of repeating the exhausted-state finding
 
 Attached clean, 33 commits fast-forwarded. Preflight re-run live: 0 FAIL, 28 standing warnings. 30 GitHub issues re-pulled: unchanged, all decision/P0, none from Phil since #64. CHECKIN-LOG.md: 220 straight "nothing moved" entries, matching issue #42's own finding.
