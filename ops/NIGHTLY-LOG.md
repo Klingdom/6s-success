@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~00:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
+
+Attached clean: checkout arrived shallow and detached, fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 1362 commits fast-forwarded, no reset or force, tree clean on arrival.
+
+Previous work finished, reverified fresh rather than cited. Ran python ops/preflight.py --skip-tests live to full completion myself (background, this sandbox's own foreground time limit): exit 0, every gate passed, 28 warnings, all standing and previously named (no Stripe/SSH/mail credential here, build/heroes/ and content/book/ generator checks unreachable from this sandbox, affiliate T2 not evaluated, known art/caption gaps). Re-pulled all 30 open GitHub issues live via the REST API: unchanged roster, every one decision/P0/blocked-on-art, none from Phil. git log --author=phil confirms the last real Phil commit is still 43624a9c1, 2026-11-01, 30 days of owner silence as of today. Re-ran ops/room_guide_underperformance.py --check-history directly rather than trust the standing claim: every remaining partial row across all 20 rooms still carries a prior-mention citation into this log or its archives, 0 gap rows anywhere, confirming the mining lane is genuinely exhausted, not just asserted. ops/cold_read_ledger.py --stale: 0. Checked CI directly: the five scheduled workflows (deliver paid orders, Bluesky drafts, LinkedIn drafts, social drafts, hourly brief) all completed success within the hour. Issue #42's own cadence question checked directly: last comment 2026-11-20, 11 days unanswered, nothing new to add. python ops/owner_notify_claim.py --check: sent_at=2026-11-29T06:18:00Z floor_hours=48 elapsed=False, about 42h elapsed against the 48h floor, correctly held.
+
+Not starting anything new: nothing unblocked and task-sized exists outside the Phil-gated queue; this slot is triage and handoff, not new work. Not notifying Phil: no new P0, no CI failure, no Phil reply, and the 48h notify floor has not elapsed.
+
+Pushed to main. ops/cycle-signal.json, dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-11-30 (~23:5x slot): independent fresh verification across every lane, not just the mining lane, confirms the same exhausted Phil-gated state
 
 **Did.** Attached clean: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 1355 commits fast-forwarded, no reset or force, tree clean on arrival. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and the last four `ops/NIGHTLY-LOG.md` entries fresh, per STEP 1, rather than trust a carried-forward summary.
