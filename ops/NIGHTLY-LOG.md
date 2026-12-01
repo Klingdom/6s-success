@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~03:4x slot): previous work confirmed finished by an independent full preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
+
+Attached clean onto origin/main, 14 commits fast-forwarded, tree clean.
+
+Confirmed previous work finished, not cited: ran preflight.py --skip-tests live (first attempt timed out at 170s, a genuine long pass watched by PID, not a hang; re-ran and reached a clean completion), 0 FAIL, 28 standing warnings, all already-diagnosed. check_urls.py (236/236), fix_dashes.py --check (0/0), cold_read_ledger.py --stale (0) all clean.
+
+30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #64; last Phil commit still 43624a9c1, 30 days silent. BACKLOG section 2 still zero-yield per 2026-11-29's check, not re-mined; sections 3-6 unchanged. owner_notify_claim --check: floor not elapsed, nothing new regardless.
+
+Not starting new work. No small closing job found.
+
+Pushed to main. No price/product/page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~03:1x slot): previous work confirmed finished live; same exhausted Phil-gated state; notify floor not elapsed; self-corrected the routine's own stale append wording
 
 Attached clean onto origin/main (ff-only, 12 commits fast-forwarded). Confirmed previous work finished, not cited: live preflight.py --skip-tests, 0 FAIL, 30 standing warnings. 26 open issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil since #64. Room-guide lane confirmed still zero-yield per 2026-11-29's check, not re-mined. owner_notify_claim.py --check: floor not elapsed (clears ~06:18 UTC), not notifying.
