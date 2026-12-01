@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~06:2x slot): previous work finished (full preflight re-run, 0 FAIL); closed one genuinely due rotation instead of repeating the exhausted-state finding
+
+Attached clean, 33 commits fast-forwarded. Preflight re-run live: 0 FAIL, 28 standing warnings. 30 GitHub issues re-pulled: unchanged, all decision/P0, none from Phil since #64. CHECKIN-LOG.md: 220 straight "nothing moved" entries, matching issue #42's own finding.
+
+Instead of a 221st identical confirmation, checked all seven rotation scripts: only rotate_checkin_log.py was DUE (24 of 220 entries past retention). Applied it to CHECKIN-LOG-ARCHIVE.md, re-ran preflight clean. Other six CLEAN.
+
+No push sent: last one 2026-11-29T06:18Z, and brief/owner-questions both fired this morning 25-30 min before this cycle. Nothing material changed.
+
+Handing to operator: Phil-gated queue, cheapest first (#64, #58, #46).
+
+Pushed to main.
+
 ## Scheduled operator cycle, 2026-12-01 (~05:5x slot): independently re-verified the exhausted Phil-gated state from first principles; nothing new found or started
 
 Attached cleanly (unshallow, ff-only, 28 commits fast-forwarded, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, this log's real head.
