@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01: preflight reconfirmed clean, backlog and 30 GitHub issues still exhausted/owner-gated, nothing new unblocked
+
+**Did:** Attached cleanly to origin/main per Step 0 (unshallowed, fast-forwarded 110 commits). Ran a full live `preflight.py` (not cited): every gate passed, 27 warnings, all matching documented sandbox limits (no Stripe/.env.secrets, no SSH key for the VPS/Umami, no DNS reach, no mail credential). Checked GitHub's 30 open issues directly: unchanged, all decision/P0/blocked-on-art, no comment since #65 (2026-11-14), no commit or comment from Phil since 2026-11-01. Ran `inbox_agent.py --apply`: no mail credential here, so the inbox could not be checked, reported as such rather than assumed empty. Regenerated the command deck.
+
+**Verified:** Preflight's own warnings against what STATUS.md and OWNER-ACTIONS.md already record, not re-derived from scratch: dashboard-self-description-fresh, cross-surface-ties, and room-guide-mining-diminishing-returns are all already-tracked, standing conditions, not new. A push notification covering this exact exhausted/owner-gated state already went out today at 2026-12-01T06:47Z with a 48-hour repeat floor (`ops/last-owner-notification.json`); nothing material changed since, so no duplicate was sent.
+
+**Went well:** A mid-run cycle-signal.json conflict with a concurrent session's own preflight pass was caught before pushing a stale, less-complete checkpoint over a newer one; resolved by rebase + skip rather than force-push.
+
+**Did not go well:** The first `preflight.py` invocation hit the 120s foreground timeout and had to be restarted unbuffered in the background; cost about 8 minutes before the full pass completed.
+
+**Changing next cycle:** Nothing; no new gate needed, no new defect found.
+
+**Next:** Unchanged. All substantive work is owner-gated (issues #43-#65). Cheapest unlocks remain #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 114 built videos), #44 (Etsy), #43 (Amazon KDP).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~16:4x slot): previous work (16:1x PM check-in) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, unlocks 114 built videos), because epics 1-6 are all independently reconfirmed exhausted or owner-gated again this cycle, with no new candidate found.
