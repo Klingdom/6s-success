@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~20:5x slot): full run per the standing runbook, nothing new unblocked, no owner notification sent (48h floor not yet cleared)
+
+**Did.** Unshallowed and attached onto `origin/main` cleanly (ff-only, no conflict). Read `BACKLOG-2026-09-07.md` in full, the last four `ops/NIGHTLY-LOG.md` entries, and `CLAUDE.md`. Ran `python ops/preflight.py --skip-tests` live to completion: every gate passed, 29 warnings, all previously-diagnosed sandbox limits (no SSH/Stripe/mail credentials here, no local hero photos or narrated video to check against, 11/20 room pages still lead on the book's diagram, 7/88 card heroes still rejected). Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty. Pulled all 30 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08) and no comment since #65 (2026-11-14). Read issue #42 (the cadence question) and its full comment thread for context rather than re-raise it.
+
+**Verified.** Checked `ops/last-owner-notification.json` before considering any push: `sent_at` is 2026-12-01T06:47:42Z, about 14 hours before this cycle, well inside the 48h repeat floor issue #42's own evidence established. Sending another notification now would be exactly the duplicate-ping race #42's 2026-11-20 comment documented, against a state that has not materially changed since this morning's push. Did not send one.
+
+**Went well.** Caught the stale-dashboard-read risk before acting on it: `BACKLOG-2026-09-07.md`'s own section 6 gate table still cites issue counts and dates from mid-November, so I cross-checked GitHub directly rather than trust that table's numbers.
+
+**Did not go well.** Nothing new to report; this remains a fully owner-gated state (traffic read, Stripe description, YouTube OAuth, Etsy, Amazon KDP, accounts-layer decision, cadence question).
+
+**Changing next cycle.** None; the standing guidance (check the notification floor before pushing) already covers the one real risk this cycle found.
+
+**Next.** Continue holding the Phil-gated queue; the cheapest unlocks remain #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~20:1x slot): previous work confirmed finished by independent live preflight; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
 
 Previous work (19:51 operator / 19:48 PM) confirmed finished, not cited: ran preflight.py live to exit 0, 29 standing warnings, all already-diagnosed. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08); his last commit is still 2026-11-01, 30 days silent. Issue #42's thread checked directly: last comment 2026-11-20, nothing new. Checked STATUS.md's deploy citation against ops/deploy-verdict.json directly: matches exactly, no staleness. BACKLOG section 2 still zero-yield since 2026-11-29; sections 3-6 owner-gated/Hold. Nothing new unblocked. Regenerated dashboard honestly (revenue carried forward, no Stripe network here). No duplicate owner notification; 48h floor open to 2026-12-03.
