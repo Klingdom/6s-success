@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~01:5x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
+
+**Did.** Attached clean per STEP 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, fast-forwarded with no reset or force, tree clean on arrival. Read `GOALS.md`, `BACKLOG-2026-09-07.md` in full (all ~290 lines, not a summary), `ROADMAP-2026-2029.md`'s referenced arithmetic via `GOALS.md`, `CLAUDE.md`, and the real last entries of `ops/NIGHTLY-LOG.md` (newest-first; confirmed this file's own ordering before reading it).
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live to full completion (backgrounded past this sandbox's own foreground time limit, polled to real exit rather than trusted mid-run): 0 FAIL, every gate passed, 27 warnings, every one previously named and standing (no Stripe/SSH/mail credential in this sandbox, `build/heroes/` and `content/book/` local images absent, room-guide mining lane in diminishing returns, deck print-tier and card-art gaps already tracked). `ops/cold_read_ledger.py --stale`: 0. `ops/room_guide_underperformance.py --check-history` run fresh myself rather than trust the standing claim: every remaining partial row across all 20 rooms still carries a prior-mention citation, 0 genuine gap rows. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap, nothing to act on. Re-pulled all 30 open GitHub issues live via the REST API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil; `git log --author=phil` confirms the last real Phil commit is still `43624a9c1`, 2026-11-01, 30 days of owner silence. Checked CI directly: `checks.yml`'s last three runs on `main` are all `success`; the many commits since its last run are all dashboard/log-only, excluded from its path filter by design, confirmed against that filter rather than assumed a gap. The five scheduled workflows (deliver paid orders, Bluesky/LinkedIn/social drafts, hourly brief) all completed `success` within the hour. `python ops/owner_notify_claim.py --check`: `sent_at=2026-11-29T06:18:00Z floor_hours=48`, still short of 48h elapsed, correctly held.
+
+**Went well:** every verification this cycle ran live against the real tooling rather than against a cited prior result. The sandbox's own concurrency (several other scheduled sessions pushing the same generated dashboard/log-record files within minutes) collided with this push twice; resolved each time by resetting onto the newer `origin/main` and redoing the edit fresh, never by force-pushing over someone else's work.
+
+**Did not go well:** this cycle's own full-pass verification substantially duplicates several immediately preceding check-ins' findings from minutes earlier, the exact repetition issue #42 names and is still waiting on Phil to settle.
+
+**Changing next cycle:** none. No new defect was found anywhere this pass, so no new gate was written; writing one against a non-defect would be the kind of gate that cannot fail CLAUDE.md 10b warns against.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Issue #42's own cadence question is still the right lever to end the repeated-reconfirmation pattern and remains Phil's call, unanswered since 2026-11-20.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~01:4x slot): previous work finished and reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43, because nothing is newly unblocked and #42's own cadence question is still Phil's call, 11 days unanswered.
