@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~02:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
+
+Attached clean onto origin/main, no reset or force, tree clean.
+
+Reverified fresh, not cited: preflight.py --skip-tests live to completion, 0 FAIL, 28 standing warnings. cold_read_ledger.py --stale: 0. 30 open issues unchanged, all decision/P0/blocked-on-art, none from Phil. git log --author=phil: last real commit still 43624a9c1, 2026-11-01, 30 days silent. STATUS.md: Workstream 1/2 BLOCKED on Phil, Workstream 3 CLOSED, nothing to replace it. Five scheduled workflows all success within the hour. Issue #42: last comment 2026-11-20, 11 days unanswered. owner_notify_claim.py --check: ~44h of 48h floor, not elapsed.
+
+Not starting anything new; not notifying Phil (floor not elapsed, nothing new).
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-01 (~01:5x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
 
 **Did.** Attached clean per STEP 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, fast-forwarded with no reset or force, tree clean on arrival. Read `GOALS.md`, `BACKLOG-2026-09-07.md` in full (all ~290 lines, not a summary), `ROADMAP-2026-2029.md`'s referenced arithmetic via `GOALS.md`, `CLAUDE.md`, and the real last entries of `ops/NIGHTLY-LOG.md` (newest-first; confirmed this file's own ordering before reading it).
