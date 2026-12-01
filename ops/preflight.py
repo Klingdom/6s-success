@@ -2026,6 +2026,23 @@ def gate_generator_ownership() -> None:
     # started, and no generator in the list below writes them. Without this the
     # gate reports its own host as generator drift.
     changed = [f for f in worktree_changes() if f not in _own_output]
+    # Found live 2026-12-01 (PM check-in): a hand edit to ops/preflight.py
+    # and a new test under ops/tests/, made while this gate's own
+    # generator loop above was still running (minutes long across ~70
+    # generators), landed mid-loop and got swept into this exact `changed`
+    # snapshot, reported as "differ from what their generator produces"
+    # (false: nothing in GENERATOR_OWNERSHIP_CHAIN writes a .py file, let
+    # alone this one), and then silently discarded by `_restore(changed)`
+    # below. The comment above this function (2026-11-26, repeated
+    # 2026-11-30 for ops/cold-read-ledger.json) already named this general
+    # race and said the real fix was narrowing the set of paths eligible to
+    # be swept in, not the restore list; that narrowing had only ever been
+    # done per victim file until now. No generator anywhere in this chain
+    # produces Python source, so excluding every ops/**/*.py path closes
+    # the whole class at once rather than adding a seventeenth name to
+    # `_own_output` for the next file this costs.
+    changed = [f for f in changed
+               if not (f.startswith("ops/") and f.endswith(".py"))]
     # An archive whose entries are all identical is not drift; see
     # _zip_content_identical. Restore the committed bytes so the working tree
     # does not carry a pointless rewrite of a 9 MB binary.
@@ -19697,6 +19714,54 @@ _NOTIFICATION_SENT_NEGATION_RE = re.compile(
 )
 
 
+_PHIL_DIRECT_CONTACT_VERB_RE = re.compile(
+    r"\b(notif(?:y|ied|ying|ies)|escalat(?:e|ed|ing|es)|"
+    r"flagg(?:ed|ing)|push(?:ed|ing)?)\b",
+    re.IGNORECASE,
+)
+
+_PHIL_DIRECT_CONTACT_NEGATION_RE = re.compile(
+    r"\b(did not|didn't|do not|don't|does not|doesn't|cannot|can't|"
+    r"never|not)\b.{0,30}\b(notif|escalat|flagg|push)",
+    re.IGNORECASE,
+)
+
+
+def _sentence_claims_phil_notified_directly(sentence: str) -> bool:
+    """True if `sentence` reads as a claim that THIS cycle reached Phil
+    directly (this repository's own established phrase for the push-
+    notification channel, not a GitHub comment: see
+    `_sentence_claims_fresh_notification_sent`'s own docstring and every
+    live NIGHTLY-LOG.md entry that uses "notified/escalated/pushed ...
+    Phil directly" to mean exactly that channel).
+
+    Found live 2026-12-01: a scheduled operator cycle's own entry claimed
+    to have "escalated the cadence-waste issue (#42) to Phil directly" /
+    "notified Phil directly", the same false-claim shape
+    `_sentence_claims_fresh_notification_sent` already catches, but worded
+    without either of that function's two required trigger words ("sent"
+    and "push"/"notification"), so it shipped unflagged. Neither
+    `ops/last-owner-notification.json` nor GitHub issue #42 gained any
+    new entry that cycle.
+
+    Same exclusions as the sibling function: quoted/reported speech,
+    full ISO-timestamp citations of a past send, and an explicit negation
+    near the verb ("did not notify Phil directly").
+    """
+    stripped = re.sub(r'"[^"]*"', " ", sentence)
+    if not re.search(r"\bphil\b", stripped, re.IGNORECASE):
+        return False
+    if not re.search(r"\bdirectly\b", stripped, re.IGNORECASE):
+        return False
+    if not _PHIL_DIRECT_CONTACT_VERB_RE.search(stripped):
+        return False
+    if re.search(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", stripped):
+        return False
+    if _PHIL_DIRECT_CONTACT_NEGATION_RE.search(stripped):
+        return False
+    return True
+
+
 def _sentence_claims_fresh_notification_sent(sentence: str) -> bool:
     """True if `sentence` reads as a claim that a push notification was
     just sent (this cycle), rather than a negation ("no push sent"), a
@@ -19706,12 +19771,19 @@ def _sentence_claims_fresh_notification_sent(sentence: str) -> bool:
     one push notification" claim necessarily quotes that exact phrase,
     and must not itself be flagged as repeating it).
 
+    Also true for this repository's other established phrasing for the
+    same channel, "notified/escalated ... Phil directly", via
+    `_sentence_claims_phil_notified_directly`: see that function's own
+    docstring for the live 2026-12-01 case neither phrasing alone caught.
+
     Deliberately narrow and extensible, the same posture as the
     GOALS.md-citation gate this repository already runs: it matches known
     real phrasings rather than attempting general negation parsing, and a
     future phrasing this misses should widen the pattern, not be worked
     around by hand.
     """
+    if _sentence_claims_phil_notified_directly(sentence):
+        return True
     # Strip double-quoted spans before testing: a sentence reporting what
     # ANOTHER entry claimed (`A270's commit says it "sent one push
     # notification" but...`) quotes the exact trigger words without itself

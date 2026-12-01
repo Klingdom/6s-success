@@ -132,12 +132,41 @@ def main() -> int:
         fails.append("'none sent' trailing a late-sentence negation wrongly "
                      "fired: %r" % problem)
 
+    # 12. The real 2026-12-01 shape: "escalated ... to Phil directly" /
+    #     "notified Phil directly", worded without "sent" or
+    #     "push"/"notification", alongside a stale sent_at: must fire.
+    phil_directly_log = entry(
+        "escalated the cadence-waste issue (#42) to Phil directly: "
+        "notified Phil directly rather than log a 31st confirmation.")
+    problem = preflight.nightly_log_notification_claim_mismatch(
+        phil_directly_log, "2026-11-24T09:52:00Z", NOW)
+    if not problem or "not a fresh send" not in problem:
+        fails.append("'notified Phil directly' with stale sent_at did not "
+                     "fire: %r" % problem)
+
+    # 13. Same phrasing, sent_at genuinely fresh: must NOT fire.
+    problem = preflight.nightly_log_notification_claim_mismatch(
+        phil_directly_log, "2026-11-26T09:50:00Z", NOW)
+    if problem:
+        fails.append("'notified Phil directly' with fresh sent_at wrongly "
+                     "fired: %r" % problem)
+
+    # 14. An explicit negation of the same phrasing: must NOT fire.
+    no_phil_directly_log = entry(
+        "Did not notify Phil directly this cycle: the 48-hour floor on "
+        "the same topic had not elapsed.")
+    problem = preflight.nightly_log_notification_claim_mismatch(
+        no_phil_directly_log, "2026-11-24T09:52:00Z", NOW)
+    if problem:
+        fails.append("negated 'notify Phil directly' wrongly fired: %r"
+                     % problem)
+
     if fails:
         print("FAIL:")
         for f in fails:
             print(" -", f)
         return 1
-    print("OK: 11/11 cases")
+    print("OK: 14/14 cases")
     return 0
 
 

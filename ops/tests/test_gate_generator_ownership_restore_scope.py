@@ -23,6 +23,17 @@ GENERATOR_OWNERSHIP_CHAIN (empty, so no real generator subprocess runs) and
 _restore() (captures the paths it is asked to check out, instead of running
 real git) so this is fast and touches no real files.
 
+Updated 2026-12-01 (PM check-in): the batching-order half of this bug was
+fixed 2026-11-26 (reuse the `changed` snapshot, don't re-query), but
+`ops/preflight.py` itself still got swept into that snapshot and silently
+restored, because nothing excluded `.py` source files under `ops/` from
+`changed` in the first place; this recurred live 2026-12-01 against this
+same file and a new test file. The gate now excludes every `ops/**/*.py`
+path before computing `changed` (no generator in GENERATOR_OWNERSHIP_CHAIN
+produces Python source), so the case below now expects `ops/preflight.py`
+to never reach `_restore()` at all, not merely to reach it via the right
+snapshot.
+
 Run:  python ops/tests/test_gate_generator_ownership_restore_scope.py
 """
 import os
@@ -82,7 +93,13 @@ def main():
             "worktree_changes() snapshot instead of reusing the `changed` "
             "list already computed right after the generator run. Got: %r"
             % restored["paths"])
-    elif restored["paths"] != ["ops/preflight.py"]:
+    elif "ops/preflight.py" in restored["paths"]:
+        fails.append(
+            "_restore() was called with ops/preflight.py: no generator "
+            "produces Python source, so a concurrent hand edit to it "
+            "must never be swept into `changed` in the first place. "
+            "Got: %r" % restored["paths"])
+    elif restored["paths"] != []:
         fails.append(
             "_restore() was called with an unexpected path set: %r"
             % restored["paths"])
