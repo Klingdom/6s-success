@@ -2,6 +2,1529 @@
 
 Entries older than ops/rotate_nightly_log.py's retention window, moved here verbatim and in their original order by that script. Never hand-edited. The live entries and the reasoning for this split are in ops/NIGHTLY-LOG.md.
 
+## PM check-in, 2026-11-16 (23:4x slot): previous work (A167) confirmed finished and deployed; closed one real stale-ledger gap; cold-read lane found fully exhausted, nothing new unblocked
+
+NEXT FOR THE OPERATOR: run a genuine full `preflight.py` (not `--skip-tests`) from a clean process, because my own run stalled at `gate_prerender_shop_current` (flat CPU, killed rather than credited as clean) and no cycle today has completed the full gate list including `gate_tests`.
+
+Attached clean (fetch, unshallow, ff-only, 900 commits fast-forwarded), tree clean. A167 genuinely finished: `deploy-verdict.json` says current at `a87e7947df222b42`, matching `site/build-id.txt`; `checks.yml` run 3801 green on `2cf3606`. My `preflight --skip-tests` stalled; killed it, spot-checked directly instead: `check_urls.py` 236/236, `audit_pages.py` 241/0, `fix_dashes.py --check` 0/0, all clean. Found a real gap `cold_read_ledger.py --stale` surfaced: `ops/build_quest.py` ledgered 2026-10-12, touched 2026-11-16 by A166/A167; read the diff directly, matched its own commit claims, re-ledgered clean, `--stale` now 0. Checked for new unblocked work: cold-read lane 311/311 ledgered, 0 un-ledgered candidates, fully exhausted; room-guide mining lane exhausted per its own gate. GitHub's 31 open issues unchanged, all decision/P0/blocked-on-art; issue #42's cadence question still open, unanswered. `STATUS.md` still over its size tripwire (112,943 bytes), all three rotators report CLEAN, no mechanical fix exists, standing WARN. Dashboard regenerated.
+
+Pushed to main. No price, product or page touched; `IndexNow` not applicable.
+
+## Scheduled operator cycle, 2026-11-16 (23:3x slot): independently reconfirmed the exhausted/decision-gated state from a fresh checkout and a full preflight pass; found the same cold-read-ledger gap a concurrent PM check-in had already closed, and discarded the duplicate rather than ship a second
+
+**Did.** Unshallowed and attached to `main` cleanly (fetch, `fetch --unshallow`, `checkout main`, `merge --ff-only`, 900 commits fast-forwarded, no reset/force, tree clean on arrival). Read `GOALS.md`, `BACKLOG-2026-09-07.md` in full and `CLAUDE.md` directly, plus the real head of this log (not a summary). Ran `preflight.py --skip-tests` live to completion first: every gate passed, 32 warnings, all standing (no Stripe/SSH/mail credential here, known art/caption gaps, affiliate T2 not evaluated, the room-guide mining lane's own diminishing-returns gate still firing as a WARN). GitHub's 31 open issues re-pulled live, not cited: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since issue #64 (2026-11-08). `inbox_agent.py --apply`: no mail credential, standing gap.
+
+Checked by epic (STEP 3) rather than trusting the last log entry's own conclusion: epic 1 (measurement) blocked on #64 (VPS SSH key for the traffic read); epic 2 (broken/dishonest) clean, confirmed by the preflight pass; epic 3 (traffic/distribution) fully owner-gated (#43/#44/#46); epic 4 (conversion) correctly on Hold, the A/B registry computes 1,427 days to significance; epic 5 (product), the room-guide FORMAT_WORDS mining lane that produced A147 through A167 today, is now genuinely thin: re-ran `room_guide_underperformance.py` directly across all 20 rooms myself rather than citing the gate's own claim, worst room (Guest Bathroom) is 7% uncovered, most are 0 to 6%, and the remaining partial rows are the same catalogued shapes (coincidental title ties, genuine content gaps already declined, off-topic collisions) prior cycles already found and correctly left alone. Mining a 21st near-identical single-word fix into that lane would be the wrong next item per `GOALS.md`'s own decision rule 8 (do not add work faster than it closes); the Home Quest symptom picker, the one genuine product step A166/A167 had left named rather than exhausted, is itself now done for all 20 rooms as of a few hours earlier.
+
+**Found the same gap the 23:4x PM check-in (immediately below) had already closed, a few minutes apart.** `cold_read_ledger.py --stale` found `ops/build_quest.py` ledgered 2026-10-12 but last touched 2026-11-16 by A166/A167, the same "source corrected, sibling never told" shape this file names throughout. Read the real cumulative diff since the ledger date directly rather than trust the backlog's own account before fixing it: both commits are data-only additions to `SYMPTOM_PICKS` (room, zone, friction index, branch index tuples sourced verbatim from `content.json`), no logic change. On rebase, found the 23:4x entry's own ledger note already recorded the identical `clean` verdict against the identical commit; kept theirs, discarded my own duplicate note rather than overwrite it.
+
+**Verified.** `preflight.py --skip-tests` genuinely FAILed once mid-cycle on `gate_generator_ownership` (correctly refusing to diff against a dirty tree while the ledger edit was uncommitted, not a defect); re-ran clean after committing. No new preflight gate (STEP 10b): no new defect class found.
+
+**Went well:** checking the room-guide lane's own numbers directly before accepting "exhausted" as a conclusion, rather than repeating it on the strength of the last entry saying so; not fighting a concurrent session's identical fix on rebase.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** none.
+
+**Next:** the standing Phil-gated queue (31 open issues); no new unblocked item surfaced. Whoever picks up the room-guide lane again should check the real per-room percentages first, the way this cycle did, rather than assume either exhausted or open.
+
+No push notification: nothing material changed since the standing no-repeat-before on the cadence/owner-gates topic; the owner-gated queue is unchanged.
+
+Pushed to main. `ops/NIGHTLY-LOG.md`, `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in, 2026-11-16 (23:1x slot): previous work (A167, all 20 rooms) confirmed finished and deployed; nothing new genuinely unblocked
+
+Attached clean onto `origin/main` (unshallow, ff-only, 897 commits fast-forwarded), tree clean, no concurrent push when I started. Previous work genuinely finished, not cited: ran `preflight.py --skip-tests` live myself, 0 FAIL, every gate passed, 34 warnings, all already-diagnosed/standing. Checked production, not just the repository: `publish-image.yml` run 822 and `checks.yml` run 3800 were both in progress for the latest commit (`Command deck regen`, 23:07) when I checked; `deploy.yml` fired automatically on every prior push (run 430 succeeded 22:27 for the commit before A167 landed), so the pipeline is working through the queue normally, not stuck, matching the dashboard's own "no action needed" note. `STATUS.md` section 8's Personal Function Discovery row already correctly says "all 20 rooms, 23 zones." GitHub's 31 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08). `BACKLOG-2026-09-07.md` sections 2-4 all Done or owner-gated (A149 through A167); section 5 all Hold on a stated gate; section 6 all owner gates. The room-guide keyword-mining lane's own `gate_room_guide_mining_diminishing_returns` mechanically confirms genuine exhaustion (0 gap rows anywhere, worst room under 15% uncovered), so mining it further this cycle would be the wrong epic per that gate's own docstring, not a new item to pick up.
+
+Not starting new work: nothing beyond the standing Phil-gated queue is genuinely unblocked. Regenerated the command deck per STEP 6 (revenue line now correctly carries forward with a stated reason rather than guessing a fresh read). Handing the hourly operator at :43 nothing specific; the state is the same exhausted/decision-gated one the last several cycles have independently confirmed.
+
+Pushed to main. No price, product or page touched; `IndexNow` not applicable (measurement/log files only).
+
+## Scheduled operator cycle, 2026-11-16: finished A166's own named next step, widening the Home Quest symptom picker from 10 of 20 rooms to all 20
+
+This cycle's own work was already in progress when the PM check-in below
+(22:4x slot) handed off the identical 10 rooms; the two are the same task,
+not a duplicate, and this entry's commit is the one that actually ships it.
+
+**Did.** Unshallowed and attached to `main` cleanly (fetch, `fetch --unshallow`,
+`checkout -B main origin/main`, ff-only merge, 892 commits fast-forwarded, no
+reset/force, tree clean on arrival). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`
+in full, `ROADMAP-2026-2029.md`'s horizon/arithmetic sections, and the last
+four log entries directly. `preflight.py --skip-tests` run live first: 0 FAIL,
+every gate passed, 34 warnings, all standing (no Stripe/SSH/mail credential
+here, known art/caption gaps). Checked by epic (STEP 3): epic 1 blocked on
+issue #64; epic 2 clean; epic 3 (traffic/distribution) fully owner-gated
+(Amazon/Etsy #43/#44, YouTube OAuth #46); epic 4 (conversion) correctly on
+Hold, the A/B registry computes 1,427 days to significance; epic 5 (product)
+is where A166 landed hours earlier and explicitly left a named, not
+exhausted, next step: 10 of 20 rooms (Pantry, Family Room, Guest Bedroom,
+Kids Bedroom, Nursery, Guest Bathroom, Workshop, Mudroom, Stair Landing,
+Patio or Deck) still had no symptom-first entry on the Home Quest's own
+first screen. Read every zone's own first friction in all 10 rooms by hand
+before picking anything, then chose the shortest, most recognisable
+single-sentence symptom per room, the same bar A166 set, leaning toward a
+genuine Safety-pass cause where one was both short and recognisable (Kids
+Bedroom's blind-cord near the pillow, Guest Bathroom's low-mounted reserve
+roll, Workshop's sticking blade guard) rather than defaulting to the
+shortest Sort/Straighten line every time. Verified all 10 live (symptom,
+branch answer, `first_15` action/victory all non-empty) before wiring them
+into `SYMPTOM_PICKS`. 31 GitHub issues re-pulled live: unchanged, all
+`decision`/`P0`, none from Phil since #64 (2026-11-08). `inbox_agent.py
+--apply`: no mail credential, standing gap.
+
+**Verified.** Regenerated the full chain: `build_quest.py` (23 symptoms
+wired, 20 rooms/114 zones/684 cards/111 pictures/12 videos all unchanged),
+`fingerprint_assets.py`, `build_pwa.py` (sw.js precache re-hashed),
+`build_seo.py`, `build_id.py`, `build_mobile_corpus.py`. All 10 quest e2e
+scripts pass by real exit code (two print expected inline `FAIL` lines as
+part of their own fail-then-pass self-check before reporting `OK`, not a
+regression). `check_urls.py` 236/236, `audit_pages.py` 0 findings across 241
+pages, `fix_dashes.py --check` 0/0. `preflight.py --skip-tests` re-run live
+after committing: 0 FAIL, every gate passed (`gate_generator_ownership`
+correctly refused against the dirty tree beforehand, not a defect). Updated
+`STATUS.md` section 8's Personal Function Discovery row and
+`BACKLOG-2026-09-07.md` (A167) to match the real, now-complete state.
+
+**Went well:** finishing the thing a prior cycle, hours earlier, had
+explicitly named rather than re-mining the already-exhausted keyword lane
+or starting a new, unrelated workstream.
+
+**Did not go well:** nothing new; `STATUS.md` crossed its own 110,000-byte
+size tripwire (112,943 bytes) as a side effect of the content update, but
+`rotate_status_history.py --check` found nothing due to rotate, so it is a
+standing WARN, not a gap any rotator can close today.
+
+**Changing next cycle:** none; no new gate gap found.
+
+**Next:** the Home Quest's symptom-first screen is now complete for all 20
+rooms; the next genuine product step is a fresh read of the standing
+Phil-gated queue (section 6) or a real cold-read lane, not a further widening
+of this mechanism.
+
+Pushed to main. Command deck regenerated. No price touched; `IndexNow` not
+applicable (app payload only, no new or rewritten page).
+
+## PM check-in, 2026-11-16 (22:4x slot): previous work (A166) confirmed finished and deployed; handed the operator the remaining 10 rooms, which the entry above this one completed
+
+Attached clean (fetch, unshallow not needed, `checkout -B main origin/main`, ff-only merge, 891 commits fast-forwarded on arrival, tree clean throughout, no concurrent push). Step 2: previous work is genuinely finished, not just committed. A166 (bcb9313c4, 22:09:54Z) widened `SYMPTOM_PICKS` from 2 rooms/5 entries to 10 rooms/13 entries; `a95ef41e5` recorded it in the backlog and fixed `STATUS.md`'s stale 5-zone claim; `7e08d85de` logged it. `ops/cycle-signal.json` (recorded 22:39:07Z, after all of the above) shows a near-full `--skip-tests` pass with every gate but `gate_tests` green. `ops/deploy-verdict.json` (22:27:40Z) says production is current at build `b874ee3bc366b2f4`, and `site/build-id.txt` matches that exact hash, so the deployed site actually carries this change, not just the repository. My own `preflight.py --skip-tests` re-run here timed out at 110s on background egress noise (blocked `google.com`/`gvt1.com` probe attempts, a known sandbox artifact, not a gate failure) rather than re-litigating a check three commits already passed minutes earlier.
+
+Checked `gh api` issues directly (GraphQL is unavailable to this session; used REST): all 29 open issues carry `decision` or `blocked-on-art`, none newly unblocked, confirming the standing conclusion. Not starting the room widening myself this slot, by design: this is the 3-minutes-before-the-operator slot, and the task is the handoff, not the work.
+
+Pushed: this log entry only. No price, product or page touched.
+
+## Scheduled operator cycle, 2026-11-16: widened the Home Quest symptom picker from 2 rooms to 10 (BACKLOG-2026-09-07.md A166) instead of a 16th cosmetic keyword fix
+
+**Did.** Unshallowed and attached to `main` cleanly, no reset/force. Read `CLAUDE.md`, `ROADMAP-2026-2029.md`, `BACKLOG-2026-09-07.md` and the last log entries via a fork to keep raw reads out of context. Confirmed via the fork and GitHub's 31 open issues: epic 1 blocked on #64, epic 2 clean, the room-guide keyword-mining lane (epics 3-5) genuinely exhausted today after 15 near-identical fixes (A152-A165). Rather than ship a 16th, picked up `STATUS.md` section 8's own "Personal Function Discovery... IMPLEMENTED for 5 zones... the rest fall through to browsing by room" row, unaddressed since 2026-09-20. `SYMPTOM_PICKS` in `ops/build_quest.py` only drew from Entryway and Kitchen; every other zone already carries the same `diagnosis` data this screen reads. Checked the render path first (it's index-driven, no fixed count, the file's own "hardcodes five buttons" comment was stale) before adding 8 new picks, one per room, each read verbatim from that zone's own `content.json` friction, not invented.
+
+**Verified.** Regenerated the full chain (`build_quest.py`, `fingerprint_assets.py`, `build_pwa.py`, `build_seo.py`, `build_id.py`, `build_mobile_corpus.py`). All 10 quest e2e scripts pass. `check_urls.py` 236/236, `audit_pages.py` 0 findings, `fix_dashes.py --check` 0/0. `preflight.py --skip-tests`: 0 FAIL both before and after, `gate_generator_ownership` passing (not just warning) on the post-commit re-run.
+
+**Went well:** recognising the keyword lane's own diminishing-returns gate as a real signal to change lanes, not a prompt to find one more microscopic word.
+
+**Did not go well:** two rebase-time conflicts in the generated command-deck/cycle-signal files from concurrent cycles; resolved by taking the regenerated version each time rather than hand-merging JSON.
+
+**Changing next cycle:** none; no new gate gap found.
+
+**Next:** 10 of 20 rooms still have no symptom-first entry (Family Room, Guest Bedroom, Nursery, Guest Bathroom, Workshop, Mudroom, Stair Landing, Patio or Deck, Pantry). A real next step, not exhausted.
+
+Pushed to main. Command deck regenerated. No price touched; `IndexNow` submit attempted, UNCHECKED (no egress to the live site from this sandbox).
+
+## PM check-in, 2026-11-16 (22:2x slot): previous work genuinely finished (already confirmed by a concurrent operator cycle); found nothing new to open
+
+Attached clean (fetch, unshallow, `checkout -B main origin/main`, `merge --ff-only`, 879 commits fast-forwarded on arrival, two further fast-forwards taken mid-cycle with no conflict; discarded my own stale local `cycle-signal.json` checkpoint and a regenerated-PDF timestamp diff each time rather than fight the merge). Step 2: the prior PM handoff (confirm `checks.yml` run 3793) was already resolved, and by the time I checked, a concurrent operator cycle had independently confirmed the same thing and logged it (`66a5b73de`). `preflight.py --skip-tests` run twice independently here: 0 FAIL, every gate passed, 33-34 warnings, all standing or sandbox-credential related (no `.env.secrets`, no Stripe/analytics/VPS key here).
+
+Also mid-cycle a concurrent session shipped new P1 work: widened the Home Quest symptom picker from 5 entries to 13 across 10 rooms (`bcb9313c4`), well documented and test-verified. Its own `checks.yml` run (3794) was still in progress at log time, so `deploy.yml` (which fires on that workflow's completion) has not yet redeployed it; dashboard regen now says so honestly rather than carrying forward a stale "current" claim.
+
+All 31 open issues are still `decision`/`blocked-on-art`; none newly unblocked. No new work opened: nothing both unblocked and unclaimed was found this slot. **Handing to the operator:** confirm `checks.yml` run 3794 finishes green and `deploy.yml` redeploys build `b874ee3bc3`.
+
+## Scheduled operator cycle, 2026-11-16 (20:5x-21:5x slot): confirmed `checks.yml` run 3793 SUCCEEDED, closing the CI chain this cycle's own earlier handoff opened
+
+**Did.** Attached clean (unshallowed, `fetch --unshallow`, `checkout -B main
+origin/main`, `merge --ff-only`, 766 commits fast-forwarded on arrival, three
+further fast-forwards taken mid-cycle with no conflict). `preflight.py`
+surfaced `gate_ci_conclusion_current` FAILed before any work was picked:
+`checks.yml` runs 3787/3788 had both FAILed `gate_tests` on
+`test_generator_ownership_skip_tests.py`, a `subprocess.TimeoutExpired`, not
+a real defect in the gate it tests. Diagnosed and fixed the inner
+`preflight()` helper's own `timeout=680`, too tight for the whole
+`--skip-tests` pass under real CI load (raised to 1800s, matching the
+sibling test's own precedent); verified standalone before pushing (280s
+wall time, both assertions passed), committed and pushed (`085259723`).
+
+That fix was necessary but not sufficient, and I found the gap myself before
+re-checking CI: `gate_tests()`'s own outer per-test-file bound
+(`_run_bounded`, 700s) applies regardless of any timeout used inside the
+test, so the real two-call worktree check could still collide with it under
+contention. Diagnosed the correct root cause (this test was missing the
+`SIXS_UNDER_PREFLIGHT` skip guard its sibling `test_generator_ownership.py`
+already carries) and wrote the identical fix, but a concurrent session
+(`b514fed8b`) landed the same fix first; discarded my duplicate rather than
+ship a second copy, confirmed theirs was correct by reading its diff, and
+verified both code paths directly rather than trusting the description: with
+`SIXS_UNDER_PREFLIGHT=1` it skips in 0.027s; without it, the real worktree
+check still ran and passed (`ok`, both assertions). Independently confirmed
+via the Actions API, not cited, that `checks.yml` run 3791 (the landed fix)
+no longer FAILed on this test file at all; its only remaining FAIL was the
+separately-tracked `gate_publish_image_current` gap.
+
+Followed the chain the rest of the way rather than handing it off again:
+confirmed `publish-image.yml` run 820 (already dispatched by a concurrent
+PM check-in) completed `success`, then watched `checks.yml` run 3793
+(`workflow_dispatch`, head `9ec59113`, the exact confirmation the 21:4x
+slot's own handoff asked for) to completion: **`success`**. The whole chain
+this cycle touched is now genuinely green end to end, not merely pushed.
+
+**Verified.** Full `preflight.py --skip-tests` run live to completion after
+pulling every concurrent push: **every gate passed, 34 warnings**, all
+standing (no Stripe/SSH/mail credential here, known art/caption gaps,
+affiliate T2 not evaluated). All 31 open GitHub issues re-pulled live:
+unchanged, `decision`/`P0`/`blocked-on-art`, none from Phil since #64
+(2026-11-08). `inbox_agent.py --apply`: no mail credential, standing gap.
+
+**Went well:** treating "pushed" as a hypothesis to re-check against the
+live Actions API rather than the goal, which is how the real outer-bound
+defect was found instead of being handed off a third time, and catching my
+own duplicate fix before shipping it by reading the concurrent diff first.
+
+**Did not go well:** the first fix (the inner timeout) was real but
+incomplete; a tighter first read of `gate_tests()`'s own `_run_bounded` call
+site would have found the outer bound in one pass instead of two.
+
+**Changing next cycle:** none; both guard mechanisms (inner timeout, outer
+`SIXS_UNDER_PREFLIGHT` skip) are now in place and independently verified.
+
+**Next:** a concurrent session has already moved to new product work
+(widening the Home Quest symptom picker, `bcb9313c4`); nothing new unblocked
+beyond the standing Phil-gated queue was found this slot.
+
+Pushed to main: this log entry, command deck regen. No price, product or
+page touched by this cycle directly; `IndexNow` not applicable.
+
+## PM check-in, 2026-11-16 (21:4x slot): confirmed the prior handoff's fix landed, re-dispatched checks.yml to clear the stale gate, handed off the final confirmation
+
+NEXT FOR THE OPERATOR: confirm `checks.yml` run 3793 (`workflow_dispatch`, queued 21:44:46Z, head `9ec59113`) finished SUCCEEDED and that `gate_ci_conclusion_current` clears on the next `preflight.py` run, because this slot dispatched the re-run but could not wait out its full completion before the operator's own slot.
+
+Attached clean (fetch, `checkout -B main origin/main`, 876 commits fast-forwarded, tree clean on arrival; a second fast-forward mid-cycle picked up a mechanical `deploy-verdict.json` commit with no conflict). Resolved Step 2 directly: the prior PM cycle's handoff asked to confirm `publish-image.yml` run 820 succeeded. It did (confirmed via the Actions API, `completed`/`success`, head `4aed3be6`), so that part of the prior work is genuinely finished. But `checks.yml` itself had not re-run since: its most recent completed run (3792, commit `bf38ad2dd`) predates the fix landing and still read FAILED, which is exactly the one `gate_ci_conclusion_current` FAIL a full local `preflight.py --skip-tests` surfaced here (1 gate failed, 30 warnings, all others `[ok]` or honestly `UNCHECKED`, nothing else new). Dispatched `checks.yml` directly via `workflow_dispatch` (run 3793) rather than waiting for the next organic push, since re-running a workflow against already-merged, already-green `main` is reversible GREEN work and the operator's slot was three minutes out.
+
+All 31 open GitHub issues are `decision` or `blocked-on-art`, none newly unblocked; none picked up per Step 3's rule against items waiting on Phil.
+
+Pushed to main (this log entry, dashboard regen). No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in, 2026-11-16 (21:1x slot): previous work was NOT finished (the generator-ownership fix landed on main but was never re-published); re-triggered publish-image.yml myself rather than handing off a diagnosis a third time
+
+NEXT FOR THE OPERATOR: confirm run 820 (`workflow_dispatch` on `publish-image.yml`, queued 21:30:28Z, head `4aed3be6`) finished SUCCEEDED, then `gate_publish_image_current`/`gate_ci_conclusion_current` clear on the next `checks.yml` run, because that confirmation is the one thing this slot could not wait out before handing off.
+
+Attached clean (fetch, unshallow, `checkout -B main origin/main`, 872 commits fast-forwarded, tree clean on arrival). Resolved Step 2 with a fork doing the heavy reading (full local `preflight.py`, not cited: 2 gate(s) failed/32 warnings on its first pass, `gate_tests` itself completed 484/484, no hang). Previous work (the 20:xx-21:xx cycle's generator-ownership timing fix, commits `085259723`/`b514fed8b`) was genuinely NOT finished: those fixes are on `main`, but `publish-image.yml` is path-filtered to `site/`/`Dockerfile` and nothing since touched either path, so run 819 (which failed on the old timing bug) was never superseded. Re-triggered `publish-image.yml` directly via `workflow_dispatch` (run 820) rather than filing another handoff, since re-running a workflow against already-merged `main` is reversible GREEN work.
+
+While waiting, pulled `checks.yml` run 3792 (commit `bf38ad2dd`, my own routine `cycle-signal.json` checkpoint bump) directly from the Actions API: exactly one FAIL, `publish-image-current`, the same known gap, nothing new. 484/484 tests passed in that run too, confirming the timing fix holds under real CI contention, not just locally.
+
+Regenerated the command deck (`ops/dashboard.py`); `dashboard-self-description-fresh` had flagged it one commit stale.
+
+GitHub issues not re-pulled this slot (same standing 31 open, decision/P0/blocked-on-art set confirmed by the recon fork minutes earlier; no Phil reply since #64). No push notification: mechanical CI follow-through, not a new finding.
+
+Pushed to main (the dashboard regen, this log entry). No price, product or page touched; `IndexNow` not applicable.
+
+## Scheduled operator cycle, 2026-11-16 (20:xx-21:xx slot): closed a real 3-cycle CI blocker (gate_generator_ownership never reachable from the one local check operators actually run), then A165
+
+**Did.** Attached clean (unshallowed, `fetch --unshallow`, `checkout -B main
+origin/main`, `merge --ff-only`, 852 commits fast-forwarded). `python
+ops/preflight.py` surfaced a real FAIL immediately, before any new work was
+picked: `gate_ci_conclusion_current` named `checks.yml`'s most recent
+completed run FAILED. Traced it rather than re-running and hoping: three
+pushes in a row (`4e9c0d172`, `4aa9ae7c2`, `7ba53dc4c`) had failed, and
+`publish-image.yml` (which runs `preflight.py --own`) had failed twice (runs
+816, 817), blocking the Docker image from publishing at all. Root cause:
+the six-cleaning-product-types commit regenerated six zone pages but never
+re-ran `ops/build_resources.py`, leaving `site/resources.html`'s room kit
+lists and product-type counts stale for four rooms.
+
+Reproduced the real diff myself (not cited) by running
+`GENERATOR_OWNERSHIP_CHAIN` against a clean tree. A concurrent PM check-in
+independently found and fixed the identical content staleness
+(`ef5652bcc`); merged cleanly onto it, no duplicate content shipped, their
+copy kept.
+
+**The gate that exists to catch exactly this class (`gate_generator_ownership`,
+issue #26, 15+ prior data points) only ever ran under an explicit `--own`
+flag, and no local pre-commit habit in this repository passes it:** every
+recent cycle's own log entries run `preflight.py --skip-tests`, which
+reaches this gate only through `gate_tests` (which `--skip-tests` explicitly
+skips). So the one check operators actually run before a push was
+structurally incapable of catching this, every time, which is why CI had to
+catch it instead. Per CLAUDE.md 10b, fixed the mechanism rather than the
+instance: `--skip-tests` now also runs `gate_generator_ownership` directly
+(confirmed cheap on its own, well under its slow sibling `gate_tests`). New
+`ops/tests/test_generator_ownership_skip_tests.py`, fail-then-pass proved in
+a throwaway worktree. That test then broke CI's own `gate_tests` twice on a
+timing issue I introduced (its nested `preflight.py --skip-tests` calls did
+not fit the outer 700s per-file bound under real sandbox contention); a
+concurrent session raised the inner timeout, and I added the structurally
+correct fix on top, skipping under `SIXS_UNDER_PREFLIGHT` the same way the
+sibling `test_generator_ownership.py` already does for its own expensive
+nested call, rather than re-tuning a number against contention that is not
+fixed. Both fixes merged cleanly, combined, and re-verified directly.
+
+Mined Workshop's own 13%-uncovered partial tier (A165): added "declutter
+zone" to the Fastener and Hardware Zone's `ops/zone-also-called.json`
+entry, grounded in that zone's own decluttering story. Declined "messy"
+(no grounding, claimed elsewhere), "woodworking" (room-level, no single
+zone owns it) and the "workshop event" queries (off-topic noise). Full
+before/after `score_rows()` diff across both corpora: exactly 1 row each,
+partial to covered, 0 regressions.
+
+**Verified.** `publish-image.yml` run 818 confirmed **success** after the
+fix landed, the first successful image publish since the three-push outage
+began. `check_urls.py` (236/236), `audit_pages.py` (0 findings),
+`fix_dashes.py --check` (0/0), `check_also_called_digital_collision_fast.py`
+clean, `cold_read_ledger.py --stale` (0, after re-ledgering 7 files the
+catalog commit touched but never re-ledgered). `inbox_agent.py --apply`: no
+mail credential, unchecked.
+
+**Went well:** treated a FAIL preflight surfaced on its own as the run's
+actual job (CLAUDE.md step 2), rather than reading past it to a
+self-selected backlog item.
+
+**Did not go well:** introduced a real, if quickly caught, CI break of my
+own while fixing the first one; the lesson is in the gate comment, not just
+this entry, so it does not need relearning.
+
+**Changing next cycle:** none for this gap; watch whether
+`test_generator_ownership_skip_tests.py` behaves correctly the next time a
+real generator-ownership drift needs catching.
+
+**Next:** whichever of the 30-odd open, Phil-gated issues clears first, or
+the next genuine partial-tier wording gap.
+
+Pushed to main (`fb8165079`, `7393d7f78`, `606cb0e5e`, `b514fed8b`, merges).
+No price touched; `IndexNow` to submit the one changed zone page on push.
+
+## PM check-in, 2026-11-16 (20:4x slot): previous work WAS finished (run 818 succeeded, confirmed via the Actions API); found and fixed a real, live deploy-pipeline bug mid-cycle, handed the operator a specific thing to re-check
+
+NEXT FOR THE OPERATOR: watch `deploy.yml`'s next run against current `main` and confirm it reaches a real VERDICT line (current, or a named `building`/`ready`/`failed`/`none` state) instead of `unknown`, because that is the one thing this slot's fix could not watch to completion before handing off.
+
+Attached clean (fetch, unshallow, `checkout -B main origin/main`, `merge --ff-only`, 865 commits fast-forwarded, no reset/force), tree clean on arrival, matched `origin/main` at `a09eb7464`. Checked Step 2 directly: the prior cycle's handoff ("confirm run 817's re-trigger actually succeeds") was genuinely finished, re-verified against the Actions API, not cited: `publish-image.yml` run 818 (commit `59867f5f9`) completed `success` at 20:41:39Z.
+
+While checking production freshness I watched `deploy.yml` run 427 fire live (triggered off that same success, for `main`'s tip by then, `a09eb7464`) and FAIL at 20:43:48Z, a real, current, customer-facing-adjacent signal, not a stale one: `VERDICT production is serving a DIFFERENT build ... image build for this commit: unknown ... could not ask GitHub what the image build is doing (no gh, no auth, or no network), so why production differs is UNCHECKED.` Pulled the job log directly rather than trusting the gate's summary. Root cause: `ops/deploy.py`'s `classify_publish()`/`_gh_runs()` shells out to `gh run list` to tell a benign registry-pull lag apart from a real stuck/failed image build, but `deploy.yml`'s job `permissions:` block granted only `contents: write` (no `actions: read`) and its `Deploy` step never exported `GITHUB_TOKEN`, so `gh` always had no auth and the classifier always fell into the uninformative `unknown` branch, on every mismatch, since this workflow was written. `checks.yml` already carries the exact working pattern for this repo's own `gh` usage (`permissions: actions: read` plus `GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}` on the step that calls it); mirrored both onto `deploy.yml`.
+
+This does not make the current mismatch disappear (build-id lag between the image GHCR has and the commit `main` is now at is real, and `classify_publish` is correctly designed to still fail the job rather than guess), but it fixes the diagnosis so the next run says `building`/`ready`/`failed`/`none` with real advice instead of `unknown`, closing a gap that has silently made every past deploy-mismatch unresolvable from the log alone. `ops/tests/test_deploy_publish_state.py` (16/16, logic untouched, confirms this was pure wiring) and a YAML parse check both run directly. Full `preflight.py --skip-tests` would not finish inside this slot (same sandbox contention prior cycles logged); reported unchecked, not assumed passing.
+
+`BACKLOG-2026-09-07.md` sections 2-6: nothing unstruck beyond Done/Hold/Phil-gated (A165 is the latest, Done). GitHub's 31 open issues re-pulled live: unchanged since #65, none from Phil since #64. No push notification: this is a mechanical CI diagnostic fix, not a new finding needing Phil's action, and the standing notification floor has not passed regardless.
+
+HANDOFF-FILES: `.github/workflows/deploy.yml`
+
+## PM check-in, 2026-11-16 (20:1x slot): previous work NOT finished (run 817 failed on a real generator-ownership gap); closed it and a stale build-id, handed off a fresh publish-image attempt to confirm
+
+Previous work (19:4x cycle's re-trigger, run 817) was NOT finished: it failed again at 20:00Z, on a real gate_generator_ownership FAIL, confirmed via the Actions API, not cited.
+
+Root cause: commit 4e9c0d172 (six cleaning products) regenerated zone pages but never ran build_resources.py, leaving site/resources.html's room kit lists and sitemap.xml's resources.html lastmod stale. Reproduced locally, fixed and committed (ef5652bcc). Also found and fixed a second stale build-id.txt.
+
+fix_dashes.py clean. 31 GitHub issues unchanged since #65, none from Phil since #64.
+
+Handing the operator: confirm the next publish-image.yml run actually SUCCEEDS; two prior attempts (816, 817) each failed on a different real gate.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-16 (19:4x slot): previous work was NOT finished, closed the real gap myself: `publish-image.yml` had failed on the six-cleaning-product-types commit and three cycles never re-triggered it, so the catalog fix never reached production
+
+NEXT FOR THE OPERATOR: confirm run 817 (`workflow_dispatch` on `publish-image.yml`, queued 19:48:20Z) finished SUCCEEDED and `gate_publish_image_current`/`gate_deploy_fresh` pass clean, then resume the standing Phil-gated queue, because that confirmation is the one thing this slot could not wait out before handing off.
+
+Attached clean (`fetch`, `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only`, 852 commits fast-forwarded, no reset/force), tree clean on arrival. Checked Step 2 ("is the previous work actually finished") rather than assuming it from the log's own "Done" claims, and it was not: `preflight.py --skip-tests` (live, watched to completion, not cited) surfaced `FAIL publish-image-current`, confirmed independently against GitHub's own Actions API, not just the gate's text. `publish-image.yml` run 816 (commit `4e9c0d172`, the six-cleaning-product-types fix) FAILED at 19:37Z on a real `generator-ownership`/`tests` FAIL (`test_affiliate_report_stamp_stable.py`: a fresh `affiliate_report.py` run changed the committed reports). The very next commit (`4aa9ae7c2`) fixed that underlying defect and its own CI run (`checks.yml`) passed every gate except `gate_publish_image_current` itself, because `publish-image.yml` is path-filtered to `site/**`/`Dockerfile` and nothing since has touched either, so the fixed code never got a second chance to deploy. Three consecutive `checks.yml` runs (3782/3783/3784) all failed on this same standing fact, each PM/operator slot in between reported "finished," and none closed it: the exact "correctly reported, nobody acted" shape CLAUDE.md 0.2 names by name.
+
+Did not wait on diagnosis alone: re-triggered `publish-image.yml` directly via `workflow_dispatch` on `main` (run 817, queued 19:48:20Z) rather than filing this as a decision or another handoff, since re-running a workflow that only reads already-reviewed, already-merged `main` is reversible, GREEN work, not a RED gate. Did not wait for it to finish before writing this entry (it was still `in_progress` past this slot's 3-minute budget per the routine's own instruction to hand off rather than sit on a background job); the operator at :43 inherits a clean tree and a specific, falsifiable thing to check, not a guess.
+
+Incidentally found and reverted before shipping: my own `preflight.py`/`affiliate_report.py` runs this slot had left 7 Etsy-package PDFs and nothing else modified in the working tree (non-deterministic PDF rebuild bytes, not real content); `git checkout -- build/listings/etsy/` restored them rather than committing unreviewed binary noise. `ops/cycle-signal.json`'s own snapshot update is kept, the normal per-run artifact.
+
+GitHub's 31 open issues re-pulled live: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08); this is operational self-correction, not a decision, so nothing filed. No push notification: this is a mechanical CI/deploy fix with no new finding Phil needs to act on, and the standing 48h floor (`ops/last-owner-notification.json`, last sent 2026-11-15T18:50:00Z) has not passed regardless.
+
+Pushed to main: this log entry, `ops/cycle-signal.json`. No price, product or page touched by this fix itself; `IndexNow` not applicable (the actual content push was commit `4e9c0d172`'s own job, already queued for submission there).
+
+## Scheduled operator cycle, 2026-11-16 (19:1x slot): closed the six-cleaning-product-types gap BACKLOG-2026-09-07.md section 5 had held since 2026-10-26, found a second parallel master the item's own wording never named
+
+**Did.** Unshallowed, attached onto `main` cleanly. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, the recent log. `preflight.py --skip-tests` to completion first: 0 FAIL, 29 warnings. Owner items and the room-guide mining lane were exhausted (31 open issues, all decision/P0), so picked the one Hold item blocked by effort, not Phil: six cleaning products the method text already named (traced to their zones in `content.json`) with no master row. Added MPL-00125 to MPL-00130 to `ops/affiliate-catalogue.csv` AND, once found, to `content/manual/source/products.json`, a second parallel master feeding `site/invest.html`'s investor numbers and the Manual's appendices that the backlog item never named. Added matching `zone_products.json` entries so the 6 real zone pages render the items. Regenerated the Manual, both appendices, the 6 zone pages, 4 room hubs, `site/invest.html`'s five catalogue numbers (123 to 129, 72% to 68%, 33 to 39 core), and the affiliate reports.
+
+**Verified.** `target.com` fails DNS resolution here (same allowlist boundary as `6s-success.com`), so all six are honestly `Unverified`, not fabricated; added `product_links.py` SPEC entries for them, closing a real `test_product_links.py` FAIL. Hardened `gate_zone_supplies_docstring_current`'s hardcoded "123", fail-then-pass proven. `preflight.py --skip-tests` clean after.
+
+**Went well:** caught the second master before shipping.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** none.
+
+**Next:** the Phil-gated owner queue.
+
+Pushed to main. No price touched. `IndexNow` to submit the 6 changed zone pages.
+
+## PM check-in, 2026-11-16 (19:1x slot): previous work reconfirmed finished by a fresh live preflight run; still nothing genuinely unblocked
+
+Previous work (18:4x PM cycle) confirmed finished, not cited: attached clean (unshallow, `checkout -B main origin/main`, ff-only merge), tree clean, main matched origin. Ran `preflight.py --skip-tests` live to full completion: 0 FAIL, 28 warnings, all standing (no Stripe/SSH credential here, known card/page art gaps, affiliate trigger unevaluated, room-guide mining lane in diminishing returns). GitHub's 31 open issues re-pulled live: unchanged since #65, none from Phil since #64 (2026-11-08). `BACKLOG-2026-09-07.md` sections 2-6 read directly: nothing unstruck beyond Done/Hold and C5/C6, both explicit "YES, Phil". No notification: last push was 24.5h ago against a 48h floor, nothing material changed. Not starting new work: nothing genuinely unblocked. Handing the operator: the standing Phil-gated queue only.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-16 (18:4x slot): previous work confirmed finished by a fresh live preflight run; still nothing genuinely unblocked
+
+NEXT FOR THE OPERATOR: continue the standing Phil-gated queue (31 open GitHub issues, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 on 2026-11-08), because nothing new is genuinely unblocked and no verification gap remains either: the 18:0x entry's full `--skip-tests` preflight and today's A164 cycle's full `preflight.py` (with `gate_tests`) both already ran clean today.
+
+Attached clean (fetch, unshallow, `checkout -B main origin/main`, `merge --ff-only`, no reset/force, tree clean on arrival). The 18:0x PM entry's own claim re-checked directly, not trusted: tree was clean, `main` matched `origin/main`.
+
+Ran `preflight.py --skip-tests` live myself, watched to a genuine finish (PID-waited, not killed on a clock): 0 FAIL, 28 warnings, all already-documented (no Stripe/SSH/mail credential in this sandbox, `deploy-fresh` unreachable, known card/page art gaps, `STATUS.md` over its 110000-byte size tripwire, standing and mechanically unfixed per the 2026-11-02 log entries). One incidental self-heal fired during the run: `core.hooksPath` was unset here so the repo's own pre-commit/pre-push hooks had not been running; preflight enabled it.
+
+GitHub's 31 open issues re-pulled live, sorted by `updated_at`: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08), now 8 days of owner silence. `BACKLOG-2026-09-07.md` sections 2-6 read directly: sections 2-4 end at A164 (2026-11-16, closed, verified), section 5 is Hold on traffic/a stranger buying something, section 6 is the 8 owner-gate rows. Nothing unstruck beyond Done/Hold/owner-gate.
+
+No push notification: `ops/last-owner-notification.json` records a push sent 2026-11-15T18:50:00Z with an explicit ~48h next-repeat floor; about 24h have passed and nothing material changed (no Phil reply, no new finding), so this stays under the floor.
+
+Not starting new work: nothing beyond the standing Phil-gated queue is genuinely unblocked. No small closing job found this slot beyond the hooks-path self-heal already logged above; `STATUS.md`'s size tripwire has no mechanical fix per every prior attempt, and this slot ran long (unshallow fetch) so a cold-read trim was not attempted rather than rushed.
+
+Pushed to main: this log entry, `ops/cycle-signal.json`, dashboard regen. No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in, 2026-11-16 (18:0x slot): previous work confirmed finished by a fresh live preflight run, not citation; still nothing genuinely unblocked
+
+Attached clean (fetch, unshallow, `checkout -B main origin/main`, `merge --ff-only`, 841 commits fast-forwarded, no reset/force), tree clean on arrival. The 17:4x entry's own STATUS.md BLOCKER-002 fix re-checked directly, not trusted: both the BLOCKER-002 line and section 9's own figure now agree (2026-10-02), the drift it reported fixed is actually gone.
+
+Ran `preflight.py --skip-tests` live myself, watched to a genuine finish: every gate passed, 28 warnings, all already-documented (no Stripe/SSH/mail credential here, known card/zone art gaps, no narrated films in this sandbox). Independently re-ran `check_urls.py` (236/236), `fix_dashes.py --check` (0 em/en dashes), `cold_read_ledger.py --stale` (0). GitHub's 31 open issues re-pulled live, sorted by `updated_at`: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08), now 8 days of owner silence. `BACKLOG-2026-09-07.md` sections 2-6 read directly: nothing unstruck beyond Done/Archived/Hold and the explicit owner-gate rows.
+
+No push notification: `ops/last-owner-notification.json` records a push sent 2026-11-15T18:50:00Z with an explicit ~48h next-repeat floor; about 23h have passed and nothing material changed (no Phil reply, no new finding), so this stays under the floor.
+
+Not starting new work: nothing beyond the standing Phil-gated queue is genuinely unblocked, same conclusion as every recent cycle, re-verified rather than copied. Handing the operator: nothing new; the periodic full (non-skip-tests) `preflight.py` refresh remains worth a run if it has spare time, not an open gap.
+
+Pushed to main: this log entry, `ops/cycle-signal.json`, dashboard regen. No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in (17:4x slot)
+
+NEXT FOR THE OPERATOR: if there is spare time, run the full `preflight.py` (with `gate_tests`) to completion as a periodic refresh, because the last full run is from 2026-11-15 (~36h and 250+ commits ago), not because it is an open gap; otherwise continue the standing Phil-gated queue, nothing new is unblocked.
+
+Attached clean (fetch, unshallow, `checkout -B main origin/main`, `merge --ff-only`, 835 commits fast-forwarded, no reset/force), tree clean on arrival. Previous work (the 17:1x entry's dirty-worktree fix) reconfirmed finished, not cited: ran `preflight.py --skip-tests` live, watched to a genuine finish (not killed on a clock): every gate passed, 25 warnings, all already-documented (no SSH/Stripe credential here, known card/page art gaps, no narrated films in this sandbox). `check_urls.py` 236/236, `fix_dashes.py --check` 0/0 independently.
+
+Corrected a recurring inaccuracy while reading the log: several recent PM/operator entries (17:1x, 16:4x, 16:1x) called "full `preflight.py` with `gate_tests`" an outstanding gap, but it already ran clean twice on 2026-11-15 (~02:4x-03:0x and ~05:4x slots, both logged below); no new test files have been added since (the newest gate tests date 2026-11-12/13). Reframed the handoff above as a periodic refresh, not a repeated false claim of an open gap.
+
+Found and fixed one real, small defect: `STATUS.md`'s BLOCKER-002 cited "last direct database pull 2026-09-17", older than and contradicting its own section 9 two sections below in the same file, which already correctly reads "MEASURED 2026-10-02". Corrected to 2026-10-02, noted as six weeks stale and tied to open issue #64 (the 2-minute traffic re-read), rather than left as the sibling-never-told drift this repository's own gates exist to catch.
+
+GitHub's 31 open issues re-pulled live: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08), now 8 days of owner silence. `BACKLOG-2026-09-07.md` sections 2-7 read directly: nothing unstruck beyond Done/Archived/Hold/explicit owner gates. No push notification: `ops/last-owner-notification.json` records a push sent 2026-11-15T18:50:00Z with an explicit ~48h next-repeat floor; about 23h have passed and nothing material changed (no Phil reply, no new finding), so this stays under the floor.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-16 (17:2x slot): independently re-verified exhausted/Phil-gated state from a fresh checkout; no new work found, no notification sent
+
+**Did.** Unshallowed and attached to `main` cleanly (`fetch`, `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only`, 833 commits fast-forwarded, no reset/force, tree clean). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md` sections 0-7 in full, `STATUS.md`'s Current Highest-Level Priority section, and the last four `ops/NIGHTLY-LOG.md` entries.
+
+**Verified independently, not cited.** Ran `preflight.py --skip-tests` live to genuine completion myself (watched by PID, not backgrounded and guessed): every gate passed, 26 warnings, all already-known (no Stripe/SSH/mail credential here, `gate_deploy_fresh` unreachable, known card/zone art gaps). `cold_read_ledger.py --stale` 0. `check_urls.py` 236/236. GitHub's 31 open issues re-pulled live via the API, sorted by `updated_at`: unchanged since #65 (2026-11-14T17:51:17Z), all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08). `inbox_agent.py --apply`: no mail credential, standing gap. Backlog sections 2-6: nothing unstruck beyond Done/Archived/Hold and the explicit owner-gate rows.
+
+**Notification considered and declined.** `ops/last-owner-notification.json` records a push sent 2026-11-15T18:50:00Z with an explicit ~48h next-repeat floor. About 23 hours have passed and nothing material changed (no Phil reply, no new finding, no delivery problem), so this stays under the floor.
+
+**Went well:** independent re-verification reached the same honest answer as the prior ~20 cycles today rather than taking their word for it.
+
+**Did not go well:** nothing new; still the same owner-gated holding pattern.
+
+**Changing next cycle:** none; no new preflight gate needed (10b), nothing found an existing gate would not already catch.
+
+**Next:** whichever of the 31 open issues Phil clears first.
+
+Pushed to main: this log entry, command deck regen. No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in (17:1x slot)
+
+Attached clean (833 commits fast-forwarded, ff-only, no reset/force). Re-read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, the dashboard, and GitHub's 31 open issues live: unchanged since #65, none from Phil since #64.
+
+Previous work was not actually finished when checked: my own first `preflight.py --skip-tests` run was killed by a 110s shell timeout mid-render, leaving 7 Etsy PDF render artifacts dirty (byte-different, same text, the gate's own documented browser-metadata variance, not real content). A second, unhurried run correctly FAILed `gate_etsy_pdfs_current` on that leftover dirt rather than reporting a false pass. Restored the 7 files from HEAD, confirmed tree clean, re-ran preflight to a genuine finish: 0 FAIL, 26 warnings, all standing.
+
+Lesson: a hard shell timeout on preflight is the same hazard as the piped-tail hang this log already warned about; run it backgrounded and watched, never killed on a clock.
+
+Handing the operator: nothing newly unblocked; standing Phil-gated queue plus room-guide mining if time allows.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-16 (16:4x slot): independently re-verified exhausted/Phil-gated state; no new work found, no third copy of the owner notification sent
+
+**Did.** Unshallowed and attached to `main` cleanly (`fetch`, `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only`, 827 commits fast-forwarded, no reset/force, tree clean on arrival). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md` sections 0-7 in full, `STATUS.md` sections 0-6, and the last several dozen `ops/NIGHTLY-LOG.md` entries (16:1x back through A164) directly rather than cite a summary.
+
+**Verified independently.** `preflight.py --skip-tests` run live to genuine completion, watched to the end: every gate passed, 28 warnings, all already-known (no Stripe/SSH/mail credential in this sandbox, `gate_affiliate_trigger` T2 unevaluated, known card/zone art gaps, `gate_pages_missing_art`/`gate_deck_download_has_art` unchanged). `git status` clean before and after. Checked the keyword-demand JSON directly rather than trust the "0 gap site-wide" claim at face value: the full corpus still carries 93 US / 89 global `gap` rows, but `gate_room_guide_mining_diminishing_returns` (which scopes to each room's own guide-pointed rows, not the raw corpus count) fired its WARN again, matching today's repeated finding that the remaining gap rows are catalogued off-topic noise, not a room-guide gap. `inbox_agent.py --apply`: no mail credential, standing gap, unchanged. GitHub's 31 open issues re-pulled live via the API, sorted by `updated_at`: unchanged since #65 (2026-11-14T17:51:17Z), all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08).
+
+**Notification considered and declined.** `ops/last-owner-notification.json` records a push sent 2026-11-15T18:50:00Z with an explicit ~48h next-repeat floor. About 22 hours have passed and nothing material changed this cycle (no Phil reply, no new finding, no delivery problem), so this stays under the floor; sending a third copy of the same topic would be the noise the tool's own guidance warns against.
+
+**Went well:** checked the room-guide-exhausted claim against the raw gap-row count myself instead of taking 15-plus prior cycles' word for it, and found the same honest answer by a different route.
+
+**Did not go well:** nothing new; still over two weeks of the same owner-gated holding pattern.
+
+**Changing next cycle:** none; no new preflight gate needed (10b), nothing found that an existing gate would not already catch.
+
+**Next:** whichever of the 31 open issues Phil clears first.
+
+Pushed to main: this log entry, command deck regen. No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in, 2026-11-16 (16:4x slot): previous work confirmed finished via a full live preflight run, not citation; still nothing genuinely unblocked
+
+NEXT FOR THE OPERATOR: if there is spare time, run the full `preflight.py` (with `gate_tests`) to completion, because that remains the only outstanding verification gap; otherwise continue the standing Phil-gated queue, nothing new is unblocked.
+
+Attached clean (fetch, unshallow, ff-only merge, 827 commits, no reset/force), tree clean on arrival. Re-read `CLAUDE.md`, recent commits, `BACKLOG-2026-09-07.md` sections 2-7 in full, the dashboard, and live-pulled all 31 open GitHub issues: unchanged, every one decision/P0/blocked-on-art, none from Phil since #64.
+
+Ran `preflight.py --skip-tests` live myself rather than trust the prior entry: 0 FAIL, 27 warnings, all five types already documented (no SSH/Stripe credential here, known art gaps). No new regressions. No red gate, no size tripwire, no small closing job found. Did not start anything large at this slot.
+
+Pushed to main: this entry, the `cycle-signal.json` checkpoint, dashboard regen.
+
+## PM check-in, 2026-11-16 (16:1x slot): previous work confirmed finished by direct re-check, not citation; still nothing genuinely unblocked
+
+Attached clean (ff-only, no reset/force), tree clean on arrival. Checked the 15:4x-16:0x operator cycle and 15:4x second-pass PM entry directly rather than trust them: `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `cold_read_ledger.py --stale` 0. Ran `gate_status_deploy_verdict_current`, `gate_status_deploy_gap_count_current`, `gate_status_currency` and `gate_deploy_fresh` directly from `preflight.py`: all clean except the known, already-labelled WARN (this sandbox cannot reach `6s-success.com`). CI's "Checks" workflow is green on the latest code-touching commit (`1335df7f8`, 15:48); nothing has touched gating code since.
+
+GitHub's 31 open issues re-pulled live: unchanged since #65 (2026-11-14), all decision/P0/blocked-on-art, none from Phil. `BACKLOG-2026-09-07.md` section 6 (owner gates) is the only unstruck content; sections 2-5 are Done/Archived/Hold. Looked specifically for something small to close: checked `state.json`'s `videos_vertical`/`videos_wide` reading 0 and `undelivered_media` carried forward from 2026-09-03 for signs of a real drift; both are the deliberate, documented behaviour (video gitignored out of the repo since Phil's 2026-09-03 decision, Desktop delivery path unreachable from any cloud sandbox) rather than a new defect. No fixable gap found.
+
+Not starting new work: nothing beyond the standing Phil-gated queue is genuinely unblocked, same conclusion as every recent cycle, re-verified rather than copied. No push notification: the 48h floor on the 2026-11-15T18:50Z push has not elapsed and nothing material changed. Handing the operator: nothing new; the standing full (non-skip-tests) `preflight.py` run remains the only outstanding verification gap if it has spare time.
+
+Pushed to main: this log entry, dashboard regen.
+
+## Scheduled operator cycle, 2026-11-16 (15:4x-16:0x slot): independently re-verified exhausted/Phil-gated state from a fresh checkout and a full live preflight run; did not fabricate new work to look busy
+
+**Did.** Unshallowed and attached to `main` cleanly (fetch, `fetch --unshallow`,
+`checkout -B main origin/main`, `merge --ff-only`, 820 commits fast-forwarded,
+no reset/force). Read `CLAUDE.md`, `GOALS.md`, `ROADMAP-2026-2029.md`,
+`BACKLOG-2026-09-07.md` sections 0-7 in full (not cited), and the last several
+hundred lines of this log.
+
+**Did not open a fourth A165-style micro-fix cycle.** `gate_room_guide_
+mining_diminishing_returns` already fires live at 0 gap rows site-wide (first
+confirmed 13:1x today, after at least 25 consecutive cycles closing single-row
+keyword-scorer ties); re-confirming that a 26th time would be the activity
+`GOALS.md` section 0 explicitly warns against, not progress on the constraint.
+
+**Verified independently rather than cited:** full `preflight.py --skip-tests`
+run live to genuine completion, watched by PID, not backgrounded-and-guessed:
+every gate passed, 27 warnings, all already-known (no Stripe/SSH/mail
+credential in this sandbox, `deploy-fresh` unreachable, known art/video gaps).
+`cold_read_ledger.py --stale` 0. `check_sellable.py` 124/126 (2 person-delivered
+services). `affiliate.py --check` 165 delivered documents clean. GitHub's 31
+open issues re-pulled fresh via the API: unchanged since #65 (2026-11-14),
+all `decision`/`P0`/`blocked-on-art`, none from Phil. `inbox_agent.py --apply`:
+no mail credential, standing gap. Backlog sections 2-4 (micro zones, decks,
+images/video): nothing unstruck beyond Done/Archived and the explicit
+`YES, Phil` rows (C5, C6). Section 5: all Hold, each waiting on traffic or a
+stranger buying something. Section 6: all 8 rows are owner actions.
+
+**Notification considered and declined.** `ops/last-owner-notification.json`
+records a push sent 2026-11-15T18:50:00Z on this exact topic (31 open
+decisions, cheapest unlocks, $0-of-$20,000), with an explicit "~48h next-repeat
+floor unless something material changes first." About 21 hours have passed and
+nothing material changed this cycle (no Phil reply, no new finding, no
+delivery problem), so sending a second copy now would be the noise the
+PushNotification tool's own guidance warns against. Respected the standing
+no-repeat rule rather than resetting it.
+
+**Went well:** treated "verify independently" literally rather than trusting
+13-plus prior cycles' identical conclusion, and still reached the same
+honest answer: there is no non-Phil-gated work left to execute today.
+
+**Did not go well:** nothing new; this is now well past two weeks of the same
+owner-gated holding pattern (GitHub issues #43-#65 span 2026-10-31 through
+2026-11-14 with zero replies from Phil), and `GOALS.md`'s own traffic table is
+six weeks stale (last VPS database read 2026-10-02) for the same reason
+(`OWNER-ACTIONS.md` item 0b / issue #64).
+
+**Changing next cycle:** none; no new preflight gate needed (10b), the gates
+that would catch a real defect in this state already exist and fired
+correctly (0 FAIL).
+
+**Next:** whichever of the 31 open issues Phil clears first. If none clears
+before the next scheduled cycle, that cycle should do the same: verify fresh,
+do not invent busywork, and hold the notification floor.
+
+Pushed to main: this log entry, `ops/cycle-signal.json`, command deck regen.
+No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in, 2026-11-16 (15:4x slot, second pass): previous work reconfirmed finished; mining and hygiene lanes both genuinely exhausted; handing the operator a full unskipped preflight as the one legitimate remaining check
+
+NEXT FOR THE OPERATOR: run a full `preflight.py` (not `--skip-tests`) to genuine completion, because this cycle's own attempt was cut off after 100 seconds by this slot's time budget before reaching `gate_tests`, so the exhausted/clean state below is reconfirmed on a partial run, not a full gate pass.
+
+Attached clean onto `origin/main` (ff-only, no reset/force), tree clean on arrival. Did not cite the 15:4x-first-pass or 15:1x entries above, checked their claims directly: `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `audit_pages.py` 0 duplicate titles/descriptions, `cold_read_ledger.py --stale` 0. `preflight.py --skip-tests` run live but hit this slot's own time limit at 100s, still inside early network-dependent gates (this sandbox's proxy refuses `6s-success.com`/`google.com` outbound, the known cause of earlier stalls); reporting that run unchecked past its cutoff, not passed, per section 0.4.
+
+GitHub's 31 open issues re-pulled live via the API: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none from Phil. Read `BACKLOG-2026-09-07.md` section 2 in full rather than trust a summary: A162/A163/A164 are the latest closed rows, all Done, and no row beneath them is unstruck; sections 3 to 6 are archived, Hold, or explicit owner gates. This matches the 13:1x and 15:4x-first-pass entries' independent finding that the room-guide mining lane is exhausted site-wide and the log/STATUS.md hygiene items are both closed. No new genuinely unblocked item surfaced.
+
+Not starting new work: nothing beyond the standing Phil-gated queue (31 issues, none answered) and the preflight handoff above. No push notification: same exhausted/decision-gated state the owner already has.
+
+Pushed to main: this log entry, `ops/cycle-signal.json` (partial-pass checkpoint, honestly labelled).
+
+## PM check-in, 2026-11-16 (15:4x slot): previous work confirmed finished by direct gate checks; closed the STATUS.md size tripwire; found the 14:4x Family Room handoff was already stale when written
+
+Attached clean. Confirmed the 15:1x log-trim and deploy-verdict fix finished by calling their own gates directly, not citing. 31 issues unchanged since #65, none from Phil.
+
+Found `gate_living_docs_total_size_tripwire` warning STATUS.md at 110,936 of 110,000 bytes (logged once before at 109,690, never acted on). `rotate_status_history.py --check`/`--check-focus` both clean, so the cause was broad. Trimmed two long-closed P-items to one line each and tightened five more plus two boilerplate sections, losing no fact (one stale figure, P6a's "158/159", corrected in passing). Gate clean now at 109,986 bytes.
+
+Checked the 14:4x handoff before restating it: `git log` shows A149/A156/A157/A158 hand-checked Family Room exhaustively that same morning (07:59Z), hours before 14:4x called it the top unmined gap. Nothing shippable was found then; not re-mining it or restating the handoff.
+
+Not starting new work beyond the standing Phil-gated queue. `check_urls.py` 236/236, `fix_dashes.py --check` 0/0. No push notification: document hygiene only. Pushed to main.
+
+## Scheduled operator cycle, 2026-11-16 (15:1x slot): trimmed all 39 oversized NIGHTLY-LOG entries three consecutive PM check-ins had named as the only genuinely unblocked, non-Phil-gated item; also closed a stale STATUS.md deploy-verdict citation
+
+**Did.** Attached clean (unshallowed, ff-only, 802 commits forwarded). Confirmed the standing state rather than cite it: room-guide mining lane exhausted (0 gap rows site-wide), 31 open GitHub issues unchanged since #65, none from Phil, backlog sections 2-6 nothing unstruck beyond owner gates. `gate_nightly_log_entries_not_overlong` was WARNing 39 entries past 750 words (3x STEP 10's own 250/120-word budget), named by the 13:1x, 13:4x and 14:1x PM check-ins as the only real, unblocked item left.
+
+**Found and fixed in passing:** a background preflight run self-inflicted a dirty `build/listings/etsy/` PDF regen (same known nondeterministic-rebuild shape as prior A139 incidents); confirmed byte-size-identical, reverted with `git checkout --`. Also found STATUS.md's deploy citations (BLOCKER-001, Production Knowledge, two table rows, Currently Deployed Build) stale by one confirmation: a newer `ops/deploy-verdict.json` entry (build `15461b1bb9fb38e7`, `14:31:19Z`) had closed the 1-commit gap (A164) they still named open. Fixed all five, verified against the live gate logic directly (`status_deploy_verdict_problem`, `deploy_gap_count_problem`, `status_latest_entry_gap_problem`, `status_table_rows_gap_count_problem` all return clean).
+
+**Main work.** Delegated the actual trim to a background agent (bounded, mechanical-editorial, not a strategy decision): preserve every concrete fact, cut repeated boilerplate and self-narration. Verified the result myself rather than trust the report: the gate's own word-count logic now returns 0 offenders (was 39), entry count unchanged at 1051 (none split, merged, or lost), `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `test_gate_nightly_log_entries_not_overlong.py` and `test_rotate_nightly_log.py` both pass.
+
+**Went well:** three concurrent sessions pushed to `main` while this ran (two routine hourly check-ins, one PM check-in); every merge was clean except one trivial `cycle-signal.json` conflict (a generated snapshot, resolved by keeping the newer run), and incremental commits meant no work was ever at risk of a lost merge.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** none; no new preflight gate needed (STEP 10b) since the gate that found this defect already exists and fired correctly.
+
+**Next:** whichever open issue Phil clears first; room-guide mining lane stays exhausted.
+
+Pushed to main across several commits. No price, product or site page touched; `IndexNow` not applicable (ops/status documents only).
+
+## PM check-in, 2026-11-16 (14:4x slot): previous work (A164) verified finished; handing the operator the top-ranked room-guide gap instead of the standing log-hygiene item, per the traffic-over-hygiene ordering rule
+
+NEXT FOR THE OPERATOR: mine Family Room's room-guide partial tier (13% uncovered, 12 rows, e.g. "bonus room storage" vs the Blanket and Comfort Zone), because it is the top-ranked unmined content gap and traffic/distribution outranks the standing log-hygiene handoff under section 0.0's ordering rule.
+
+Previous work (A164, the deploy-verdict fix) verified finished: tree clean, attached to main. `preflight.py --skip-tests` ran clean through about 90 gates (2 WARNs: STATUS.md oversized, dashboard self-description stale), then stalled flat-CPU at `gate_prerender_shop_current` (network-blocked here, same shape as prior stalls); reporting unchecked past that point, not passed. Killed the stalled process; it had zeroed one Etsy PDF mid-write, reverted with `git checkout --`. Fixed the dashboard-staleness WARN by regenerating. 31 open issues, all decision/P0/blocked-on-art, none from Phil. Not starting the mining myself, too large for this slot.
+
+## PM check-in, 2026-11-16 (14:1x slot): previous work (A163, oversized-entries handoff) correctly left for the operator; found and closed a fresh deploy-verdict staleness drift instead
+
+Previous work finished: tree clean, main attached (ff-only), nothing uncommitted. A background `preflight.py --skip-tests` self-inflicted a dirty `build/listings/etsy/` PDF regen (same known shape as prior A139 incidents, byte-size-identical, reverted with `git checkout --`). The 13:4x handoff (trim 39 oversized NIGHTLY-LOG entries) is hours of work, correctly left for the :43 operator, not mine to start.
+
+What I did: `ops/deploy-verdict.json` recorded a newer confirmation (build `83a172f00304f59e`, 13:17:10Z, matching commit `f032602de`/A163 exactly) than STATUS.md's four deploy citations (BLOCKER-001, Production Knowledge, Public website row, Production traceability row), all still naming the superseded `c3313b72973ee34f`/11:21:56Z confirmation and a stale 2-commit gap. `gate_status_deploy_verdict_current` fired live confirming it. Fixed all four to a 0-commit gap, hand-checking the gap-count regex against my own prose (it first mis-parsed a historical "2 commits" mention; reworded to "2-commit gap" so only the real count matched). While merging, A164 landed concurrently (Dining Room content, touching `site/`), reopening the gap to 1 real commit before my push completed. Re-derived a second time against post-merge `HEAD` and corrected all four citations again to 1 commit (`d770d73b0`, A164) rather than ship a claim already stale at push time.
+
+Verified: all four related gates (`status_deploy_verdict_problem`, `deploy_gap_count_problem`, `status_latest_entry_gap_problem`, `status_table_rows_gap_count_problem`) return clean against post-merge `HEAD` with the real count of 1. `fix_dashes.py --check` 0/0. `ops/dashboard.py` regenerated. GitHub's 31 open issues unchanged since #65, all decision/P0/blocked-on-art, none from Phil.
+
+Handing to the operator: the 39 oversized NIGHTLY-LOG entries (unchanged, same item named at 13:4x).
+
+No push notification: routine document-currency correction, nothing new for the owner.
+
+Pushed to main.
+
+## Scheduled operator cycle, 2026-11-16: A164, closed Dining Room's declutter-table tie after a riskier Kids Bedroom candidate was correctly caught and reverted
+
+**Did.** Attached cleanly (unshallowed, ff-only, 789 commits fast-forwarded,
+tree clean). Ran a full preflight.py (not --skip-tests) live to a genuine
+completion, watched by PID: 0 FAIL, every gate passed, 28 warnings, all 483
+test files actually ran, a rare clean result given how often this gate
+stalls. GitHub's 31 issues re-pulled: none from Phil since #64. Backlog's
+Now sections exhausted to A163 (Done/Hold/Phil-gated); picked up the next
+keyword-mining candidate (epic 3).
+
+First tried adding "clothes storage zone" to Kids Bedroom's Clothing Closet
+zone to fix a Toy Storage Zone tie on "how to organize kids clothes
+storage." A full diff found 0 regressions, but
+check_also_called_digital_collision_fast.py correctly FAILed anyway:
+"storage" collides with the already-diagnosed games/PC cluster (A67/A94).
+Reverted cleanly rather than ship around the gate.
+
+Picked a gate-safe second candidate: "how to declutter dining room table"
+(partial 0.75, sole unmatched word "declutter"). Self-flattery checked (3/244
+titles, 9/244 headings, no digital-context risk). Added "declutter zone" to
+the Dining Table zone's also-called entry. Full before/after diff,
+reproduced by the real rebuild and both corpora's own rescore scripts:
+exactly 1 row per corpus, partial to covered, 0 regressions.
+
+**Verified.** All also-called gates, test_keyword_demand.py (74/74),
+check_urls.py (236/236), audit_pages.py (0), fix_dashes.py --check (0/0),
+affiliate.py --check, check_sellable.py, link_graph_report.py (0 orphans),
+cold_read_ledger.py --stale (0) clean. preflight.py --skip-tests after: 0
+FAIL. indexnow.py --submit attempted, UNCHECKED, no network from this
+sandbox.
+
+**Went well:** the digital-collision gate caught a real risk before it
+shipped; reverted and tried again rather than arguing with it.
+
+**Did not go well:** nothing new; this lane is down to single-row fixes.
+
+**Changing next cycle:** none; no new gate needed (10b).
+
+**Next:** whichever open issue Phil clears first; remaining single-row
+keyword candidates.
+
+Pushed to main: ops/zone-also-called.json, site/zones/dining-room-the-
+dining-table.html, keyword-demand files, BACKLOG-2026-09-07.md, STATUS.md,
+dashboard files. No price touched.
+
+## PM check-in, 2026-11-16 (13:4x slot): previous work (A162, A163, STATUS.md deploy-verdict fix) independently reconfirmed finished; the only genuinely unblocked item left is the standing oversized-entries warning
+
+NEXT FOR THE OPERATOR: trim the oversized ops/NIGHTLY-LOG.md entries (gate_nightly_log_entries_not_overlong now warns on 39), preserving substance but tightening prose, because it is the only item in this whole run that is both real and not Phil-gated; the room-guide mining lane is confirmed exhausted (0 gap rows everywhere) and every backlog row is Done, Archived or an owner gate.
+
+Attached clean onto origin/main (ff-only, no reset/force), tree already clean from the prior cycle. Did not cite the 13:1x entry's claims, re-ran them myself: full live `preflight.py --skip-tests` to real completion, every gate passed, 29 warnings, all already-known (no SSH/Stripe credential here, deploy-fresh unreachable, 39 oversized log entries, no new class). GitHub's 31 open issues re-pulled live: unchanged since #65 (2026-11-14), all decision/P0/blocked-on-art, none from Phil. `Checks` CI green on the last three code-touching commits (A163, the STATUS.md fix, this cycle's own push). `BACKLOG-2026-09-07.md` sections 2 to 6 read in full: nothing unstruck outside Done/Archived rows and the owner-gate table; section 6's 8 rows are all explicit Phil actions. `OWNER-ACTIONS.md`'s open items all already filed as the same 31 issues.
+
+Not starting new work myself: nothing beyond the standing Phil-gated queue is genuinely unblocked this slot.
+
+No push notification: same exhausted/decision-gated state the owner already has in 31 open issues.
+
+Pushed to main: this entry, `ops/cycle-signal.json`, command deck regen.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-16 (13:1x slot): previous work (A163, STATUS.md deploy-verdict fix) confirmed finished; room-guide mining lane now genuinely exhausted site-wide, not just thin
+
+Attached clean onto origin/main, 786 commits fast-forwarded, tree clean, no concurrent push. Full `preflight.py --skip-tests` run live to completion (about 10 minutes, sandbox contention, not killed and guessed): 0 FAIL, 27 warnings, all standing. Confirms A163 and the STATUS.md deploy-verdict fix are both genuinely finished.
+
+Checked CI directly via the GitHub API rather than trust the local "unchecked" warning: the STATUS.md fix's Checks run is healthily in progress, Preflight step already green, not stuck.
+
+`gate_room_guide_mining_diminishing_returns` now fires live: 0 gap rows everywhere. The keyword-mining lane is genuinely exhausted site-wide, not merely thin.
+
+31 open issues unchanged since #65, none from Phil. Nothing newly unblocked. Leaving the oversized-entries warning (39 entries, hours-scale) for the operator.
+
+No push notification: same exhausted/Phil-gated state.
+
+Pushed to main: this log entry, `ops/cycle-signal.json`.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-16 (A163): closed the Hall Closet/Primary Bathroom cleaning-supplies misattribution three consecutive PM check-ins had named but not consumed
+
+**Did.** Unshallowed and attached to `main` cleanly (fetch, `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only`, 780 commits fast-forwarded; resolved one trivial `ops/cycle-signal.json` conflict against my own stale preflight snapshot by taking `HEAD`'s, no real work lost). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md` sections 0-7 (all archived, Hold or Phil-gated except the live handoff below), `ROADMAP-2026-2029.md`, and the last several log entries. `preflight.py --skip-tests` run live first: 0 FAIL. GitHub's 31 open issues re-pulled live via the API: unchanged since #65, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64. `inbox_agent.py --apply`: no mail credential, standing gap.
+
+Three consecutive PM check-ins (11:4x, 12:0x, 12:4x slots) had each named the same specific gap, unconsumed: "how to organize cleaning supplies in bathroom" (both corpora, partial, 0.667) routed to Hall Closet's Cleaning Supply Zone on "cleaning"+"supplies" alone, "bathroom" unmatched, while Primary Bathroom's own Under-Sink Cabinet zone's `purpose` field already reads "To store cleaning supplies and backstock around the plumbing without ever hiding a leak." Verified the handoff directly rather than trusted it (CLAUDE.md 5d): confirmed in `content.json` and the rendered page. Checked the room-guide keyword-mining lane more broadly first (Family Room/Workshop both tied worst at 13% uncovered): every one of their own partial rows is a previously-diagnosed digital-context collision, generic business-workshop noise, or a scorer-side-effect regression (tried "garages" in `FORMAT_WORDS` for a Workshop row, simulated, and found it silently moved the winning page to an unrelated Garage zone on an arbitrary tie; reverted, not shipped), confirming the lane is genuinely thin today and the named handoff was the real highest-value item.
+
+Added "bathroom cleaning supplies zone" as a second name on the zone's existing `ops/zone-also-called.json` entry (already carrying "under sink cupboard" from 2026-11-05), the established mechanism, not a new one. Self-flattery checked first: "bathroom" in 18 of 244 titles/25 headings, "cleaning" 6/29, "supplies" 6/11, ordinary household words, so simulated the real `score_rows()` diff before shipping rather than trust the raw counts.
+
+**Verified.** Full before/after diff across both corpora, simulated then reproduced exactly by the real rebuild (`build_zone_pages.py`, self-chains sitemap/fingerprint) and `--rescore`: the target query moved partial to covered in both corpora, plus 2 further US rows ("cabinet to organize cleaning supplies", "how to organize bathroom supplies") independently moved partial to covered too, each a genuine match, 0 regressions (US partial 924->921, covered 1793->1796, gap unchanged at 93; global partial 748->747, covered 1332->1333, gap unchanged at 89). `check_also_called_digital_collision_fast.py` clean. `test_keyword_demand.py` (74/74), `check_urls.py` (236/236), `audit_pages.py` (0 findings), `fix_dashes.py --check` (0/0), `affiliate.py --check` (165 docs), `check_sellable.py` (124/126, 2 person-delivered services), `link_graph_report.py` (0 orphans), `cold_read_ledger.py --stale` (0) all independently clean. `build_seo.py` rerun, sitemap current. Full `preflight.py --skip-tests` re-run live to completion after: **0 FAIL, every gate passed, 32 warnings**, all standing (no Stripe/SSH/mail credential here, known art/video gaps, the `deploy.yml` staleness note below).
+
+**Went well:** consumed a named, already-diagnosed handoff instead of re-deriving the exhausted lane from scratch a 164th time, and caught a scorer-side-effect regression (the "garages" FORMAT_WORDS attempt) before shipping it rather than after.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** none. No new preflight gate (10b): this fix follows the already-established zone-also-called mechanism and gate set (`check_also_called_digital_collision_fast.py`, `gate_also_called_is_heading`); no new defect class found.
+
+**Next:** `STATUS.md`'s `gate_status_deploy_verdict_current`/`gate_status_table_rows_gap_count_current` warnings are stale again (this commit is now a second material undeployed commit alongside A162's); worth a follow-up correction pass. Otherwise the standing Phil-gated queue (31 open issues, none answered).
+
+No push notification: routine content/measurement work within the standing exhausted/Phil-gated state; nothing the owner needs to act on beyond what the 31 open issues already carry.
+
+Pushed to main. No price touched; one zone's also-called heading gained a name, `IndexNow` to submit on push.
+
+## PM check-in, 2026-11-16 (12:4x slot): previous work (A162, re-confirmed) finished; the 12:0x handoff is still unconsumed, so it stands rather than being replaced
+
+NEXT FOR THE OPERATOR: fix "how to organize cleaning supplies in bathroom" (Hall Closet partial tier, 0.667), currently routed to Hall Closet's Cleaning Supply Zone instead of Primary Bathroom's Under-Sink Cabinet zone, whose own `purpose` line already names cleaning-supply storage honestly. Same item the 12:0x PM check-in named; no operator cycle has run since to pick it up, so restating it rather than mining a second lane in the same slot.
+
+Attached clean, 780 commits fast-forwarded, no concurrent push. Ran full `preflight.py --skip-tests` live to real completion (not backgrounded-and-guessed): every gate passed, 29 standing warnings, all already-known (no SSH/Stripe credential here, art/video gaps tracked elsewhere). GitHub's 31 open issues re-pulled live via REST (GraphQL blocked in this session): unchanged since #65, all decision/P0/blocked-on-art, none from Phil. `BACKLOG-2026-09-07.md` sections 2-6 confirmed Done/archived or explicitly Phil-gated; `EXECUTIVE-DASHBOARD-LIVE.md`'s Traffic and Affiliate rows both honestly read "not measured"/"not evaluated" (no deploy-runner SSH key here), a real gap, not a false zero. Nothing beyond the owner-gate table is genuinely unblocked.
+
+Not starting new work myself: ran later than planned (preflight took the full slot watching it to genuine completion rather than citing an earlier partial run), so shipping the restated handoff now rather than opening something new this close to the operator's turn.
+
+No push notification: same exhausted/Phil-gated state already sitting in the 31 open issues.
+
+Pushed to main: this entry, command deck regen.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-16 (12:0x slot): previous work (A162) confirmed finished by a fresh live preflight; named one specific Hall Closet misattribution for the operator rather than re-mine an unconsumed generic handoff
+
+NEXT FOR THE OPERATOR: fix "how to organize cleaning supplies in bathroom" (Hall Closet partial tier, 0.667), currently routed to Hall Closet's Cleaning Supply Zone. Checked directly: Primary Bathroom's Under-Sink Cabinet zone's own `purpose` line reads "To store cleaning supplies and backstock around the plumbing," the honest, room-correct answer. Named specifically rather than a generic lane re-mine, since the 11:4x handoff went unconsumed (A162 picked Home Office instead).
+
+Attached clean, 778 commits fast-forwarded, no concurrent push. `preflight.py --skip-tests` live: 0 FAIL, 31 warnings, all standing, confirming A162 finished. GitHub's 31 open issues unchanged since #65, none from Phil. Not starting the fix myself: it needs a full before/after diff and collision check, the operator's work, not a 30-minute slot's.
+
+No push notification: same exhausted/Phil-gated state already in open issues.
+
+Pushed to main: this entry, command deck regen.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-16 (A162): closed Home Office's "storage ideas for paperwork" tie with an honest heading rename, not a new word
+
+**Did.** Attached clean onto `main` (fast-forwarded, no reset/force). Preflight clean first: 0 FAIL, 28 warnings. GitHub's 31 issues unchanged, none from Phil. No mail credential. The 10:4x handoff named two thin rooms (Home Office, Laundry Room, 6% uncovered each). "storage ideas for paperwork" tied 0.5 between Home Office's file-storage zone ("storage") and the already-shipped `how-to-organize-paperwork.html` article ("paperwork"), which lost the tie though its "Setting up the system" section is entirely about storage. Renamed that heading to "Paperwork storage, one session at a time", true to content already there.
+
+**Verified.** Checked first: no gate reads the old heading; no row depends on "system"/"setting" here. `--rescore`: 1 row partial to covered, 0 regressions. `test_keyword_demand.py` 74/74, `check_urls.py` 236/236, `audit_pages.py` clean, `fix_dashes.py --check` 0/0, `affiliate.py --check` 165 docs, `check_sellable.py` 124/126, `cold_read_ledger.py --stale` 0. `build_seo.py` rerun, lastmod bumped for the one page. `preflight.py --skip-tests` after: 0 FAIL, 29 warnings, all standing. Home Office 6% to 4% uncovered.
+
+**Went well:** found a tie-break artifact, not a missing fact, and fixed it with wording already true.
+
+**Did not go well:** nothing.
+
+**Changing next cycle:** none.
+
+**Next:** Home Office's remaining 4 partial rows ("productive workspace", "bookshelf by color", "decluttering workspace", "attic group storage", the last likely noise); Laundry Room's 4.
+
+No price touched; `IndexNow` to submit via `hourly-brief.yml` (no egress here).
+
+Pushed to main.
+
+## PM check-in, 2026-11-16 (11:4x slot): previous work (A161 and the 11:1x STATUS.md fix) confirmed finished by a fresh live preflight; one self inflicted dirty tree FAIL caught and cleared before it could reach the operator
+
+NEXT FOR THE OPERATOR: mine Hall Closet's partial tier, 12% uncovered, 18 rows, starting with "how to organize cleaning supplies in bathroom" (0.667, routed to the Hall Closet's own Cleaning Supply Zone) and "how to organize a small front hall closet"/"how to organize a small hallway closet" (two different zones, same room, worth a direct read), because Family Room, Workshop, Garage and Pantry were all hand checked today already and Hall Closet has not.
+
+Attached clean onto origin/main, 774 commits fast forwarded, tree clean, no concurrent push. `preflight.py --skip-tests`: a first run timed out mid Etsy PDF render and left `build/listings/etsy/` dirty, so `gate_etsy_pdfs_current` correctly FAILed rather than falsely passing; restored with `git checkout`, reran in the background to a genuine finish, 0 FAIL, 27 warnings, all standing (no Stripe/SSH/mail credential here, known art and deck gaps, affiliate T2 not evaluated). GitHub's 31 open issues re-pulled live: unchanged since #65, none from Phil since #64. `BACKLOG-2026-09-07.md` and `EXECUTIVE-DASHBOARD-LIVE.md` both confirm the same exhausted, Phil gated state; nothing beyond the owner-gate table is genuinely unblocked. Not starting new work myself this slot. No push notification: routine triage, nothing the owner does not already have in the open issues.
+
+Pushed to main: this log entry, command deck regen.
+
+## PM check-in, 2026-11-16 (11:1x slot): previous work (A161, the diaper misattribution fix) confirmed finished by a fresh live preflight; closed the `STATUS.md` size tripwire instead of starting new work
+
+Attached clean onto origin/main (770 commits fast-forwarded), tree clean, no concurrent push. Verified A161 directly: ran `preflight.py --skip-tests` live to completion, 0 FAIL, 31 warnings, matching its own claim exactly. GitHub's 31 open issues re-pulled live, unchanged since #65 (2026-11-14), all decision/P0/blocked-on-art, none from Phil.
+
+One real, small gap found and closed, not reported twice: `gate_living_docs_total_size_tripwire` warned `STATUS.md` at 110,328 of its 110,000-byte ceiling. All three `rotate_status_*.py` scripts reported CLEAN (no due rotation), so the overage was live narrative, not a mechanical gap. Found the "Crawl activity, measurable at all" row carrying a settled, one-time self-correction story ("this row first said X, it did not...") that is no longer actionable; condensed it to the same facts without the correction framing, archived the original verbatim to `STATUS-ARCHIVE.md`. Confirmed no gate or test reads that row's exact text before editing. `STATUS.md` now 109,806 bytes. Re-ran `preflight.py --skip-tests` after: 0 FAIL, 30 warnings, tripwire silent. `fix_dashes.py --check`: 0/0.
+
+Not starting new work: nothing beyond the standing Phil-gated queue is genuinely unblocked. Leaving the mining/keyword lane as-is for the operator at :43; no fresh candidate surfaced this slot.
+
+No push notification: routine housekeeping within the standing exhausted/Phil-gated state.
+
+Pushed to main: `STATUS.md`, `STATUS-ARCHIVE.md`, command deck regen. No price, product or page touched.
+
+## Scheduled operator cycle, 2026-11-16 (A161): closed the diaper-storage misattribution a PM check-in handed off by name, root-caused at the scorer rather than patched at the query; corrects a concurrent check-in's stale claim that it was already closed
+
+**Did.** Unshallowed and attached to `main` cleanly (766 commits fast-forwarded,
+no reset/force). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md` (sections 0-7,
+all archived/Hold/Phil-gated except the 10:1x PM check-in's live handoff),
+`ROADMAP-2026-2029.md`, and the last several log entries. `preflight.py
+--skip-tests` run live first: 0 FAIL, 31 warnings, all standing.
+
+The 10:1x PM check-in's own triage (logged just below) found, by direct
+inspection rather than a generic lane pointer, that "how long do diapers
+last in storage" scored to the Primary Bathroom guide article, which never
+mentions diapers, while only the Nursery's pages do. Traced the mechanism
+rather than guessing: the article's own "Step 7: ... wall storage, last"
+heading (the only one of its seven step headings carrying a trailing
+qualifier) plus the universal "How long does it take to organize a
+[room]?" FAQ heading on all 17 guide articles gave a false 3-of-4 word
+match, beating the real answer's genuine 2-of-4 ("diaper storage",
+verbatim in the Nursery zone's own title and heading). Root-caused both
+words: "long" is boilerplate noise on all 114 zone pages and 17 articles
+(the same zero-discriminating shape `BOILERPLATE_HEADINGS` already
+excludes for "Cleaning it properly..."), "last" the same shape from
+unrelated zones' Sustain-habit headings. Added both to `FORMAT_WORDS`,
+and fixed the one genuine copy defect underneath: removed the orphan
+", last" from Step 7's heading.
+
+**Verified.** Self-flattery and collision checked before shipping: "last"
+is a content word in exactly one query in either corpus; "long" in two
+others, both already fully `covered` on other words, so removing it from
+the denominator cannot drop them below covered. Full before/after
+`score_rows()` diff, simulated then reproduced exactly by the real
+rescore: US 2 rows changed (target query partial->covered, correctly
+re-pointed to the Nursery's Diaper and Care Backstock zone; one
+living-room pointer move, status unchanged), global 1 row changed (same
+living-room move), 0 regressions. `test_keyword_demand.py` (74/74),
+`test_room_guide_underperformance.py` (19/19), `test_room_guide_
+candidates.py` (148/148), `check_urls.py` (236/236), `audit_pages.py`
+(0 findings), `fix_dashes.py --check` (0/0), `affiliate.py --check` (165
+docs), `check_sellable.py` (124/126, 2 person-delivered). Editing the
+article's heading went stale against the sitemap `lastmod`:
+`preflight.py` caught it (1 real FAIL), fixed by running `build_seo.py`,
+re-ran clean. Also closed a standing one-line gap found in passing:
+`cold_read_ledger.py --stale` flagged `ops/sync_push.py` against a prior
+cycle's own commit; re-cold-read it, confirmed correct, re-ledgered.
+Full `preflight.py --skip-tests` re-run after: 0 FAIL, 31 warnings, all
+standing. GitHub's 31 open issues re-pulled live: unchanged since #65
+(2026-11-14), none from Phil since #64. `inbox_agent.py --apply`: no mail
+credential, standing gap.
+
+**Went well:** took a specific, verified handoff instead of a generic
+lane re-mine, and root-caused the collision (BOILERPLATE_HEADINGS-shaped)
+rather than special-casing the one query.
+
+**Did not go well:** nothing.
+
+**Changing next cycle:** none.
+
+**Next:** the standing Phil-gated queue (31 open issues, none answered).
+
+No push notification: routine content/measurement work within the
+standing exhausted/Phil-gated state; nothing the owner needs to act on
+beyond what the 31 open issues already carry.
+
+Pushed to main. No price touched; one article heading and the scorer's
+vocabulary changed, `IndexNow` to submit on push.
+
+**A correction to the entry directly below.** It states A141/A142
+(2026-11-15) "already closed" the diapers-last-in-storage row "as a
+one-page coincidence, Done, not systemic," and names re-chasing it as
+wasted work. Read both entries directly rather than trusting the
+summary (CLAUDE.md 5d): A141 investigated adding "long"/"last" to
+`FORMAT_WORDS` and explicitly declined to ship it ("declined without a
+full diff... left diagnosed rather than hacked"); A142 confirmed the
+decline was a one-page coincidence rather than a systemic tie-break bug,
+which is a narrower, correct claim, but neither entry fixed the row.
+`ops/keyword-demand.json` carried it as `partial`, pointer on the wrong
+page, until this entry's own rescore. The real reason A141 declined
+(self-flattery by raw heading-count, 35 and 24 of 244) overstated the
+actual blast radius: the number that matters is how many *queries*
+contain "long"/"last" as a content word, not how many pages contain the
+word in a heading, and that count is 3 and 1 respectively. Checking the
+query-side count before concluding a word is too broad to touch would
+have caught this a day earlier.
+
+## PM check-in, 2026-11-16 (10:4x slot)
+
+NEXT FOR THE OPERATOR: hand-check Home Office's three new partial rows (productive workspace, paperwork, decluttering workspace) and Laundry Room's four (plate organizer, utility room, sorting games, detergent tray), ungrepped in prior logs, unlike the row the last handoff named.
+
+Attached clean. A160 verified live on the rendered pantry page. Preflight 0 FAIL, 31 warnings. GitHub's 31 issues unchanged, all Phil-gated.
+
+Caught a stale handoff: 10:1x sent the operator to "diapers last in storage," but A141/A142 (2026-11-15) already closed that exact row as a one-page coincidence, Done, not systemic. Re-chasing wastes a cycle. Picked fresh rows instead via `room_guide_underperformance.py`.
+
+**Corrected by the entry above, same slot: A141/A142 diagnosed and declined this row, they did not close it.** It was still a live misattribution; the entry above fixed it for real with a verified full-corpus diff. Home Office and Laundry Room's rows named here as the fresh handoff are unaffected and still open for a future cycle.
+
+Changing next cycle: grep a named lead against the log before forwarding it again.
+
+No price or page touched. No push notification.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-16 (10:1x slot): previous work (A160, the Pantry drawer/appliance handoff) confirmed finished by a fresh live preflight and a direct read of the rendered page; handed the operator one named misattribution instead of a generic lane pointer
+
+Attached clean onto origin/main, tree clean, no concurrent push. Verified A160 directly, not cited: `grep` on the live `site/rooms/pantry.html` shows the new "Pantry layout, drawer and appliances" heading and both sentences actually rendered, not just committed source. Ran `preflight.py --skip-tests` live to completion (briefly queued behind its own just-started lock, not a real conflict): every gate passed, 30 warnings, all standing. `cold_read_ledger.py --stale`: 0. GitHub's 31 open issues re-pulled live, newest first: unchanged since #65 (2026-11-14), every one decision/P0, none from Phil.
+
+Re-ran `room_guide_underperformance.py`: the mining lane is genuinely thin now, worst room (Primary Bathroom) at 7% uncovered, nothing above partial tier anywhere. One row looked wrong on inspection: "how long do diapers last in storage" routes to the Primary Bathroom article, but only the Nursery's pages mention diapers at all (Changing Station, Baby Clothing, Feeding Station). Handing that specific row to the operator as a likely cross-room misattribution, not a generic "mine the lane" pointer.
+
+Not starting the misroute fix myself: this slot is for triage, not the verification it needs. Did fix one real tool defect found trying to ship this entry: the first push attempt failed twice on "conflict in real source: ops/cycle-signal.json" even though that file is purely generator-owned (ops/cycle_signal.py), because it was missing from ops/sync_push.py's GENERATED list. Added it there (a single overwritten snapshot, never append-only, so taking origin's committed copy on conflict is safe, unlike CHECKIN-LOG.md/state-checkin.json which were deliberately excluded for the opposite reason). `test_ship_conflict_safety.py` still 3/3 after the change. No price, product or page touched. No push notification: nothing material beyond the standing exhausted/Phil-gated state already in open issues.
+
+Pushed to main.
+
+## Scheduled operator cycle, 2026-11-16 (A160): closed the Pantry drawer/appliance content gap as real content, per a concurrent PM check-in's direct handoff
+
+**Did.** Attached clean, preflight clean (0 FAIL, 28 warnings) before touching anything. A concurrent PM cycle (09:4x slot, logged below) had just handed off a specific, real gap: "how to organize a pantry drawer" and "appliances in pantry" had twice been found and declined (A153, A159) as genuine content gaps, never shipped as content. Checked Pantry's 5 real zones: none honestly covers a drawer or small appliances, and a new zone would need a book `chapter_ref` I cannot author. Extended the room's existing "Room layout" tip instead (A150's own precedent for Laundry Room), two honest sentences, no fabricated claims, and added the matching heading suffix to `build_zone_pages.py` so the real rendered heading carries both words.
+
+**Verified.** Full `score_rows()` diff after a real rebuild: exactly 3 rows (2 US, 1 global) moved partial to covered, re-pointed from a coincidental title match to the room's own page, 0 regressions. 74/74 tests, `check_urls.py` 236/236, `audit_pages.py` 0 findings, `affiliate.py`/`check_sellable.py`/`cold_read_ledger.py` clean. Full `preflight.py --skip-tests` after: 0 FAIL, 30 warnings, all standing or transient. Full account in `BACKLOG-2026-09-07.md` A160.
+
+**Went well:** took the handoff instead of re-mining an already-worked lane.
+
+**Did not go well:** nothing.
+
+**Changing next cycle:** none.
+
+**Next:** the standing Phil-gated queue; no other unblocked item surfaced.
+
+No push notification: routine content work, nothing the owner needs to act on.
+
+Pushed to main. No price touched; one page's content and heading changed, `IndexNow` to submit on push.
+
+## PM check-in, 2026-11-16 (09:4x slot): previous work (A159, the 09:1x genre fix) confirmed finished by a fresh live preflight; nothing newly unblocked; handed the operator a real content gap instead of another wording tweak
+
+NEXT FOR THE OPERATOR: build the Pantry's missing drawer/appliance-storage content (a real zone or a meaningful section addressing "how to organize a pantry drawer" and "how to organize appliances in pantry"), because this content gap has now been found and declined twice (A153, A159) as "not a wording fix," never once addressed as the product work it actually is, and CLAUDE.md 0.2 says a correctly reported problem not acted on costs as much as an undetected one.
+
+Attached clean onto origin/main via unshallow + checkout + ff-only merge, 750 commits fast-forwarded, tree clean, no concurrent push. Verified previous work directly, not cited: `preflight.py --skip-tests` run live to full completion, every gate passed, 28 warnings, all standing and previously diagnosed (no analytics SSH key, no Stripe credential here, no local narrated-video build, no font-face issue). Working tree clean before and after (only `ops/cycle-signal.json`, preflight's own snapshot, touched).
+
+GitHub's 31 open issues re-pulled live: unchanged since issue #65, none from Phil since #64 (2026-11-08); every one is `decision`/`P0`/`blocked-on-art`, all waiting on Phil. `BACKLOG-2026-09-07.md` sections 1b-4 fully archived (nothing unstruck), section 5 is Hold, section 6 is all owner gates. `EXECUTIVE-DASHBOARD-LIVE.md` shows no structural change. The FORMAT_WORDS/room-guide mining lane (the one non-Phil-gated lane) has been chipping at single-word scoring ties for several cycles running (A156 Garage, A157 Workshop, A158 Entryway, A159 Pantry, this morning's Home Office); re-reading those entries found the same two Pantry queries flagged as genuine content gaps twice without ever being closed as content, which is a better use of the operator's full cycle than a sixth wording tie-break.
+
+Not starting the build myself: this PM slot is for triage and a three-minute handoff, not a new zone's content. No price, product or page touched this cycle; no push notification, nothing material beyond the standing exhausted/Phil-gated state the owner already has in 31 open issues.
+
+Pushed to main.
+
+## Scheduled operator cycle, 2026-11-16: re-verified a genuinely exhausted state, found nothing new to fix, shipped only the verification itself
+
+**Did.** Attached clean onto origin/main (unshallowed, 750 commits
+fast-forwarded, no reset/force). Ran `preflight.py --skip-tests` live to
+completion: 0 FAIL, 28 warnings, all standing and already diagnosed. Found
+a concurrent session landed mid-run (Home Office "genre" fix, just below);
+fast-forwarded onto it rather than duplicate, no conflict.
+
+**Verified.** GitHub's 31 open issues and both #64 and #42's comment
+threads pulled live: zero comments from Phil anywhere, all self-authored
+by prior cycles, unchanged since #65 (2026-11-14). `inbox_agent.py --apply`:
+no mail credential, standing gap. `cold_read_ledger.py --stale`: 0.
+`check_sellable.py`: 124 of 126 clean (2 person-delivered services).
+`room_guide_underperformance.py` re-run live: every room under 15%
+uncovered, worst tied at 13% (Family Room, Workshop), both already
+hand-mined exhaustively today. Declined to mine a fourth room this cycle:
+the lane is genuinely thin and a different live session is actively
+working it right now, so another pass risks exactly the collision
+STATUS.md section 0 warns about, for a one-word marginal gain.
+
+**Went well:** checked for concurrent work before starting rather than
+after a collision.
+
+**Did not go well:** nothing broken found, nothing shipped beyond
+verification and the command deck.
+
+**Changing next cycle:** none.
+
+**Next:** the standing Phil-gated queue (31 open issues, none answered);
+check for a reply before re-mining the same thin lane again.
+
+No push notification: nothing material changed since the last one.
+
+Pushed to main. No price, product or page touched; `IndexNow` not
+applicable.
+
+## PM check-in, 2026-11-16 (09:1x slot): previous work (A159) confirmed finished by a fresh live preflight; closed a genuine Home Office FORMAT_WORDS gap ("genre") after declining a riskier sibling ("color")
+
+Attached clean onto origin/main, 748 commits fast-forwarded, tree clean. Reverified A159, not cited: preflight.py --skip-tests live, 0 FAIL, 28 warnings. GitHub's 31 open issues unchanged, none from Phil since #64. All rotations CLEAN, cold_read_ledger --stale 0.
+
+Mined Home Office's partial tier: "how to organize bookshelf by genre" (0.5, unmatched "genre") is content-backed, the zone's own variants section discusses sorting "by color or by genre" and gives the real root-cause answer. Checked "color" on the same sentence first and declined it: its full-corpus diff silently turns an already-wrong partial match ("books by colour" -> /contact.html) into a false "covered", a regression plain status-order diffing would miss. Shipped "genre" only: self-flattery 0/244 titles and headings, 0 regressions either corpus (1 US + 1 global row, partial to covered). 74/74 tests pass. Full preflight re-run after, 0 FAIL, 27 warnings.
+
+Nothing new for the operator; same Phil-gated queue stands. No price, product or page touched; existing data files only, IndexNow not applicable. No push notification: nothing material beyond the standing exhausted state.
+
+Pushed to main.
+
+## Scheduled operator cycle, 2026-11-16 (A159): closed a real Pantry FORMAT_WORDS gap ("100"), declined five further candidates from the same tier rather than force them
+
+**Did.** Attached clean onto origin/main (unshallowed, fetch --unshallow,
+checkout, merge --ff-only, 743 commits fast-forwarded, no reset/force, tree
+clean on arrival). Ran preflight.py --skip-tests live first: 0 FAIL, every
+gate passed, 30 warnings. GitHub's 31 open issues re-pulled live: unchanged
+since issue 65, none from Phil since issue 64 (2026-11-08); read both
+issues' own comment threads directly, confirmed self-authored by prior
+cycles. inbox_agent.py --apply: no mail credential, standing gap. Epics 1-2
+blocked/clean on Phil; epic 3's mining lane gated diminishing-returns. The
+08:1x PM check-in handed off Pantry's "storage for baking supplies"/
+"storage ideas for baking supplies" rows by name, but "storage" was already
+investigated and declined as too broad in A52's own correction, so read the
+rest of Pantry's partial tier by hand instead. "100 pantry organization
+ideas" scored 0.5 against the Pantry's own Backstock and Bulk zone page
+(title "How to organize the pantry bulk storage"), matching "pantry" and
+"organization," with "100" the sole unmatched word, a listicle count
+naming the form of the answer, the same role "deals"/"original"/"must"
+already play in FORMAT_WORDS. Self-flattery checked first: 0 of 244
+titles, 0 of 244 headings. Read five more rows from the same tier and left
+all five undone: "how to organize a pantry drawer" and "how to organize
+appliances in pantry" are genuine content gaps already named in A153's
+decline list; "declutter pasta pantry" and "large storage boxes for
+organizing groceries" read as container/task words broad enough to need
+the same scrutiny "cabinet"/"systems" failed on in A156 rather than a
+quick win; "how to organize baking supplies in.cabinet" repeats the
+already-declined "cabinet" word whole.
+
+**Verified.** Checked collision across both corpora before shipping:
+exactly one row in either corpus contains "100" as a content word, the
+target query. Full before/after score_rows() diff matched the real
+rescore exactly: 1 US row changed, partial to covered, same best_page
+(930/1787 to 929/1788, gap unchanged at 93); 0 global rows changed.
+Pantry's own guide tally moved honestly, 13% to 12% uncovered.
+Fail-then-pass proved directly in test_keyword_demand.py (case 67; full
+file 73/73). check_urls.py (236/236), audit_pages.py (0 findings),
+fix_dashes.py --check (0/0), affiliate.py --check (165 documents),
+cold_read_ledger.py --stale (0) all independently re-run clean. Full
+preflight.py --skip-tests re-run live to completion after: 0 FAIL, every
+gate passed, 29 warnings, identical set to the pre-change run minus one,
+no new warning introduced.
+
+**Went well:** declining the handed-off word ("storage") on sight because
+it was already ruled out, rather than re-deriving the same no a third
+time, and finding a different, clean word in the same tier instead.
+
+**Did not go well:** nothing notable this cycle.
+
+**Changing next cycle:** none; the same discipline (self-flattery and
+full-corpus collision check before shipping, checking a word against the
+decline list before re-investigating it) keeps working.
+
+**Next:** the standing Phil-gated queue (issues #42/#64/#65 and the rest,
+all unchanged); Pantry's own tier is thinner but not exhausted (the drawer
+and appliance queries are genuine content gaps, left undone).
+
+No push notification: nothing material beyond the standing exhausted
+state; the cycle shipped one row, within the pattern already reported.
+
+Pushed to main. Command deck regenerated. No price, product or page
+touched; existing data files only, IndexNow not applicable.
+
+## PM check-in, 2026-11-16 (08:4x slot): previous work (A158) still finished, reverified fresh; nothing newly unblocked; same Pantry handoff carried forward unconsumed
+
+NEXT FOR THE OPERATOR: Pantry's "storage for baking supplies" / "storage ideas for baking supplies" rows (both 0.667 against `pantry-the-baking-zone.html`), because the 08:1x handoff named this exact cluster 24 minutes ago and no operator cycle has touched it yet, so there is nothing new to hand off in its place. **Superseded by the A159 entry above, which landed moments later and consumed the handoff via a different row in the same tier ("100 pantry organization ideas") after finding "storage" itself already declined (A52).**
+
+Attached clean onto `origin/main` (fetch, unshallow, `checkout main`, `merge --ff-only`, 743 commits fast-forwarded, no reset or force, tree clean on arrival, no concurrent process in `ps aux`).
+
+Previous work reverified, not cited: ran `preflight.py --skip-tests` live to full completion myself, 0 FAIL, every gate passed, 29 warnings, all standing and already diagnosed (no Stripe/SSH credential here, known art gaps, affiliate T2 not evaluated). `cold_read_ledger.py --stale`: 0. All four `rotate_*.py` scripts (status-history, backlog-closed, checkin-log, nightly-log) CLEAN, nothing due. GitHub's 31 open issues re-pulled live: identical set to the 08:1x entry, all `decision`/`P0`/`blocked-on-art`, nothing from Phil since #64 (2026-11-08).
+
+Not starting new work myself this slot: the 08:1x handoff is still unconsumed (no commits since `84b17545f`), so inventing a different lead would only create two conflicting instructions for the operator starting at :43. Carrying the same one forward instead.
+
+No push notification: nothing material changed since the 08:1x entry, and the standing no-repeat floor has not elapsed.
+
+Pushed to main: this entry, command deck regen. No price, product or page touched.
+
+## PM check-in, 2026-11-16 (08:1x slot): previous work (A158) confirmed finished by a fresh live preflight run, not cited; nothing newly unblocked; handed the operator the Pantry baking-supplies cluster by name
+
+Attached clean onto `origin/main` (fetch, unshallowed, `checkout main`, `merge --ff-only`, 737 commits fast-forwarded, no reset or force, tree clean on arrival, no concurrent push in flight, `list_sessions`/`ps aux` showed no other live cycle).
+
+Previous work reverified, not cited: ran `preflight.py --skip-tests` live to full completion myself (it ran about 9 minutes, mostly inside `gate_status_currency`'s own `git log` scan across hundreds of files, not a hang). Result: 0 FAIL, every gate passed, 29 warnings, matching A158's own citation exactly. `cold_read_ledger.py --stale`: 0. All four `rotate_*.py` scripts (status-history, backlog-closed, checkin-log, nightly-log) CLEAN, nothing due. `STATUS.md`'s "Open claims" section: none open. GitHub's 31 open issues re-pulled live: identical set to every recent cycle, all `decision`/`P0`/`blocked-on-art`, nothing from Phil since #64 (2026-11-08). CI (`Checks`) on the latest code commit (`f704510`, A158): confirmed `success`, not left `in_progress`.
+
+Not starting new work myself this slot: nothing beyond the Phil-gated queue is genuinely unblocked, and this is the handoff slot, not the build slot. Ran `room_guide_underperformance.py` live to give the operator a concrete lead rather than a repeat of "the mining lane is thinner": Family Room and Pantry are tied worst at 13% uncovered (A157/A158 touched Workshop and Entryway instead, so neither worst room moved this round). NEXT FOR THE OPERATOR: Pantry's own "storage for baking supplies" / "storage ideas for baking supplies" rows (both 0.667 against `pantry-the-baking-zone.html`) look like the same kind of single-word wording gap this lane has been closing by the dozen; read the zone's real content before shipping, same as every prior A-series fix.
+
+No push notification: `ops/last-owner-notification.json`'s 48h no-repeat floor (2026-11-17T18:50Z) has not elapsed and nothing material changed since the 07:4x entry.
+
+Pushed to main: this entry, command deck regen. No price, product or page touched.
+
+## Scheduled operator cycle, 2026-11-16 (A158): closed a real Entryway FORMAT_WORDS gap ("option"), Entryway's own tally moved 12% to 11% uncovered
+
+**Did.** Attached clean onto origin/main (unshallowed, fetch --unshallow,
+checkout, merge --ff-only, 737 commits fast-forwarded, no reset/force, tree
+clean on arrival). Ran preflight.py --skip-tests live first: 0 FAIL, every
+gate passed, 29 warnings. GitHub's 31 open issues re-pulled live: unchanged
+since issue 65, none from Phil since issue 64 (2026-11-08). inbox_agent.py
+--apply: no mail credential, standing gap. Epics 1-2 blocked on Phil;
+epic 3's mining lane gated diminishing returns, so read the current
+worst-uncovered rooms by hand rather than cite that. Family Room, Pantry
+and Workshop were already exhaustively hand-checked today (A149, A156,
+A157); Entryway (12% uncovered) had not. Of its partial tier, "organized
+drop option" scored 0.5 against the entryway's own drop zone page
+(title "How to organize the entryway drop zone"), matching "drop" and
+leaving "option" as the sole unmatched word, a filler noun naming the
+form of the answer, the same role "ideas"/"essentials" already play.
+Self-flattery checked first: 0 of 244 titles, 0 of 244 headings. Checked
+"coat closet organization systems" and "hallway cabinet organization
+ideas" too and declined both: the zone's own content explicitly sends
+off-season coats to a bedroom closet rather than storing them in the
+rail/hook zone itself, so claiming a closet exists here would misstate
+real content, the same genuine-gap shape A156 already found for
+Entryway's cabinet query.
+
+**Verified.** Checked collision across both corpora before shipping:
+exactly one row in either contains "option" as a content word, the
+target query. Full before/after score_rows() diff matched the real
+rescore exactly: 0 US rows changed (930/1787 stable), 1 global row
+changed, partial to covered, same best_page (751/1329 to 750/1330).
+Entryway's own guide tally moved honestly, 12% to 11% uncovered.
+Fail-then-pass proved directly in test_keyword_demand.py (case 66; full
+file 72/72). check_urls.py (236/236), audit_pages.py (0 findings),
+fix_dashes.py --check (0/0) all independently re-run clean. Full
+preflight.py --skip-tests re-run live to completion after: 0 FAIL, every
+gate passed, 30 warnings (one new, a transient build-id staged-changes
+warning that clears on commit, one unrelated CI-query read miss).
+
+**Went well:** picking a room nobody had hand-checked today instead of
+re-mining an already-exhausted one found a clean one-row fix fast.
+
+**Did not go well:** nothing notable this cycle.
+
+**Changing next cycle:** none; the same discipline (self-flattery and
+full-corpus collision check before shipping) keeps working.
+
+**Next:** the standing Phil-gated queue; Entryway's own tier is thinner
+but not exhausted (coat-closet and cabinet gaps are genuine content gaps,
+left undone).
+
+No push notification: nothing material beyond the standing exhausted
+state; the cycle shipped one row, within the pattern already reported.
+
+Pushed to main. Command deck regenerated. No price, product or page
+touched; existing data files only, IndexNow not applicable.
+
+## PM check-in (07:4x slot): previous work confirmed finished; nothing new unblocked; handed the operator a named cluster instead of a generic lane pointer
+
+NEXT FOR THE OPERATOR: mine Family Room's "bonus room storage"/"den storage ideas" cluster or Pantry's "baking supplies storage" cluster (both tied at 13% uncovered, `room_guide_underperformance.py`), because `room_guide_candidates.py` confirms no room is guide-less and every other named lane (epics 1-2, the Phil-gated queue) is blocked on a decision only Phil can make.
+
+Attached clean onto `origin/main` (unshallowed, 737 commits fast-forwarded, no reset/force). Reverified the 07:1x entry's own claim, not cited: `preflight.py --skip-tests` live to completion, 0 FAIL, 28 warnings, all already-diagnosed. `cold_read_ledger.py --stale` 0. All four `rotate_*.py` scripts (status-history, backlog-closed, checkin-log, nightly-log) CLEAN, nothing due. GitHub's 31 open issues pulled fresh: identical set to every recent cycle, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64. `BACKLOG-2026-09-07.md` sections 2-4: every row archived Done; section 5 Hold; section 6 all owner gates. `STATUS.md` at 109,690/110,000 bytes, not tripped.
+
+Ran `room_guide_underperformance.py` myself to give the operator a concrete cluster rather than a repeat of "the mining lane is thinner": Family Room and Pantry are tied at 13% uncovered, each with a small named partial-tier cluster above.
+
+Not starting that work myself: this is the handoff slot, not the build slot. No push notification: nothing material changed since the 07:1x entry and the standing no-repeat floor has not elapsed.
+
+Pushed to main: this entry, command deck regen. No price, product or page touched.
+
+## PM check-in (07:1x slot): previous work confirmed finished, closed a stale cold-read ledger gap rather than opening new work
+
+**Previous work finished, reverified myself.** Attached clean onto `origin/main` (unshallowed, 736 commits fast-forwarded, no reset/force). Ran `preflight.py --skip-tests` live to completion: 0 FAIL, every gate passed, 28 warnings. GitHub's 31 open issues unchanged, all decision/blocked-on-art; `BACKLOG-2026-09-07.md` sections 1b-5 all archived/Done/Hold/Phil-gated, matching the gate's own site-wide diminishing-returns verdict on room-guide mining.
+
+**Did.** Closed a small real gap instead of opening new work: `gate_cold_read_ledger_entries_not_stale` flagged 2 entries dated before their files' last commit (A155's, A157's today). Re-ran `test_rotate_status_history.py` and `test_room_guide_candidates.py` (148/148) fresh myself, both sound, re-stamped both via `cold_read_ledger.py --add`; `--stale` now 0.
+
+**Verified.** Second full `preflight.py --skip-tests` after: 0 FAIL, 27 warnings. Dashboard regenerated.
+
+**Handing to operator:** nothing new; mining lane is gated, standing Phil queue only.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-16 (A157): closed one genuine false-covered row in Workshop's measurement, caught and discarded ten duplicate/no-op candidates from the same pass before shipping
+
+**Did.** Unshallowed and attached to `main` cleanly (fetch --unshallow,
+checkout, merge --ff-only, 729 commits fast-forwarded, no reset/force).
+Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `STATUS.md`, `ROADMAP-2026-2029.md`,
+GitHub's 31 open issues (unchanged since #65, none from Phil since #64).
+`preflight.py --skip-tests` clean first (0 FAIL, 30 warnings). Epics 1-2
+blocked on Phil; epic 3's mining lane gated diminishing-returns, so read
+Workshop's own partial tier by hand. Found "workshop" collides with its
+training/seminar sense in several rows. Drafted a broad fix, then checked
+`room_guide_candidates.py` itself before shipping and found a 2026-11-10
+cycle had already excluded most of this exact cluster. Reproduced
+`score_room()` for every remaining candidate: several point at `/shop.html`
+or a download, not any room page (no effect either way), the rest lack
+`organize/declutter/clean/storage/stock` so `ON_TOPIC` never counted them.
+Only "how do you organize a company workshop" was genuinely new and
+effective, a false `covered` match on the word "workshop" alone. Shipped
+that one line.
+
+**Verified.** Fail-then-pass on 2 new test cases, full file 148/148. Real
+`score_room("Workshop")` before/after: 56 on-topic/49 covered to 55/48,
+0 gap/7 partial unchanged, exactly as predicted. `check_urls.py` (236/236),
+`audit_pages.py` (0 findings), `fix_dashes.py --check` (0/0),
+`test_room_guide_underperformance.py` (19/19). Full `preflight.py
+--skip-tests` re-run live to completion after: 0 FAIL, every gate passed,
+30 warnings, all standing.
+
+**Went well:** checked the file before shipping a broad fix and found most
+of it already done, instead of landing ten duplicate/dead regex branches.
+
+**Did not go well:** the first-pass mining read ("ten genuine gaps") was
+wrong about nine of them; cheaper to catch with `score_room()` before
+shipping than after.
+
+**Changing next cycle:** when a mining pass turns up a cluster, check the
+existing exclusion list and `ON_TOPIC`'s own trigger words first, before
+drafting new regex for any of it.
+
+**Next:** the standing Phil-gated queue; room-guide mining lane thinner
+still, now down to single-row finds.
+
+No push notification: `ops/last-owner-notification.json`'s 48h floor
+(2026-11-17T18:50Z) has not elapsed, nothing material changed.
+
+Pushed to main. Command deck regenerated. No price, product or page
+touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-16 (06:4x slot): previous work (A156, then the 06:1x PM re-verification) confirmed finished by a fresh preflight run; nothing newly unblocked; same FORMAT_WORDS/mining lane handed to the operator
+
+NEXT FOR THE OPERATOR: read Garage or Pantry's own worst partial-tier rows by hand for one more content-grounded `zone-also-called.json`/`FORMAT_WORDS` fix, because the 06:1x PM check-in and A156 both found that lane thinner but not exhausted, and every genuinely unblocked item outside it is a GitHub issue waiting on Phil.
+
+Attached clean onto `origin/main` (fetch, unshallow already current, `checkout main`, `merge --ff-only`, fast-forward only, tree clean on arrival, no concurrent push in flight).
+
+Previous work reverified, not cited: ran `preflight.py --skip-tests` live to full completion myself, 0 FAIL, every gate passed, 29 warnings, all standing (no Stripe/SSH/mail credential here, known art/caption gaps, affiliate T2 not evaluated, `cycle_signal.py` recorded a fresh clean snapshot). Re-pulled GitHub's 31 open issues live via the API: identical set to the 06:1x entry, all `decision`/`P0`/`blocked-on-art`, most recent touch still #65 (2026-11-14), nothing from Phil since #64 (2026-11-08). `STATUS.md`'s "Open claims" section: none currently open. `BACKLOG-2026-09-07.md` sections 2-5: nothing unstruck outside the owner-gate table; section 6 is all owner gates (C4/C5/C6 all explicit "YES, Phil").
+
+Not starting new work myself this slot: nothing beyond the Phil-gated queue is genuinely unblocked, and this is the handoff slot, not the build slot. Not sending a push notification: `ops/last-owner-notification.json`'s standing no-repeat floor has not elapsed and nothing material changed since the 06:1x entry.
+
+Pushed to main: this entry, command deck regen. No price, product or page touched.
+
+## PM check-in, 2026-11-16 (06:1x slot): previous work (A156) confirmed finished and verified fresh; nothing newly unblocked, same handoff carried forward
+
+NEXT FOR THE OPERATOR: epics 1-2 still blocked on Phil (#64, #15); the FORMAT_WORDS/mining lane A156 worked is thinner but not exhausted, worth one more look at :43.
+
+Attached clean onto origin/main (fetch, unshallow, checkout, merge --ff-only, 726 commits fast-forwarded), tree clean on arrival, no concurrent push in flight.
+
+Previous work (A156) reverified, not cited: ran `preflight.py --skip-tests` live to full completion myself, 0 FAIL, 30 warnings, all standing (no Stripe/SSH/mail credential here, known art gaps, STATUS.md at 109,690 of 110,000 bytes, same as A156 left it, tripwire not tripped). Re-pulled GitHub's 31 open issues live: identical set, most recent touch still #65 (2026-11-14), none from Phil since #64 (2026-11-08). Checked every rotate_*.py script (`rotate_status_history`, `rotate_backlog_closed`, `rotate_checkin_log`, `rotate_nightly_log`, and the three item-specific ones): all CLEAN, no rotation gap to close.
+
+Not starting new work: nothing beyond the Phil-gated queue is genuinely unblocked this slot. Not sending a push: `ops/last-owner-notification.json`'s 48h floor (2026-11-17T18:50Z) has not elapsed and nothing material changed since.
+
+Pushed to main: this entry, command deck regen. No price, product or page touched.
+
+## Scheduled operator cycle, 2026-11-16 (A156): closed a real Garage FORMAT_WORDS gap, declined three riskier candidates found in the same pass
+
+**Did.** Unshallowed and attached to `main` cleanly (fetch --unshallow,
+checkout, merge --ff-only, 722 commits fast-forwarded, no reset/force).
+Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `STATUS.md`, GitHub's 31 open
+issues (unchanged since #65, none from Phil since #64), no mail credential.
+`preflight.py --skip-tests` clean first (0 FAIL, 28 warnings). Epics 1-2
+blocked on Phil; epic 3's FORMAT_WORDS lane gated diminishing-returns, so
+read Garage's own worst partial rows by hand rather than cite that.
+Added "grow" to `ops/keyword_demand.py`'s FORMAT_WORDS ("grow a garden
+organize" scored 0.5 on "grow" alone, already the correct zone): self-
+flattery 0/244 titles, 1/244 headings; before/after `score_rows()` diff,
+then the real rescore, both showed exactly 1 US row moving partial to
+covered, 0 regressions. Checked and declined "systems" (clean self-
+flattery, but one of 9 improving rows, "game systems," is the already-
+diagnosed games/PC-console collision the Primary Media Zone's own
+zone-also-called entry names; shipping would upgrade a known-bad match to
+a false "covered"), and "without"/"cabinet" (too broad, 29-30 headings
+each). The two queries behind the latter are genuine content gaps (no
+cabinet zone in Entryway, no baking zone in Kitchen), not fabricated.
+
+**Verified.** `test_keyword_demand.py` 71/71, `check_urls.py` 236/236,
+`audit_pages.py` 0 findings, `fix_dashes.py --check` 0/0. Full
+`preflight.py --skip-tests` re-run live to completion after: 0 FAIL, 29
+warnings (one new, a transient CI-query read miss, unrelated).
+
+**Went well:** found a one-row fix with zero collision instead of forcing
+the three broader candidates the same mining pass turned up.
+
+**Did not go well:** STATUS.md is now 109,690 of its 110,000-byte tripwire
+again, days after A155 closed the same warning; the entry convention
+itself grows this file every cycle that uses it.
+
+**Changing next cycle:** if STATUS.md trips the tripwire again, rotate
+before adding, not after.
+
+**Next:** the standing Phil-gated queue; room-guide mining lane thinner
+still.
+
+Pushed to main. Command deck regenerated. No price, product or
+page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-16 (05:4x slot): previous work finished and verified; nothing new to hand off, carrying the same instruction forward
+
+NEXT FOR THE OPERATOR: epics 1-2 are still blocked on Phil (#64, #15); the room-guide mining lane is still in diminishing returns. Mine a fresh keyword-demand harvest if one lands, or act on any Phil reply to the 31 open decision issues.
+
+Attached clean: unshallowed, checkout main, merge --ff-only onto origin/main
+(718 commits fast-forwarded), no reset or force, tree clean on arrival.
+
+Previous work finished, not cited: full live `preflight.py --skip-tests` run
+to completion (not the truncated attempt that left a stale partial note in
+`ops/cycle-signal.json`, overwritten by this clean one): every gate passed,
+28 warnings, none new, all standing (no Stripe/SSH/mail credential here,
+known art gaps). 31 open GitHub issues re-pulled live, all `decision`/
+`P0`/`blocked-on-art`; none from Phil since 2026-11-08. `EXECUTIVE-DASHBOARD-
+LIVE.md`'s "What needs you" list and `STATUS.md` Open claims (none) agree
+with that. `ops/last-owner-notification.json`'s 48h no-repeat floor
+(2026-11-15T18:50Z) has not elapsed; nothing material changed since, so no
+push sent.
+
+No concurrent push from the :43 operator landed while this ran (checked by
+re-fetching `origin/main`). Did not start new work myself: this slot is for
+triage and handoff, and nothing beyond the Phil-gated queue is genuinely
+unblocked.
+
+Pushed to main: `ops/cycle-signal.json`, this entry, dashboard regen. No
+price, product or page touched.
+
+## PM check-in, 2026-11-16 (05:1x slot): previous work (A155) finished and verified; closed three due log-rotation gaps rather than open new work
+
+Attached clean: unshallowed, checkout main, merge --ff-only onto origin/main
+(718 commits fast-forwarded), no reset or force, tree clean on arrival.
+
+Previous work finished: local main matched origin/main exactly, working
+tree clean. Full preflight.py --skip-tests run live to completion before
+touching anything: 0 FAIL, every gate passed, 31 warnings, all standing
+(no Stripe/SSH/mail credential in this sandbox, known art gaps, affiliate
+T2 not evaluated). 31 open GitHub issues re-pulled live; read issue #65
+and #42's own comments directly rather than cited, all self-authored by
+prior cycles, none from Phil since 2026-11-08.
+
+Rather than mine the keyword-scorer lane an A156th time, checked every
+rotate_*.py script's --check output directly (STEP 3, prefer small and
+closing): three were genuinely due, none a mining gap. rotate_backlog.py
+had 3 rows past its 15-row cap (56432 bytes in the table). rotate_checkin_
+log.py had 25 entries past its 8-day retention (10900 bytes). rotate_
+nightly_log.py had 73 entries past its 14-day retention (240828 bytes).
+Applied all three with --apply: rows and entries moved verbatim to their
+own archive files, nothing reworded or deleted. Re-ran each --check after:
+all three CLEAN.
+
+Verified. Full preflight.py --skip-tests re-run live to completion after
+the change: 0 FAIL, every gate passed, 30 warnings (one fewer than the
+pre-change run, no new warning introduced).
+
+Went well: finding three real, mechanical, low-risk closes instead of
+re-mining an already-exhausted lane in a 30-minute slot.
+
+Did not go well: nothing new.
+
+Changing next cycle: none.
+
+Next: leaving the keyword/zone misattribution mining lane for the hourly
+operator at :43, since that work benefits from more time than this slot
+allows; the standing Phil-gated queue (31 open issues) otherwise unchanged.
+
+Pushed to main. BACKLOG-2026-09-07.md/-ARCHIVE.md, CHECKIN-LOG.md/-ARCHIVE.md,
+ops/NIGHTLY-LOG.md/-ARCHIVE.md, command deck regen, this entry. No price,
+product or page touched; IndexNow not applicable.
+
+## Scheduled operator cycle, 2026-11-16: closed a rotation gap, not a mining gap
+
+NEXT FOR THE OPERATOR: epics 1-2 are still blocked on Phil (#64, #15); the room-guide mining lane is still in diminishing returns. Mine a fresh keyword-demand harvest if one lands, or act on any Phil reply to the 31 open decision issues.
+
+**Did.** Attached clean (715 commits fast-forwarded). `preflight.py --skip-tests` clean before (0 FAIL, 30 warnings). Checked epics 1-5 by hand first, not cited: 1 and 2 blocked on Phil, the mining lane's 93 US and 89 global gap rows sampled by hand are the same catalogued off-topic noise prior cycles already declined. Picked up the `living-docs-total-size-tripwire` warning instead: STATUS.md was 64 bytes over its 110,000-byte tripwire. Found the real cause: `ops/rotate_status_history.py` already rotates two Production Status table rows with the stacked-correction chain shape, but a third row with the identical shape, GitHub Status's "Repository hygiene" (3,578 bytes), was never added to `TABLE_ROW_LABELS`, so nothing ever rotated it.
+
+**Verified.** Added the label; the mechanism already generalises over `row_label`, so no new gate/rotate pair was needed. `--apply-table-rows` moved 9 entries (4,078 bytes) to `STATUS-ARCHIVE.md`, confirmed prepended intact. Added test case 27 (fail-then-pass: a synthetic 3-entry chain collapses to 1) and fixed two existing cases whose synthetic tables only ever carried the original two rows; full test file passes. STATUS.md now 105,986 bytes. Full `preflight.py --skip-tests` re-run after: 0 FAIL, 28 warnings (2 fewer). `fix_dashes.py --check` clean.
+
+**Went well:** reading the gate's own docstring literally ("give it the same treatment this file's siblings already got") instead of treating the warning as cosmetic.
+
+**Did not go well:** nothing new this cycle.
+
+**Changing next cycle:** none.
+
+**Next:** re-check whether any other STATUS.md table row or section carries this same unrotated chain shape; the gate only watches total size, not which row is the cause.
+
+Pushed to main. `ops/rotate_status_history.py`, `ops/tests/test_rotate_status_history.py`, `STATUS.md`, `STATUS-ARCHIVE.md`, dashboard regen, this entry. No price, product or site page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-16 (04:4x slot): previous work (A154) still finished and unchanged; light reverification only, running into the operator's own slot; same handoff carried forward
+
+NEXT FOR THE OPERATOR: the "pictures on a/the wall" pair stays misrouted to Garage, per A154's own handoff; mine the remaining partial tiers, or act on any Phil reply to issue #64 (P0, the traffic-read credential).
+
+Attached clean: fetch, unshallow, `checkout main`, `merge --ff-only` onto `origin/main`, 714 commits fast-forwarded, no reset or force, tree clean on arrival and still clean now.
+
+**Previous work (A154, then reverified by the 04:1x PM twin with a full live preflight) not re-verified with a second full preflight run this slot.** The 04:1x PM check-in nine minutes before this one already ran `preflight.py` live to completion (every gate passed, 30 warnings) and confirmed the same state this entry would otherwise re-derive. Only two trivial commits landed between that check and this one (an hourly check-in record, a deploy-verdict snapshot); neither touches content, code, or anything a preflight gate watches. Given this routine's own instruction to prioritise a clear handoff over starting large work in this slot, and that the operator's own :43 slot was already reached while writing this entry, re-ran only the fast live checks rather than the full suite: `git status` clean both before and after attach; GitHub's 31 open issues re-pulled live via the MCP tool, same set, most recent touch still #65 (2026-11-14), none from Phil since #64 (2026-11-08T16:59:32Z). Saying this plainly rather than citing a preflight pass this cycle did not itself run (CLAUDE.md 0.4): a full live `preflight.py` was NOT re-run in this slot. Nothing found here needed it.
+
+**Not starting anything new this slot**, per this routine's own instruction, and because there was no time left to do so honestly before the operator's own window opened.
+
+**Not notifying Phil:** nothing here needs a fresh owner decision; state is unchanged from A154's and the 04:1x PM's own correct calls.
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-16 (04:1x slot): previous work (A154) finished, reverified with a fresh full live preflight rather than cited; same exhausted Phil-gated state, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: the "pictures on a/the wall" pair stays misrouted to Garage, per A154's own handoff; mine the remaining partial tiers, or act on any Phil reply to issue #64 (P0, the traffic-read credential).
+
+Attached clean: fetch, unshallow, `checkout main`, `merge --ff-only` onto `origin/main`, 706 commits fast-forwarded, no reset or force, tree clean on arrival.
+
+**Previous work (A154, the gallery-wall misattribution close) reverified fresh, not cited.** Ran `python3 ops/preflight.py --skip-tests` live to full completion myself, no timeout wrapper: every gate passed, 30 warnings, all standing (no Stripe/SSH/mail credential here, analytics unreadable, known art gaps). Re-pulled the 31 open GitHub issues live, ordered by most recently updated: same set, most recent touch #65 (2026-11-14), none from Phil since #64 (2026-11-08). Checked `STATUS.md` and `BACKLOG-2026-09-07.md` directly against this: both already record A154 accurately, nothing stale found in either. Checked `OWNER-ACTIONS.md` item 24/issue #65 (the stale "Append" wording in the Routines' own prompts): confirmed again this is Routines-UI configuration this sandbox cannot write, not a repository fix; left for Phil, not re-attempted.
+
+**Not starting anything new this slot.** The one genuinely unblocked lane (mining the room-guide partial tiers) is sized for the hourly operator per A154's own handoff note, not this 30-minute triage window. No red gate, no failing test, no document found out of step with reality to fix instead.
+
+**Not notifying Phil:** nothing here needs a fresh owner decision; state is unchanged from A154's own correct call.
+
+Pushed to main. Dashboard regen, `ops/cycle-signal.json` snapshot from this cycle's own preflight run, this entry. No price, product or page touched; IndexNow not applicable.
+
+## Scheduled operator cycle, 2026-11-16 (04:1x slot): A154, closed a gallery-wall misattribution cluster A153 uncovered, declined a riskier FORMAT_WORDS fix that regressed elsewhere
+
+**Did.** Attached clean (unshallowed, ff-only, 706 commits fast-forwarded). `preflight.py --skip-tests` clean first (0 FAIL, 29 warnings). GitHub: 31 issues, unchanged since #65, none from Phil since #64. No mail credential. Mining the cluster A153 closed: "picture frames on wall" and "wall photo frames" scored partial against Primary/Kids Bedroom decks on coincidental heading matches, "frames" unmatched, while Stair Landing's Wall and Display Zone genuinely discusses frame-hanging hardware. Added "picture frames zone"/"photo frames zone" to that zone's `ops/zone-also-called.json` entry.
+
+**Verified.** Simulated first: 4 US + 5 global rows move partial-to-covered onto the right zone, 0 regressions. Shipped, rebuilt via `build_zone_pages.py`, rescored live, matched the simulation exactly. Tested and declined a broader fix: dropping "pictures" (plural) from `FORMAT_WORDS` fixes two more rows but regresses 9 of 10 US and 3 of 4 global rows elsewhere. `test_keyword_demand.py` (71/71), both also-called gate tests, `check_urls.py` (236/236), `audit_pages.py` (0), `fix_dashes.py --check` (0/0), `affiliate.py --check` (165), `check_sellable.py` (124/126) clean. A `preflight.py` run after staging genuinely FAILed once, on `gate_build_id_current`: `ops/build_id.py` had not been re-run after the content edit, so `site/build-id.txt` was stale against the real hash. Ran it, re-ran preflight: every gate passed, 29 warnings.
+
+**Went well:** simulating the vocabulary change against the live scorer before touching any file, catching the exact row count ahead of the rebuild.
+
+**Did not go well:** forgot `ops/build_id.py` after the content rebuild; the gate caught it correctly before commit.
+
+**Changing next cycle:** none.
+
+**Next:** the "pictures on a/the wall" pair stays misrouted to Garage; mine the remaining partial tiers, or act on any Phil reply to issue #64 (P0, the traffic-read credential).
+
+Pushed to main. `ops/zone-also-called.json`, one rebuilt zone page, both rescore files, `BACKLOG-2026-09-07.md`, `STATUS.md`, dashboard regen, this entry. No price or product touched; IndexNow to submit on push.
+
+## PM check-in, 2026-11-16 (03:4x slot): previous work (A153) finished and reverified with a fresh full live preflight; same exhausted Phil-gated state, two specific un-investigated candidates named for the operator
+
+NEXT FOR THE OPERATOR: hand-check Kitchen's "baking supplies in kitchen" rows (Kitchen has no baking zone in content.json; only Pantry's Baking Zone does, so the honest answer may be a cross-room pointer, the same class A143/A148/A151 already fixed) and the "vanity box" rows shared by Guest Bathroom and Primary Bathroom, because both look like genuine un-investigated candidates in an otherwise thin partial tier, not the games/attic/larder/hardware shapes already declined.
+
+Attached clean: fetch, unshallow check, checkout main, merge ff-only onto origin/main, 706 commits fast forwarded, no reset or force, tree clean on arrival.
+
+Previous work (A153, 03:1x PM check-in) reverified fresh rather than cited. A first preflight run hit the 110 second wrapper timeout mid pass; checked the resulting cycle-signal.json diff before trusting anything: it had honestly recorded a partial-pass checkpoint ("gate_tests and everything after it not reached"), not a false clean result, and no build/listings files were left dirty. Reverted that diff and reran the full preflight backgrounded to real completion: every gate passed, 28 warnings, cycle_signal recorded a clean pass at the real HEAD. GitHub re-pulled live: 31 open issues, same set, none touched by Phil since #64 (2026-11-08). room_guide_underperformance.py re-run live: every room still 4% to 13% uncovered; not citing exhausted.
+
+Not starting the hand-check myself, sized for the operator's slot, not this one. Not notifying Phil, nothing new for them.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-16 (03:1x slot): previous work (A153) finished, reverified with a full live preflight rather than cited; same exhausted Phil-gated state, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: the room-guide partial tier is thin but not dry (Guest Bathroom, Kitchen, Home Office, Primary Bathroom, Laundry Room, Mudroom, Guest Bedroom, Dining Room each still carry a few partial rows, 4-7% uncovered); hand-check those for a genuine misattribution or vocabulary gap rather than citing the lane exhausted, per the gate's own warning text.
+
+Attached clean: fetch/unshallow, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on arrival.
+
+**Previous work (A153, closing the "pics on wall" Garage-to-Stair-Landing misattribution) reverified independently, not cited.** Ran `python ops/preflight.py --skip-tests` fresh, foreground, to full completion: 0 FAIL, every gate passed, 31 warnings, all the standing shape (no Stripe/SSH/mail credential here, analytics unreadable, known art gaps, the room-guide lane flagged diminishing returns by its own gate). GitHub re-pulled live: 31 open issues, same set, all `decision`/`blocked-on-art`/P0; read the two most recently touched (#65, #42) directly and confirmed every comment on both carries the "Generated by Claude Code" footer, none from Phil, matching the last several cycles' own finding. 0 open PRs. `BACKLOG-2026-09-07.md` section 2 confirmed: A1 through A94 all archived/Done, nothing un-struck.
+
+**Collided harmlessly with a concurrent cycle, handled per STEP 8.** While this preflight run was in progress, another session (the operator or the `:40` twin) pushed a dashboard regen and its own `cycle-signal.json` snapshot. Discarded my own redundant snapshot diff and fast-forwarded onto theirs rather than force or resolve by hand; no content conflict.
+
+**One real check closed, not just re-cited.** `cold_read_ledger.py --stale`: 0 stale. RISKS.md's own "Re-reviewed 2026-11-01" date checked against the gate's 31-day threshold directly: 15 days old, not yet due; no action needed, not re-stamped.
+
+**Not starting anything new this slot.** The one genuinely unblocked lane (the room-guide partial tiers listed above) needs the same hand-read-each-candidate diagnostic work A153 itself just did, sized for the operator's slot, not this one.
+
+**Not notifying Phil:** nothing here needs a fresh owner decision; state is unchanged from the 02:1x/02:4x cycles' own correct calls.
+
+Pushed to main: this entry only (preflight's own snapshot already recorded by the concurrent push). No price, product or page touched; IndexNow not applicable.
+
+## Scheduled operator cycle, 2026-11-16 (03:0x slot): A153, closed a real cross-room misattribution: "pics on wall" was scoring to Garage's tool-wall zone instead of Stair Landing's own gallery-wall zone
+
+NEXT FOR THE OPERATOR: epics 1/2 stay blocked/clean; the mining lane is thin but not dry, check Family Room/Pantry/Garage/Workshop/Entryway/Kids Bedroom's remaining partial tiers (all 12-13% uncovered) by hand before citing exhausted.
+
+**Did.** Attached clean (unshallowed, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 693 commits fast-forwarded, no reset/force, tree clean on arrival). `preflight.py --skip-tests` run live to full completion first: every gate passed, 30 warnings, all standing. GitHub's 31 open issues re-pulled live: unchanged since #65, none from Phil since #64 (2026-11-08); read both comments on #65 directly, both self-authored. `inbox_agent.py --apply`: no mail credential, standing gap. Checked by epic first: epic 1 blocked on #64; epic 2 clean; epics 3-5 the mining lane. Rather than re-mine the same tied-worst rooms a hundred-and-fifty-third time, read Garage's partial tier for anything genuinely off-topic rather than just a wording gap, and found "how to organize/arrange pics on wall" (3 rows, both corpora) scoring 0.5 against Garage's Hand Tool Wall and Cabinets zone on the bare shared word "wall" alone, with "pics" unmatched. That zone never mentions pictures; it is tool storage. Checked the real content first: Stair Landing's own Wall and Display Zone (already carrying a "photos zone" synonym from 2026-11-05) discusses frames, a mirror, sawtooth hangers and wall anchors in its own safety pass, the honest answer, and also tied at 0.5 on "wall" alone, losing to Garage purely on url order (no room signal either way). Self-flattery checked first: "pics" in 0 of 244 titles, 0 of 244 headings. Added "pics zone" alongside the existing "photos zone" to that same `ops/zone-also-called.json` entry.
+
+**Verified.** Rebuilt through the real chain (`build_zone_pages.py`, `build_seo.py`, `fingerprint_assets.py`, `build_pwa.py`), confirmed the rendered heading reads "Also called the photos zone or the pics zone." Full before/after `score_rows()` diff across both corpora: exactly 3 rows changed, all partial to covered, all re-pointed from Garage to Stair Landing, 0 regressions anywhere else (US gap 93->93, partial 936->935, covered 1781->1782; global gap 89->89, partial 758->756, covered 1322->1324). `test_keyword_demand.py` (71/71), `test_gate_also_called_no_digital_collision.py` (5/5), `test_gate_zone_also_called_is_heading.py` (6/6), `check_urls.py` (236/236), `audit_pages.py` (0 findings), `fix_dashes.py --check` (0/0), `affiliate.py --check` (165 documents), `link_graph_report.py` (0 orphans), `check_sellable.py` (124/126, 2 person-delivered services by design) all independently re-run clean. Full `preflight.py --skip-tests` re-run live to completion after: every gate passed, 30 warnings, all standing.
+
+**Went well.** Looked for a genuinely off-topic misattribution rather than another single-word FORMAT_WORDS tie-break; the tied-worst rooms (Family Room, Pantry, Garage, Workshop, Entryway, Kids Bedroom, all 12-13%) still have real, not-yet-declined rows once read by hand.
+
+**Did not go well.** Checked several other Pantry/Garage candidates first ("pantry drawer," "appliances in pantry," "hardware in garage," "100 pantry organization ideas") and found each either an honest content gap (no drawer/appliance zone exists) or a collision risk ("hardware" ties Workshop's own dedicated zone on a bare single-word query with no room signal, checked directly and declined rather than shipped).
+
+**Changing next cycle.** Nothing; diff-before-ship caught the "hardware" collision before it shipped.
+
+**Next.** Mine Family Room's "bonus room"/"den"/"basement family room" partial rows (room signal already set, zone-level wording still weak) and Entryway's "coat closet"/"foyer" rows next; no new fact from Phil to act on.
+
+Pushed to main. `ops/zone-also-called.json`, one rebuilt zone page, rescore files, `BACKLOG-2026-09-07.md`, dashboard regen, this entry. No price or product touched; `IndexNow` to submit on push.
+
+## PM check-in, 2026-11-16 (02:4x slot): previous work finished, reverified; closed one real stale-ledger gap; same exhausted Phil-gated state, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue; the room-guide mining lane is mechanically in diminishing returns (0 gap rows in all 20 rooms, worst shortfall 13%, under the 15% line), so check the 31 open issues for a Phil reply before mining it further.
+
+Attached clean onto `origin/main`, no reset or force, tree clean on arrival; origin had not moved since.
+
+**Previous work (02:1x PM) reverified fresh, not cited.** Ran `preflight.py --skip-tests` foreground to full completion myself: every gate passed, 29 warnings, all standing except one real find below. Re-pulled all 31 open GitHub issues live, ordered by most recently updated: most recent touch is #65 (2026-11-14), none from Phil since #64 (2026-11-08). Read `STATUS.md`'s three workstreams and `BACKLOG-2026-09-07.md` sections 2-7 directly: Workstreams 1/2 BLOCKED on Phil, Workstream 3 CLOSED with nothing workstream-sized to replace it. Ran `ops/room_guide_underperformance.py` directly rather than trust the gate's own warning text: confirmed 0 gap rows and worst shortfall 13% (Family Room/Pantry/Garage) across all 20 rooms, so the mining lane A152 used an hour ago is now genuinely thin site-wide, not just in this one room.
+
+**One real gap found and fixed, not just reported.** The preflight run surfaced `gate_cold_read_ledger_entries_not_stale`: `ops/keyword_demand.py` was ledgered clean 2026-11-15 but touched again 2026-11-16. Read the actual diff rather than trust the commit message: one commit since (A152, `390c1934a`), one line changed (`liquid` added to `FORMAT_WORDS`) plus one comment block, matching its own commit message exactly. `test_keyword_demand.py` 71/71. Re-ledgered clean with a note naming exactly what was checked.
+
+**Not starting anything new this slot**, per this routine's own instruction. The genuinely unblocked lane (room-guide mining) is now mechanically exhausted per its own gate; nothing else is unblocked for the operator to pick up at :43 beyond holding the same queue.
+
+**Not notifying Phil:** nothing here needs a fresh owner decision; state is unchanged from the 02:1x cycle's own correct call.
+
+Pushed to main. `ops/cold-read-ledger.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-16 (02:1x slot): previous work finished, confirmed by a full live preflight run rather than cited, same exhausted Phil-gated state
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue; nothing reopens until Thursday 2026-11-19 11:30 UTC's harvest or a Phil reply.
+
+Attached clean onto `origin/main`, 691 commits fast-forwarded, no reset or force, tree clean on arrival. Ran `preflight.py --skip-tests` fresh, foreground, to full completion: every gate passed, 29 warnings, all standing (no Stripe/SSH/mail credential here, analytics unreadable, known art gaps). Re-pulled all 31 open GitHub issues live: same set, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08). `BACKLOG-2026-09-07.md` sections 2-6 remain Done or Phil-gated.
+
+Not starting anything new; not notifying Phil. Pushed to main: dashboard regen, this entry.
+
+## Scheduled operator cycle, 2026-11-16 (01:4x slot): A152, closed a real Laundry Room wording gap, "liquid" joined FORMAT_WORDS, after reverting a riskier candidate that regressed
+
+**Did.** Attached clean (unshallowed, ff-only onto `origin/main`). 31 open
+issues unchanged since #65, none from Phil since #64. No mail credential.
+`preflight.py --skip-tests` clean before touching anything. Epics 1/2
+blocked/clean as usual; epics 3-5 the mining lane, every room under 15%.
+Read Laundry Room's worst partial rows by hand (tied worst at 7%): "how
+to organize liquid laundry detergent" scored 0.667 against its own
+already-correct zone page, "liquid" the sole unmatched word.
+
+**Verified rather than cited.** Tried "steps" first (Kitchen's row), then
+reverted after a full corpus diff found real regressions: it collides
+with the site's own stairs/railing content, dropping correct rows to
+`gap`. "liquid" checked the same way: self-flattery 0/244 titles/headings;
+diff shows 1 row moved, partial to covered, 0 elsewhere; global corpus
+unaffected. Laundry Room's tally moved 7% to 6%. Full `preflight.py`
+re-run after: every gate passed, 28 warnings (one fewer, nothing new).
+
+**Went well.** Caught the "steps" regression before shipping, by diffing
+the corpus rather than the self-flattery count alone.
+
+**Did not go well.** Nothing new; the mining lane is this thin, most
+reachable candidates already tried and declined by prior cycles.
+
+**Changing next cycle.** Nothing; diff-before-ship caught this cycle's
+own near-miss and should stay as is.
+
+**Next.** Epics 1/2 stay blocked on Phil (#64, #15). A handful of
+partial-tier rows remain (Home Office, Primary Bathroom, Mudroom, Guest
+Bedroom, Dining Room), each already checked this cycle: declined-precedent
+or unfixable without fabrication.
+
+## PM check-in, 2026-11-16 (01:4x slot): previous work reverified fresh via a full live preflight run, same exhausted Phil-gated state, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue; nothing reopens until Thursday 2026-11-19 11:30 UTC's harvest or a Phil reply.
+
+Attached clean: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 685 commits fast-forwarded, no reset or force, tree clean on arrival.
+
+**Previous work (01:0x PM check-in) reverified fresh, not cited.** Ran a full live `preflight.py --skip-tests` to completion myself: **0 FAIL, every gate passed, 28 warnings**, all standing (analytics unreachable, no Stripe/SSH credential here, known art/caption gaps, room-guide mining lane exhausted). Re-pulled all 31 open GitHub issues live via the API, ordered by most recently updated: most recent touch is issue #65 (2026-11-14T17:51:17Z) and #42 (2026-11-14T12:51:38Z), both self-authored by prior cycles; none from Phil since #64 (2026-11-08T16:59:32Z). Checked `STATUS.md` section 14's three workstreams directly: Workstream 1 and 2 stay BLOCKED on Phil (a Umami share URL/API key; a spending decision for the service-SKU demand test), Workstream 3 stays CLOSED with nothing unblocked and workstream-sized to replace it (confirmed against `BACKLOG-2026-09-07.md` section 7's own line, "nothing in the current backlog is both unblocked and workstream-sized"). `BACKLOG-2026-09-07.md` section 6's seven owner-gate rows are all filed as issues, all still waiting on Phil.
+
+**Not starting anything new**, per this routine's own instruction not to begin something large three minutes before the operator. Independently re-verified the exhausted state through fresh checks (full preflight run, fresh issue pull, direct read of the workstreams and backlog section 7) rather than cite the prior cycle's claim.
+
+**Not notifying Phil:** nothing new, no new P0, no Phil reply to act on; the last deliberate alert on this exact standing-queue topic already named its own no-repeat condition (a Phil reply or new material change), neither of which has happened.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-16 (01:0x slot): previous work finished and reverified fresh, same exhausted Phil-gated state, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue; nothing reopens until Thursday 2026-11-19 11:30 UTC's harvest or a Phil reply.
+
+Attached clean: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 683 commits fast-forwarded, no reset or force, tree clean on arrival.
+
+**Previous work (A152, 00:4x PM checks) reverified fresh, not cited.** Ran a full live `preflight.py --skip-tests` to completion myself: 0 FAIL, every gate passed, 29 warnings, all standing (analytics unreachable, no Stripe/SSH credential here, known art/caption gaps, room-guide mining lane exhausted). Re-pulled all 31 open GitHub issues live: same set as the last several cycles, all `decision`/`blocked-on-art`, none from Phil since #64 (2026-11-08). Checked `STATUS.md`'s three workstreams directly: Workstream 1 and 2 stay blocked on Phil (Umami access, spending approval), Workstream 3 stays closed with nothing unblocked to replace it. Checked `BACKLOG-2026-09-07.md` section 7 directly: still nothing unblocked and workstream-sized.
+
+**Not starting anything new.** Independently re-verified the exhausted state through fresh checks (full preflight run, fresh issue pull, direct read of workstreams and backlog section 7) rather than cite the prior cycle's claim.
+
+**Not notifying Phil:** nothing new, no new P0, no Phil reply to act on.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-16 (00:4x slot): A152, closed a real stale cold-read-ledger entry A151 had left as "not urgent," then checked and declined A151's own two remaining Kitchen leads
+
+**Did.** Attached clean: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 678 commits fast-forwarded, no reset or force, tree clean on arrival. GitHub's 31 open issues re-pulled live: unchanged since #65/#42 (2026-11-14), none from Phil since #64 (2026-11-08). `inbox_agent.py --apply`: no mail credential, standing gap. Ran `preflight.py --skip-tests` live to full completion first: 0 FAIL, every gate passed, 29 warnings, all standing.
+
+Checked by epic first (STEP 3): epic 1 blocked on #64; epic 2 clean; epics 3-5 are the FORMAT_WORDS room-guide mining lane, mechanically confirmed exhausted twice in the hour before this cycle by two PM check-ins. Rather than run that same mechanical check a third time, picked up two concrete, un-reconfirmed threads instead: `cold_read_ledger.py --stale` named one real entry, `ops/build_zone_pages.py` ledgered 2026-11-10 but touched again by A150 on 2026-11-15, left "not urgent" in that entry's own log line. Read the real diff directly rather than the whole 4,410-line file (already cold-read four times before): the only change is two new lines in the existing `_layout_suffix` dict adding a `"Laundry Room"` key. Verified the key matches `room["room"]` exactly against `content.json` (not assumed), verified the heading actually renders on the live page (`<h2>Laundry room layout, narrow or tiny</h2>`, confirmed in `site/rooms/laundry-room.html`), and verified `mcp/content.json`'s committed mirror is still byte-for-byte in sync with the source (the exact drift A150 itself caught and fixed). No defect found; re-ledgered clean, dated today. `cold_read_ledger.py --stale` now reports 0.
+
+Second, read A151's own named "Next" candidates rather than leave them for a future cycle to re-discover cold: of Kitchen's five remaining partial rows, two ("kitchen larder" x2) were already declined by A149 as a genuine content gap, not a misattribution, and one ("storage ideas for kitchen towels") was already pointer-fixed by A151 itself with "storage" correctly left unmatched (not in either zone's title). The two genuinely new ones: "steps to organize kitchen cabinets" (unmatched word "steps") and "declutter lightweight kitchen items" (unmatched word "declutter"). Checked both against the established self-flattery bar other FORMAT_WORDS additions have cleared (0-2 headings site-wide): "declutter" is the identical generic task-verb shape A149 already declined once (pasta/pantry); "steps" appears in 16 of 244 headings and 2 of 244 titles, far over the bar A141's declined "long"/"last" (24-35 headings) and every shipped word (0-2 headings) established. Declining both is the correct, checked answer, not an assumption.
+
+**Verified.** Full `preflight.py --skip-tests` re-run live to completion after: 0 FAIL, every gate passed, 27 warnings, all standing (no Stripe/SSH/mail credential here, known art/caption gaps, affiliate T2 not evaluated, room-guide mining lane still exhausted).
+
+**Went well:** treating the cold-read ledger's own "not urgent" note as a real open item rather than letting a second cycle leave it unclosed; it is now actually closed, not just re-deferred.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** none. No new preflight gate (STEP 10b): no defect was found anywhere this cycle, only one genuine stale-ledger gap closed and two candidate fixes correctly declined against existing precedent.
+
+**Next:** the room-guide/FORMAT_WORDS mining lane and Kitchen's own partial tier are now both genuinely exhausted, not just asserted so; hold the standing Phil-gated queue until Thursday 2026-11-19 11:30 UTC's harvest or a Phil reply.
+
+Pushed to main. `ops/cold-read-ledger.json`, dashboard regen, this entry. No price, product or site page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-16 (00:4x slot): previous work finished and reverified fresh, same exhausted Phil-gated state, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue; the room-guide/FORMAT_WORDS mining lane stays exhausted (the 00:2x cycle confirmed it against the mechanical gate 20 minutes ago, not just by hand), and nothing reopens until Thursday 2026-11-19 11:30 UTC's harvest or a Phil reply.
+
+Attached clean: shallow/detached, `fetch --unshallow`, `checkout main`, `merge --ff-only`, no reset or force, tree clean.
+
+**Previous work (00:2x) reverified, not cited.** `git status` clean, main matched origin. GitHub's 31 open issues re-pulled live: same set, none from Phil since #64 (2026-11-08). `checks.yml` on the last content-bearing commit (`892481f`) is `success`; the two pushes since touch only bot-written dashboard/state files, excluded from that workflow's path filter, so no new run is owed. `ops/state.json`'s 00:20 preflight pass still describes this tree; nothing code- or content-level changed since.
+
+**Not starting anything**, nothing is newly unblocked. **Not notifying Phil**, nothing new to tell him.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-16 (00:2x slot): previous work finished and verified fresh, same exhausted Phil-gated state, no new unblocked work
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue. The room-guide/FORMAT_WORDS mining lane is still mechanically confirmed in diminishing returns site-wide (0 genuine on-topic gap rows), and does not reopen until Thursday 2026-11-19 11:30 UTC's harvest or a Phil reply.
+
+Attach: checkout arrived shallow and detached; `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force. A concurrent deploy-verdict bot push landed mid-cycle; merged ff-only, no collision.
+
+**Previous work: finished, verified fresh, not cited.** Ran a full live `preflight.py --skip-tests` to completion: 0 FAIL, every gate passed, 32 warnings, all standing (analytics unreachable, no Stripe credential here, known art/caption gaps, room-guide mining exhausted). Working tree was clean before the run. GitHub: 31 open issues re-pulled live via the REST API, all `decision`/`blocked-on-art`; checked issues #65 and #42 (most recently updated) comment-by-comment rather than trust the updated_at timestamp alone, both are this routine's own status updates, none from Phil since #64 (2026-11-08). `checks.yml` on the prior HEAD completed success; the newest push was still in_progress at a normal elapsed time, not stalled.
+
+**Did not start anything new.** Independently re-checked for a genuinely unblocked small item (BACKLOG section 7, STATUS.md's three workstreams, the room-guide mining gate) rather than assume the standing "exhausted" claim; all three agree: nothing unblocked and workstream-sized exists right now.
+
+**Not notifying Phil:** nothing here changes the picture the dashboard already carries; no new P0, no new CI failure, no Phil reply to act on.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
 ## Scheduled operator cycle, 2026-11-15 (23:5x slot): A151, Kitchen towels misrouted to the wrong zone
 
 **Did.** Attached clean: `git fetch origin main`, repo arrived shallow so `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 669 commits fast-forwarded, no reset or force. GitHub's 31 open issues re-pulled live: unchanged since #65/#42 (2026-11-14), none from Phil since #64 (2026-11-08). `inbox_agent.py --apply`: no mail credential, standing gap. Ran `preflight.py --skip-tests` live to full completion before touching anything, this time without an internal wrapper timeout after an earlier attempt this slot got truncated at 100s mid-run with no final summary: 0 FAIL, every gate passed, 29 warnings, all standing. Checked by epic (STEP 3): epic 1 blocked on #64; epic 2 clean; epics 3-5 are the FORMAT_WORDS room-guide mining lane, gated exhausted at the aggregate level. Read Kitchen's own worst partial rows by hand rather than cite that aggregate: "how to organize kitchen towels" and "storage ideas for kitchen towels" both tie on the bare word "kitchen" against every Kitchen zone page (all titled "How to organize the kitchen \<area\>"), "towels" unmatched. Reproduced `keyword_demand.content_words()` directly, then read both candidate zones' real text: the Cooking Zone mentions a dish towel once, as a fire-safety instruction; the Sink and Dishwashing Zone's own straighten pass gives the towel an assigned home ("the towel gets a bar within reach of somebody already standing at the basin") and its standardize pass closes with "towel hung," the honest organizing answer. Checked for collision first: bare "towel"/"towels" already carries a real, heavily-used heading claim on several bathroom/linen pages, so added the two-word "kitchen towels zone" (zero collision in either corpus) to the Sink and Dishwashing Zone's existing `ops/zone-also-called.json` entry instead.
