@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~03:1x slot): previous work confirmed finished live; same exhausted Phil-gated state; notify floor not elapsed; self-corrected the routine's own stale append wording
+
+Attached clean onto origin/main (ff-only, 12 commits fast-forwarded). Confirmed previous work finished, not cited: live preflight.py --skip-tests, 0 FAIL, 30 standing warnings. 26 open issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil since #64. Room-guide lane confirmed still zero-yield per 2026-11-29's check, not re-mined. owner_notify_claim.py --check: floor not elapsed (clears ~06:18 UTC), not notifying.
+
+Caught myself about to follow this routine's own stale STEP 7 wording ("Append") exactly as issue #65 describes; used ops/nightly_log.py to prepend correctly instead.
+
+Not starting anything new: nothing genuinely unblocked. Leaving the operator the same queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main, dashboard regen. No price, product or page touched.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-01 (~02:5x slot): rotated the nightly log, which had never been rotated; same exhausted Phil-gated state otherwise
 
 **Did.** Attached per STEP 0 (unshallow, checkout main, ff-only fast-forward, no reset/force). Read GOALS.md, BACKLOG-2026-09-07.md in full, CLAUDE.md, and the real last entries of NIGHTLY-LOG.md (newest-first, confirmed before reading). `preflight.py --skip-tests` clean first (0 FAIL, 29 warnings, all standing). No mail credential; inbox_agent found nothing. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08); last real Phil commit still 43624a9c1, 2026-11-01, 30 days silent. owner_notify_claim --check: floor not elapsed (~44.5h of 48h). Checked the Wed/Thu keyword-harvest workflows directly: last runs 2026-11-25/26, already mined by prior cycles; no new harvest since.
