@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01: full preflight (test suite included) run live, not --skip-tests; independently reconfirmed epics 1-5 exhausted/Phil-gated
+
+**Did.** Attached cleanly (unshallowed, ff-only, two concurrent pushes fast-forwarded with no conflict). Ran the FULL `python ops/preflight.py`, not `--skip-tests`, unlike today's PM check-ins so far: all 500 test files completed, every gate passed, 27 warnings, all standing (no Stripe/SSH/mail credential, no local build/heroes or narrated films, 11/20 room pages on a diagram not a photo, 7/88 card heroes rejected). Independently re-verified rather than cited: `room_guide_underperformance.py --check-history` (every remaining partial row across all 20 rooms cites a prior investigation, lane genuinely exhausted), `SYMPTOM_PICKS` (61 entries, all 20 rooms at 3+), all 30 GitHub issues (decision/P0/blocked-on-art, zero non-bot comments ever), all 7 scheduled Actions workflows (green). `inbox_agent.py --apply`: no mail credential. `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `cold_read_ledger.py --stale` 0.
+
+**Verified.** Everything above run live this cycle, not carried forward. `gate_nightly_log_cycle_saturation` returns no warning yet today (checked directly), so today has not yet reached the saturation this repeatedly-exhausted state risks.
+
+**Went well.** The full test suite gave a genuinely deeper check than the `--skip-tests` runs several PM slots used today.
+
+**Did not go well.** Nothing new found; epics 1-5 remain exhausted or Phil-gated, same as the last several dozen entries.
+
+**Changing next cycle.** None; the cadence question is already correctly escalated as issue #42 and the saturation gate already exists to surface it mechanically.
+
+**Next.** The standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~07:4x slot): previous work (07:1x) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2min), #58 (Stripe description/logo, 2min), #46 (YouTube OAuth, 5min), #44 (Etsy, ~40min), #43 (KDP, ~30min), because the product lane (symptom picker widening) is independently reconfirmed finished this cycle, not just cited, and nothing else in `BACKLOG-2026-09-07.md` sections 2-6 is genuinely unblocked.
