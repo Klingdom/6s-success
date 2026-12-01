@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~13:5x slot): re-verified epics 1-6 exhausted/owner-gated directly; owner-notification floor checked, not re-fired
+
+**Did.** Attached onto `origin/main` cleanly (fetch, `fetch --unshallow`, `checkout main`, ff-only merge, 86 commits fast-forwarded). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and this log's head directly, not a summary.
+
+**Verified independently.** `preflight.py --skip-tests` live to completion: 0 FAIL, 30 warnings, all standing (no SSH/Stripe credential, no local heroes/narrated video, 11/20 room pages lead on the diagram, 7/88 card heroes rejected). GitHub's 30 open issues re-pulled: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08), no comment since #65. `git log --author=phil -1` still 2026-11-01, one month silent. `inbox_agent.py --apply`: no mail credential, unchecked. All 6 rotation scripts' `--check` CLEAN. `cold_read_ledger.py --stale` 0. Keyword-demand harvest unchanged since 2026-11-26 (the 2026-11-29 zero-yield finding), so room-guide mining stays genuinely exhausted, not re-mined on stale data. CI checked directly: `checks.yml` green on `f811ca2d9`, an ancestor of HEAD; every commit since touches only log/dashboard/state files that workflow excludes.
+
+**Owner-notification floor checked, not re-fired.** `ops/last-owner-notification.json` shows a push already sent today at 06:47:42Z, same topic; 48h floor clears 2026-12-03. Nothing material changed since, so no new notification.
+
+**Did not go well:** nothing new; owner-gated queue unchanged for a full month.
+
+**Changing next cycle:** none.
+
+**Next:** standing queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main. No price/product/page touched; log entry and dashboard regen only.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (13:1x slot): previous work confirmed finished by a live preflight run; backlog and all open GitHub issues still exhausted and Phil gated; nothing new started
 
 Attached clean onto origin/main (86 commits fast forwarded, tree clean). Previous work (Hourly check-in at 12:54, PM check-in at 12:4x) confirmed finished, not cited: ran preflight.py --skip-tests live to a genuine completion, 0 FAIL, 29 warnings, all already diagnosed and standing (no SSH key, no Stripe credential, build/heroes absent, no narrated films, 7 of 88 card heroes rejected, 11 of 20 room pages lead on a diagram). CI green on the latest substantive commit. Checked the keyword harvest for new data since the 2026-11-29 "zero yield" finding: unchanged since 2026-11-26, so that lane stays exhausted. Open GitHub issues unchanged, all decision or P0 or blocked on art, none from Phil since issue 64. Issue 42 already tracks the repeating hourly "nothing moved" pattern; no new evidence to add. Regenerated the dashboard. Nothing handed to the operator beyond the standing queue.
