@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~03:2x slot): reverified same exhausted Phil-gated state live; nothing new; notify floor not elapsed
+
+Attached clean onto origin/main (unshallow, ff-only, 14 commits fast-forwarded, no reset/force). Read GOALS.md, BACKLOG-2026-09-07.md, CLAUDE.md, and the real last entries of NIGHTLY-LOG.md (confirmed newest-first).
+
+Ran preflight.py --skip-tests live: 0 FAIL, 29 standing warnings, all already-diagnosed (no SSH key for analytics, no Stripe credential, no local hero photos or narrated video here, 11/20 room pages lead on diagram not photo, 7/88 card heroes rejected). inbox_agent.py --apply: no mail credentials here, unchecked not zero. GitHub's 30 open issues re-pulled live by number and updated_at: unchanged since #65 (2026-11-14), all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08); git log --author=phil still 43624a9c1, 2026-11-01, 30 days silent. owner_notify_claim.py --check: last push for this identical topic was 2026-11-29T06:18Z, 48h floor clears ~06:18Z today, not elapsed, so not notifying again for an unchanged state.
+
+Not starting new product work: backlog sections 2-4 remain Done/Archived, section 5 Hold on stated gates, section 6 all seven owner gates. Room-guide keyword lane confirmed zero-yield 2026-11-29, no new harvest since (last Wed/Thu runs 2026-11-25/26, already mined). Kept this entry short rather than add another full-length "reconfirmed exhausted" writeup identical to the last several dozen, the exact busywork issue #42 and CLAUDE.md 0.8 warn against.
+
+No new fixable defect found; all 29 warnings are environment-dependent, not code defects, so no new gate.
+
+Pushed to main. Dashboard regenerated. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-01 (~03:1x slot): previous work confirmed finished live; same exhausted Phil-gated state; notify floor not elapsed; self-corrected the routine's own stale append wording
 
 Attached clean onto origin/main (ff-only, 12 commits fast-forwarded). Confirmed previous work finished, not cited: live preflight.py --skip-tests, 0 FAIL, 30 standing warnings. 26 open issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil since #64. Room-guide lane confirmed still zero-yield per 2026-11-29's check, not re-mined. owner_notify_claim.py --check: floor not elapsed (clears ~06:18 UTC), not notifying.
