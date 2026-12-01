@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-01 (~10:1x slot): previous work confirmed finished via cycle-signal and cheap live checks, not a redundant preflight; nothing new unblocked; used issue #65's own fix on this entry
+
+Previous work (09:5x operator) confirmed finished: cycle_signal.py --check reports SAME against the 09:57:32Z clean preflight snapshot, no tracked file changed since. Did not re-run full preflight on unchanged input; ran fix_dashes.py --check (0/0) and check_urls.py (236/236) live instead, both clean. GitHub's 29 open issues re-pulled live: all decision/P0/blocked-on-art, authored by Klingdom, unchanged since #65; 0 open PRs. Nothing genuinely unblocked beyond the standing Phil-gated queue. Read issue #65 in full and used its fix myself: prepended this entry via ops/nightly_log.py instead of appending, the stale instruction it names. Handing the operator the same Phil-gated queue, cheapest first: #64, #58, #46.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-01 (~09:5x slot): confirmed epics 1 through 5 still exhausted via a genuine live preflight run, declined to invent work rather than report a false increment
 
 **Did.** Unshallowed and attached onto `origin/main` cleanly (61 commits fast forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the real tail of this log plus `CHECKIN-LOG.md`, since this log's own newest entries predate it by two weeks. Ran `python ops/preflight.py` live, no flags, backgrounded and watched to a genuine completion (about 10 minutes, 500 tests): every gate passed, 25 warnings, all standing sandbox/credential/art gaps already on record (no SSH or Stripe key here, no source photos, 6s-success.com refused by this session's own network policy). Pulled GitHub's 29 open issues live: all decision/P0/blocked-on-art, authored by Phil. `gate_room_guide_mining_diminishing_returns` and `gate_cross_surface_ties_tracked` both confirm the keyword/content mining lane is genuinely exhausted, matching dozens of prior cycles. `inbox_agent.py`: no mail credential here, unchecked, not empty.
