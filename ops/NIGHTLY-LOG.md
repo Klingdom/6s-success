@@ -14827,4 +14827,100 @@ Pushed to main. No price, product or page touched; `IndexNow` not applicable.
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-01: independently re-confirmed epics 1-5 fully exhausted after a month of owner silence; found and fixed a self-caused transient site corruption rather than ship it; escalating the standing cadence-waste issue (#42) directly to Phil
+
+**Did.** Unshallowed and attached to `main` cleanly (fetch, `fetch --unshallow`,
+`checkout main`, `merge --ff-only`, 76 commits fast-forwarded, no reset or
+force). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`,
+`GOALS.md` and `STATUS.md` directly. Checked by epic (STEP 3) from scratch
+rather than trusting today's own six prior PM check-ins that already said
+the same thing: GitHub's 30 open issues re-pulled live, all `decision`/`P0`/
+`blocked-on-art`, none from Phil since #65. `git log --author=phil -1`
+reads 2026-11-01, exactly one month of owner silence as of today.
+`ops/room_guide_underperformance.py --check-history` (free, no network) run
+live: every partial row across all 20 room guides carries a
+`[prior mention...]` citation, confirming the content-mining lane is still
+genuinely zero-yield rather than merely cited as such. `ops/inbox_agent.py
+--apply` run: no mail credential in this sandbox, unchecked for that
+reason, same as every prior cycle.
+
+**Found and fixed a real self-inflicted defect before it could reach a
+commit.** The first `preflight.py` run this cycle hit this sandbox's own
+foreground-time limit and was killed by `timeout`; it was mid-way through
+`gate_generator_ownership`, which regenerates `site/deck-gallery.html` and
+`site/deck-gallery-mudroom.html` from their raw generator to check them,
+and being killed left both files on disk in that raw, unwired state
+(missing the skip-link, `id="main"` landmark, `measure.js`, PWA tags and
+current asset fingerprints that `wire_landmarks.py`/`wire_measure.py`/
+`wire_pwa.py`/`fingerprint_assets.py` add afterward in the real build
+chain). `git status` caught it before any commit. Restored both files with
+`git checkout --` rather than hand-patch them. A second background
+`preflight.py --skip-tests` run, started before that restore landed,
+inherited the same corrupted read for its early `fingerprints`/
+`landmarks-current` gates and reported 2 real-looking FAILs; verified by
+hand against the current committed files (both pages carry the skip-link,
+`id="main"`, and `site.js?v=de68145c29`, matching every other page) before
+trusting either the FAIL or the fix, then ran preflight a third time with
+nothing else touching the tree concurrently: **0 FAIL, 27 warnings, all
+standing** (no SSH/Stripe credential here, no local hero photos or
+narrated video to check against, 2 generator-ownership warnings for assets
+not present in this sandbox). Treated the two FAILs as void until
+re-verified rather than assumed stale, per CLAUDE.md 0.4's own "every green
+result that follows an error is void until re-run" rule, applied here to a
+red result following a kill.
+
+**Verified.** `ops/dashboard.py` regenerated twice (before and after the
+clean preflight pass): YELLOW, $0 revenue this month (carried forward,
+Stripe unreachable from here), $19 lifetime from 1 sale, 10 P0, 29
+need-you, ~1,350 commits in the last 7 days. `git log --since="24 hours
+ago"` independently counted at 180 commits, matching `CHECKIN-LOG.md`'s own
+trailing-24h figure.
+
+**Went well:** catching the mid-kill file corruption with `git status`
+before committing, and re-verifying a FAIL by hand against the real file
+rather than trusting either the error or a clean re-run blindly.
+
+**Did not go well, and this is the real finding of this cycle.** Running
+`preflight.py` to completion in this sandbox needs roughly 3-4 minutes and
+a single foreground command here is capped well under that, which is why
+three attempts were needed and why one of them left files corrupted when
+killed mid-generator-check. `gate_generator_ownership`'s own restore only
+runs if the gate function returns normally; a `SIGTERM` mid-run skips it.
+Separately, and more importantly: issue #42 ("the 10/30/60-minute
+autonomous cadence is now re-verifying an unchanged, fully-exhausted
+state") was filed when 9 issues were open and a handful of consecutive
+check-ins had gone quiet. It is still open, unanswered, and the situation
+it describes is now three times worse: 30 open decision issues, not 9; a
+full month of owner silence, not a few hours; roughly 180 commits every 24
+hours that move no outcome a stranger could see. The cadence is doing
+exactly what it was built to do; there is no defect left to fix and no
+backlog row left to execute without Phil. Writing a 31st confirmation of
+that into this log, as today's own six PM check-ins already have, is the
+"report a problem twice that could have been fixed once" pattern CLAUDE.md
+0.2 warns against, just applied to an escalation instead of a defect.
+
+**Changing next cycle:** sent a direct notification to the owner (outside
+this repository, since no in-repo mechanism can reach him) naming the
+month of silence, the 30-item decision backlog, and the specific cheap,
+high-leverage items blocking real revenue (the traffic read, YouTube OAuth,
+Gemini billing, the Stripe business description, Amazon KDP/Etsy, and the
+accounts-layer decision worth $11,250 of the $21,500 plan). Did not open a
+fourth or fifth re-verification pass on top of the six already logged
+today, and did not start a new workstream. A future cycle that finds itself
+about to write another "confirmed exhausted again" entry with nothing new
+in it should treat that as the signal to escalate again rather than log it.
+Worth a gate if this recurs a third time: `gate_generator_ownership`
+wrapping its regenerate-and-restore step in a `try/finally` so a killed run
+can never leave a wired page stripped of its own wiring, even transiently;
+not added this cycle because the live defect never reached a commit and a
+single occurrence does not yet meet CLAUDE.md 10b's own three-strikes bar.
+
+**Next:** the same standing Phil-gated queue as every recent cycle (30 open
+issues). No new unblocked work exists at this cadence until he clears one.
+
+Pushed to main. Dashboard regenerated and committed. No price, product or
+page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 
