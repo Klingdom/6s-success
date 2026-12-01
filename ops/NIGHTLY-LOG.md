@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-01 (~19:1x slot): independently reverified exhausted/owner-gated state; attempted cadence fix found already refused by the platform; nothing new started
+
+**Did.** Attached clean (fetch, fetch --unshallow since the checkout arrived shallow, checkout main, ff-only merge, fast-forwarded cleanly, tree clean throughout). Read GOALS.md, STATUS.md context, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and this log's newest entries directly rather than cited. Ran preflight.py --skip-tests live to a real exit code 0: every gate passed, 29 warnings, all already-diagnosed (no SSH key for analytics/Stripe here, build/heroes/ absent, 7/88 card heroes rejected, 11/20 room pages lead on the diagram). Checked by epic: 1 unmeasurable here (no credential), 2 clean, 3-4 owner-gated (YouTube OAuth #46, Gemini billing #47, Etsy #44, Amazon KDP #43, accounts layer #45), 5 zero-yield since 2026-11-29 and the symptom picker already at 3+ entries for all 20 rooms, 6 nothing new.
+
+GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08) or any commit since 2026-11-01. Considered acting on issue #42's own cadence recommendation directly (reduce the PM cadence while the backlog stays exhausted): checked `list_triggers` myself rather than re-cite the 2026-11-14 finding, confirmed this session still cannot retime a routine it did not create, only disable itself. No new lever found there.
+
+**Verified.** inbox_agent.py --apply: no mail credentials, reported rather than assumed empty. No price, product or page touched, so no Stripe/sellable re-check applies.
+
+**Went well.** Did not duplicate the 06:47Z owner notification; 48h floor open until 2026-12-03.
+
+**Did not go well.** Nothing newly unblocked, same as the great majority of today's entries.
+
+**Changing next cycle.** None; cadence is Phil's call, already escalated on issue #42 and attempted once.
+
+**Next.** Hold the cheapest owner gates: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos).
+
+Pushed to main. No price, product or page touched; IndexNow not applicable (log/dashboard only).
+
 ## PM check-in, 2026-12-01 (~18:4x slot): previous work (17:5x operator / 18:0x PM) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues reconfirmed exhausted/Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), because epics 1-6 are all independently reconfirmed exhausted or owner-gated this cycle.
