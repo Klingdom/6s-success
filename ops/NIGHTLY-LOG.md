@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~07:5x slot): full preflight run to genuine completion caught its own transient write and self-healed before commit; backlog, inbox and GitHub all independently reconfirmed exhausted; no notification sent, floor not yet elapsed
+
+**Did.** Attached per Step 0 (fetch, was already unshallow, checkout main, ff-only merge, 1 then 1 more commit fast-forwarded mid-cycle). Read CLAUDE.md, BACKLOG-2026-09-07.md in full, ROADMAP-2026-2029.md's gate rows, this log's last four entries, STATUS.md section 14, EXECUTIVE-DASHBOARD-LIVE.md and OWNER-ACTIONS.md's open section directly, not from memory.
+
+**Verified.** Ran the full `preflight.py --skip-tests` myself in the background to a genuine completion rather than cite a sibling cycle's pass: every gate passed, 28 warnings, all already-diagnosed (no SSH/Stripe credential, 11/20 room pages lead on a diagram, 7/88 card heroes rejected, generator-ownership unchecked without local source photos). Mid-run, git status showed about 160 site/*.html files modified, each the same one-line change (a page's `measure.js` script tag losing its `?v=` cache-busting hash). Did not assume this was harmless: checked a sample diff, confirmed it was the single known shape several `ops/build_*.py` docstrings already name ("drops the ?v= content hash it does not know"), then re-checked git status after preflight finished and found all of it already reverted, the same self-healing revert path the ~06:2x cycle's log entry describes for a stray fixture. Nothing committed while dirty. Re-pulled GitHub's 30 open issues live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08) and no comment since #65 (2026-11-14); read the last two comments on #42 and #65 directly, both self-authored by prior agent cycles. Ran `ops/inbox_agent.py --apply`: no mail credential in this sandbox. Checked the keyword-harvest cron directly rather than trust the citation: `keyword-demand.yml` fires Wednesdays 09:45 UTC, today is Wednesday, current time ~07:5x UTC, not due yet. `STATUS.md` section 14: 0 active workstreams, both open ones BLOCKED on Phil. `OWNER-ACTIONS.md`'s open items all require money, a credential, or an account decision only Phil holds. Checked `ops/last-owner-notification.json` against the clock: last sent 2026-12-01T06:47:42Z, the 48h floor clears 2026-12-03T06:47:42Z, current time well inside it; correctly did not send a repeat.
+
+**Went well.** Treated the mid-run file churn as a claim to check, not a fact to report; it resolved itself and nothing false got written.
+
+**Did not go well.** Nothing new this cycle; the standing cadence-cost question (issue #42) is still unanswered 12 days on.
+
+**Changing next cycle.** None; no new defect class found.
+
+**Next.** Standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); the next genuinely new input is the US keyword harvest at 09:45 UTC today.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~07:4x slot): previous work (~07:1x PM twin and the ~06:5x/07:07/07:09 hourly cycles) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because epics 1-4 stay exhausted/Phil-gated, the symptom picker (epic 5) is closed at 114/114, section 2 is zero-yield per the 2026-11-29 check-history pass, and the next new input is the 09:45 UTC US keyword harvest, about two hours off.
