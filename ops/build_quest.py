@@ -353,6 +353,41 @@ def _norm_symptom(s: str) -> str:
 # 18 new entries verified live before shipping, the same way as every
 # prior widening: symptom, branch answer, and first_15 action/victory
 # text all non-empty, read directly from content.json.
+#
+# Widened a fifth time 2026-12-01, scheduled operator cycle, picking up a
+# concurrent PM check-in's own handoff rather than re-deriving it from
+# scratch, but verified live before acting: counted SYMPTOM_PICKS directly
+# (19 of 20 rooms at exactly 3, Kitchen already at 4) and cross-checked
+# every room's zone list in content.json. Stair Landing already uses all
+# 3 of its zones, so it is skipped; the other 19 all had 2 to 4 unused
+# zones. For each of those 18 rooms with headroom (Kitchen already at 4,
+# left untouched), dumped every remaining zone's own frictions[*] by hand:
+# symptom text, length, and each branch's cause via ops/root_causes.py,
+# 453 candidate rows total. Picked per room by the same rule the fourth
+# widening used: the room's genuinely shortest candidate, leaning Safety
+# only when a Safety-pass branch shared that same symptom text within
+# roughly 20 percent of the shortest length in the room. 14 of the 18 new
+# picks are genuine Safety-pass causes (D-014): Entryway's wet, scratching
+# boot tray; Pantry's glass jar stored above eye level; Dining Room's tall
+# vase a small child could pull over; Living Room's unlabelled cable coil
+# behind the television; Primary Bedroom's wire hanger or dry-cleaner
+# sheath left on a hanging garment; Kids Bedroom's loose button battery at
+# crawling height; Nursery's loose monitor cable by the crib rail;
+# Primary Bathroom's cabinet that might be leaking; Laundry Room's dirty
+# clothes left on the floor; Garage's cabinet somebody could get hurt
+# reaching into; Workshop's chisel lying edge up off its traced outline;
+# Mudroom's bench seat forcing a one-leg balance on a wet floor; Hall
+# Closet's over-tall towel stack that risks toppling; and Patio or Deck's
+# yellow, lazy grill flame with an unscraped grease tray. The other four
+# (Home Office, Family Room, Guest Bedroom, Guest Bathroom) had no
+# comparably short Safety-pass candidate in their remaining zones (27 to
+# 72 percent longer than the room's actual shortest), so each took its
+# room's genuinely shortest remaining friction instead, honestly tagged
+# Standardize or Sort rather than stretched to Safety. Every one of the 18
+# new entries verified live before shipping, the same way as every prior
+# widening: symptom, branch answer, and first_15 action/victory text all
+# non-empty, read directly from content.json, and this file's own
+# assertions re-run to a clean exit after adding them.
 SYMPTOM_PICKS = [
     ("Entryway", "Landing Zone", 1, 0),
     ("Entryway", "Coat and Outerwear Zone", 0, 0),
@@ -415,6 +450,24 @@ SYMPTOM_PICKS = [
     ("Mudroom", "Pet Station", 1, 0),
     ("Stair Landing", "Wall and Display Zone", 1, 0),
     ("Patio or Deck", "Outdoor Dining Zone", 1, 0),
+    ("Entryway", "Shoe and Boot Zone", 2, 2),
+    ("Pantry", "Dry Goods Shelves", 2, 1),
+    ("Dining Room", "Buffet or Sideboard Surface", 2, 2),
+    ("Living Room", "Media Center", 0, 2),
+    ("Primary Bedroom", "Primary Closet", 0, 1),
+    ("Kids Bedroom", "Toy Storage Zone", 0, 0),
+    ("Nursery", "Crib and Sleep Zone", 1, 0),
+    ("Primary Bathroom", "Under-Sink Cabinet", 2, 1),
+    ("Laundry Room", "Sorting and Hamper Zone", 0, 2),
+    ("Garage", "Hand Tool Wall and Cabinets", 2, 0),
+    ("Workshop", "Main Workbench", 1, 0),
+    ("Mudroom", "Bench and Transition Surface", 2, 0),
+    ("Hall Closet", "Linen Shelf Zone", 1, 2),
+    ("Patio or Deck", "Grill and Outdoor Cooking Zone", 2, 0),
+    ("Home Office", "Supply Cabinet", 1, 0),
+    ("Family Room", "Primary Media Zone", 2, 0),
+    ("Guest Bedroom", "Guest Nightstand", 2, 0),
+    ("Guest Bathroom", "Guest Linen Zone", 1, 0),
 ]
 
 
