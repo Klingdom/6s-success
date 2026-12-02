@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~10:0x slot): full preflight run watched live to real completion, fresh global keyword harvest re-checked for room-guide candidates, nothing new unblocked
+
+**Did.** Attached clean onto origin/main (fetch, already unshallow, checkout main, ff-only merge, 281 commits fast-forwarded, tree clean at arrival). Read CLAUDE.md, BACKLOG-2026-09-07.md in full, STATUS.md sections 1 through 14, and the last several ops/NIGHTLY-LOG.md entries (newest-first, confirmed). Ran `python ops/preflight.py --skip-tests` live rather than cited: it genuinely ran for several minutes (the known `gate_generator_ownership` git-log scan is slow, not stuck, confirmed by watching the pid directly rather than assuming a hang) and finished to a real completion: every gate passed, 29 warnings, all already-diagnosed/standing (no SSH key for analytics or deploy, no Stripe credential, 11/20 room pages lead on a diagram not a photo, 7/88 card heroes rejected, build/heroes/ absent here so generator-ownership for zone pages/EPUB images could not be checked). Re-ran `python ops/room_guide_underperformance.py --check-history` live against the global keyword-demand harvest that completed 2026-11-26 (the fresh input the last "zero-yield" finding said was needed before mining that lane again): still 0 gap rows, every partial row across all 17 rooms with any uncovered share carries a `[prior mention...]` citation already investigated and declined. Confirmed with gh api: all 30 open GitHub issues unchanged since #65 (2026-11-14), none from Phil since #64 (2026-11-08, 24 days); `git log --author=phil --since=2026-11-08` is empty. Both active workstreams in STATUS.md section 14 remain BLOCKED on Phil (Umami credential, spending decision). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply` reported no mail credentials in this sandbox, consistent with every prior cloud session.
+
+**Verified.** The preflight pass above is the verification: 0 real FAIL, every warning already diagnosed in STATUS.md/OWNER-ACTIONS.md. Regenerated the dashboard (`python ops/dashboard.py`) against current HEAD; committed its output alongside this entry.
+
+**Went well.** Treating "the backlog is exhausted" as a claim to re-check live against this cycle's own fresh harvest, not as a citation to repeat; it held.
+
+**Did not go well.** The first preflight attempt was piped through `| tail -100`, which caused a broken pipe partway through a long-running gate; had to re-run it clean to a real completion rather than trust the truncated output.
+
+**Changing next cycle.** Avoid piping `preflight.py`'s live output through `head`/`tail` on a first attempt; redirect to a file and tail that instead, so a slow gate is never mistaken for a stall or a truncated run for a real one.
+
+**Next.** Hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). The room-guide SEO lane stays zero-yield until the next fresh keyword harvest; no genuinely new candidate exists right now.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~09:4x slot): previous work (~09:1x PM check-in) confirmed finished by an independent live preflight pass; fixed a real one-commit-stale dashboard; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); the US keyword harvest was due 09:45 UTC today and this slot closed right at that mark, so worth a glance at whether `keyword-demand.yml` actually fired before assuming the corpus is still the 2026-12-01 01:41 snapshot.
@@ -11,8 +27,6 @@ Attached clean onto origin/main (fetch, already unshallow, checkout main, ff-onl
 Found and fixed, not cited: gate_status_dashboard_self_description_fresh correctly flagged 1 real commit landed after the dashboard's own last regeneration with no regen since. Ran ops/dashboard.py against current HEAD; wrote EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json fresh.
 
 Not starting new work beyond that one fix: no other stale citation or closable item found this slot. Pushed to main. No price, product or page touched; IndexNow not applicable (log/dashboard/state only).
-
-HANDOFF-FILES: none
 
 ## PM check-in, 2026-12-02 (~09:1x slot): previous work (~08:4x PM check-in) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
 
