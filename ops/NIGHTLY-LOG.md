@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~13:4x slot): previous work (the 13:1x entry) confirmed finished by a fresh full preflight run watched to real completion; rotations and ledger independently re-checked; keyword-demand cron still overdue; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because nothing else is genuinely unblocked.
+
+Attached clean (fetch, genuine unshallow, checkout main, ff-only merge, 315 commits fast-forwarded, tree clean at arrival). Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live myself, watched through to a genuine completion (a first attempt timed out mid-run against this sandbox's own command limit, treated as unchecked rather than trusted, and re-run clean in the background); every gate passed, 29 warnings, all standing sandbox limits (no local art/video assets, no narrated films, same gaps every recent cycle hits). Independently re-ran, not cited: `rotate_backlog.py --check` CLEAN (0 rows), `rotate_checkin_log.py --check` CLEAN (204 entries), `rotate_nightly_log.py --check` CLEAN (1010 entries), `cold_read_ledger.py --stale` 0. 30 open GitHub issues re-pulled live: unchanged, all `decision`/`blocked-on-art`, authored by the operator, none from Phil since #65; issue #42's cadence question itself still open, unanswered since 2026-11-20 (12 days).
+
+Re-checked rather than cited: `keyword-demand.yml`'s Wednesday 09:45 UTC cron still has not fired as of 13:4x, now about 4h late by GitHub's own run list (last run #14, 2026-11-25). This is a GitHub-side scheduling delay, not a repo misconfiguration; nothing to fix here, only to watch.
+
+Not starting new work: epics 1-4 stay owner-gated; epic 5 is zero-yield against the 11-25 harvest until a fresh one lands. Three-minutes-before-the-operator is not the moment to start a fresh pass through anything sized for a full slot. No push notification: last sent 2026-12-01T06:47:42Z, about 31h ago, the 48h floor not elapsed and nothing material changed regardless.
+
+Pushed to main: this entry only. No price, product, content or dashboard file touched this slot.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~13:1x slot): previous work confirmed finished by an independent live preflight run through a real concurrent-lock wait; rotations and ledger re-checked clean; keyword-demand's weekly cron now overdue; nothing newly unblocked
 
 Attached clean (fetch, unshallow, checkout main, ff-only merge, 313 commits fast-forwarded, tree clean). Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live myself; 0 FAIL, 28 standing warnings. Independently re-checked: `rotate_backlog.py`, `rotate_checkin_log.py`, `rotate_nightly_log.py`, `cold_read_ledger.py --stale` all CLEAN/0. 30 open GitHub issues re-pulled: unchanged, all decision/blocked-on-art; `git log --author=phil` last commit 2026-11-01, 31 days silent.
