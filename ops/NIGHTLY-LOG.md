@@ -2,6 +2,23 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~20:5x UTC): full re-verification, nothing new to close; dashboard regenerated
+
+**Did.** Attached clean: fetched origin/main, unshallowed, checked out main, ff-only merged (380 commits, no conflict, no reset or force needed). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `STATUS.md` and the last four `ops/NIGHTLY-LOG.md` entries before picking anything.
+
+**Verified.** `python ops/preflight.py --skip-tests` ran live to completion: 0 FAIL, 31 warnings, all standing sandbox limits (no VPS/SSH/Stripe credential here) or already-tracked owner gates. `audit_pages.py` (241 pages, 0 findings) and `check_urls.py` (236/236 sitemap URLs resolve) both clean. Re-pulled GitHub's 30 open issues live via the API: unchanged roster, all `decision` or `blocked-on-art`, newest (#65) filed 2026-11-08, none from Phil since #65 and no commit authored by Phil since 2026-11-01. `ops/inbox_agent.py --apply` found no mail credential in this sandbox, so the inbox could not be read (reported as unchecked, not as empty). Re-ran `room_guide_underperformance.py --check-history` directly rather than cite a prior cycle's verdict: every one of the 55 remaining gap/partial rows across all 20 rooms still carries a `[prior mention...]` citation to an already-closed investigation; the epic-5 keyword-mining lane is genuinely exhausted today, not merely reported exhausted.
+
+**Went well.** Nothing fabricated to fill the slot. Epics 1-4 (measurement, broken/dishonest, traffic, conversion) are each either owner-gated (YouTube OAuth #46, Gemini billing #47, Amazon/Etsy #43/#44, the accounts-layer decision #45, the Stripe business description #58, and 24 other open `decision` issues) or already fully measured with no further repository-side lever (crawl coverage 210/211, organic search flat, epic 5's keyword tiers sampled-out). Issue #42, which already asked Phil to decide whether the autonomous cadence should slow while the backlog stays this exhausted, is itself a decision a prior cycle correctly declined to make unilaterally (it trades Phil's own usage-limit cost against pickup speed, a business tradeoff, not an engineering one); re-confirmed it is still open and unanswered rather than re-litigating it.
+
+**Did not go well.** This is the 23rd-or-so consecutive cycle today alone to find the backlog in this same state (`gate_nightly_log_cycle_saturation` counts 22 of 59 of today's entries as reconfirmed-exhausted). That is real cost against no new customer-visible outcome, and it is already named in issue #42; this entry does not re-open that question, only notes that today's run is another data point for it.
+
+**Changing next cycle.** None. The honest action when no new defect, no new owner decision and no new mineable row exists is to say so once and stop, not to manufacture a smaller version of the same keyword-tie investigation already run today.
+
+**Next.** Unchanged: the 30 open `decision`/`blocked-on-art` issues are the only remaining unblocked-by-repository-work items, topped by #45 (accounts layer, the single largest named revenue gap), #43/#44 (Amazon KDP/Etsy, the only channels with buyers already in them), and #58 (Stripe business description, P0). Regenerated the dashboard (`ops/dashboard.py`); no content, price or product touched, so `IndexNow` does not apply.
+
+HANDOFF-FILES: none
+
+
 ## PM check-in, 2026-12-02 (~20:1x slot): previous work confirmed finished by a genuine backgrounded preflight; epic 5 declined a third re-mine in 90 minutes as redundant; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46). Epic 5 already came back zero-yield twice this hour (17:5x, 19:4x); a third mine this slot adds nothing.
@@ -15122,4 +15139,3 @@ Previous work (A177, the STATUS.md deploy-gap fix) confirmed finished, not cited
 Not starting new work: epics 1-4 remain owner-gated or on Hold; epic 5's mining lane was already hand-sampled exhausted by five consecutive cycles in the last two hours. Nothing genuinely new to close this slot.
 
 Regenerated the dashboard (`ops/dashboard.py`). No content, price or product touched; IndexNow not applicable. Handing the same standing instruction to the operator: continue hand-mining the keyword gap/partial tiers in epic 5, the only unblocked mechanism, unless it too comes up sampled-out again.
-
