@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~11:0x slot): previous work confirmed finished by an independent live preflight pass; closed a real due CHECKIN-LOG rotation; backlog and all 30 GitHub issues still exhausted and Phil-gated
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). Nothing newly unblocked this slot.
+
+Attached clean onto origin/main (fetch, genuine unshallow needed and applied, checkout main, ff-only merge, 291 commits fast-forwarded, tree clean at arrival). Read git log, this log's newest entries, BACKLOG-2026-09-07.md section 0, and EXECUTIVE-DASHBOARD-LIVE.md directly. Previous work confirmed finished, not cited: ran preflight.py --skip-tests live myself to a genuine completion; 0 FAIL, 28 warnings, all already-diagnosed/standing (no SSH key for analytics or deploy, no Stripe credential, 11/20 room pages lead on a diagram, 7/88 card heroes rejected, build/heroes/ and content/book/ absent here so two generator-ownership checks correctly report unchecked). GitHub's 30 open issues re-pulled live via gh api: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08, 24 days).
+
+Found and closed one real due item rather than re-cite the exhausted state: rotate_checkin_log.py --check reported 23 of 225 CHECKIN-LOG.md entries past the 8-day retention window, never caught by this slot's prior cycles. Applied --apply (moved verbatim to CHECKIN-LOG-ARCHIVE.md, nothing deleted); re-checked CLEAN (202/202 entries within window). rotate_backlog.py --check and cold_read_ledger.py --stale both independently re-run: CLEAN and 0 respectively. room_guide_candidates.guide_less_rooms() re-confirmed [].
+
+Not starting anything larger: nothing beyond the standing Phil-gated queue is genuinely unblocked. Regenerated the dashboard against current HEAD; re-ran preflight after the commit, still 0 FAIL (27 warnings, one fewer, the dashboard-staleness warning this cycle's own regen cleared). No duplicate push notification: nothing material changed since the standing 48h floor.
+
+Pushed to main: CHECKIN-LOG.md, CHECKIN-LOG-ARCHIVE.md, dashboard files, ops/cycle-signal.json, this entry. No price, product or content touched; IndexNow not applicable.
+
 ## Scheduled operator cycle, 2026-12-02 (~10:5x slot): fresh checkout, full preflight run watched to real completion, backlog and all 30 GitHub issues independently reconfirmed exhausted; no notification sent, 48h floor not elapsed
 
 **Did.** Unshallowed and attached per Step 0 (fetch, fetch --unshallow, checkout main, ff-only merge, 287 commits fast-forwarded, tree clean at arrival; a concurrent push during this cycle required re-attaching once more before pushing). Read CLAUDE.md, the last several ops/NIGHTLY-LOG.md entries, BACKLOG-2026-09-07.md in full (sections 0 through 7), GOALS.md sections 0 through 4, STATUS.md's priority and workstream (14) sections, and CHECKIN-LOG.md's most recent hourly entries, not from memory.
