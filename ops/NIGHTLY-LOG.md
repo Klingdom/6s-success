@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in addendum, 2026-12-02 (~17:5x slot): a killed foreground preflight run left a local-only truncated page and stale fingerprints, found and restored before anything was pushed
+
+After shipping, a verification preflight run timed out at this sandbox's foreground limit mid-generator-chain, leaving 29 site/ files locally dirty, one (how-to-organize-a-stair-landing.html) truncated to 0 bytes. Checked first: never pushed, HEAD on origin/main was unaffected. Stashed (not discarded) rather than reset --hard, confirmed restore, re-ran preflight live to a genuine finish: 0 FAIL, 29 warnings. Committed only the resulting cycle-signal.json snapshot.
+
+Learning for future cycles: a foreground-timeout kill mid preflight run can leave a generator's output half-written in the working tree, including a truncated page. Always git status before trusting a killed run's partial output, and re-verify live after any interrupted gate run, not just after a normal one.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-02 (~17:5x UTC slot)
 
 **Did.** Attached clean: `fetch`, genuine `fetch --unshallow` (arrived shallow/detached, 351 commits behind), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force. Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the newest log entries before picking anything.
