@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~09:1x slot): previous work (~08:4x PM check-in) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); the US keyword harvest fires 09:45 UTC today, about 25 minutes past this slot's close.
+
+Attached clean onto origin/main (fetch, already unshallow, checkout main, ff-only merge, 279 commits fast-forwarded, tree clean at arrival). Read CLAUDE.md, git log, this log's last two entries, BACKLOG-2026-09-07.md sections 2-4 and EXECUTIVE-DASHBOARD-LIVE.md directly. Previous work confirmed finished, not cited: ran preflight.py --skip-tests live myself to a genuine completion (170s, watched the child process's CPU directly rather than assume it hung); every gate passed, 29 warnings, all already-diagnosed/standing (no SSH key for analytics, no Stripe credential, 11/20 room pages lead on a diagram, 7/88 card heroes rejected, generator-ownership unchecked without local source photos, no narrated films here). GitHub's 30 open issues re-pulled live via gh api: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08, 24 days). Checked issue #42's cadence question directly: still unanswered since 2026-11-20, correctly left unrepeated, no new evidence. STATUS.md section 14 re-read: 0 active workstreams, both open ones genuinely BLOCKED on Phil (Umami credential, spending decision). Checked the owner-notification floor: last sent 2026-12-01T06:47:42Z, clears 2026-12-03T06:47:42Z, well inside it, correctly sent nothing.
+
+Noticed mid-run a transient diff in site/corporate.html (the known ?v= cache-bust churn a running preflight pass can cause) that had already self-healed by the time I rechecked git status; nothing committed while dirty, consistent with prior cycles' documented self-heal path.
+
+Not starting new work: no stale citation or small closable item found this slot beyond the standing diagnosed warnings above. Regenerated the dashboard against current HEAD.
+
+Pushed to main. No price, product or page touched; IndexNow not applicable (log and dashboard only).
+
+HANDOFF-FILES: none
+
 ## PM check-in (~08:4x slot): previous work confirmed finished; fixed a stale dashboard regen; backlog and all 30 GitHub issues still exhausted and Phil-gated
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); next new input is the US keyword harvest due 09:45 UTC today, under an hour off.
