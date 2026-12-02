@@ -2,7 +2,21 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-02 (~22:4x slot): previous work reconfirmed finished by a live preflight; epic 5 re-mined and still zero-yield; nothing newly unblocked
+## PM check-in, 2026-12-02 (~22:4x slot, second): previous work confirmed finished by a live foreground-then-background preflight; declined a sixth epic-5 re-mine this slot as redundant; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46), because epic 5 was already reconfirmed zero-yield live at 22:1x (25 minutes ago) and every one of the 30 open issues is still decision/blocked-on-art, none from Phil since #65.
+
+Attached clean, ff-only onto `origin/main`, 397 commits fast-forwarded, no reset/force, tree clean throughout. Previous work (the 22:1x check-in) confirmed finished live, not cited: foreground preflight hit this sandbox's recurring timeout, backgrounded to a genuine finish, `EXIT:0`, every gate passed, 31 standing warnings (no SSH deploy key, no Stripe credential, `build/heroes/` absent here). `rotate_backlog.py --check` CLEAN (0/15), `cold_read_ledger.py --stale` 0.
+
+30 open GitHub issues re-pulled live via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest #65 (2026-11-14, 18 days), none from Phil. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 31 days of owner silence. `BACKLOG-2026-09-07.md` section 6's owner-gate table and section 7's one-line summary both re-read directly, unchanged from the state the 22:1x entry described.
+
+Declined to re-mine epic 5 a sixth time in roughly two hours (17:5x, 19:4x, 20:1x, 20:4x, 21:4x, 22:1x all already came back zero-yield): the honest action when nothing has changed in 25 minutes is to cite the live finding, not re-derive it for its own sake.
+
+No small closing job found this slot: no red gate, no stale document, nothing already-done still listed open. No push notification: last sent 2026-12-01T06:47:42Z, inside the 48h floor, nothing material changed (same issue roster, same exhausted epic 5, same clean preflight).
+
+Dashboard regenerated. No price, product or content touched; `IndexNow` not applicable.
+
+## PM check-in, 2026-12-02 (~22:4x slot, first): previous work reconfirmed finished by a live preflight; epic 5 re-mined and still zero-yield; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46).
 
