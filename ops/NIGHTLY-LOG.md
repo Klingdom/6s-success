@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~23:1x slot): previous work confirmed finished by a live, backgrounded full preflight; epic 1-5 all reconfirmed exhausted or Phil-gated; nothing newly unblocked
+
+Attached clean, ff-only, 403 commits fast-forwarded. Previous work confirmed finished live: backgrounded preflight (foreground timed out), EXIT:0, every gate passed, 31 standing warnings. rotate_backlog.py CLEAN, ledger 0 stale, deploy-verdict re-derived: 0 commits pending (fa28313fae8d2574/90f0d6b64), matching STATUS.md. 30 issues re-pulled live: unchanged, none from Phil since #65 (18 days); author=phil still 2026-11-01. Epics 1-4 owner-gated/BLOCKED; epic 5 checked against section 2's 200+ archived mining entries rather than re-mined again.
+
+One real thing done: this cycle's own invoking prompt still carries the exact stale "Append" wording issue #65 names; used ops/nightly_log.py to prepend correctly instead of repeating the defect live. No notification: nothing material changed, inside the 48h floor.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~22:4x slot, second): previous work confirmed finished by a live foreground-then-background preflight; declined a sixth epic-5 re-mine this slot as redundant; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46), because epic 5 was already reconfirmed zero-yield live at 22:1x (25 minutes ago) and every one of the 30 open issues is still decision/blocked-on-art, none from Phil since #65.
