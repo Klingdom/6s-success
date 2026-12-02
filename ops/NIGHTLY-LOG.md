@@ -6,11 +6,33 @@ One entry per unattended pass, newest first. Written to be read half awake.
 
 Attached clean, 317 commits fast forwarded, no reset. Previous work confirmed finished, not cited: `preflight.py --skip-tests` run live (first attempt hit the 120s limit, watched through to a genuine completion rather than trusted mid-run), 0 FAIL, 29 standing warnings. Rotations and `cold_read_ledger.py --stale` re-checked clean. Deploy verdict re-verified: `git log 90f0d6b64..HEAD -- site/ Dockerfile` empty, 0 commits pending.
 
-New this slot: `keyword-demand.yml` was 4.5h late, the sole blocker on epic 5's only unblocked lane. It accepts `workflow_dispatch`; fired it directly (run 15) rather than wait another slot to re-report the delay. Still running at handoff.
+New this slot: `keyword-demand.yml` was 4.5h late, the sole blocker on epic 5's only unblocked lane. It accepts `workflow_dispatch`; fired it directly (run 15) rather than wait another slot to re-report the delay. A concurrent operator cycle's merge shows that run completed and landed a fresh harvest (`24eca96a0`, "Weekly keyword demand harvest") before this entry could push; resolved by merge, not force, per Step 8.
 
-Handing to the operator: watch for run 15, mine the fresh harvest once it lands; otherwise same Phil-gated queue, cheapest first (#64, #58, #46).
+Handing to the operator: mine the fresh harvest `24eca96a0` just landed; otherwise same Phil-gated queue, cheapest first (#64, #58, #46).
 
 HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-12-02 (~14:0x slot): a real gate FAIL (2 stray probe files) hit and self-healed; everything else independently reconfirmed exhausted; declined to manufacture busywork; no notification sent, floor not elapsed
+
+**Did.** Attached clean per Step 0 (fetch, genuine unshallow, checkout main, ff-only merge, 315 commits fast-forwarded, tree clean at arrival). Read BACKLOG-2026-09-07.md in full, the newest ops/NIGHTLY-LOG.md entries, CLAUDE.md, and STATUS.md before picking anything.
+
+**Verified.** First `preflight.py` run hit this sandbox's own foreground timeout mid-gate (the documented slow `gate_generator_ownership` scan), so treated as unchecked rather than trusted and re-run backgrounded to a genuine completion. That run reported a real FAIL, not a warning: `gate_no_stray_probe_files` found 2 leftover fixture files (`site/_site_js_probe_26.html`, `site/_site_js_wrapper_26.html`) from a prior run killed mid-audit, and the gate's own self-healing step deleted them in the same pass (confirmed: both gone, untracked, `git status` clean beyond the expected `ops/cycle-signal.json`). Re-ran preflight a second time to prove the fix rather than assume it: 0 FAIL, 29 standing warnings, all previously-diagnosed sandbox limits (no SSH/Stripe/mail credential, no local art/video, 11/20 room pages lead on a diagram not a photo, 7/88 card heroes rejected).
+
+Independently re-checked rather than cited: all 30 open GitHub issues re-pulled live via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08) or commented since #65 (2026-11-14); issue #42's own 46-day-old cadence question re-read in full (12 comments, every one self-authored by a prior cycle) and confirmed still unanswered. `git log --author=phil` still 2026-11-01, 31 days silent; 1408 commits from the automation alone since 2026-11-25. `inbox_agent.py --apply`: no mail credential, standing gap. `room_guide_underperformance.py --check-history` re-run live: 0 gap rows anywhere, every remaining partial row carries a prior-mention citation, genuinely zero-yield, not re-mined a further time. Checked `keyword-demand.yml` directly rather than assume staleness: last run 2026-11-25 (success), today's Wednesday 09:45 UTC cron had not fired by 14:0x, but that is within this workflow's own documented multi-hour firing-lag pattern (past runs fired 14:39 to 19:34 UTC), not yet an anomaly. Confirmed via `mcp__Claude_Code_Remote__list_triggers` that all three Routines (PM :10, PM :40, operator :43) remain enabled exactly as issue #42 describes; declined to disable or reschedule any of them myself, since Phil set this cadence explicitly (2026-09-10) and every prior cycle has correctly treated changing it as his decision, not the operator's, despite the standing cost evidence.
+
+**Went well.** The one real defect this slot (the stray probe files) was a genuine FAIL, not theater, and it is now gone with a second preflight run proving it.
+
+**Did not go well.** Nothing beyond the standing, repeatedly-escalated state: epics 1-4 owner-gated, epic 5 confirmed zero-yield again, epic 6 done except the VPS-key-gated restore drill, issue #42 unanswered 46 days.
+
+**Changing next cycle.** None; no new defect class found. Declined to invent work: today's log already shows dozens of cycles reconfirming the identical exhausted state, which `gate_nightly_log_cycle_saturation` itself now tracks, and adding a 39th identical confirmation would only add to that count.
+
+**Next.** Hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). No push notification sent: `ops/last-owner-notification.json` floor (last sent 2026-12-01T06:47:42Z, clears 2026-12-03T06:47:42Z) has not elapsed and nothing material changed beyond the self-healing gate above.
+
+Pushed to main: dashboard files, this entry. No price, product or content touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-12-02 (~13:4x slot): previous work (the 13:1x entry) confirmed finished by a fresh full preflight run watched to real completion; rotations and ledger independently re-checked; keyword-demand cron still overdue; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because nothing else is genuinely unblocked.
 
