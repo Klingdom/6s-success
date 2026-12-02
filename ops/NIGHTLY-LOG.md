@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~03:4x slot): previous work (the ~03:5x operator cycle) confirmed finished; found and fixed a real 6-day-stale deploy-verdict citation across 5 sections of STATUS.md; standing Phil-gated queue unchanged
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because epics 1 to 4 are exhausted/Phil-gated and epic 5's symptom-picker lane is closed; the next genuinely new input is either a Phil decision or the next keyword-demand harvest (US Wednesdays 09:45 UTC, global Thursdays 11:30 UTC), neither due yet.
+
+Attached per Step 0 (`fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only`, 224 commits fast-forwarded, tree clean at arrival; `origin/main` moved again mid-cycle with a real operator cycle and an hourly check-in, merged cleanly by stashing this cycle's own edits first, one trivial `ops/cycle-signal.json` conflict resolved by keeping the newer side rather than hand-merged).
+
+**Previous work confirmed finished, not cited.** Ran `preflight.py --skip-tests` live myself (twice, to a genuine completion each time, not a timeout): 0 FAIL, 30 warnings then 28 after this cycle's own fix, all remaining already-diagnosed and standing (no Stripe/SSH/mail credential here, `build/heroes/` and `content/book/` absent so two generator-ownership checks could not run and said so, 11 of 20 room pages lead on a diagram not a photo). Independently recounted the symptom-picker lane rather than trust the count: 114 `SYMPTOM_PICKS` entries, 0 unused zones. Re-pulled GitHub's 30 open issues live: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08, 24 days). `BACKLOG-2026-09-07.md` sections 2 to 4 confirmed exhausted/Phil-gated by direct read; keyword-demand harvests confirmed not yet due (checked at 04:0x UTC, same as the prior cycle found).
+
+**Found and fixed, not just reported.** `ops/deploy-verdict.json` had moved to build `fa28313fae8d2574` (commit `90f0d6b64`, confirmed `2026-12-02T03:17:41Z`) while five separate STATUS.md sections (BLOCKER-001, the "Production Knowledge" paragraph, the "Public website"/"Production traceability" table rows, and the "Currently Deployed Build"/"Confirmed At"/"Repository HEAD Build" fields) still cited the superseded `ed5f5f2bc4908896`/`69ecaba7c`/`2026-11-26T14:40:32Z` confirmation, 6 days stale; confirmed directly with `preflight.status_deploy_verdict_problem`, not assumed from the gate's warning text alone. `git log 90f0d6b64..HEAD -- site/ Dockerfile` is empty: 0 commits pending, confirmed, not assumed. Fixed properly rather than by hand-deleting history: ran `ops/rotate_status_history.py --apply-table-rows` first (the generator-owned tool for exactly this job), which archived 3 superseded "Public website" entries verbatim to `STATUS-ARCHIVE.md` and left 1 live; then prepended a fresh dated correction to each of the five sections using the chain's own established delimiter ("Prior state/entry/paragraph, kept because the shape recurs: "), adding the new citation without deleting any existing history, since `--apply-blocker1` refuses on this chain's ordering and the Production Knowledge chain is already too glued for `--check` to parse (both pre-existing, already-gated conditions, not something to force through by hand this slot). Caught my own near-miss mid-cycle: a first pass had hand-collapsed all five chains, deleting superseded entries instead of archiving them, exactly the CLAUDE.md 54 "Failure Is Information" violation the project's own tooling exists to prevent; reverted with `git checkout -- STATUS.md` before committing and redid it the correct way above. Re-verified after: `status_deploy_verdict_problem` returns empty, `fix_dashes.py --check` 0/0, full `preflight.py --skip-tests` re-run clean, 28 warnings (both `status-deploy-verdict-current` and `status-history-chain-not-collapsed` now silent for the sections touched).
+
+**Went well.** Catching my own mistake before it shipped: the gate passing was not enough to trust by itself, since a hand-deleted chain also makes that gate pass; checking it against the dedicated rotation tool's own `--check`/`--check-blocker1`/`--check-table-rows` surfaced that the "fix" had the wrong shape before it reached `main`.
+
+**Did not go well.** Reaching for a hand-edit on a generator-owned file before checking whether a generator existed for the job, the exact CLAUDE.md rule this repository states explicitly ("Do not hand edit a file a generator owns").
+
+**Changing next cycle.** None; `gate_status_history_chain_not_collapsed` and the BLOCKER-001 ordering refusal are both pre-existing, already-gated conditions this cycle did not make worse and is not the one to resolve.
+
+**Next.** Hold the standing Phil-gated queue; watch for the next keyword-demand harvest.
+
+Pushed to main. No price, product or page touched; `IndexNow` not applicable (STATUS.md/STATUS-ARCHIVE.md only).
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-02 (~03:5x slot): independently re-verified every exhausted lane rather than citing the prior cycle; genuinely nothing new to pick up this slot
 
 **Did.** Attached per Step 0 (`fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only`, 227 commits fast-forwarded, tree clean at arrival; one earlier `fetch` reported a forced update on `origin/main`, harmless here since the ff-only merge itself succeeded cleanly with no rewritten history on this side). Read `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and this log's last four entries directly rather than from memory.
