@@ -240,13 +240,6 @@
  ],
  "runs": [
   {
-   "at": "2026-11-12T10:36:15Z",
-   "mode": "changed",
-   "offered": 1,
-   "accepted": 1,
-   "result": "HTTP 200 OK - accepted (empty body is the documented success response)"
-  },
-  {
    "at": "2026-11-13T10:08:26Z",
    "mode": "changed",
    "offered": 1,
@@ -658,6 +651,13 @@
    "offered": 1,
    "accepted": 1,
    "result": "HTTP 200 OK - accepted (empty body is the documented success response)"
+  },
+  {
+   "at": "2026-12-02T01:20:32Z",
+   "mode": "changed",
+   "offered": 1,
+   "accepted": 1,
+   "result": "HTTP 200 OK - accepted (empty body is the documented success response)"
   }
  ],
  "hashes": {
@@ -680,7 +680,7 @@
   "https://6s-success.com/deck-gallery.html": "99f3a4993c0a3766",
   "https://6s-success.com/deck.html": "b65d4c769485922e",
   "https://6s-success.com/kit.html": "e9bfcb1760f480c3",
-  "https://6s-success.com/quest.html": "3fd930226e9dcca3",
+  "https://6s-success.com/quest.html": "d3ce168acccfa271",
   "https://6s-success.com/standards.html": "4f1d0974b7fa9788",
   "https://6s-success.com/articles/decluttering-vs-organizing": "69202f3ba6c1835d",
   "https://6s-success.com/articles/everyday-things-out-of-reach": "94a2edfa5d0db125",

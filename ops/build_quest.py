@@ -388,6 +388,44 @@ def _norm_symptom(s: str) -> str:
 # widening: symptom, branch answer, and first_15 action/victory text all
 # non-empty, read directly from content.json, and this file's own
 # assertions re-run to a clean exit after adding them.
+#
+# Widened a sixth time 2026-12-02, scheduled operator cycle. Verified the
+# headroom directly rather than trust the fifth widening's own "possible,
+# not needed" note: counted SYMPTOM_PICKS (79 entries, 19 rooms at 4,
+# Stair Landing at 3 of its own 3 zones, matching the prior entry's claim)
+# and cross-checked every room's zone list in content.json by script, not
+# by hand this time, because the room's genuinely-shortest-then-lean-Safety
+# rule used by every prior widening is mechanical enough to run
+# unsupervised and then be read back for sense, which is what happened:
+# every one of the 453-row candidate dump from the fifth widening's own
+# remaining headroom (now 2 to 7 zones short of the room's full zone list,
+# 1 for most rooms) was re-extracted fresh from content.json, scored by
+# symptom-text length, and checked against root_causes.py for its six_s,
+# then every pick was read back against the source before writing it here.
+# Stair Landing has no headroom left (3 of 3 zones already used) and is
+# skipped again. Of the 19 new entries, one per remaining room, 9 are
+# genuine Safety-pass causes within roughly 20 percent of that room's own
+# shortest candidate (D-014): Dining Room's heavy stoneware shelved above
+# shoulder height; Family Room's loose toy wheel and small figure pieces on
+# a crawled-on floor; Primary Bedroom's headboard-shelf weight over the
+# pillows; Kids Bedroom's hanger rod set at adult height in a child's
+# closet; Primary Bathroom's first aid bin too heavy to carry in an
+# emergency; Home Office's loose blades in a drawer; Workshop's plywood
+# sheet leaning at a shallow, slidable angle; Mudroom's dangling scarf at
+# toddler neck height; and Patio or Deck's storage-box lid with no stay,
+# a crush risk at a child's hand height. The other 10 (Entryway, Kitchen,
+# Pantry, Living Room, Guest Bedroom, Nursery, Guest Bathroom, Laundry
+# Room, Garage, Hall Closet) had no comparably short Safety-pass candidate
+# in their one remaining zone (20 to 43 percent longer than the room's own
+# shortest), so each took its room's genuinely shortest remaining friction
+# instead, honestly tagged Straighten, Sort, Standardize or Sustain rather
+# than stretched to Safety. Checked for collision before writing, not
+# after: none of the 19 new symptom strings duplicate any of the 79
+# existing ones, exactly or under normalisation. Every one of the 19 new
+# entries verified live before shipping: symptom, branch answer, cause id
+# and first_15 action/victory text all non-empty, read directly from
+# content.json, and this file's own assertions re-run to a clean exit
+# after adding them.
 SYMPTOM_PICKS = [
     ("Entryway", "Landing Zone", 1, 0),
     ("Entryway", "Coat and Outerwear Zone", 0, 0),
@@ -468,6 +506,25 @@ SYMPTOM_PICKS = [
     ("Family Room", "Primary Media Zone", 2, 0),
     ("Guest Bedroom", "Guest Nightstand", 2, 0),
     ("Guest Bathroom", "Guest Linen Zone", 1, 0),
+    ("Entryway", "Door, Mat, and Immediate Floor", 1, 0),
+    ("Kitchen", "Lower Cabinet and Cookware Zone", 1, 0),
+    ("Pantry", "Backstock and Bulk Zone", 0, 0),
+    ("Dining Room", "Buffet or Sideboard Storage", 1, 0),
+    ("Living Room", "Coffee Table", 0, 0),
+    ("Family Room", "Toy and Play Zone", 2, 0),
+    ("Primary Bedroom", "Bed and Bedding Zone", 2, 0),
+    ("Guest Bedroom", "Guest Welcome and Work Surface", 2, 0),
+    ("Kids Bedroom", "Clothing Closet", 0, 0),
+    ("Nursery", "Feeding Station", 1, 0),
+    ("Primary Bathroom", "Medicine Cabinet or Wall Storage", 0, 2),
+    ("Guest Bathroom", "Guest Vanity Storage", 1, 0),
+    ("Laundry Room", "Folding Surface", 2, 0),
+    ("Home Office", "Desk Drawers and Pedestal", 2, 0),
+    ("Garage", "Power Tool and Battery Zone", 0, 0),
+    ("Workshop", "Material Rack", 1, 0),
+    ("Mudroom", "Family Hook Zone", 2, 0),
+    ("Hall Closet", "Seasonal and Guest Zone", 2, 0),
+    ("Patio or Deck", "Outdoor Storage Zone", 1, 0),
 ]
 
 

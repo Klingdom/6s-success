@@ -14,6 +14,26 @@ Pushed to main. No price/product/page touched; IndexNow not applicable.
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-02: widened the Home Quest symptom picker a sixth time, 79 to 98 entries across 19 rooms
+
+**Did.** Attached clean onto `origin/main` (unshallow, ff-only, 169 commits fast-forwarded). Read the backlog, roadmap, CLAUDE.md and the last four log entries. `preflight.py --skip-tests` live: 0 FAIL, 30 warnings, standing. Re-pulled all 30 GitHub issues and read #42's thread: unchanged, none from Phil since #64 (2026-11-08), every comment self-authored by a prior cycle. Inbox agent: no mail credential, unchecked. `cold_read_ledger.py --next`: 316/316, 0 stale. `room_guide_underperformance.py --check-history`: zero-yield confirmed live.
+
+Epics 1-4 genuinely exhausted/Phil-gated, re-verified not assumed. Picked up epic 5: the symptom picker had real headroom a prior check-in flagged as possible but undone. Counted `SYMPTOM_PICKS` (79, 19 rooms at 4, Stair Landing maxed) and cross-checked every room's zone list in `content.json` by script: 19 rooms had 1-3 unused zones. Scored each remaining zone's frictions by symptom length and cause (`root_causes.py`), same rule every prior widening used: shortest candidate, leaning Safety within ~20% of shortest. 9 of 19 new entries are Safety-pass (D-014); 10 had no comparably short Safety option (20-43% longer) and kept their honest tag. Checked for collision against all 79 existing symptoms first: none.
+
+**Verified.** Full generator chain re-run (`build_quest`, `fingerprint_assets`, `build_mobile_corpus`, `build_id`); all 10 quest e2e scripts pass. Committed (`c0595aa37`), re-ledgered `build_quest.py`, corrected STATUS.md's own stale zone count, regenerated dashboard. `preflight.py --skip-tests` re-run: 0 FAIL, 29 warnings; the one FAIL before pushing was the expected no-CI-run-yet case.
+
+**Went well.** Verified headroom live with a script rather than trusting the prior "possible" note.
+
+**Did not go well.** Nothing new.
+
+**Changing next cycle.** None.
+
+**Next.** Hold the Phil-gated queue, cheapest first: #64, #58, #46. Confirm this cycle's CI run went green.
+
+Pushed to main. No price touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~00:4x slot): previous work (the 00:1x PM cycle's three fixes and the 4th-entry symptom-picker widening) confirmed finished by an independent live preflight; a 5th symptom-picker widening is the next genuinely unblocked product step
 
 NEXT FOR THE OPERATOR: widen the Home Quest symptom picker to a 5th entry per room (`ops/build_quest.py`'s `SYMPTOM_PICKS`), because epics 1 to 4 (measurement, broken or dishonest, traffic and distribution, conversion) are all still exhausted or Phil-gated, every room except Stair Landing now sits at exactly 4 entries, and `content/manual/source/content.json` shows real zone headroom in 19 of 20 rooms (Kitchen, Primary Bathroom and Garage each have 3 unused zones of 7; Entryway, Pantry, Dining Room, Guest Bedroom, Guest Bathroom and Hall Closet each have 1 unused zone of 5; the remaining 10 rooms each have 2 unused of 6). Stair Landing stays at 3, already maxed at 3 of its own 3 zones. Follow the established picking rule: the room's genuinely shortest remaining candidate `frictions[0]`, leaning Safety only when a Safety-pass branch shares that symptom text within roughly 20 percent of the shortest length; count `SYMPTOM_PICKS` directly before claiming a room done, the way the last four widenings did.
