@@ -998,8 +998,8 @@
     },
     "ops/build_pwa.py": {
       "status": "clean",
-      "date": "2026-10-12",
-      "note": "second-pass cold read, 2026-10-12 scheduled operator cycle: regenerated and diffed against the committed output, byte-identical, no defect found"
+      "date": "2026-12-02",
+      "note": "Read in full: MANIFEST, SW_TEMPLATE's install/activate/fetch handlers, and shell_assets()'s href/src regex. Re-ran the generator directly rather than trust the docstring: site/sw.js and site/manifest.webmanifest regenerate byte-identical to what is committed (15 files precached, cache 6s-quest-90ceb7c64d), confirming the generator is current, not stale. Traced the fetch handler's three branches (stats beacon excluded, fingerprinted assets cache-first via extension or v= query, HTML network-first with offline fallback to quest.html) against the real asset references in site/quest.html and site/index.html; no runtime fetch calls in the quest app own JS that would need a cache rule this worker lacks. No defect found."
     },
     "optimize_sample_pdf.py": {
       "status": "clean",

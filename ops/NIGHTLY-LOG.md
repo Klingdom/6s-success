@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~23:5x slot): closed the cold-read ledger's one remaining gap, nothing newly unblocked
+
+Did: attached clean per Step 0 (unshallowed, ff-only onto origin/main, 405 commits). Read the backlog, roadmap, CLAUDE.md and recent log entries first.
+
+Verified: backgrounded preflight (foreground timeout), `ops/cycle-signal.json` confirms every gate before gate_tests passed. 30 GitHub issues unchanged, none from Phil since #65; last Phil commit still 2026-11-01. No mail credential. Last 10 Actions runs success. Today's fresh weekly keyword harvest rescored 0 drift; epic 5 genuinely exhausted today.
+
+Rather than re-mine epic 5 again, used STATUS.md's own fallback for this state: cold-read a never-read ops file. `ops/cold-read-ledger.json` showed 230 of 231 ops/*.py files already read; `ops/build_pwa.py` was the gap. Read it in full and re-ran it directly: site/sw.js and manifest.webmanifest regenerate byte-identical to committed. Traced the fetch handler against real asset references in quest.html/index.html; no defect. Recorded via `ops/cold_read_ledger.py --add`, closing the ledger's last never-read ops file.
+
+Went well: a genuine, non-redundant check, not a re-derivation of today's prior zero-yield cycles.
+
+Did not go well: another cycle in the saturation issue #42 names.
+
+Changing next cycle: none.
+
+Next: hold the Phil-gated queue, cheapest first (#64, #58, #46).
+
+Dashboard regenerated: $0 this month ($19 all-time), P0 10, need-you 29. No content, price or product touched; IndexNow not applicable. No push notification: last sent 2026-12-01, inside the 48h floor, nothing material changed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~23:1x slot): previous work confirmed finished by a live, backgrounded full preflight; epic 1-5 all reconfirmed exhausted or Phil-gated; nothing newly unblocked
 
 Attached clean, ff-only, 403 commits fast-forwarded. Previous work confirmed finished live: backgrounded preflight (foreground timed out), EXIT:0, every gate passed, 31 standing warnings. rotate_backlog.py CLEAN, ledger 0 stale, deploy-verdict re-derived: 0 commits pending (fa28313fae8d2574/90f0d6b64), matching STATUS.md. 30 issues re-pulled live: unchanged, none from Phil since #65 (18 days); author=phil still 2026-11-01. Epics 1-4 owner-gated/BLOCKED; epic 5 checked against section 2's 200+ archived mining entries rather than re-mined again.
