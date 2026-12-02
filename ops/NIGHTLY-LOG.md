@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-02 (~01:1x slot): PM check-in: previous work (00:4x handoff) confirmed finished by independent recount; closed two real preflight warnings; nothing new started
+
+Attached clean (unshallow, ff-only, 189 commits fast-forwarded, tree clean). Previous work (00:4x handoff) confirmed finished, not cited: ran `preflight.py` live, 0 FAIL, 31 warnings standing. Independently recounted its two claims rather than trust them: `SYMPTOM_PICKS` (79 entries, 19/20 rooms at 4, Stair Landing at 3, 0 duplicates) and per-room zone headroom in `content.json`; both check out exactly.
+
+Found and closed two real warnings instead of re-citing exhaustion: `gate_dashboard_self_description_fresh` (regenerated dashboard) and `gate_nightly_log_handoff_marker_present` (00:4x entry was hand-written with no `HANDOFF-FILES:` line; added `HANDOFF-FILES: none`). Re-ran preflight: 0 FAIL, 29 warnings. `fix_dashes.py --check`: clean.
+
+Not starting the 5th symptom-picker widening myself, leaving it for the :43 operator per the 00:4x handoff, now verified genuinely unblocked.
+
+Pushed to main. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~00:4x slot): previous work (the 00:1x PM cycle's three fixes and the 4th-entry symptom-picker widening) confirmed finished by an independent live preflight; a 5th symptom-picker widening is the next genuinely unblocked product step
 
 NEXT FOR THE OPERATOR: widen the Home Quest symptom picker to a 5th entry per room (`ops/build_quest.py`'s `SYMPTOM_PICKS`), because epics 1 to 4 (measurement, broken or dishonest, traffic and distribution, conversion) are all still exhausted or Phil-gated, every room except Stair Landing now sits at exactly 4 entries, and `content/manual/source/content.json` shows real zone headroom in 19 of 20 rooms (Kitchen, Primary Bathroom and Garage each have 3 unused zones of 7; Entryway, Pantry, Dining Room, Guest Bedroom, Guest Bathroom and Hall Closet each have 1 unused zone of 5; the remaining 10 rooms each have 2 unused of 6). Stair Landing stays at 3, already maxed at 3 of its own 3 zones. Follow the established picking rule: the room's genuinely shortest remaining candidate `frictions[0]`, leaning Safety only when a Safety-pass branch shares that symptom text within roughly 20 percent of the shortest length; count `SYMPTOM_PICKS` directly before claiming a room done, the way the last four widenings did.
@@ -15,6 +27,8 @@ Did not start the fifth widening myself: this slot is triage and handoff, three 
 No new closing job taken beyond the handoff: preflight returned 0 FAIL, nothing red to fix, and `ops/cycle-signal.json`'s own snapshot diff is the only working-tree change, left for a fresh run to keep regenerating rather than hand-edited.
 
 Pushed to main. No price, product or page touched; `IndexNow` not applicable (log/snapshot files only).
+
+HANDOFF-FILES: none
 
 ## PM check-in, 2026-12-02 (~00:1x slot): previous work (the hourly operator's symptom-picker widening) independently verified rather than cited; closed three real, fixable preflight warnings; nothing else newly unblocked
 
