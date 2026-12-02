@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~17:1x slot): previous work NOT finished, a real red preflight gate found and fixed, now clean
+
+Attached clean: fetch, genuine unshallow, checkout main, ff-only merge of 349 commits, no reset/force.
+
+Previous work was NOT finished: a live `preflight.py --skip-tests` run found 2 real FAILs (`gate_etsy_pdfs_current`, `gate_generator_ownership`), both from one leftover dirty file an earlier cycle today left behind, `.../L4-moving-in/files/How-to-print-these-cards.pdf`. Checked with pymupdf before touching it: text identical to HEAD, only non-deterministic render bytes differed. Restored to HEAD, re-ran preflight live: every gate passed, 28 warnings.
+
+30 GitHub issues re-pulled live: unchanged, none from Phil since #65 (18 days); `git log --author=phil` still 2026-11-01. Rotations, cold-read ledger, deploy verdict independently re-checked clean. Epic 5 not re-mined, already zero-yield.
+
+No notification: 48h floor not elapsed.
+
+Handing to operator: same Phil-gated queue, cheapest first (#64, #58, #46).
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-02 (~16:5x slot): independently re-verified every lane from a fresh unshallow, nothing new unblocked, no notification sent
 
 **Did.** Attached clean per Step 0: fetch, genuine unshallow, checkout main, ff-only merge of 345 commits, no reset/force. Read BACKLOG-2026-09-07.md, GOALS.md sections 0-2, CLAUDE.md, and the newest NIGHTLY-LOG.md entries (46 logged today, nearly all reconfirming the same exhausted state) before picking anything.
