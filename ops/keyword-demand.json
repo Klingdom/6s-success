@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-25T19:38:44Z",
+  "checked_at": "2026-12-02T14:22:30Z",
   "sources": [
     "google"
   ],
@@ -914,6 +914,25 @@
       "unmatched_words": []
     },
     {
+      "query": "best way to organize a living room",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 15,
+      "seeds": [
+        "how to organize a family room"
+      ],
+      "room": "Living Room",
+      "best_page": "/zones/living-room-the-bookshelves-and-display.html",
+      "best_page_title": "How to organize the living room bookshelves and display",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/living-room-the-bookshelves-and-display.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
       "query": "best way to organize a mudroom",
       "sources": [
         "google"
@@ -937,7 +956,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 8,
       "seeds": [
         "how to organize a nursery"
       ],
@@ -956,7 +975,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "how to organize a nursery"
       ],
@@ -1147,7 +1166,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organize craft area"
       ],
@@ -1299,7 +1318,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 11,
       "seeds": [
         "how to organize linen storage"
       ],
@@ -1751,25 +1770,6 @@
       "heading_coverage": 1.0,
       "heading_page": "/rooms/kids-bedroom.html",
       "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "bulk storage ideas",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 2,
-      "seeds": [
-        "how to organize bulk storage"
-      ],
-      "room": "",
-      "best_page": "/zones/garage-the-bulk-and-overhead-storage.html",
-      "best_page_title": "How to organize the garage bulk and overhead storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-a-basement.html",
-      "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
     },
@@ -2540,7 +2540,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organize coat hooks"
       ],
@@ -2591,25 +2591,6 @@
       "coverage": 1.0,
       "heading_coverage": 1.0,
       "heading_page": "/zones/hall-closet-the-cleaning-equipment-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "diy stair landing ideas",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 8,
-      "seeds": [
-        "stair landing organization ideas"
-      ],
-      "room": "Stair Landing",
-      "best_page": "/zones/stair-landing-the-landing-surface-or-console.html",
-      "best_page_title": "How to organize the stair landing landing surface or console",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/stair-landing-the-landing-surface-or-console.html",
       "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
@@ -2678,7 +2659,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 5,
       "seeds": [
         "how to organize entertainment center"
       ],
@@ -2691,6 +2672,27 @@
       "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
+    },
+    {
+      "query": "entertainment center storage ideas",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 3,
+      "seeds": [
+        "how to organize entertainment center"
+      ],
+      "room": "",
+      "best_page": "/zones/family-room-the-primary-media-zone.html",
+      "best_page_title": "How to organize the family room entertainment center",
+      "coverage": 0.667,
+      "heading_coverage": 0.667,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "title",
+      "status": "partial",
+      "unmatched_words": [
+        "storage"
+      ]
     },
     {
       "query": "entrance hall a",
@@ -3162,24 +3164,25 @@
       "unmatched_words": []
     },
     {
-      "query": "family room decorating ideas",
+      "query": "examples of entertainment centers",
       "sources": [
         "google"
       ],
-      "best_rank": 1,
+      "best_rank": 4,
       "seeds": [
-        "family room organization ideas"
+        "how to organize entertainment center"
       ],
-      "room": "Family Room",
-      "best_page": "/zones/family-room-the-blanket-and-comfort-zone.html",
-      "best_page_title": "How to organize the family room blanket storage",
-      "coverage": 0.667,
-      "heading_coverage": 0.667,
-      "heading_page": "/zones/family-room-the-blanket-and-comfort-zone.html",
+      "room": "",
+      "best_page": "/zones/family-room-the-primary-media-zone.html",
+      "best_page_title": "How to organize the family room entertainment center",
+      "coverage": 0.333,
+      "heading_coverage": 0.333,
+      "heading_page": "/zones/family-room-the-primary-media-zone.html",
       "matched_on": "title",
-      "status": "partial",
+      "status": "gap",
       "unmatched_words": [
-        "decorating"
+        "centers",
+        "examples"
       ]
     },
     {
@@ -3187,7 +3190,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "family room organization ideas"
       ],
@@ -3208,7 +3211,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "family room organization ideas"
       ],
@@ -3229,7 +3232,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "family room organization ideas"
       ],
@@ -3251,7 +3254,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "family room organization ideas"
       ],
@@ -3273,7 +3276,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "family room organization ideas"
       ],
@@ -3295,7 +3298,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "family room organization ideas"
       ],
@@ -3311,27 +3314,6 @@
     },
     {
       "query": "family room layout ideas with fireplace",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 12,
-      "seeds": [
-        "family room organization ideas"
-      ],
-      "room": "Family Room",
-      "best_page": "/rooms/family-room.html",
-      "best_page_title": "How to organize a family room, zone by zone",
-      "coverage": 0.5,
-      "heading_coverage": 0.75,
-      "heading_page": "/rooms/family-room.html",
-      "matched_on": "heading",
-      "status": "partial",
-      "unmatched_words": [
-        "fireplace"
-      ]
-    },
-    {
-      "query": "family room layout ideas with fireplace and tv",
       "sources": [
         "google"
       ],
@@ -3352,11 +3334,32 @@
       ]
     },
     {
+      "query": "family room layout ideas with fireplace and tv",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 10,
+      "seeds": [
+        "family room organization ideas"
+      ],
+      "room": "Family Room",
+      "best_page": "/rooms/family-room.html",
+      "best_page_title": "How to organize a family room, zone by zone",
+      "coverage": 0.5,
+      "heading_coverage": 0.75,
+      "heading_page": "/rooms/family-room.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "fireplace"
+      ]
+    },
+    {
       "query": "family room layout ideas with tv",
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "family room organization ideas"
       ],
@@ -3375,7 +3378,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "family room organization ideas"
       ],
@@ -3712,7 +3715,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 7,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3750,7 +3753,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3769,7 +3772,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3788,7 +3791,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3809,7 +3812,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3828,7 +3831,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3847,7 +3850,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 4,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3866,7 +3869,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3880,6 +3883,27 @@
       "status": "partial",
       "unmatched_words": [
         "depot"
+      ]
+    },
+    {
+      "query": "garage organization ideas lowes",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 15,
+      "seeds": [
+        "garage organization ideas"
+      ],
+      "room": "Garage",
+      "best_page": "/zones/garage-the-automotive-care-zone.html",
+      "best_page_title": "How to organize the garage car care supplies",
+      "coverage": 0.5,
+      "heading_coverage": 0.5,
+      "heading_page": "/zones/garage-the-automotive-care-zone.html",
+      "matched_on": "title",
+      "status": "partial",
+      "unmatched_words": [
+        "lowes"
       ]
     },
     {
@@ -3898,25 +3922,6 @@
       "heading_coverage": 1.0,
       "heading_page": "/articles/more-storage-wont-fix-clutter.html",
       "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "garage organization ideas pictures",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 8,
-      "seeds": [
-        "garage organization ideas"
-      ],
-      "room": "Garage",
-      "best_page": "/zones/garage-the-automotive-care-zone.html",
-      "best_page_title": "How to organize the garage car care supplies",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/garage-the-automotive-care-zone.html",
-      "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
     },
@@ -3944,7 +3949,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3965,7 +3970,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "garage organization ideas"
       ],
@@ -3984,7 +3989,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "garage organization ideas"
       ],
@@ -4806,7 +4811,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organize coat hooks"
       ],
@@ -4887,7 +4892,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "how to organize a guest bedroom"
       ],
@@ -5007,8 +5012,7 @@
       "best_rank": 5,
       "seeds": [
         "how to organize a dining room",
-        "how to organize a living room",
-        "how to organize a family room"
+        "how to organize a living room"
       ],
       "room": "Living Room",
       "best_page": "/zones/living-room-the-bookshelves-and-display.html",
@@ -5025,7 +5029,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organize a family room"
       ],
@@ -5044,7 +5048,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "how to organize a dining room",
         "how to organize a family room"
@@ -5066,7 +5070,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "how to organize a family room"
       ],
@@ -5087,7 +5091,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "how to organize a dining room",
         "how to organize a family room"
@@ -5109,7 +5113,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "how to organize a family room"
       ],
@@ -5131,7 +5135,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "how to organize a family room"
       ],
@@ -5171,7 +5175,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 5,
       "seeds": [
         "how to organize a nursery"
       ],
@@ -5260,6 +5264,25 @@
       "heading_coverage": 1.0,
       "heading_page": "/zones/workshop-the-fastener-and-hardware-zone.html",
       "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
+      "query": "how to arrange baby crib",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 9,
+      "seeds": [
+        "how to organize crib"
+      ],
+      "room": "",
+      "best_page": "/downloads/6S-Standards-Pack.html",
+      "best_page_title": "The 6S Success Standards Pack",
+      "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "heading",
       "status": "covered",
       "unmatched_words": []
     },
@@ -5430,7 +5453,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organize crib"
       ],
@@ -5491,7 +5514,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organize coat hooks"
       ],
@@ -5510,7 +5533,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organize craft area"
       ],
@@ -5786,7 +5809,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 12,
       "seeds": [
         "how to organize linen storage"
       ],
@@ -6328,34 +6351,14 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 13,
       "seeds": [
-        "how to declutter a kids bedroom",
         "how to declutter a mudroom"
       ],
       "room": "",
       "best_page": "/articles/how-to-declutter-a-bedroom.html",
       "best_page_title": "How to declutter a bedroom in one day, step by step",
       "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-declutter-a-bedroom.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "how to declutter a child's room",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 9,
-      "seeds": [
-        "how to declutter a kids bedroom"
-      ],
-      "room": "",
-      "best_page": "/articles/how-to-declutter-a-bedroom.html",
-      "best_page_title": "How to declutter a bedroom in one day, step by step",
-      "coverage": 0.333,
       "heading_coverage": 1.0,
       "heading_page": "/articles/how-to-declutter-a-bedroom.html",
       "matched_on": "heading",
@@ -6508,7 +6511,6 @@
       "best_rank": 2,
       "seeds": [
         "how to declutter a guest bedroom",
-        "how to declutter a kids bedroom",
         "how to declutter a mudroom"
       ],
       "room": "",
@@ -6583,6 +6585,25 @@
       "unmatched_words": []
     },
     {
+      "query": "how to declutter children's bedroom",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 5,
+      "seeds": [
+        "how to declutter a kids bedroom"
+      ],
+      "room": "",
+      "best_page": "/rooms/kids-bedroom.html",
+      "best_page_title": "How to organize a kids bedroom, zone by zone",
+      "coverage": 0.667,
+      "heading_coverage": 1.0,
+      "heading_page": "/rooms/kids-bedroom.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
       "query": "how to declutter dining room table",
       "sources": [
         "google"
@@ -6625,7 +6646,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 6,
       "seeds": [
         "how to declutter a kids bedroom"
       ],
@@ -6654,6 +6675,25 @@
       "coverage": 0.333,
       "heading_coverage": 1.0,
       "heading_page": "/zones/laundry-room-the-utility-and-cleaning-zone.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
+      "query": "how to declutter your child's bedroom",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 8,
+      "seeds": [
+        "how to declutter a kids bedroom"
+      ],
+      "room": "",
+      "best_page": "/articles/how-to-declutter-a-bedroom.html",
+      "best_page_title": "How to declutter a bedroom in one day, step by step",
+      "coverage": 0.667,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/how-to-declutter-a-bedroom.html",
       "matched_on": "heading",
       "status": "covered",
       "unmatched_words": []
@@ -6980,7 +7020,7 @@
       ]
     },
     {
-      "query": "how to hang drying rack",
+      "query": "how to hang a drying rack",
       "sources": [
         "google"
       ],
@@ -7026,7 +7066,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 8,
       "seeds": [
         "how to organize crib"
       ],
@@ -7232,24 +7272,23 @@
       ]
     },
     {
-      "query": "how to host a cribbage tournament",
+      "query": "how to host a crib tournament",
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 10,
       "seeds": [
         "how to organize crib"
       ],
       "room": "",
-      "best_page": "/about.html",
-      "best_page_title": "About 6S Success: a factory discipline, rebuilt for real homes",
-      "coverage": 0.0,
-      "heading_coverage": 0.0,
-      "heading_page": "/about.html",
+      "best_page": "/zones/nursery-the-crib-and-sleep-zone.html",
+      "best_page_title": "How to organize the nursery crib",
+      "coverage": 0.333,
+      "heading_coverage": 0.333,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
       "matched_on": "title",
       "status": "gap",
       "unmatched_words": [
-        "cribbage",
         "host",
         "tournament"
       ]
@@ -7326,7 +7365,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 4,
       "seeds": [
         "how to organize charging station"
       ],
@@ -7438,25 +7477,6 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organise charging station",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 4,
-      "seeds": [
-        "how to organize charging station"
-      ],
-      "room": "",
-      "best_page": "/zones/family-room-the-charging-and-device-zone.html",
-      "best_page_title": "How to organize the family room charging station",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/why-you-cant-find-the-right-charger.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organise cleaning equipment",
       "sources": [
         "google"
@@ -7476,30 +7496,11 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organise coat hangers",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 5,
-      "seeds": [
-        "how to organize coat hooks"
-      ],
-      "room": "",
-      "best_page": "/zones/primary-bedroom-the-primary-closet.html",
-      "best_page_title": "How to organize the primary bedroom closet",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/primary-bedroom-the-primary-closet.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organise garage storage",
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "how to organize outdoor storage"
       ],
@@ -7566,25 +7567,6 @@
       "coverage": 1.0,
       "heading_coverage": 1.0,
       "heading_page": "/articles/how-to-organize-a-kids-bedroom.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "how to organise your linen closet",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 12,
-      "seeds": [
-        "how to organize linen storage"
-      ],
-      "room": "",
-      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
-      "best_page_title": "How to organize the hall closet linen storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
       "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
@@ -7710,6 +7692,44 @@
       "unmatched_words": []
     },
     {
+      "query": "how to organize a child's bedroom",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 2,
+      "seeds": [
+        "how to declutter a kids bedroom"
+      ],
+      "room": "",
+      "best_page": "/zones/primary-bedroom-the-dresser-top.html",
+      "best_page_title": "How to organize the primary bedroom dresser top",
+      "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/primary-bedroom-the-dresser-top.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
+      "query": "how to organize a child's small bedroom",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 9,
+      "seeds": [
+        "how to declutter a kids bedroom"
+      ],
+      "room": "",
+      "best_page": "/articles/how-to-organize-toys.html",
+      "best_page_title": "How to organize toys so a child can put them away",
+      "coverage": 0.333,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/how-to-organize-toys.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
       "query": "how to organize a church nursery",
       "sources": [
         "google"
@@ -7774,7 +7794,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "how to organize craft area"
       ],
@@ -7793,7 +7813,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "how to organize craft area"
       ],
@@ -7806,27 +7826,6 @@
       "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
-    },
-    {
-      "query": "how to organize a crib tournament",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 5,
-      "seeds": [
-        "how to organize crib"
-      ],
-      "room": "",
-      "best_page": "/zones/nursery-the-crib-and-sleep-zone.html",
-      "best_page_title": "How to organize the nursery crib",
-      "coverage": 0.5,
-      "heading_coverage": 0.5,
-      "heading_page": "/downloads/6S-Standards-Pack.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "tournament"
-      ]
     },
     {
       "query": "how to organize a cribbage tournament",
@@ -7855,7 +7854,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organize crib"
       ],
@@ -7932,27 +7931,6 @@
       "matched_on": "heading",
       "status": "covered",
       "unmatched_words": []
-    },
-    {
-      "query": "how to organize a diaper drive",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 7,
-      "seeds": [
-        "how to organize diaper storage"
-      ],
-      "room": "",
-      "best_page": "/zones/nursery-the-diaper-and-care-backstock.html",
-      "best_page_title": "How to organize the nursery diaper storage",
-      "coverage": 0.5,
-      "heading_coverage": 0.5,
-      "heading_page": "/downloads/6S-Standards-Pack.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "drive"
-      ]
     },
     {
       "query": "how to organize a dining room",
@@ -8174,7 +8152,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "how to organize a garage",
         "how to declutter a garage"
@@ -8233,7 +8211,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 12,
       "seeds": [
         "how to organize a garage",
         "how to declutter a garage"
@@ -8273,7 +8251,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "how to organize a garage",
         "how to declutter a garage"
@@ -8375,7 +8353,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 13,
       "seeds": [
         "how to organize a garage",
         "how to declutter a garage"
@@ -8415,7 +8393,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 8,
       "seeds": [
         "how to organize a garage",
         "how to declutter a garage"
@@ -8516,7 +8494,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organize a guest bedroom"
       ],
@@ -8535,7 +8513,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "how to organize a guest bedroom",
         "how to organize a guest bathroom"
@@ -8694,7 +8672,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 1,
       "seeds": [
         "how to organize a home office",
         "how to declutter a home office"
@@ -8714,7 +8692,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 1,
+      "best_rank": 2,
       "seeds": [
         "how to organize a home office",
         "how to declutter a home office"
@@ -8754,7 +8732,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "how to organize a home office",
         "how to declutter a home office"
@@ -8869,9 +8847,8 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 11,
       "seeds": [
-        "how to organize a kitchen",
         "how to declutter a kitchen"
       ],
       "room": "Kitchen",
@@ -8889,7 +8866,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 4,
       "seeds": [
         "how to organize a kitchen",
         "how to declutter a kitchen"
@@ -8909,7 +8886,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 6,
       "seeds": [
         "how to organize a kitchen",
         "how to declutter a kitchen"
@@ -8949,7 +8926,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 7,
       "seeds": [
         "how to organize a kitchen",
         "how to declutter a kitchen"
@@ -8965,49 +8942,11 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize a kitchen junk drawer",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 5,
-      "seeds": [
-        "how to organize a kitchen"
-      ],
-      "room": "Kitchen",
-      "best_page": "/zones/kitchen-the-utensil-and-utility-drawers.html",
-      "best_page_title": "How to organize the kitchen utensil and utility drawers",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/kitchen-the-utensil-and-utility-drawers.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "how to organize a kitchen like a chef",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 14,
-      "seeds": [
-        "how to organize a kitchen"
-      ],
-      "room": "Kitchen",
-      "best_page": "/zones/kitchen-the-cooking-zone.html",
-      "best_page_title": "How to organize the kitchen stove area",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/kitchen-the-cooking-zone.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize a kitchen pantry",
       "sources": [
         "google"
       ],
-      "best_rank": 1,
+      "best_rank": 3,
       "seeds": [
         "how to organize a kitchen",
         "how to declutter a kitchen"
@@ -9023,18 +8962,18 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize a kitchen pantry with deep shelves",
+      "query": "how to organize a kitchen pantry cabinet",
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 8,
       "seeds": [
         "how to organize a kitchen"
       ],
       "room": "Kitchen",
       "best_page": "/articles/more-storage-wont-fix-clutter.html",
       "best_page_title": "More storage will not fix a messy room",
-      "coverage": 0.667,
+      "coverage": 0.333,
       "heading_coverage": 1.0,
       "heading_page": "/articles/more-storage-wont-fix-clutter.html",
       "matched_on": "heading",
@@ -9046,9 +8985,8 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 10,
       "seeds": [
-        "how to organize a kitchen",
         "how to declutter a kitchen"
       ],
       "room": "Kitchen",
@@ -9057,6 +8995,25 @@
       "coverage": 0.667,
       "heading_coverage": 1.0,
       "heading_page": "/zones/kitchen-the-utensil-and-utility-drawers.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
+      "query": "how to organize a kitchen when moving in",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 11,
+      "seeds": [
+        "how to organize a kitchen"
+      ],
+      "room": "Kitchen",
+      "best_page": "/zones/kitchen-the-refrigerator-and-freezer.html",
+      "best_page_title": "How to organize the kitchen refrigerator and freezer",
+      "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/kitchen-the-refrigerator-and-freezer.html",
       "matched_on": "heading",
       "status": "covered",
       "unmatched_words": []
@@ -9085,7 +9042,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 5,
       "seeds": [
         "how to organize a kitchen",
         "how to declutter a kitchen"
@@ -9101,30 +9058,11 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize a kitchen with only drawers",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 15,
-      "seeds": [
-        "how to organize a kitchen"
-      ],
-      "room": "Kitchen",
-      "best_page": "/rooms/kitchen.html",
-      "best_page_title": "How to organize a kitchen, zone by zone",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/rooms/kitchen.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize a kitchen without a pantry",
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 1,
       "seeds": [
         "how to organize a kitchen"
       ],
@@ -9162,7 +9100,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 9,
       "seeds": [
         "how to organize a kitchen"
       ],
@@ -9533,7 +9471,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "how to organize a entryway",
         "how to declutter a entryway",
@@ -9789,7 +9727,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "how to organize a pantry"
       ],
@@ -9929,7 +9867,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 10,
       "seeds": [
         "how to organize a pantry"
       ],
@@ -10163,6 +10101,27 @@
       "unmatched_words": []
     },
     {
+      "query": "how to organize a small children's bedroom",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 10,
+      "seeds": [
+        "how to declutter a kids bedroom"
+      ],
+      "room": "",
+      "best_page": "/zones/kids-bedroom-the-study-desk.html",
+      "best_page_title": "How to organize the kids bedroom study desk",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/zones/kids-bedroom-the-study-desk.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "children"
+      ]
+    },
+    {
       "query": "how to organize a small desk without drawers",
       "sources": [
         "google"
@@ -10208,7 +10167,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 1,
       "seeds": [
         "how to organize a entryway",
         "how to declutter a entryway",
@@ -10229,7 +10188,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "how to organize a entryway",
         "how to declutter a entryway",
@@ -10556,7 +10515,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organize crib"
       ],
@@ -10834,25 +10793,6 @@
       ]
     },
     {
-      "query": "how to organize an entryway closet",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 1,
-      "seeds": [
-        "how to organize a entryway"
-      ],
-      "room": "Entryway",
-      "best_page": "/articles/how-to-organize-an-entryway.html",
-      "best_page_title": "How to organize an entryway, step by step",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-an-entryway.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize and store bed sheets",
       "sources": [
         "google"
@@ -10955,7 +10895,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -10977,7 +10917,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 3,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -10991,28 +10931,6 @@
       "status": "partial",
       "unmatched_words": [
         "storage"
-      ]
-    },
-    {
-      "query": "how to organize baby clothes for yard sale",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 14,
-      "seeds": [
-        "how to organize baby clothes"
-      ],
-      "room": "",
-      "best_page": "/zones/nursery-the-baby-clothing-zone.html",
-      "best_page_title": "How to organize the nursery baby clothes",
-      "coverage": 0.5,
-      "heading_coverage": 0.5,
-      "heading_page": "/zones/nursery-the-baby-clothing-zone.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "sale",
-        "yard"
       ]
     },
     {
@@ -11039,7 +10957,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -11058,7 +10976,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 12,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -11080,7 +10998,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 5,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -11118,7 +11036,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 4,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -11133,11 +11051,30 @@
       "unmatched_words": []
     },
     {
+      "query": "how to organize baby clothes in dresser by size",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 13,
+      "seeds": [
+        "how to organize baby clothes"
+      ],
+      "room": "",
+      "best_page": "/articles/how-to-organize-baby-clothes.html",
+      "best_page_title": "How to organize baby clothes by size, without drowning in them",
+      "coverage": 0.75,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/how-to-organize-baby-clothes.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
       "query": "how to organize baby clothes in small space",
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 9,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -11154,33 +11091,30 @@
       ]
     },
     {
-      "query": "how to organize baby clothes that no longer fit",
+      "query": "how to organize baby clothes on shelves",
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 14,
       "seeds": [
         "how to organize baby clothes"
       ],
       "room": "",
       "best_page": "/zones/nursery-the-baby-clothing-zone.html",
       "best_page_title": "How to organize the nursery baby clothes",
-      "coverage": 0.5,
-      "heading_coverage": 0.5,
+      "coverage": 0.667,
+      "heading_coverage": 1.0,
       "heading_page": "/zones/nursery-the-baby-clothing-zone.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "fit",
-        "longer"
-      ]
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
     },
     {
       "query": "how to organize baby clothes without a closet",
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -11199,7 +11133,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -11583,7 +11517,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 14,
+      "best_rank": 12,
       "seeds": [
         "how to organize bed"
       ],
@@ -11644,6 +11578,7 @@
       "best_rank": 1,
       "seeds": [
         "how to organize bed and linens",
+        "how to organize bed",
         "how to organize bed and bedding"
       ],
       "room": "",
@@ -11701,7 +11636,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 3,
       "seeds": [
         "how to organize bed and linens",
         "how to organize bed",
@@ -11722,7 +11657,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 6,
       "seeds": [
         "how to organize bed"
       ],
@@ -11741,7 +11676,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 14,
       "seeds": [
         "how to organize bed"
       ],
@@ -11779,7 +11714,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 5,
       "seeds": [
         "how to organize bed"
       ],
@@ -11794,30 +11729,11 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize bedroom closet shelves",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 13,
-      "seeds": [
-        "how to organize bed"
-      ],
-      "room": "",
-      "best_page": "/articles/more-storage-wont-fix-clutter.html",
-      "best_page_title": "More storage will not fix a messy room",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/more-storage-wont-fix-clutter.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize bedroom clutter",
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 9,
       "seeds": [
         "how to organize bed"
       ],
@@ -11836,7 +11752,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 11,
       "seeds": [
         "how to organize bed"
       ],
@@ -11855,7 +11771,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 7,
       "seeds": [
         "how to organize bed"
       ],
@@ -11912,7 +11828,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 4,
       "seeds": [
         "how to organize nightstand",
         "how to organize bed"
@@ -11932,7 +11848,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 10,
       "seeds": [
         "how to organize bed"
       ],
@@ -12346,7 +12262,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "how to organize bulk storage"
       ],
@@ -12365,7 +12281,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "how to organize bulk storage"
       ],
@@ -12384,7 +12300,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "how to organize bulk storage"
       ],
@@ -12403,7 +12319,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organize bulk storage"
       ],
@@ -12424,7 +12340,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organize bulk storage"
       ],
@@ -12540,7 +12456,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 5,
       "seeds": [
         "how to organize charging station"
       ],
@@ -12559,7 +12475,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 6,
       "seeds": [
         "how to organize charging station"
       ],
@@ -12731,7 +12647,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organize cleaning equipment",
         "how to organize cleaning supplies"
@@ -12751,7 +12667,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organize cleaning equipment",
         "how to organize cleaning supplies"
@@ -12771,7 +12687,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 1,
       "seeds": [
         "how to organize cleaning supplies"
       ],
@@ -12790,7 +12706,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organize cleaning equipment",
         "how to organize cleaning supplies"
@@ -12810,7 +12726,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "how to organize cleaning supplies"
       ],
@@ -12829,7 +12745,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "how to organize cleaning equipment",
         "how to organize cleaning supplies"
@@ -12849,7 +12765,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 1,
+      "best_rank": 2,
       "seeds": [
         "how to organize cleaning equipment",
         "how to organize cleaning supplies"
@@ -12869,7 +12785,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 8,
       "seeds": [
         "how to organize cleaning equipment",
         "how to organize cleaning supplies"
@@ -12931,7 +12847,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 15,
+      "best_rank": 12,
       "seeds": [
         "how to organize closet"
       ],
@@ -12950,7 +12866,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 4,
       "seeds": [
         "how to organize closet"
       ],
@@ -12961,6 +12877,46 @@
       "heading_coverage": 1.0,
       "heading_page": "/articles/how-to-declutter-a-bedroom.html",
       "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
+      "query": "how to organize closet better",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 14,
+      "seeds": [
+        "how to organize closet"
+      ],
+      "room": "",
+      "best_page": "/zones/hall-closet-the-cleaning-equipment-zone.html",
+      "best_page_title": "How to organize the hall closet cleaning equipment",
+      "coverage": 0.5,
+      "heading_coverage": 0.5,
+      "heading_page": "/zones/primary-bedroom-the-primary-closet.html",
+      "matched_on": "title",
+      "status": "partial",
+      "unmatched_words": [
+        "better"
+      ]
+    },
+    {
+      "query": "how to organize closet by category",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 7,
+      "seeds": [
+        "how to organize closet"
+      ],
+      "room": "",
+      "best_page": "/zones/hall-closet-the-cleaning-equipment-zone.html",
+      "best_page_title": "How to organize the hall closet cleaning equipment",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/primary-bedroom-the-primary-closet.html",
+      "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
     },
@@ -12988,26 +12944,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
-      "seeds": [
-        "how to organize closet"
-      ],
-      "room": "",
-      "best_page": "/articles/how-to-declutter-a-bedroom.html",
-      "best_page_title": "How to declutter a bedroom in one day, step by step",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-declutter-a-bedroom.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "how to organize closet drawers",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 13,
+      "best_rank": 6,
       "seeds": [
         "how to organize closet"
       ],
@@ -13026,7 +12963,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 15,
       "seeds": [
         "how to organize closet"
       ],
@@ -13064,7 +13001,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 8,
       "seeds": [
         "how to organize closet"
       ],
@@ -13098,30 +13035,11 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize closet top shelf",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 14,
-      "seeds": [
-        "how to organize closet"
-      ],
-      "room": "",
-      "best_page": "/downloads/6S-Standards-Pack.html",
-      "best_page_title": "The 6S Success Standards Pack",
-      "coverage": 0.333,
-      "heading_coverage": 1.0,
-      "heading_page": "/downloads/6S-Standards-Pack.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize closet under stairs",
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 10,
       "seeds": [
         "how to organize closet"
       ],
@@ -13136,11 +13054,30 @@
       "unmatched_words": []
     },
     {
+      "query": "how to organize closet with lots of clothes",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 13,
+      "seeds": [
+        "how to organize closet"
+      ],
+      "room": "",
+      "best_page": "/articles/how-to-declutter-a-bedroom.html",
+      "best_page_title": "How to declutter a bedroom in one day, step by step",
+      "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/how-to-declutter-a-bedroom.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
       "query": "how to organize closet with sliding doors",
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 11,
       "seeds": [
         "how to organize closet"
       ],
@@ -13157,30 +13094,11 @@
       ]
     },
     {
-      "query": "how to organize closet with wire shelves",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 4,
-      "seeds": [
-        "how to organize closet"
-      ],
-      "room": "",
-      "best_page": "/articles/how-to-organize-a-pantry.html",
-      "best_page_title": "How to organize a pantry, step by step",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-a-pantry.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize closet without drawers",
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organize closet"
       ],
@@ -13199,7 +13117,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 9,
       "seeds": [
         "how to organize closet"
       ],
@@ -13237,7 +13155,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "how to organize coat hooks"
       ],
@@ -13247,25 +13165,6 @@
       "coverage": 0.5,
       "heading_coverage": 1.0,
       "heading_page": "/zones/entryway-the-coats-and-outerwear.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "how to organize comforters and sheets",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 7,
-      "seeds": [
-        "how to organize bed and linens"
-      ],
-      "room": "",
-      "best_page": "/articles/how-to-organize-a-linen-closet.html",
-      "best_page_title": "How to organize a linen closet: sheets, towels and shelves",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-a-linen-closet.html",
       "matched_on": "heading",
       "status": "covered",
       "unmatched_words": []
@@ -13349,7 +13248,7 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize craft space",
+      "query": "how to organize craft room step by step",
       "sources": [
         "google"
       ],
@@ -13358,11 +13257,11 @@
         "how to organize craft area"
       ],
       "room": "",
-      "best_page": "/articles/more-storage-wont-fix-clutter.html",
-      "best_page_title": "More storage will not fix a messy room",
-      "coverage": 0.5,
+      "best_page": "/articles/how-to-organize-a-family-room.html",
+      "best_page_title": "How to organize a family room, step by step",
+      "coverage": 0.75,
       "heading_coverage": 1.0,
-      "heading_page": "/articles/more-storage-wont-fix-clutter.html",
+      "heading_page": "/articles/how-to-organize-a-family-room.html",
       "matched_on": "heading",
       "status": "covered",
       "unmatched_words": []
@@ -13543,7 +13442,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organize diaper storage"
       ],
@@ -13581,7 +13480,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "how to organize diaper storage"
       ],
@@ -13600,7 +13499,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "how to organize diaper storage"
       ],
@@ -13621,7 +13520,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "how to organize diaper storage"
       ],
@@ -13642,7 +13541,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organize diaper storage"
       ],
@@ -13740,7 +13639,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 8,
       "seeds": [
         "how to organize dresser"
       ],
@@ -13816,7 +13715,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 5,
       "seeds": [
         "how to organize dresser"
       ],
@@ -13835,7 +13734,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 2,
       "seeds": [
         "how to organize dresser"
       ],
@@ -13873,7 +13772,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organize dresser"
       ],
@@ -13892,7 +13791,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organize dresser"
       ],
@@ -13930,7 +13829,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "how to organize dresser"
       ],
@@ -14087,6 +13986,7 @@
       ],
       "best_rank": 3,
       "seeds": [
+        "how to organize a entryway",
         "how to declutter a entryway",
         "how to organize a hall closet",
         "how to declutter a hall closet"
@@ -14539,7 +14439,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "how to organize craft area"
       ],
@@ -14769,7 +14669,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 10,
       "seeds": [
         "how to organize linen storage"
       ],
@@ -14784,6 +14684,27 @@
       "unmatched_words": [
         "kondo",
         "marie"
+      ]
+    },
+    {
+      "query": "how to organize linen closet reddit",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 9,
+      "seeds": [
+        "how to organize linen storage"
+      ],
+      "room": "",
+      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
+      "best_page_title": "How to organize the hall closet linen storage",
+      "coverage": 0.667,
+      "heading_coverage": 0.667,
+      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
+      "matched_on": "title",
+      "status": "partial",
+      "unmatched_words": [
+        "reddit"
       ]
     },
     {
@@ -15018,30 +14939,11 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize my craft area",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 6,
-      "seeds": [
-        "how to organize craft area"
-      ],
-      "room": "",
-      "best_page": "/zones/family-room-the-craft-and-activity-zone.html",
-      "best_page_title": "How to organize the family room craft area",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/family-room-the-craft-and-activity-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize my craft room",
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "how to organize craft area"
       ],
@@ -15235,7 +15137,6 @@
       ],
       "best_rank": 13,
       "seeds": [
-        "how to organize a nursery",
         "how to declutter a nursery"
       ],
       "room": "Nursery",
@@ -15255,7 +15156,6 @@
       ],
       "best_rank": 12,
       "seeds": [
-        "how to organize a nursery",
         "how to declutter a nursery"
       ],
       "room": "Nursery",
@@ -15388,7 +15288,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organize outdoor storage"
       ],
@@ -15697,7 +15597,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organize craft area"
       ],
@@ -15816,7 +15716,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 6,
       "seeds": [
         "how to organize sink area"
       ],
@@ -15835,7 +15735,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 5,
       "seeds": [
         "how to organize sink area"
       ],
@@ -15869,6 +15769,25 @@
       "unmatched_words": []
     },
     {
+      "query": "how to organize small craft room",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 10,
+      "seeds": [
+        "how to organize craft area"
+      ],
+      "room": "",
+      "best_page": "/articles/how-to-organize-a-family-room.html",
+      "best_page_title": "How to organize a family room, step by step",
+      "coverage": 0.667,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/how-to-organize-a-family-room.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
       "query": "how to organize small entryway closet",
       "sources": [
         "google"
@@ -15884,6 +15803,25 @@
       "coverage": 0.333,
       "heading_coverage": 1.0,
       "heading_page": "/articles/how-to-organize-an-entryway.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
+      "query": "how to organize small linen closet",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 15,
+      "seeds": [
+        "how to organize linen storage"
+      ],
+      "room": "",
+      "best_page": "/articles/how-to-organize-a-linen-closet.html",
+      "best_page_title": "How to organize a linen closet: sheets, towels and shelves",
+      "coverage": 0.667,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/how-to-organize-a-linen-closet.html",
       "matched_on": "heading",
       "status": "covered",
       "unmatched_words": []
@@ -16065,25 +16003,6 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize storage in garage",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 9,
-      "seeds": [
-        "how to organize outdoor storage"
-      ],
-      "room": "Garage",
-      "best_page": "/zones/garage-the-bulk-and-overhead-storage.html",
-      "best_page_title": "How to organize the garage bulk and overhead storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/garage-the-bulk-and-overhead-storage.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize storage room",
       "sources": [
         "google"
@@ -16183,7 +16102,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 9,
       "seeds": [
         "how to organize towels"
       ],
@@ -16236,21 +16155,21 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize towels in a small closet",
+      "query": "how to organize towels in a closet",
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 6,
       "seeds": [
         "how to organize towels"
       ],
       "room": "",
-      "best_page": "/zones/hall-closet-the-paper-and-household-backstock.html",
-      "best_page_title": "How to organize the hall closet paper goods storage",
-      "coverage": 0.667,
+      "best_page": "/articles/how-to-organize-a-linen-closet.html",
+      "best_page_title": "How to organize a linen closet: sheets, towels and shelves",
+      "coverage": 1.0,
       "heading_coverage": 1.0,
       "heading_page": "/zones/hall-closet-the-paper-and-household-backstock.html",
-      "matched_on": "heading",
+      "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
     },
@@ -16316,7 +16235,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 7,
       "seeds": [
         "how to organize towels"
       ],
@@ -16411,7 +16330,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 10,
       "seeds": [
         "how to organize towels"
       ],
@@ -16430,7 +16349,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organize towels"
       ],
@@ -16449,7 +16368,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 8,
       "seeds": [
         "how to organize towels"
       ],
@@ -16525,7 +16444,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 10,
       "seeds": [
         "how to organize a kids bedroom",
         "how to declutter a kids bedroom"
@@ -16598,6 +16517,25 @@
       "unmatched_words": []
     },
     {
+      "query": "how to organize under my sink",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 4,
+      "seeds": [
+        "how to organize sink area"
+      ],
+      "room": "",
+      "best_page": "/zones/primary-bathroom-the-under-sink-cabinet.html",
+      "best_page_title": "How to organize the primary bathroom under-sink cabinet",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/kitchen-the-sink-and-dishwashing-zone.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
       "query": "how to organize vanity top",
       "sources": [
         "google"
@@ -16655,44 +16593,6 @@
       "unmatched_words": []
     },
     {
-      "query": "how to organize your charging station",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 5,
-      "seeds": [
-        "how to organize charging station"
-      ],
-      "room": "",
-      "best_page": "/zones/family-room-the-charging-and-device-zone.html",
-      "best_page_title": "How to organize the family room charging station",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/why-you-cant-find-the-right-charger.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "how to organize your craft room on a budget",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 11,
-      "seeds": [
-        "how to organize craft area"
-      ],
-      "room": "",
-      "best_page": "/articles/more-storage-wont-fix-clutter.html",
-      "best_page_title": "More storage will not fix a messy room",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/more-storage-wont-fix-clutter.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "how to organize your laundry detergent",
       "sources": [
         "google"
@@ -16707,25 +16607,6 @@
       "coverage": 1.0,
       "heading_coverage": 1.0,
       "heading_page": "/zones/laundry-room-the-detergent-and-treatment-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "how to organize your linen closet",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 15,
-      "seeds": [
-        "how to organize linen storage"
-      ],
-      "room": "",
-      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
-      "best_page_title": "How to organize the hall closet linen storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
       "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
@@ -16880,7 +16761,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "how to organize a family room"
       ],
@@ -16901,7 +16782,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organize a dining room",
         "how to organize a living room",
@@ -16945,7 +16826,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 10,
       "seeds": [
         "how to organize a nursery"
       ],
@@ -16966,7 +16847,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 9,
       "seeds": [
         "how to organize a nursery"
       ],
@@ -17088,27 +16969,6 @@
       "unmatched_words": [
         "plan",
         "templates"
-      ]
-    },
-    {
-      "query": "how to prepare a guest bedroom",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 3,
-      "seeds": [
-        "how to organize a guest bedroom"
-      ],
-      "room": "Guest Bedroom",
-      "best_page": "/zones/guest-bedroom-the-guest-bed-and-linens.html",
-      "best_page_title": "How to organize the guest bedroom bed and linens",
-      "coverage": 0.667,
-      "heading_coverage": 0.667,
-      "heading_page": "/zones/guest-bedroom-the-guest-bed-and-linens.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "prepare"
       ]
     },
     {
@@ -17612,7 +17472,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "stair landing organization ideas"
       ],
@@ -17930,7 +17790,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -17949,7 +17809,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -17967,30 +17827,11 @@
       ]
     },
     {
-      "query": "kitchen organization ideas for apartments",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 6,
-      "seeds": [
-        "kitchen organization ideas"
-      ],
-      "room": "Kitchen",
-      "best_page": "/zones/kitchen-the-cooking-zone.html",
-      "best_page_title": "How to organize the kitchen stove area",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/kitchen-the-cooking-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "kitchen organization ideas for pots and pans",
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 2,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18028,7 +17869,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18047,7 +17888,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 7,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18068,7 +17909,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 10,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18087,7 +17928,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 11,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18106,7 +17947,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 9,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18127,7 +17968,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 6,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18148,7 +17989,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 5,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18167,7 +18008,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18182,11 +18023,32 @@
       "unmatched_words": []
     },
     {
+      "query": "kitchen organization ideas reddit",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 15,
+      "seeds": [
+        "kitchen organization ideas"
+      ],
+      "room": "Kitchen",
+      "best_page": "/zones/kitchen-the-cooking-zone.html",
+      "best_page_title": "How to organize the kitchen stove area",
+      "coverage": 0.5,
+      "heading_coverage": 0.5,
+      "heading_page": "/zones/kitchen-the-cooking-zone.html",
+      "matched_on": "title",
+      "status": "partial",
+      "unmatched_words": [
+        "reddit"
+      ]
+    },
+    {
       "query": "kitchen organization ideas small kitchen",
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 8,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -18245,7 +18107,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "stair landing organization ideas"
       ],
@@ -18679,7 +18541,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "laundry room organization ideas"
       ],
@@ -18717,7 +18579,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "laundry room organization ideas"
       ],
@@ -18846,11 +18708,32 @@
       "unmatched_words": []
     },
     {
-      "query": "linen closet organization baskets",
+      "query": "linen closet organization amazon",
       "sources": [
         "google"
       ],
       "best_rank": 13,
+      "seeds": [
+        "linen closet organization"
+      ],
+      "room": "",
+      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
+      "best_page_title": "How to organize the hall closet linen storage",
+      "coverage": 0.667,
+      "heading_coverage": 0.667,
+      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
+      "matched_on": "title",
+      "status": "partial",
+      "unmatched_words": [
+        "amazon"
+      ]
+    },
+    {
+      "query": "linen closet organization baskets",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 10,
       "seeds": [
         "linen closet organization"
       ],
@@ -18869,7 +18752,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 14,
+      "best_rank": 11,
       "seeds": [
         "linen closet organization"
       ],
@@ -18888,7 +18771,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 8,
       "seeds": [
         "linen closet organization"
       ],
@@ -18907,7 +18790,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 14,
       "seeds": [
         "linen closet organization"
       ],
@@ -18922,11 +18805,33 @@
       "unmatched_words": []
     },
     {
+      "query": "linen closet organization dollar tree",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 15,
+      "seeds": [
+        "linen closet organization"
+      ],
+      "room": "",
+      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
+      "best_page_title": "How to organize the hall closet linen storage",
+      "coverage": 0.5,
+      "heading_coverage": 0.5,
+      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
+      "matched_on": "title",
+      "status": "partial",
+      "unmatched_words": [
+        "dollar",
+        "tree"
+      ]
+    },
+    {
       "query": "linen closet organization hacks",
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 9,
       "seeds": [
         "linen closet organization"
       ],
@@ -18964,7 +18869,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 4,
       "seeds": [
         "linen closet organization"
       ],
@@ -18983,7 +18888,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 7,
       "seeds": [
         "linen closet organization"
       ],
@@ -19002,56 +18907,16 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
-      "seeds": [
-        "linen closet organization"
-      ],
-      "room": "",
-      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
-      "best_page_title": "How to organize the hall closet linen storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
-      "query": "linen closet organization nearby",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 7,
-      "seeds": [
-        "linen closet organization"
-      ],
-      "room": "",
-      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
-      "best_page_title": "How to organize the hall closet linen storage",
-      "coverage": 0.667,
-      "heading_coverage": 0.667,
-      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "nearby"
-      ]
-    },
-    {
-      "query": "linen closet organization sheets",
-      "sources": [
-        "google"
-      ],
       "best_rank": 5,
       "seeds": [
         "linen closet organization"
       ],
       "room": "",
-      "best_page": "/articles/how-to-organize-a-linen-closet.html",
-      "best_page_title": "How to organize a linen closet: sheets, towels and shelves",
+      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
+      "best_page_title": "How to organize the hall closet linen storage",
       "coverage": 1.0,
       "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-a-linen-closet.html",
+      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
       "matched_on": "title",
       "status": "covered",
       "unmatched_words": []
@@ -19080,7 +18945,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "linen closet organization"
       ],
@@ -19101,7 +18966,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 15,
+      "best_rank": 12,
       "seeds": [
         "linen closet organization"
       ],
@@ -19120,7 +18985,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 6,
       "seeds": [
         "linen closet organization"
       ],
@@ -19268,7 +19133,8 @@
       ],
       "best_rank": 5,
       "seeds": [
-        "living room organization ideas"
+        "living room organization ideas",
+        "family room organization ideas"
       ],
       "room": "Living Room",
       "best_page": "/rooms/living-room.html",
@@ -19325,7 +19191,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 1,
       "seeds": [
         "dining room organization ideas",
         "family room organization ideas"
@@ -19808,11 +19674,11 @@
       "unmatched_words": []
     },
     {
-      "query": "master bedroom decorating ideas 2025",
+      "query": "master bedroom decorating ideas",
       "sources": [
         "google"
       ],
-      "best_rank": 15,
+      "best_rank": 4,
       "seeds": [
         "master bedroom organization"
       ],
@@ -19854,7 +19720,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 11,
       "seeds": [
         "master bedroom organization"
       ],
@@ -19871,26 +19737,26 @@
       ]
     },
     {
-      "query": "master bedroom design as per vastu",
+      "query": "master bedroom design floor plan",
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 14,
       "seeds": [
         "master bedroom organization"
       ],
       "room": "",
-      "best_page": "/zones/primary-bedroom-the-primary-closet.html",
-      "best_page_title": "How to organize the primary bedroom closet",
+      "best_page": "/zones/primary-bedroom-the-bed-and-bedding-zone.html",
+      "best_page_title": "How to organize the primary bedroom bed and bedding",
       "coverage": 0.2,
       "heading_coverage": 0.4,
-      "heading_page": "/zones/primary-bedroom-the-primary-closet.html",
+      "heading_page": "/zones/primary-bedroom-the-bed-and-bedding-zone.html",
       "matched_on": "heading",
       "status": "gap",
       "unmatched_words": [
         "design",
-        "per",
-        "vastu"
+        "master",
+        "plan"
       ]
     },
     {
@@ -19919,7 +19785,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 12,
       "seeds": [
         "master bedroom organization"
       ],
@@ -19940,7 +19806,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 10,
       "seeds": [
         "master bedroom organization"
       ],
@@ -19957,33 +19823,11 @@
       ]
     },
     {
-      "query": "master bedroom design in india",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 14,
-      "seeds": [
-        "master bedroom organization"
-      ],
-      "room": "",
-      "best_page": "/zones/primary-bedroom-the-primary-closet.html",
-      "best_page_title": "How to organize the primary bedroom closet",
-      "coverage": 0.25,
-      "heading_coverage": 0.5,
-      "heading_page": "/zones/primary-bedroom-the-primary-closet.html",
-      "matched_on": "heading",
-      "status": "partial",
-      "unmatched_words": [
-        "design",
-        "india"
-      ]
-    },
-    {
       "query": "master bedroom design layout",
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 15,
       "seeds": [
         "master bedroom organization"
       ],
@@ -20000,11 +19844,32 @@
       ]
     },
     {
+      "query": "master bedroom design modern",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 13,
+      "seeds": [
+        "master bedroom organization"
+      ],
+      "room": "",
+      "best_page": "/zones/primary-bedroom-the-primary-closet.html",
+      "best_page_title": "How to organize the primary bedroom closet",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/zones/primary-bedroom-the-primary-closet.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "design"
+      ]
+    },
+    {
       "query": "master bedroom design pinterest",
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 8,
       "seeds": [
         "master bedroom organization"
       ],
@@ -20025,7 +19890,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 5,
       "seeds": [
         "master bedroom organization"
       ],
@@ -20043,11 +19908,32 @@
       ]
     },
     {
+      "query": "master bedroom design simple",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 6,
+      "seeds": [
+        "master bedroom organization"
+      ],
+      "room": "",
+      "best_page": "/zones/primary-bedroom-the-primary-closet.html",
+      "best_page_title": "How to organize the primary bedroom closet",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/zones/primary-bedroom-the-primary-closet.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "design"
+      ]
+    },
+    {
       "query": "master bedroom design with wardrobe",
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "master bedroom organization"
       ],
@@ -20083,30 +19969,11 @@
       "unmatched_words": []
     },
     {
-      "query": "master bedroom storage",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 13,
-      "seeds": [
-        "master bedroom organization"
-      ],
-      "room": "",
-      "best_page": "/rooms/primary-bedroom.html",
-      "best_page_title": "How to organize a primary bedroom, zone by zone",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/rooms/primary-bedroom.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "master bedroom storage ideas",
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 9,
       "seeds": [
         "master bedroom organization"
       ],
@@ -20572,7 +20439,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20593,7 +20460,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20612,7 +20479,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 6,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20631,7 +20498,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20650,7 +20517,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20672,7 +20539,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 1,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20691,7 +20558,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20729,7 +20596,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20748,7 +20615,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20769,7 +20636,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 9,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20788,7 +20655,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 1,
+      "best_rank": 2,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20803,30 +20670,32 @@
       "unmatched_words": []
     },
     {
-      "query": "pantry organization ideas shelves",
+      "query": "pantry organization ideas reddit",
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 15,
       "seeds": [
         "pantry organization ideas"
       ],
       "room": "Pantry",
-      "best_page": "/zones/pantry-the-dry-goods-shelves.html",
-      "best_page_title": "How to organize the pantry dry goods shelves",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/pantry-the-dry-goods-shelves.html",
+      "best_page": "/zones/pantry-the-backstock-and-bulk.html",
+      "best_page_title": "How to organize the pantry bulk storage",
+      "coverage": 0.5,
+      "heading_coverage": 0.5,
+      "heading_page": "/zones/pantry-the-backstock-and-bulk.html",
       "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": []
+      "status": "partial",
+      "unmatched_words": [
+        "reddit"
+      ]
     },
     {
       "query": "pantry organization ideas with baskets",
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -20864,7 +20733,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 6,
       "seeds": [
         "how to organize a nursery"
       ],
@@ -20877,6 +20746,48 @@
       "matched_on": "heading",
       "status": "covered",
       "unmatched_words": []
+    },
+    {
+      "query": "plant nursery mesa az",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 4,
+      "seeds": [
+        "how to organize a nursery"
+      ],
+      "room": "Nursery",
+      "best_page": "/downloads/6S-Standards-Pack.html",
+      "best_page_title": "The 6S Success Standards Pack",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "mesa"
+      ]
+    },
+    {
+      "query": "plant nursery phoenix",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 3,
+      "seeds": [
+        "how to organize a nursery"
+      ],
+      "room": "Nursery",
+      "best_page": "/downloads/6S-Standards-Pack.html",
+      "best_page_title": "The 6S Success Standards Pack",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "phoenix"
+      ]
     },
     {
       "query": "practical bathroom organization ideas",
@@ -21570,7 +21481,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "stair landing organization ideas"
       ],
@@ -21589,7 +21500,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "stair landing organization ideas"
       ],
@@ -21608,7 +21519,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "stair landing organization ideas"
       ],
@@ -21987,25 +21898,6 @@
       "unmatched_words": []
     },
     {
-      "query": "walk in closet organization ideas on a budget",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 3,
-      "seeds": [
-        "walk in closet organization"
-      ],
-      "room": "",
-      "best_page": "/articles/more-storage-wont-fix-clutter.html",
-      "best_page_title": "More storage will not fix a messy room",
-      "coverage": 0.333,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/more-storage-wont-fix-clutter.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "walk in closet organization ikea",
       "sources": [
         "google"
@@ -22037,6 +21929,25 @@
       "best_page": "/articles/more-storage-wont-fix-clutter.html",
       "best_page_title": "More storage will not fix a messy room",
       "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/more-storage-wont-fix-clutter.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
+    },
+    {
+      "query": "walk in closet organization on a budget",
+      "sources": [
+        "google"
+      ],
+      "best_rank": 3,
+      "seeds": [
+        "walk in closet organization"
+      ],
+      "room": "",
+      "best_page": "/articles/more-storage-wont-fix-clutter.html",
+      "best_page_title": "More storage will not fix a messy room",
+      "coverage": 0.333,
       "heading_coverage": 1.0,
       "heading_page": "/articles/more-storage-wont-fix-clutter.html",
       "matched_on": "heading",
@@ -22286,7 +22197,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "how to organize outdoor storage"
       ],
@@ -22324,7 +22235,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "why is my pantry always messy"
       ],
@@ -22360,31 +22271,11 @@
       ]
     },
     {
-      "query": "why does my house always feel messy",
-      "sources": [
-        "google"
-      ],
-      "best_rank": 2,
-      "seeds": [
-        "why is my kitchen always messy",
-        "why is my pantry always messy"
-      ],
-      "room": "",
-      "best_page": "/articles/why-is-my-house-always-messy.html",
-      "best_page_title": "Why is my house always messy?",
-      "coverage": 0.75,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/why-is-my-house-always-messy.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": []
-    },
-    {
       "query": "why does my house always look messy",
       "sources": [
         "google"
       ],
-      "best_rank": 4,
+      "best_rank": 2,
       "seeds": [
         "why is my kitchen always messy"
       ],
@@ -22630,7 +22521,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 2,
+      "best_rank": 1,
       "seeds": [
         "why is my kitchen always messy",
         "why is my pantry always messy"
@@ -22709,7 +22600,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 1,
+      "best_rank": 3,
       "seeds": [
         "why is my kitchen always messy"
       ],
@@ -22728,7 +22619,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "why is my kitchen always messy"
       ],
@@ -22749,7 +22640,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "why is my kitchen always messy"
       ],
@@ -22770,7 +22661,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "why is my kitchen always messy"
       ],
@@ -22810,7 +22701,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "why is my pantry always messy"
       ],
@@ -22831,7 +22722,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "why is my pantry always messy"
       ],
@@ -22852,7 +22743,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "why is my pantry always messy"
       ],
@@ -22873,7 +22764,7 @@
       "sources": [
         "google"
       ],
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "why is my pantry always messy"
       ],
@@ -23246,6 +23137,5 @@
       "unmatched_words": []
     }
   ],
-  "scored_against_commit": "57c3ae5bf",
-  "scored_at": "2026-11-26T20:51:15Z"
+  "scored_against_commit": "c85cd0a7e"
 }
