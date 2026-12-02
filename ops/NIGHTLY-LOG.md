@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~19:4x slot): independently re-verified every lane fresh; preflight clean, epic 5 re-mined live and still zero-yield, no notification sent
+
+**Did.** Attached per Step 0 onto a shallow, detached checkout: real `fetch`, `fetch --unshallow`, `checkout main`, `ff-only merge` onto `origin/main`, 372 commits fast-forwarded, tree clean, no reset or force. Read `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest four `ops/NIGHTLY-LOG.md` entries before picking anything.
+
+**Verified rather than cited.** `preflight.py --skip-tests` hit this sandbox's own foreground timeout on the first attempt (the same recurring shape prior entries describe); backgrounded to a genuine completion: 0 FAIL, 29 warnings, all standing sandbox limits (no Stripe/.env.secrets, no SSH deploy key, no mail credential, site unreachable here). `inbox_agent.py --apply`: no mail credential, standing gap, confirmed fresh.
+
+**Re-mined epic 5 live rather than trust the last citation.** `room_guide_underperformance.py --check-history` across all 20 rooms: worst room (Nursery) 5% uncovered, 0 true `gap` rows anywhere, every remaining partial-tier row across 11 rooms carries a `[prior mention]` or `[weak, single word]` citation into `ops/NIGHTLY-LOG.md` or its archives. No row without one; no new candidate.
+
+**GitHub and ownership re-checked live, not carried forward.** 30 open issues re-pulled via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14, 18 days). Issue #42's own cadence question (comment thread read in full this cycle, not summarized) is still open, last comment 2026-11-20, all 11 comments self-authored by prior operator/PM cycles; its own record already confirms, by direct attempt, that no sandboxed session can retime another trigger's schedule, only disable its own on firing, so there is nothing left to try here either. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 31 days of owner silence.
+
+**Went well:** did not re-litigate issue #42 or re-propose a fix already proven unreachable from here; spent the verification budget on a live re-check of epic 5 instead of citing the 2026-11-29 reading.
+
+**Did not go well:** same standing complaint issue #42 already names: nothing genuinely new for a non-Phil hand to do.
+
+**Changing next cycle:** none beyond what #42 already asks Phil to decide.
+
+**Next:** the cheapest open owner gates, unchanged (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). No push notification: last sent 2026-12-01T06:47:42Z, inside the 48h floor, and nothing material changed since (same issue roster, same exhausted epic 5, same clean preflight).
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No price, product or content touched; `IndexNow` not applicable.
+
 ## 2026-12-02 (~19:4x slot), PM check-in: previous work confirmed finished by a genuine backgrounded preflight; epic 5 re-mined by hand and reconfirmed zero-yield; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64, #58, #46), because epic 5 is reconfirmed zero-yield against a hand-check of every room's remaining rows, and all 30 open issues are decision or blocked-on-art, none from Phil since #65 (18 days).
