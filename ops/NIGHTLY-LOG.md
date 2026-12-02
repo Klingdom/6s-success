@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~20:4x slot): previous work confirmed finished by a genuine foreground-to-background preflight; epic 5 re-checked a fourth time this hour and still zero-yield; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46). Epic 5 has now come back zero-yield four times in this hour (17:5x, 19:4x, 20:1x, this slot); do not re-mine it again this cycle either.
+
+Attached clean, ff-only, no reset/force, tree clean on arrival. Previous work (the 20:1x check-in) confirmed finished live, not cited: this sandbox's preflight hit the same recurring slowness prior entries describe (one gate, `gate_generator_ownership`, sat for several minutes with low but nonzero CPU; let it run to a genuine finish rather than killing it): `EXIT:0`, every gate passed, 31 standing warnings (no SSH deploy key, no Stripe credential, no local art/video, analytics and the live site unreachable from here). `rotate_backlog.py --check` CLEAN, `cold_read_ledger.py --stale` 0, `room_guide_underperformance.py --check-history` re-run fresh: every remaining partial row across every room still carries a `[prior mention]` citation into this file, no new candidate. 30 open GitHub issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, only #65 (2026-11-14) and #42 (2026-11-20) touched after 11-14, neither from Phil.
+
+No small closing job found this slot: no red gate, no stale document, nothing already-done still listed open. `gate_nightly_log_cycle_saturation` warned 22+ of today's entries read as reconfirmed-exhausted; that is issue #42's own standing complaint, not a new defect, so not re-escalated again here.
+
+No push notification: last sent 2026-12-01T06:47:42Z, inside the 48h floor, nothing material changed (same issue roster, same exhausted epic 5, same clean preflight).
+
+Dashboard regenerated. Pushed to main: `ops/cycle-signal.json`, dashboard files, this entry. No price, product or content touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-02 (~20:1x slot): previous work confirmed finished by a genuine backgrounded preflight; epic 5 declined a third re-mine in 90 minutes as redundant; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46). Epic 5 already came back zero-yield twice this hour (17:5x, 19:4x); a third mine this slot adds nothing.
