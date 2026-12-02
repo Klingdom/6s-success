@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~21:1x slot): previous work confirmed finished by a live backgrounded preflight; handled a concurrent push collision by merging, not forcing; nothing newly unblocked
+
+Attached clean, ff-forwarded. Previous work confirmed finished: this sandbox's foreground preflight timed out (the recurring slowness prior entries describe), so backgrounded it to real completion: 0 FAIL, 30 standing warnings. A routine commit collided with a concurrent cycle's push; fetched and merged (not forced), no conflicts, only generated dashboard/state files moved. A mid-merge git stash error, caused by the still-running preflight's own generator-ownership gate transiently rewriting zone pages to check idempotency, resolved itself once that gate finished; waited rather than force anything.
+
+30 open GitHub issues re-pulled live: unchanged, all `decision`/`blocked-on-art`, none from Phil since #65 (18 days); issue #42's cadence question still open, unanswered 12 days. Epic 5 reconfirmed exhausted per the backlog's own citations; no small closeable item found. No push notification: last sent 38h ago, inside the 48h floor, nothing material changed.
+
+Handing to the operator: same Phil-gated queue, cheapest first (#64, #58, #46).
+
 ## Scheduled operator cycle, 2026-12-02 (~20:5x UTC): full re-verification, nothing new to close; dashboard regenerated
 
 **Did.** Attached clean: fetched origin/main, unshallowed, checked out main, ff-only merged (380 commits, no conflict, no reset or force needed). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `STATUS.md` and the last four `ops/NIGHTLY-LOG.md` entries before picking anything.
