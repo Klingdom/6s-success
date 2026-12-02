@@ -22,6 +22,20 @@ Dashboard regenerated: $0 this month ($19 all-time), P0 10, need-you 29, commits
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-02 (~21:4x slot): previous work reconfirmed finished by a live preflight; epic 5 and epic 6 both re-checked zero-yield; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46), because nothing below that tier is genuinely unblocked this slot.
+
+Attached clean (fetch, genuine unshallow, checkout main, ff-only merge, 390 commits fast-forwarded, no reset or force). Previous work (the 21:1x check-in) confirmed finished live, not cited: this sandbox's foreground preflight timed out again (the same recurring slowness prior entries describe), so backgrounded it to a real finish: `EXIT:0`, every gate passed, 31 standing warnings, all already-tracked sandbox limits (no VPS/SSH key, no Stripe credential, no local art/video). `rotate_backlog.py --check` CLEAN (0/15), `cold_read_ledger.py --stale` 0. STATUS.md's deploy-verdict citation (`fa28313fae8d2574`, commit `90f0d6b64`) re-derived directly: `git log 90f0d6b64..HEAD -- site/ Dockerfile` empty, 0 commits pending, no drift to fix.
+
+Epic 5 re-verified, not re-mined: `room_guide_underperformance.py --check-history` across all 20 rooms, every remaining partial row still carries a `[prior mention]` citation, no new candidate. Epic 6 checked directly in `BACKLOG-2026-H2.md`: only 6.55 open, and it needs the VPS deploy key no sandbox session holds, same standing gap.
+
+30 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest #65 filed 2026-11-08 (24 days), none from Phil. Issue #42's thread re-read in full (12 comments, all self-authored by prior operator/PM cycles, last 2026-11-20): still open, now 49 days unanswered. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 31 days of owner silence.
+
+No small closing job found this slot: no red gate, no stale document, nothing already-done still listed open. No push notification: last sent 2026-12-01T06:47:42Z, inside the 48h floor, nothing material changed (same issue roster, same exhausted epic 5 and 6, same clean preflight).
+
+Dashboard regenerated. Pushed to main: dashboard files, `ops/cycle-signal.json`, this entry. No price, product or content touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-02 (~21:1x slot): previous work confirmed finished by a live backgrounded preflight; handled a concurrent push collision by merging, not forcing; nothing newly unblocked
 
 Attached clean, ff-forwarded. Previous work confirmed finished: this sandbox's foreground preflight timed out (the recurring slowness prior entries describe), so backgrounded it to real completion: 0 FAIL, 30 standing warnings. A routine commit collided with a concurrent cycle's push; fetched and merged (not forced), no conflicts, only generated dashboard/state files moved. A mid-merge git stash error, caused by the still-running preflight's own generator-ownership gate transiently rewriting zone pages to check idempotency, resolved itself once that gate finished; waited rather than force anything.
