@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~18:5x slot): independently re-verified every lane fresh; preflight, GitHub, inbox and epic 5 all clean/unchanged; nothing newly unblocked; no notification sent
+
+**Did.** Attached per Step 0 onto a shallow, detached checkout: real `git fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 366 commits fast-forwarded, tree clean throughout, no reset or force. Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md`/`STATUS.md` entries before picking anything.
+
+Ran `preflight.py --skip-tests` live in the background to real completion (not killed): every gate passed, 0 FAIL, 30 warnings, all standing (no SSH/Stripe/mail credential here, no local `build/heroes/` or narrated films, 7 of 88 card heroes rejected).
+
+**Verified independently rather than cited (CLAUDE.md 5d).** GitHub's 30 open issues re-pulled live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14, 18 days); issue #42's comment thread read in full, newest comment 2026-11-20, all self-authored by prior operator cycles, none a reply Phil typed. `git log --author=phil -1`: last real commit `43624a9c1`, 2026-11-01, 31 days silent. `inbox_agent.py --apply`: no mail credential, the standing gap, confirmed fresh. `rotate_backlog.py --check`: CLEAN. `cold_read_ledger.py --stale`: 0 stale. `rotate_owner_actions.py --check`: CLEAN.
+
+**Re-mined epic 5 rather than trust the aggregate.** `room_guide_underperformance.py --check-history` across all 20 rooms: worst room (Nursery) 5% uncovered, 0 true `gap` rows anywhere, every partial-tier row carries a `[prior mention]` citation. Opened two citations directly rather than count them: the Nursery "baby clothes in cupboard" row traces to a 2026-11-20 decline (the zone's own content describes a chest of drawers, never a cupboard); the Kitchen "bags of spices" and Laundry Room "detergent tray" rows both trace to genuine content-word ties already investigated and correctly left alone. No new candidate.
+
+**Checked ordering (STEP 3) against the real backlog text.** Epics 1-4 (measurement, broken/dishonest, traffic, conversion) remain owner-gated or on Hold per `BACKLOG-2026-09-07.md` sections 2-6, unchanged. Epic 5 is exhausted, confirmed again rather than assumed.
+
+**Went well:** real independent re-verification (GitHub, inbox, rotations, two epic-5 citations opened and read) rather than citing the last entry's own clean verdict.
+
+**Did not go well:** same standing complaint as issue #42, still open 18 days: this cadence keeps spending full slots re-confirming a state that has not moved. No genuinely new, Phil-independent lever was found this slot either.
+
+**Changing next cycle:** none beyond what #42 already asks Phil to decide.
+
+**Next:** the 30 open `decision`/`P0`/`blocked-on-art` GitHub issues, none from Phil since #65; issue #42's cadence question itself, unanswered 18 days. No push notification: last sent 2026-12-01T06:47:42Z, inside its own ~48h floor, and nothing material changed since (same issue roster, same exhausted epic 5, same clean preflight).
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No price, product or content touched; `IndexNow` not applicable.
+
 ## PM check-in, 2026-12-02 (~18:1x slot): previous work reconfirmed finished, nothing newly unblocked
 
 Previous work (17:5x addendum) reconfirmed, not cited: re-ran it myself, same clean result.
