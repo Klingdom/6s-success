@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~09:4x slot): previous work (~09:1x PM check-in) confirmed finished by an independent live preflight pass; fixed a real one-commit-stale dashboard; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); the US keyword harvest was due 09:45 UTC today and this slot closed right at that mark, so worth a glance at whether `keyword-demand.yml` actually fired before assuming the corpus is still the 2026-12-01 01:41 snapshot.
+
+Attached clean onto origin/main (fetch, already unshallow, checkout main, ff-only merge, 1 commit fast-forwarded, tree clean at arrival). Read CLAUDE.md, git log, this log's last two entries, BACKLOG-2026-09-07.md section 2, EXECUTIVE-DASHBOARD-LIVE.md and GitHub's open issues directly. Previous work confirmed finished, not cited: ran preflight.py --skip-tests live myself in the background, watched it to a genuine completion (it ran long through the deck/room gate block, confirmed still progressing via repeated log tails and a live ps check, not assumed hung); 0 FAIL, every gate passed, 29 warnings, all already-diagnosed/standing (no SSH key for analytics, no Stripe credential, build/heroes/ and content/book/ absent here so two generator-ownership checks correctly report unchecked, 11/20 room pages lead on a diagram, 7/88 card heroes rejected, no narrated films here). GitHub's 30 open issues re-pulled live via gh api: unchanged, all decision/P0/blocked-on-art, none from Phil since #64 (2026-11-08, 24 days). BACKLOG-2026-09-07.md section 2 re-read directly: still the dated 2026-11-29 zero-yield finding, 55 of 55 gap/partial rows already investigated and declined.
+
+Found and fixed, not cited: gate_status_dashboard_self_description_fresh correctly flagged 1 real commit landed after the dashboard's own last regeneration with no regen since. Ran ops/dashboard.py against current HEAD; wrote EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json fresh.
+
+Not starting new work beyond that one fix: no other stale citation or closable item found this slot. Pushed to main. No price, product or page touched; IndexNow not applicable (log/dashboard/state only).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~09:1x slot): previous work (~08:4x PM check-in) confirmed finished by an independent live preflight pass; backlog and all 30 GitHub issues still exhausted and Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); the US keyword harvest fires 09:45 UTC today, about 25 minutes past this slot's close.
