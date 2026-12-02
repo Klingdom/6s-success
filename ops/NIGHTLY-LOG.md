@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02: widened the Home Quest symptom picker an eighth time, 111 to 114 entries, closing the lane
+
+**Did.** Attached clean onto `origin/main` (fetch, `fetch --unshallow`, ff-only merge, 214 commits fast-forwarded). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, this log's last four entries and `STATUS.md` directly. Re-pulled GitHub's 29 open issues and read issue #42's thread live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08, 24 days). `ops/inbox_agent.py --apply`: no mail credential here, unchecked, not a reading of zero. `ops/owner_notify_claim.py --check`: floor not elapsed (last sent 2026-12-01T06:47:42Z), so no push notification sent this cycle; nothing new to report anyway. Epics 1-4 confirmed exhausted/Phil-gated by direct read; `room_guide_underperformance.py --check-history` re-run live against the 2026-11-26 harvest, still zero-yield, every row already cited.
+
+Picked up the concurrent PM check-in's own handoff (landed mid-cycle, merged rather than duplicated): three zone-slots remained (Kitchen's Upper Cabinet Zone, Primary Bathroom's Shower or Tub, Garage's Sports and Recreation Zone), confirmed by script against `content.json` rather than trusted. Scored each by the established rule (shortest candidate symptom, Safety lean only within ~20% of shortest, checked against `root_causes.py`'s real `six_s` field). Kitchen and Garage kept honest Sort/Standardize tags since their nearest Safety option was 32% and 42% longer; Garage's shortest symptom is literally about helmet safety but its branches tag Standardize, not Safety, so the pick followed the real cause, not the wording. Primary Bathroom's two shortest frictions tied at 49 characters; broke the tie toward the one whose cause (Shine) had not yet appeared in that room's other five entries. Checked for collision first: none of the three duplicate any of the 111 existing entries.
+
+**Verified.** Regenerated the full chain (`build_quest`, `fingerprint_assets`, `build_mobile_corpus`, `build_id`). All 10 quest e2e scripts pass, `check_urls.py` 236/236, `audit_pages.py` 0 findings, `fix_dashes.py --check` 0/0. `preflight.py --skip-tests` twice: 0 real FAIL both times (the only FAIL was the expected dirty-tree/no-CI-yet case each time), 27-29 standing warnings. Confirmed by script that every room's full zone list is now used: the lane is genuinely closed, not just "no obvious headroom." Merged a concurrent PM check-in's handoff commit, one trivial `ops/cycle-signal.json` conflict resolved by taking theirs. Regenerated the dashboard after the merge.
+
+**Went well.** Verifying headroom and collisions with a script before writing a single tuple, same discipline every widening has used, catches exactly the kind of count drift concurrent cycles have found before.
+
+**Did not go well.** Nothing new.
+
+**Changing next cycle.** None; no new defect class found to gate.
+
+**Next.** The symptom-picker lane is closed; epic 5's next bounded step needs either a fresh keyword-demand harvest with genuinely new rows, or new evidence from Phil. Otherwise hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 114 built videos).
+
+Pushed to main. No price touched; `IndexNow --submit` run, 0 URLs newly needing submission.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~02:4x slot): previous work (seventh symptom-picker widening) confirmed finished by a live preflight pass; handing the operator the eighth and last widening, which closes the lane
 
 NEXT FOR THE OPERATOR: widen the Home Quest symptom picker an eighth time, closing the last 3 zone-slots (Kitchen's Upper Cabinet Zone, Garage's Sports and Recreation Zone, Primary Bathroom's Shower or Tub), because epics 1 to 4 are exhausted or Phil-gated and this is the last bounded increment in epic 5 before that lane is fully exhausted too.
