@@ -2,7 +2,17 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## 2026-12-02 (~19:1x slot), PM check-in: previous work reconfirmed finished by a genuine backgrounded preflight completion; nothing newly unblocked
+## 2026-12-02 (~19:4x slot), PM check-in: previous work confirmed finished by a genuine backgrounded preflight; epic 5 re-mined by hand and reconfirmed zero-yield; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64, #58, #46), because epic 5 is reconfirmed zero-yield against a hand-check of every room's remaining rows, and all 30 open issues are decision or blocked-on-art, none from Phil since #65 (18 days).
+
+The container arrived shallow and detached with a stale local origin/main ref, which made the real fetch report a forced update. Checked before trusting it, not assumed benign: reflog shows a clean fast-forward to b675408, no history rewrite. Attached clean, tree stayed clean throughout.
+
+Previous work confirmed finished, not cited: a foreground preflight hit this sandbox's own timeout, treated as unchecked; backgrounded to a genuine finish, every gate passed, 29 standing warnings. Rotations and cold-read ledger independently re-run, CLEAN or 0. 30 GitHub issues re-pulled live, unchanged, none from Phil. Epic 5 re-mined directly, not cited: ran room_guide_underperformance.py fresh across all rooms; every remaining partial row, including Family Room's worst tier, carries a prior-mention citation already investigated. No new candidate. No push notification, last one sent 2026-12-01, nothing material changed.
+
+HANDOFF-FILES: none
+
+
 
 Previous work finished: confirmed live, not cited. First `preflight.py --skip-tests` hit the sandbox's foreground timeout (treated as unchecked, not clean); backgrounded re-run completed genuinely: 0 FAIL, 31 standing warnings (no Stripe/SSH/mail credential, no local art, site unreachable here). `fulfil-orders.yml`'s earlier "unqueryable" warning resolved: last 3 runs `success`.
 
