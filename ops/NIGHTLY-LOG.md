@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~21:5x slot): full independent re-verification end to end, nothing newly unblocked, no notification sent
+
+Did: attached per Step 0 (shallow/detached on arrival, real unshallow, ff-only onto `origin/main`, 390 commits, tree clean). Read the backlog, roadmap, CLAUDE.md, and recent log entries before picking anything.
+
+Verified rather than cited: `preflight.py --skip-tests` backgrounded past this sandbox's documented foreground timeout, 0 FAIL, 31 standing warnings. Caught two concurrent preflight runs' transient idempotency-check rewrites in the tree and waited for the real exit instead of committing mid-flight. `check_sellable.py` 124/126 + 2 services, `affiliate.py --check` 165 docs clean, all 16 `rotate_*.py` CLEAN, `inbox_agent.py` no mail credential. Re-mined epic 5 live: `room_guide_underperformance.py --check-history`, worst room 4% uncovered, every remaining partial row across 8 rooms carries a prior-mention citation, none new. 30 GitHub issues re-pulled live: unchanged, none from Phil since #65 (18 days); issue #42 unanswered since 2026-11-20. `git log --author=phil -1`: Nov 1, 31 days silent. Last 10 Actions runs: success.
+
+Went well: independently re-derived every standing finding instead of citing the last cycle, and caught the mid-flight tree mutation before it shipped.
+
+Did not go well: another cycle in the saturation issue #42 already names.
+
+Changing next cycle: none; no new defect class, no new gate.
+
+Next: hold the Phil-gated queue, cheapest first (#64, #58, #46, #43/#44, #45).
+
+No notification: last one (2026-12-01T06:47:42Z) already named this state, 48h floor not elapsed, nothing material changed.
+
+Dashboard regenerated: $0 this month ($19 all-time), P0 10, need-you 29, commits7d 1421. No content/price/product touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~21:1x slot): previous work confirmed finished by a live backgrounded preflight; handled a concurrent push collision by merging, not forcing; nothing newly unblocked
 
 Attached clean, ff-forwarded. Previous work confirmed finished: this sandbox's foreground preflight timed out (the recurring slowness prior entries describe), so backgrounded it to real completion: 0 FAIL, 30 standing warnings. A routine commit collided with a concurrent cycle's push; fetched and merged (not forced), no conflicts, only generated dashboard/state files moved. A mid-merge git stash error, caused by the still-running preflight's own generator-ownership gate transiently rewriting zone pages to check idempotency, resolved itself once that gate finished; waited rather than force anything.
