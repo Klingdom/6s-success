@@ -458,6 +458,38 @@ def _norm_symptom(s: str) -> str:
 # cause id and first_15 action/victory text all non-empty, read directly
 # from content.json, and this file's own assertions re-run to a clean exit
 # after adding them.
+#
+# Widened an eighth time 2026-12-02, scheduled operator cycle, closing out
+# the lane. Counted headroom with a script rather than by hand: only three
+# zone-slots were left after the seventh pass (Kitchen's Upper Cabinet
+# Zone, Primary Bathroom's Shower or Tub, Garage's Sports and Recreation
+# Zone), confirmed against content.json directly, matching the prior
+# handoff exactly. Scored each by the same rule every widening has used:
+# the room's genuinely shortest candidate symptom, leaning Safety only
+# when a Safety-tagged branch (checked against root_causes.py's real
+# six_s field, not assumed from wording) sits within roughly 20 percent of
+# that shortest length. Kitchen's shortest ("I MOVE THREE MUGS TO GET
+# ONE", 28 chars) has no Safety branch; its nearest Safety-tagged
+# alternative is 32 percent longer, past the threshold, so it kept its
+# honest Sort tag (KC-001). Garage's shortest ("I am not sure the helmets
+# here are safe to wear.", 48 chars) is literally about a hazard but its
+# branches tag Standardize (KC-008: nobody knows how old any helmet is or
+# whether one was dropped) rather than Safety; the room's one
+# Safety-tagged branch sits in a friction 42 percent longer, past the
+# threshold, so this entry is honestly Standardize, not stretched to
+# Safety on topic alone. Primary Bathroom's two shortest frictions tied
+# exactly at 49 characters, neither carrying a Safety branch; broken by
+# content fit rather than arbitrarily: "Cleaning in here takes far longer
+# than it should" pairs naturally with its own Shine-tagged branch
+# (RC-016), a 6S category this zone's prior five entries had not yet
+# used, over the tied alternative's Sort/Sustain branches, which would
+# have repeated causes already present elsewhere in this room. Checked
+# for collision before writing: none of the three new symptom strings
+# duplicate any of the 111 existing ones, exactly or under normalisation.
+# All three verified live before shipping: symptom, branch answer, cause
+# id and first_15 action/victory text all non-empty, read directly from
+# content.json. This closes the lane: after this pass every room's zone
+# list is fully used by SYMPTOM_PICKS, confirmed by the same script.
 SYMPTOM_PICKS = [
     ("Entryway", "Landing Zone", 1, 0),
     ("Entryway", "Coat and Outerwear Zone", 0, 0),
@@ -570,6 +602,9 @@ SYMPTOM_PICKS = [
     ("Workshop", "Fastener and Hardware Zone", 1, 0),
     ("Mudroom", "Shoe and Boot Storage", 1, 1),
     ("Patio or Deck", "Outdoor Seating Zone", 2, 0),
+    ("Kitchen", "Upper Cabinet Zone", 0, 0),
+    ("Primary Bathroom", "Shower or Tub", 2, 0),
+    ("Garage", "Sports and Recreation Zone", 3, 0),
 ]
 
 

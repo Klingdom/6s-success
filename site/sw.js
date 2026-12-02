@@ -4,17 +4,17 @@
  * content hashes of the assets it names, and hand editing it is how a worker
  * ends up serving last week's stylesheet forever.
  *
- * Cache name: 6s-quest-db9e1eda5b
+ * Cache name: 6s-quest-90ceb7c64d
  * It is derived from the hashes below, so it changes exactly when the assets
  * change, and the activate step then drops every older cache automatically.
  */
-var CACHE = "6s-quest-db9e1eda5b";
+var CACHE = "6s-quest-90ceb7c64d";
 var PRECACHE = [
   "/quest.html",
   "/",
   "/assets/css/site.css?v=54ccf0a602",
-  "/assets/js/quest-data.js?v=94475c9976",
-  "/assets/js/quest-data-symptoms.js?v=44c0ae1cf6",
+  "/assets/js/quest-data.js?v=e91662022f",
+  "/assets/js/quest-data-symptoms.js?v=caa4427b98",
   "/assets/js/photos.js?v=e48aa56387",
   "/assets/js/quest.js?v=bcb2b0d0f3",
   "/assets/js/site.js?v=de68145c29",
