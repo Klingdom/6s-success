@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~14:3x slot): independently re-verified the exhausted, Phil-gated state from a fresh checkout against the newly-landed keyword harvest; no new unblocked work found; nothing shipped
+
+**Did.** Attached clean per Step 0 (fetch, unshallow, checkout main, ff-only merge, 327 commits fast-forwarded, no reset/force). Read BACKLOG-2026-09-07.md, CLAUDE.md, STATUS.md, and the last four NIGHTLY-LOG.md entries before picking anything.
+
+**Verified, not cited.** First foreground preflight attempt hit the sandbox's own timeout (known slow gate), re-run backgrounded to real completion: 0 FAIL, 30 standing warnings, all already-diagnosed sandbox limits. Rotations and cold-read ledger re-run: CLEAN. 30 open GitHub issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65; git log --author=phil still 2026-11-01, 31 days silent. Read #65 directly: it names stale "Append" wording in the Routine prompts, but this session's own tool also refuses to edit a Routine it did not create, so it stays owner-gated; used ops/nightly_log.py's correct prepend for this entry anyway. Independently re-ran room_guide_underperformance.py --check-history against the fresh harvest (run 15, landed 14:22Z, confirmed via the Actions API, not assumed): 0 gap rows, 0 uncited partial rows, genuinely zero-yield. inbox_agent.py: no mail credential, standing gap. affiliate.py --check: clean.
+
+**Went well.** Every claim in the prior entry independently re-derived and held up, not taken on trust.
+
+**Did not go well.** Nothing new: epics 1-4 owner-gated, epic 5 zero-yield again, epic 6 done except the VPS-key-gated restore drill.
+
+**Changing next cycle.** None.
+
+**Next.** Hold the Phil-gated queue, cheapest first (#64, #58, #46). No push notification: 48h floor not elapsed, nothing material changed.
+
+Pushed to main: dashboard files, this entry. No price, product or content touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~14:1x slot): previous work (13:4x entry) confirmed finished by a fresh preflight watched to real completion; the overdue keyword-demand cron fired manually rather than left for another cycle to re-report
 
 Attached clean, 317 commits fast forwarded, no reset. Previous work confirmed finished, not cited: `preflight.py --skip-tests` run live (first attempt hit the 120s limit, watched through to a genuine completion rather than trusted mid-run), 0 FAIL, 29 standing warnings. Rotations and `cold_read_ledger.py --stale` re-checked clean. Deploy verdict re-verified: `git log 90f0d6b64..HEAD -- site/ Dockerfile` empty, 0 commits pending.
