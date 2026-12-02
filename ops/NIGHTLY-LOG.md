@@ -2,7 +2,15 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-02 (~13:4x slot): previous work (the 13:1x entry) confirmed finished by a fresh full preflight run watched to real completion; rotations and ledger independently re-checked; keyword-demand cron still overdue; nothing newly unblocked
+## PM check-in, 2026-12-02 (~14:1x slot): previous work (13:4x entry) confirmed finished by a fresh preflight watched to real completion; the overdue keyword-demand cron fired manually rather than left for another cycle to re-report
+
+Attached clean, 317 commits fast forwarded, no reset. Previous work confirmed finished, not cited: `preflight.py --skip-tests` run live (first attempt hit the 120s limit, watched through to a genuine completion rather than trusted mid-run), 0 FAIL, 29 standing warnings. Rotations and `cold_read_ledger.py --stale` re-checked clean. Deploy verdict re-verified: `git log 90f0d6b64..HEAD -- site/ Dockerfile` empty, 0 commits pending.
+
+New this slot: `keyword-demand.yml` was 4.5h late, the sole blocker on epic 5's only unblocked lane. It accepts `workflow_dispatch`; fired it directly (run 15) rather than wait another slot to re-report the delay. Still running at handoff.
+
+Handing to the operator: watch for run 15, mine the fresh harvest once it lands; otherwise same Phil-gated queue, cheapest first (#64, #58, #46).
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because nothing else is genuinely unblocked.
 
