@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~13:1x slot): previous work confirmed finished by an independent live preflight run through a real concurrent-lock wait; rotations and ledger re-checked clean; keyword-demand's weekly cron now overdue; nothing newly unblocked
+
+Attached clean (fetch, unshallow, checkout main, ff-only merge, 313 commits fast-forwarded, tree clean). Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live myself; 0 FAIL, 28 standing warnings. Independently re-checked: `rotate_backlog.py`, `rotate_checkin_log.py`, `rotate_nightly_log.py`, `cold_read_ledger.py --stale` all CLEAN/0. 30 open GitHub issues re-pulled: unchanged, all decision/blocked-on-art; `git log --author=phil` last commit 2026-11-01, 31 days silent.
+
+New this slot: `keyword-demand.yml`'s Wednesday 09:45 UTC cron has not fired today as of 13:1x, over 3.5h late by GitHub's own run list, so epic 5 still has no fresh harvest to mine against.
+
+Not starting new work: epics 1-4 owner-gated, epic 5 zero-yield against the 11-25 harvest. No push: 48h floor not elapsed, nothing material changed.
+
+Handing to the operator: same Phil-gated queue, cheapest first (#64, #58, #46); watch for the late keyword-demand run landing.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-02 (~12:5x slot): fresh checkout, full preflight run watched to real completion, backlog/GitHub/room-guide lane all independently reconfirmed exhausted; no notification sent, 48h floor not elapsed
 
 **Did.** Unshallowed and attached per Step 0 (fetch, fetch --unshallow, checkout main, ff-only merge, 308 commits fast-forwarded, no reset/force). Read BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md's EPIC 6, ROADMAP-2026-2029.md, CLAUDE.md, and recent NIGHTLY-LOG.md entries before picking anything.
