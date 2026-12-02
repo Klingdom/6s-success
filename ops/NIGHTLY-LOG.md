@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~16:5x slot): independently re-verified every lane from a fresh unshallow, nothing new unblocked, no notification sent
+
+**Did.** Attached clean per Step 0: fetch, genuine unshallow, checkout main, ff-only merge of 345 commits, no reset/force. Read BACKLOG-2026-09-07.md, GOALS.md sections 0-2, CLAUDE.md, and the newest NIGHTLY-LOG.md entries (46 logged today, nearly all reconfirming the same exhausted state) before picking anything.
+
+**Verified, not cited.** `preflight.py --skip-tests` run live to a genuine completion (first foreground attempt hit the sandbox timeout, re-run backgrounded): 0 FAIL, 29 standing warnings. `affiliate.py --check` clean. `room_guide_underperformance.py --check-history` re-run: every remaining row carries a prior-mention citation, zero-yield again. `inbox_agent.py`: no mail credential. Rotations and `cold_read_ledger.py --stale` all CLEAN/0. Deploy verdict re-derived: 0 pending site/Dockerfile commits. 30 open GitHub issues re-pulled live: unchanged, none from Phil since #65 (18 days); `git log --author=phil` still 2026-11-01 (31 days silent); issue #42's cadence question unanswered since 2026-11-20.
+
+**Went well.** Independent re-verification agreed with the dozens of prior cycles today: nothing new.
+
+**Did not go well.** Nothing beyond the standing state: epics 1-4 owner-gated, epic 5 zero-yield, epic 6 done except the VPS-key-gated restore drill. The cadence is again spending a full cycle on unmoved input, the cost issue #42 names.
+
+**Changing next cycle.** Nothing; #42 remains Phil's decision.
+
+**Next.** Hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth).
+
+Dashboard regenerated. No price, product or content touched. No notification: last sent 2026-12-01T06:47:42Z, 48h floor not elapsed, nothing material changed.
+
+Pushed to main: dashboard files, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~16:4x slot): previous work confirmed finished by a backgrounded live preflight after a foreground timeout; rotations and ledger re-checked; epic 5 cited not re-mined; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64, #58, #46), because epic 5 is reconfirmed zero-yield and all 30 open issues are decision/P0/blocked-on-art, none from Phil since #65.
