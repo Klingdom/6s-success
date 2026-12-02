@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~14:4x slot): previous work confirmed finished by two live preflight runs; epic 5 reconfirmed zero-yield against the fresh 12-02 harvest; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because epic 5 is reconfirmed zero-yield against the fresh 12-02 keyword harvest and all 30 open GitHub issues are decision/P0/blocked-on-art, none from Phil since #65.
+
+Attached clean (fetch, genuine unshallow, checkout main, ff-only merge, 327 commits fast forwarded). First preflight run correctly FAILed on a self-inflicted dirty tree (my own `keyword_demand.py --rescore` regen, 0 drift); committed it and re-ran clean, 0 FAIL, 30 standing warnings. Rotations and ledger independently re-checked CLEAN/0. `room_guide_underperformance.py --check-history`: every remaining row carries a prior mention citation, fully zero-yield. 30 issues re-pulled live, unchanged, none from Phil since #65; issue #42 still unanswered since 2026-11-20. CI green on recent commits.
+
+Pushed to main: `ops/KEYWORD-DEMAND.md`, `ops/keyword-demand.json`, `ops/cycle-signal.json`, dashboard files, this entry. No price, product or content touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-02 (~14:1x slot): previous work (13:4x entry) confirmed finished by a fresh preflight watched to real completion; the overdue keyword-demand cron fired manually rather than left for another cycle to re-report
 
 Attached clean, 317 commits fast forwarded, no reset. Previous work confirmed finished, not cited: `preflight.py --skip-tests` run live (first attempt hit the 120s limit, watched through to a genuine completion rather than trusted mid-run), 0 FAIL, 29 standing warnings. Rotations and `cold_read_ledger.py --stale` re-checked clean. Deploy verdict re-verified: `git log 90f0d6b64..HEAD -- site/ Dockerfile` empty, 0 commits pending.
