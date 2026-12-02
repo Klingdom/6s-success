@@ -426,6 +426,38 @@ def _norm_symptom(s: str) -> str:
 # and first_15 action/victory text all non-empty, read directly from
 # content.json, and this file's own assertions re-run to a clean exit
 # after adding them.
+#
+# Widened a seventh time 2026-12-02, scheduled operator cycle. Checked
+# headroom with a script rather than by hand: counted SYMPTOM_PICKS (98
+# entries) against every room's own zone list in content.json. Stair
+# Landing, Entryway, Pantry, Dining Room, Guest Bedroom, Guest Bathroom and
+# Hall Closet have none left; the other 13 rooms still have 1 or 2 unused
+# zones, 16 zone-slots total. Dumped every remaining zone's frictions (27
+# friction rows, 81 branches) and scored them the same way as every prior
+# widening: the room's genuinely shortest candidate symptom, leaning Safety
+# only when a Safety-tagged branch on a different friction in the same room
+# shares a length within roughly 20 percent of that shortest. One new entry
+# per room this pass, not one per remaining zone, matching every prior
+# widening's own cadence; Kitchen, Garage and Primary Bathroom each still
+# have one further unused zone left over for an eighth pass. 6 of the 13
+# new picks are genuine Safety-pass causes (D-014): Primary Bedroom's
+# unstrapped dresser a child could lean a drawer against; Kids Bedroom's
+# backpack left in the seven o'clock doorway path; Nursery's loose wipe
+# refill bag or pail liner roll; Garage's heaviest bin stored on the
+# highest, hardest rack; Workshop's loaded small-parts cabinet anchored
+# into plasterboard instead of a stud; Mudroom's wet-sole film between the
+# boot tray and the doorway. The other 7 (Kitchen, Living Room, Family
+# Room, Primary Bathroom, Laundry Room, Home Office, Patio or Deck) had no
+# comparably short Safety-pass candidate among their room's remaining
+# zones (41 to 62 percent longer than the room's own shortest), so each
+# took its room's genuinely shortest remaining friction instead, honestly
+# tagged Straighten or Sort rather than stretched to Safety. Checked for
+# collision before writing: none of the 13 new symptom strings duplicate
+# any of the 98 existing ones, exactly or under normalisation. Every one of
+# the 13 new entries verified live before shipping: symptom, branch answer,
+# cause id and first_15 action/victory text all non-empty, read directly
+# from content.json, and this file's own assertions re-run to a clean exit
+# after adding them.
 SYMPTOM_PICKS = [
     ("Entryway", "Landing Zone", 1, 0),
     ("Entryway", "Coat and Outerwear Zone", 0, 0),
@@ -525,6 +557,19 @@ SYMPTOM_PICKS = [
     ("Mudroom", "Family Hook Zone", 2, 0),
     ("Hall Closet", "Seasonal and Guest Zone", 2, 0),
     ("Patio or Deck", "Outdoor Storage Zone", 1, 0),
+    ("Kitchen", "Cooking Zone", 2, 0),
+    ("Living Room", "Bookshelves and Display", 1, 0),
+    ("Family Room", "Craft and Activity Zone", 1, 0),
+    ("Primary Bedroom", "Dresser Top", 2, 0),
+    ("Kids Bedroom", "School and Activity Launch Zone", 0, 0),
+    ("Nursery", "Changing Station", 2, 0),
+    ("Primary Bathroom", "Vanity Drawers", 2, 0),
+    ("Laundry Room", "Utility and Cleaning Zone", 2, 0),
+    ("Home Office", "File Storage", 1, 0),
+    ("Garage", "Bulk and Overhead Storage", 2, 0),
+    ("Workshop", "Fastener and Hardware Zone", 1, 0),
+    ("Mudroom", "Shoe and Boot Storage", 1, 1),
+    ("Patio or Deck", "Outdoor Seating Zone", 2, 0),
 ]
 
 
