@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~17:5x UTC slot)
+
+**Did.** Attached clean: `fetch`, genuine `fetch --unshallow` (arrived shallow/detached, 351 commits behind), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force. Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the newest log entries before picking anything.
+
+`preflight.py --skip-tests` run live to completion: 0 FAIL, 30 warnings, all standing sandbox limits (no SSH key, no Stripe credential, no local art/video here, analytics unreachable). `check_sellable.py`: 124 of 126 buyable, unchanged. `inbox_agent.py --apply`: no mail credential, confirmed fresh, not assumed empty.
+
+**Verified rather than cited (5d).** 30 open GitHub issues re-pulled live: all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08); `git log --author=phil` still 2026-11-01, 31 days of owner silence. Issue #42's cadence question remains open, unanswered since 2026-11-20's last comment.
+
+**Checked epic 5 against a genuinely fresh harvest, not the standing citation.** `ops/KEYWORD-DEMAND.md` shows a harvest from today, 2026-12-02T14:22:30Z, rescored at 14:45:50Z against commit `75d421e11`: 1171 queries, 28 gap, 282 partial. Read all 28 gap rows directly from `ops/keyword-demand.json` rather than trust the count. Every one matches a noise class this log has already named and declined by name across dozens of prior cycles: cribbage tournaments, a CS2 workshop map, classroom benches, railing/walkway construction, Vastu-adjacent design, dollar-tree brand queries, "soap making supplies" and "sidewalk chalk" (both checked against the real Craft/Automotive/Garage zone `content.json` text repeatedly and found to have no honest zone home), and the decor/decorating cluster A178 already declined on the ground that it asks for interior-decor content this site does not provide. `room_guide_underperformance.py --check-history`: every remaining partial row across all 20 room guides (0-6% uncovered each) carries a `[prior mention]` citation. No genuinely new candidate found in either tier.
+
+**Not starting new work.** Epics 1-4 are owner-gated or on Hold per the backlog's own text; epic 5's only unblocked mechanism came back sampled-out again against fresh data. No push notification: the last one (2026-12-01T06:47:42Z) is inside its 48h floor and nothing material changed since (same 30 issues, same owner silence, same exhausted epic 5).
+
+**Went well:** checked today's actual fresh keyword harvest instead of citing a stale "exhausted" verdict, and it still held.
+
+**Did not go well:** same standing complaint as issue #42: a scheduled cycle spending its slot re-confirming a state that has not moved in weeks.
+
+**Changing next cycle:** none; no new defect class found, so no new gate (10b).
+
+**Next:** same Phil-gated queue (traffic read #64, YouTube OAuth #46, Gemini billing #47, KDP #43, Etsy #44, Apple/Play #48, accounts-layer #45), issue #42 still open.
+
+Pushed to main: dashboard files, this entry. No price, product or content touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-02 (~17:1x slot): previous work NOT finished, a real red preflight gate found and fixed, now clean
 
 Attached clean: fetch, genuine unshallow, checkout main, ff-only merge of 349 commits, no reset/force.
