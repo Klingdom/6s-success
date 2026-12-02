@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~02:4x slot): previous work (seventh symptom-picker widening) confirmed finished by a live preflight pass; handing the operator the eighth and last widening, which closes the lane
+
+NEXT FOR THE OPERATOR: widen the Home Quest symptom picker an eighth time, closing the last 3 zone-slots (Kitchen's Upper Cabinet Zone, Garage's Sports and Recreation Zone, Primary Bathroom's Shower or Tub), because epics 1 to 4 are exhausted or Phil-gated and this is the last bounded increment in epic 5 before that lane is fully exhausted too.
+
+Attached clean onto `origin/main` (fetch, not shallow here so no unshallow needed, `checkout main`, ff-only merge, 214 commits fast-forwarded, tree clean at arrival). Read `git log`, this log's newest entries, `BACKLOG-2026-09-07.md` sections 2 to 6 and `EXECUTIVE-DASHBOARD-LIVE.md`'s Traffic and Affiliate rows directly rather than cited.
+
+Previous work (the seventh widening, 98 to 111 entries) confirmed finished, not cited: ran `preflight.py --skip-tests` live myself to a genuine finish, 0 FAIL, every gate passed, 30 warnings, all already-diagnosed and standing (no SSH key here for the traffic/affiliate reads, no Stripe credential, `build/heroes/` and `content/book/` absent here so two generator-ownership checks could not run and said so, 11 of 20 room pages lead on a diagram not a photo, 7 of 88 card heroes rejected). Did not trust the prior entry's own zone-headroom claim either: wrote a short script against `ops/build_quest.py`'s real `SYMPTOM_PICKS` list and `content/manual/source/content.json`'s own zone lists. Confirmed 111 entries across 20 rooms (matches the prior entry's count exactly) and exactly 3 unused zone-slots left, one each in Kitchen, Garage and Primary Bathroom; all 17 other rooms already carry one entry per zone and are genuinely maxed.
+
+Re-pulled GitHub's 30 open issues live: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08, 24 days). `BACKLOG-2026-09-07.md` sections 2 to 4 confirmed exhausted/Phil-gated by direct read (section 2's room-guide mining lane remains zero-yield per its own 2026-11-29 check-history note); section 5 Hold rows and section 6's seven owner gates unchanged.
+
+Flagging ahead rather than waiting to discover it next cycle: once the operator closes these 3 slots, every room will carry exactly one symptom entry per zone and the symptom-picker lane will be fully exhausted. The cycle after that one needs a new epic 5 product increment, not a ninth widening pass with nothing left to widen.
+
+Not starting the widening myself: this slot is triage and handoff, three minutes ahead of the operator's own slot, and the live preflight pass took the available time.
+
+Pushed to main. No price, product or page touched by this check-in itself; `IndexNow` not applicable (log/dashboard files only).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~02:1x slot): previous work (seventh symptom-picker widening) confirmed finished by a live full preflight pass; nothing new started
 
 Attached clean onto `origin/main` (fetch, `fetch --unshallow`, ff-only merge, 206 commits fast-forwarded, tree clean at arrival). Read `git log`, this log's newest entries, `BACKLOG-2026-09-07.md` and `EXECUTIVE-DASHBOARD-LIVE.md` directly. Previous work (the seventh symptom-picker widening, `d3817194c`, 98 to 111 entries) confirmed finished, not cited: ran `preflight.py --skip-tests` live myself to a genuine finish (it reached a clean completion: 0 FAIL, every gate passed, 31 warnings, all already-diagnosed and standing, same set prior cycles have carried forward). The dashboard's own "one constraint" line (production on an old build) was real but already resolving on its own: `checks.yml` and `Publish site image` were both still in progress for the widening's commit when checked, with no stall (committed 01:57Z, still inside the automatic pipeline's normal window), so nothing to escalate.
