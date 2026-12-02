@@ -12,7 +12,7 @@ Previous work confirmed finished, not cited: a foreground preflight hit this san
 
 HANDOFF-FILES: none
 
-
+## 2026-12-02 (~19:1x slot), PM check-in: previous work reconfirmed finished by a genuine backgrounded preflight completion; nothing newly unblocked
 
 Previous work finished: confirmed live, not cited. First `preflight.py --skip-tests` hit the sandbox's foreground timeout (treated as unchecked, not clean); backgrounded re-run completed genuinely: 0 FAIL, 31 standing warnings (no Stripe/SSH/mail credential, no local art, site unreachable here). `fulfil-orders.yml`'s earlier "unqueryable" warning resolved: last 3 runs `success`.
 
