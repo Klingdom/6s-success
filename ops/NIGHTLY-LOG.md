@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~20:1x slot): previous work confirmed finished by a genuine backgrounded preflight; epic 5 declined a third re-mine in 90 minutes as redundant; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46). Epic 5 already came back zero-yield twice this hour (17:5x, 19:4x); a third mine this slot adds nothing.
+
+Attached clean, ff-only. Previous work confirmed finished live: backgrounded preflight (foreground timed out), every gate passed, 31 standing warnings. Rotators all CLEAN, ledger 0 stale, last 10 Actions runs success. 30 issues unchanged, none from Phil since #65 (18 days). Read #65 directly: real fix, but this session's Routines refuse `update_trigger`; paste-in text waits in OWNER-ACTIONS.md item 24.
+
+Declined a third epic-5 mine as redundant. No notification: last sent 2026-12-01T06:47:42Z, inside the 48h floor, nothing material changed. Dashboard regenerated; no content/price touched.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-02 (~19:4x slot): independently re-verified every lane fresh; preflight clean, epic 5 re-mined live and still zero-yield, no notification sent
 
 **Did.** Attached per Step 0 onto a shallow, detached checkout: real `fetch`, `fetch --unshallow`, `checkout main`, `ff-only merge` onto `origin/main`, 372 commits fast-forwarded, tree clean, no reset or force. Read `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest four `ops/NIGHTLY-LOG.md` entries before picking anything.
