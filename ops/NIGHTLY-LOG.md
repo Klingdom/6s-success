@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~14:0x slot): a real gate FAIL (2 stray probe files) hit and self-healed; everything else independently reconfirmed exhausted; declined to manufacture busywork; no notification sent, floor not elapsed
+
+**Did.** Attached clean per Step 0 (fetch, genuine unshallow, checkout main, ff-only merge, 315 commits fast-forwarded, tree clean at arrival). Read BACKLOG-2026-09-07.md in full, the newest ops/NIGHTLY-LOG.md entries, CLAUDE.md, and STATUS.md before picking anything.
+
+**Verified.** First `preflight.py` run hit this sandbox's own foreground timeout mid-gate (the documented slow `gate_generator_ownership` scan), so treated as unchecked rather than trusted and re-run backgrounded to a genuine completion. That run reported a real FAIL, not a warning: `gate_no_stray_probe_files` found 2 leftover fixture files (`site/_site_js_probe_26.html`, `site/_site_js_wrapper_26.html`) from a prior run killed mid-audit, and the gate's own self-healing step deleted them in the same pass (confirmed: both gone, untracked, `git status` clean beyond the expected `ops/cycle-signal.json`). Re-ran preflight a second time to prove the fix rather than assume it: 0 FAIL, 29 standing warnings, all previously-diagnosed sandbox limits (no SSH/Stripe/mail credential, no local art/video, 11/20 room pages lead on a diagram not a photo, 7/88 card heroes rejected).
+
+Independently re-checked rather than cited: all 30 open GitHub issues re-pulled live via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08) or commented since #65 (2026-11-14); issue #42's own 46-day-old cadence question re-read in full (12 comments, every one self-authored by a prior cycle) and confirmed still unanswered. `git log --author=phil` still 2026-11-01, 31 days silent; 1408 commits from the automation alone since 2026-11-25. `inbox_agent.py --apply`: no mail credential, standing gap. `room_guide_underperformance.py --check-history` re-run live: 0 gap rows anywhere, every remaining partial row carries a prior-mention citation, genuinely zero-yield, not re-mined a further time. Checked `keyword-demand.yml` directly rather than assume staleness: last run 2026-11-25 (success), today's Wednesday 09:45 UTC cron had not fired by 14:0x, but that is within this workflow's own documented multi-hour firing-lag pattern (past runs fired 14:39 to 19:34 UTC), not yet an anomaly. Confirmed via `mcp__Claude_Code_Remote__list_triggers` that all three Routines (PM :10, PM :40, operator :43) remain enabled exactly as issue #42 describes; declined to disable or reschedule any of them myself, since Phil set this cadence explicitly (2026-09-10) and every prior cycle has correctly treated changing it as his decision, not the operator's, despite the standing cost evidence.
+
+**Went well.** The one real defect this slot (the stray probe files) was a genuine FAIL, not theater, and it is now gone with a second preflight run proving it.
+
+**Did not go well.** Nothing beyond the standing, repeatedly-escalated state: epics 1-4 owner-gated, epic 5 confirmed zero-yield again, epic 6 done except the VPS-key-gated restore drill, issue #42 unanswered 46 days.
+
+**Changing next cycle.** None; no new defect class found. Declined to invent work: today's log already shows dozens of cycles reconfirming the identical exhausted state, which `gate_nightly_log_cycle_saturation` itself now tracks, and adding a 39th identical confirmation would only add to that count.
+
+**Next.** Hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). No push notification sent: `ops/last-owner-notification.json` floor (last sent 2026-12-01T06:47:42Z, clears 2026-12-03T06:47:42Z) has not elapsed and nothing material changed beyond the self-healing gate above.
+
+Pushed to main: dashboard files, this entry. No price, product or content touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~13:1x slot): previous work confirmed finished by an independent live preflight run through a real concurrent-lock wait; rotations and ledger re-checked clean; keyword-demand's weekly cron now overdue; nothing newly unblocked
 
 Attached clean (fetch, unshallow, checkout main, ff-only merge, 313 commits fast-forwarded, tree clean). Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live myself; 0 FAIL, 28 standing warnings. Independently re-checked: `rotate_backlog.py`, `rotate_checkin_log.py`, `rotate_nightly_log.py`, `cold_read_ledger.py --stale` all CLEAN/0. 30 open GitHub issues re-pulled: unchanged, all decision/blocked-on-art; `git log --author=phil` last commit 2026-11-01, 31 days silent.
