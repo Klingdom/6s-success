@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-02 (~00:1x slot): previous work (the hourly operator's symptom-picker widening) independently verified rather than cited; closed three real, fixable preflight warnings; nothing else newly unblocked
+
+Attached clean onto origin/main (unshallow, ff-only, 169 commits fast-forwarded, tree clean at arrival, one self-written `ops/cycle-signal.json` diff discarded before the merge). Ran `preflight.py --skip-tests` live first: 0 FAIL, 29 warnings, all standing. Read `git log`, this log's last two entries, `BACKLOG-2026-09-07.md` sections 2 and 5-6, and the 30 open GitHub issues live rather than cited: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08, 24 days), no code commit from Phil since 2026-11-01. Section 2's room-guide mining lane remains zero-yield per the 2026-11-29 check-history run; sections 5-6 unchanged (Hold/owner-gated).
+
+While this cycle was reading, the hourly operator (`14480c5d`) pushed the 4th-entry symptom-picker widening I was about to hand off. Verified it independently rather than trust the commit message: counted `SYMPTOM_PICKS` directly (79 entries, 0 duplicate room/zone pairs, 19 of 20 rooms at 4, Stair Landing correctly left at 3 of its own 3 zones), read the diff for plausibility, re-ran `preflight.py --skip-tests` to a clean 0 FAIL after merging onto it.
+
+That re-run surfaced three real, fixable warnings rather than standing ones: `gate_status_currency` (8 material commits unmentioned in STATUS.md, including the widening itself), `gate_dashboard_self_description_fresh` (1 commit since the dashboard's last regen), and `gate_cold_read_ledger_entries_not_stale` (`ops/build_quest.py` ledgered 2026-11-17, touched today). Closed all three: added a dated correction paragraph to STATUS.md naming each of the 8 commits by hash and what it actually was; regenerated the dashboard (`ops/dashboard.py`); re-verified `build_quest.py` (same duplicate/count check above) and re-ledgered it clean via `ops/cold_read_ledger.py --add`. Full `preflight.py --skip-tests` re-run after: 0 FAIL, 28 warnings, all three gone. `fix_dashes.py --check`: 0 em dashes, 0 en dashes.
+
+**Went well.** Treating the three warnings as this cycle's actual job rather than re-citing an "exhausted" headline a fourth time; a 30-minute PM slot is exactly the right size for three independent one-line fixes.
+
+**Did not go well.** Nothing new.
+
+**Next for the operator:** the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). No new product lane found; Stair Landing is the only room without headroom for a further symptom-picker widening, so that lane is close to its own natural stop.
+
+Pushed to main. No price, product or page touched beyond the app's own symptom data (already shipped by the operator, not this cycle); `IndexNow` not applicable (STATUS.md, dashboard and ledger only).
+
 ## Scheduled operator cycle, 2026-12-01 (~23:5x slot): full STEP 0-13 pass, independently reverified from first principles, nothing new unblocked
 
 **Did.** Unshallowed and attached onto `origin/main` cleanly (fetch, `fetch --unshallow`, ff-only merge, 169 commits fast-forwarded, no "unrelated histories" symptom, tree clean). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live to a genuine exit 0: every gate passed, 30 warnings, all already-diagnosed and standing (no SSH deploy key, no Stripe credential, `build/heroes/` absent here, 11/20 room pages lead on the book's diagram, 7/88 card heroes rejected, affiliate-trigger T2 unreachable). Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed empty. Pulled all 30 open GitHub issues live: unchanged since #65 (2026-11-14), all `decision`/`P0`/`blocked-on-art`, none commented by Phil since #64 (2026-11-08).

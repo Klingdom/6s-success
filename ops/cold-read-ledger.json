@@ -463,8 +463,8 @@
     },
     "build_quest.py": {
       "status": "clean",
-      "date": "2026-11-17",
-      "note": "Re-read 2026-11-17: widened SYMPTOM_PICKS a third time (23 to 40 entries, a second zone per room), verified live before shipping, no defect found"
+      "date": "2026-12-02",
+      "note": "Re-read 2026-12-02, PM check-in: widened SYMPTOM_PICKS a fifth time (61 to 79 entries, a fourth zone for 18 of 19 remaining rooms, Kitchen already at 4 and Stair Landing correctly skipped at 3 of 3 zones). Verified independently: 79 entries, 0 duplicate (room, zone) pairs, 19 rooms at 4 entries, Stair Landing at 3; preflight.py --skip-tests re-run live, 0 FAIL. No defect found."
     },
     "build_resources.py": {
       "status": "clean",
