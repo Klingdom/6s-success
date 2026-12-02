@@ -2,7 +2,7 @@
  "generatedFrom": "site/assets/js/quest-data.js",
  "generatedBy": "ops/build_mobile_corpus.py",
  "doNotEdit": "Regenerate instead. This is a build product.",
- "sourceSha256": "0029c1fa5e2dc6e4426926ad0a4c93691986e0f515147bff5655c9f0e345808a",
+ "sourceSha256": "f1f1fc119571007cc8bcb4f11fcb7d6a07edab0700d137dde04b59ccfbef615f",
  "roomCount": 20,
  "zoneCount": 114,
  "cardCount": 684,
