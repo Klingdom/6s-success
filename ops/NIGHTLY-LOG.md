@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02: widened the Home Quest symptom picker a sixth time, 79 to 98 entries across 19 rooms
+
+**Did.** Attached clean onto `origin/main` (unshallow, ff-only, 169 commits fast-forwarded). Read the backlog, roadmap, CLAUDE.md and the last four log entries. `preflight.py --skip-tests` live: 0 FAIL, 30 warnings, standing. Re-pulled all 30 GitHub issues and read #42's thread: unchanged, none from Phil since #64 (2026-11-08), every comment self-authored by a prior cycle. Inbox agent: no mail credential, unchecked. `cold_read_ledger.py --next`: 316/316, 0 stale. `room_guide_underperformance.py --check-history`: zero-yield confirmed live.
+
+Epics 1-4 genuinely exhausted/Phil-gated, re-verified not assumed. Picked up epic 5: the symptom picker had real headroom a prior check-in flagged as possible but undone. Counted `SYMPTOM_PICKS` (79, 19 rooms at 4, Stair Landing maxed) and cross-checked every room's zone list in `content.json` by script: 19 rooms had 1-3 unused zones. Scored each remaining zone's frictions by symptom length and cause (`root_causes.py`), same rule every prior widening used: shortest candidate, leaning Safety within ~20% of shortest. 9 of 19 new entries are Safety-pass (D-014); 10 had no comparably short Safety option (20-43% longer) and kept their honest tag. Checked for collision against all 79 existing symptoms first: none.
+
+**Verified.** Full generator chain re-run (`build_quest`, `fingerprint_assets`, `build_mobile_corpus`, `build_id`); all 10 quest e2e scripts pass. Committed (`c0595aa37`), re-ledgered `build_quest.py`, corrected STATUS.md's own stale zone count, regenerated dashboard. `preflight.py --skip-tests` re-run: 0 FAIL, 29 warnings; the one FAIL before pushing was the expected no-CI-run-yet case.
+
+**Went well.** Verified headroom live with a script rather than trusting the prior "possible" note.
+
+**Did not go well.** Nothing new.
+
+**Changing next cycle.** None.
+
+**Next.** Hold the Phil-gated queue, cheapest first: #64, #58, #46. Confirm this cycle's CI run went green.
+
+Pushed to main. No price touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~00:1x slot): previous work (the hourly operator's symptom-picker widening) independently verified rather than cited; closed three real, fixable preflight warnings; nothing else newly unblocked
 
 Attached clean onto origin/main (unshallow, ff-only, 169 commits fast-forwarded, tree clean at arrival, one self-written `ops/cycle-signal.json` diff discarded before the merge). Ran `preflight.py --skip-tests` live first: 0 FAIL, 29 warnings, all standing. Read `git log`, this log's last two entries, `BACKLOG-2026-09-07.md` sections 2 and 5-6, and the 30 open GitHub issues live rather than cited: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #64 (2026-11-08, 24 days), no code commit from Phil since 2026-11-01. Section 2's room-guide mining lane remains zero-yield per the 2026-11-29 check-history run; sections 5-6 unchanged (Hold/owner-gated).
