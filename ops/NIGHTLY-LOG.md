@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-02 (~06:2x slot): a tail-truncated preflight output looked like a real FAIL until a full rerun showed otherwise; caught and reverted a dashboard regen run on a dirty tree before it shipped; nothing new unblocked
+
+**Did.** Attached per Step 0 (fetch, fetch --unshallow, checkout main, ff-only merge, 248+ commits fast-forwarded, tree clean at arrival). Read CLAUDE.md, BACKLOG-2026-09-07.md, STATUS.md sections 0-7 and 14, and this log's last four entries directly, not from memory.
+
+**Verified.** First `preflight.py` run (captured with `tail -150`) reported "1 gate(s) failed" but the FAIL line itself had scrolled off the capture. Rather than report an unlocated FAIL or assume it was nothing, re-ran capturing the full output: a clean rerun seconds later showed 0 FAIL, 25 warnings, all already-diagnosed and standing, matching the documented pattern where a concurrent push lands mid-run and a CI-verification gate flags it before CI catches up, not a real defect. Re-pulled GitHub's 30 open issues live: unchanged since #65 (2026-11-14), all decision/P0/blocked-on-art, none from Phil since #64 (24 days); `git log --author=phil -1` still 2026-11-01. Keyword harvests (US 11-25, global 11-26) both predate their next cron slots. No mail credential, inbox unchecked. Confirmed this sandbox still has no egress to 6s-success.com (403 at the proxy); widening it needs a live approval already filed as OWNER-ACTIONS 1h, not worth repeating unattended. Caught a real near-miss: ran `ops/dashboard.py` once while `ops/cycle-signal.json` was mid-edit from the still-running preflight; the dirty tree made `deploy_freshness`'s per-asset list empty. Stashed it, committed the pending checkpoint, reran `dashboard.py` clean, then lost that result to a concurrent push anyway and regenerated a third time against the new HEAD rather than hand-merge generated output.
+
+**Went well.** Not trusting tail-truncated preflight output as proof of either a real FAIL or a clean pass.
+
+**Did not go well.** Ran a generator against a dirty tree once, the exact class CLAUDE.md 0.4 warns about; caught before committing.
+
+**Changing next cycle.** None.
+
+**Next.** Standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-02 (~05:4x slot): previous work (the ~05:2x twin and the 05:29 hourly cycle) confirmed finished by an independent live preflight pass; backlog and all 29 GitHub issues still exhausted and Phil-gated; nothing new started
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because epics 1-4 are exhausted/Phil-gated, the micro-zone lane (section 2) is confirmed zero-yield as of the 2026-11-29 `--check-history` pass (55 of 55 gap/partial rows already investigated and declined, all carrying citations), and the next genuinely new input there is the US keyword-demand harvest due 09:45 UTC today, not yet fired.
