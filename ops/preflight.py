@@ -1915,9 +1915,19 @@ def gate_generator_ownership() -> None:
     # `changed` as if a generator had produced and disowned it, and be
     # silently reverted by `_restore(changed)`, discarding a real rotation
     # with no record it happened, exactly the cold-read-ledger shape.
+    #
+    # CHANGELOG.md joined 2026-12-03, demonstrated live, not audited in
+    # advance: a hand-written CHANGELOG backfill (CHG-2026-0026 through
+    # 0029, the exact entries CHG-2026-0025 names as still owed) landed
+    # in this file while this gate's own generator loop was running, got
+    # swept into `changed` as if some generator had produced and disowned
+    # it (none does; CHANGELOG.md has no owning generator at all), and was
+    # silently reverted by `_restore(changed)`, discarding four real
+    # entries with no record they had ever been written. Same shape as
+    # every entry above, same fix.
     _own_output = {"EXECUTIVE-DASHBOARD-LIVE.md", "ops/dashboard.html",
                    "ops/state.json", "ops/cycle-signal.json",
-                   "ops/cold-read-ledger.json",
+                   "ops/cold-read-ledger.json", "CHANGELOG.md",
                    "BACKLOG-2026-09-07.md", "BACKLOG-2026-09-07-ARCHIVE.md",
                    "BACKLOG-2026-09-07-CLOSED-ARCHIVE.md",
                    "BACKLOG-2026-09-07-ITEMS-ARCHIVE.md",

@@ -3210,3 +3210,170 @@ material work is real and already recorded in `ops/NIGHTLY-LOG.md` and
 file is still open and too large for this cycle. Next cycle: read
 `git log` and `ops/NIGHTLY-LOG.md` for 2026-10-28 through today and add
 the real entries, the same work `f4a72075b` claimed but did not do.
+
+## CHG-2026-0026: The Home Quest symptom picker widened from 23 entries across 13 rooms to 114 entries across all 20 rooms
+
+**Date:** 2026-11-16 to 2026-12-02 **Category:** PRODUCT **Type:** ADDED
+**Impact:** MODERATE **Status:** VERIFIED
+
+### Changed
+
+`ops/build_quest.py`'s `SYMPTOM_PICKS` table, which drives the Home
+Quest app's "pick a friction" entry screen, went through eight
+successive widenings over roughly two weeks (commits `bcb9313c4`,
+`a2b900612`, `e4feb88fe`, `266af446b`, `f618708f1`, `14480c5d5`,
+`c0595aa37`, `d3817194c`, `e78cc8f00`): from 5 entries in 2 rooms, to
+every room at parity, to a second zone per room, and finally to a third
+and in most rooms a fourth distinct micro-zone, ending at 114 entries
+across all 20 rooms (`e78cc8f00`, 2026-12-02, "closing the lane"). Each
+widening picked the room's genuinely shortest remaining friction
+(`frictions[0]`), favoring a Safety-pass branch (D-014) only when one
+shared that symptom's text within roughly 20% of the shortest length,
+and checked every new entry against the full existing set for
+collisions before landing it.
+
+### Why
+
+Phil's own 2026-09-07 reprioritisation (`BACKLOG-2026-09-07.md`) named
+expanding the micro-zone model and improving the app around it as the
+directed priority. With epics 1 to 4 (measurement, broken-or-dishonest,
+traffic and distribution, conversion) genuinely exhausted or Phil-gated
+for most of this window, this was the highest-value lane actually open
+to autonomous work, bounded by real, counted zone headroom in
+`content/manual/source/content.json` rather than invented.
+
+### Verification
+
+Each widening counted `SYMPTOM_PICKS` directly against the room's real
+zone list in `content.json` before claiming a room done, the same
+method every widening in the sequence used. The final widening
+(`e78cc8f00`) confirms 114 of 114 possible room-zone slots filled, 0
+collisions against the existing set. Full per-widening counts and the
+picking rule's exact application live in `ops/NIGHTLY-LOG.md` under
+each commit's own date.
+
+## CHG-2026-0027: The room-guide keyword-mining lane's exhaustion became a measured, machine-checked stop instead of a repeated assertion
+
+**Date:** 2026-11-12 to 2026-11-29 **Category:** ENGINEERING **Type:** ADDED
+**Impact:** MODERATE **Status:** VERIFIED
+
+### Changed
+
+Across roughly 200 queries mined from the weekly keyword-demand
+harvest, this window closed around 100 genuine misattribution and
+vocabulary-gap rows (zone-level synonyms, cross-room misrouting,
+`FORMAT_WORDS` additions, and a handful of root-cause scorer bugs; full
+list of commit IDs, labeled A94 through A200, in
+`BACKLOG-2026-09-07.md` section 2 and `ops/NIGHTLY-LOG.md`). Rather
+than let "the lane is exhausted" remain a cycle-by-cycle claim, two
+mechanisms were built to measure it: `gate_room_guide_mining_diminishing_returns`
+(`c568e81a9`, 2026-11-12) in `ops/preflight.py`, which reads the live
+gap/partial tier counts and warns when they fall below a real-content
+threshold, and `ops/room_guide_underperformance.py --check-history`
+(built 2026-11-27), which annotates every remaining gap/partial row
+with whatever `ops/candidate_history.py` finds already written about
+it in the log and backlog archives, so a cycle can tell a genuinely new
+candidate from one already investigated and declined without
+re-deriving the precedent by hand.
+
+### Why
+
+CLAUDE.md section 5c ("do not report a count as a finding") and 5d
+("verify a claim before acting on it") both apply directly: "the lane
+is exhausted" is exactly the kind of claim that degrades into an
+unchecked assertion if nothing keeps re-measuring it. Several cycles in
+this window (A270, A277, A279, A282) had each independently re-derived
+the same "already declined" verdict by hand before `--check-history`
+existed to do it mechanically.
+
+### Verification
+
+Run live on 2026-11-29: `--check-history` printed 55 gap/partial rows
+across 17 of 20 rooms (worst room 13% uncovered, 0 true `gap` rows
+anywhere), and every one of the 55 carried a prior-mention citation.
+Four were opened and read by hand across four different rooms to
+confirm the citations were genuine, reasoned declines rather than
+coincidental word matches (Kitchen's "bags of spices", Laundry Room's
+"detergent tray", Living Room's "entertainment center" cords query,
+Stair Landing's "basement stair landing storage"), all four confirmed
+correct. Every scheduled cycle since has re-run this check live rather
+than cite it, and it has returned the same zero-yield verdict each
+time through today.
+
+## CHG-2026-0028: A sitemap lastmod UTC-offset bug, fixed once on 2026-10-22, recurred in a sibling code path and was fixed again on 2026-11-04 and found live once more on 2026-11-07
+
+**Date:** 2026-10-22, 2026-11-04, 2026-11-07 **Category:** ENGINEERING
+**Type:** FIXED **Impact:** MINOR **Status:** VERIFIED
+
+### Changed
+
+`54375841b` (2026-10-22, Phil) first fixed `ops/build_seo.py` to date
+sitemap rows from git commit timestamps in UTC rather than each
+commit's own local offset, after the offset drift produced a
+`lastmod` date one calendar day off depending on when in the day a
+commit landed. `79391721b` (2026-11-04) found the identical bug in a
+sibling function, `_git_content_date`, that the first fix never
+reached, and anchored it to UTC the same way. `8f24eb1c3` (2026-11-07)
+found a third live instance, a stale `sitemap.xml` `lastmod` value that
+had drifted again and was blocking `publish-image.yml`'s own
+`gate_generator_ownership` check in CI, and regenerated it fresh.
+
+### Why
+
+The same class of date-boundary bug recurring in a sibling function
+and then again live is the exact "source corrected, sibling never
+told" pattern this project's own gates (CLAUDE.md 0.4) now exist to
+catch; each instance was fixed at its specific call site rather than
+assumed closed after the first fix.
+
+### Verification
+
+Each fix is a live, dated commit; the 2026-11-07 instance was caught
+by CI's own `gate_generator_ownership` check failing on
+`publish-image.yml`, not by a local assertion, and the fix was
+confirmed by that workflow going green on the next run. No further
+recurrence of this specific bug has been found in any cycle since.
+
+## CHG-2026-0029: STATUS.md's own stale cross-file citations (deploy-build identity, deploy-gap counts, table-row counts) found drifting repeatedly and rotated, with gates added so each stops recurring silently
+
+**Date:** 2026-10-28 to 2026-11-27 **Category:** ENGINEERING **Type:** FIXED
+**Impact:** MINOR **Status:** VERIFIED
+
+### Changed
+
+Across this window, several individually small facts inside
+`STATUS.md` (the currently-deployed build identity, the production
+deploy-gap commit count, the row counts in its own journey/coverage
+tables, and the single most-recent operational entry at the top of its
+own metadata chain) were each found live, independently, drifted stale
+against the real repository state, by different scheduled cycles days
+apart. Each was corrected in place and then given its own
+`ops/preflight.py` gate (`gate_status_deploy_verdict_current`,
+`gate_status_deploy_gap_count_current`, `gate_status_table_rows_gap_count_current`,
+`gate_status_latest_entry_gap_current`, `gate_status_currency`) so the
+same fact drifting a second time is caught mechanically rather than by
+the next cycle happening to read the file closely. `STATUS.md`'s own
+entry chain was also rotated twice in this window
+(`ops/rotate_status_metadata.py --apply`, 2026-11-26) to keep the live
+section short enough to read in one pass, moving 191 older dated
+entries into `STATUS-ARCHIVE.md` without deleting any of them.
+
+### Why
+
+CLAUDE.md section 0.4 names this exact defect class, "a fact corrected
+in one place that never propagated to a sibling citation," as the
+dominant one this repository has measured across its own history; a
+document that is both the fastest authoritative summary of current
+state and growing without bound is structurally prone to it.
+
+### Verification
+
+Each of the five gates listed above has its own fail-then-pass test
+under `ops/tests/`, proved by planting a wrong value, confirming the
+gate catches it, then restoring the correct one. The rotation is
+lossless by construction: every entry moved to `STATUS-ARCHIVE.md` is
+still scanned by the same stale-claim gates that scan the live file
+(`gate_no_stale_session_label`, `gate_no_stale_checkout_count`,
+`gate_no_stale_listmonk_blocker`, `gate_corporate_buy_path_current`,
+`gate_critical_risks_escalated`), confirmed by `preflight.py` passing
+clean immediately after each rotation.

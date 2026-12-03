@@ -66,12 +66,30 @@ def main():
                       "known-safe ones, which should never happen: %r %r"
                       % (f, w))
 
+    # 4. Found live 2026-12-03: a hand-written CHANGELOG.md backfill
+    #    landed mid-loop and was swept into `changed` as if some generator
+    #    had produced and disowned it (none does; CHANGELOG.md has no
+    #    owning generator), then silently reverted by `_restore(changed)`.
+    #    CHANGELOG.md alone must not block the dirty-tree precondition.
+    f, w = _run(["CHANGELOG.md"])
+    if any(name == "generator-ownership" for name, _ in f):
+        fails.append("CHANGELOG.md alone still failed the dirty-tree "
+                      "precondition: %r" % f)
+
+    # 5. CHANGELOG.md alongside a real hand edit elsewhere must still block:
+    #    this exclusion covers the one file, not the whole tree.
+    f, w = _run(["CHANGELOG.md", "site/hand-edited.html"])
+    if not any(name == "generator-ownership" for name, _ in f):
+        fails.append("a real extra dirty file was excused alongside "
+                      "CHANGELOG.md, which should never happen: %r %r"
+                      % (f, w))
+
     if fails:
         print("FAIL")
         for x in fails:
             print(" -", x)
         return 1
-    print("OK: gate_generator_ownership own-output exclusion, 3/3 checks pass")
+    print("OK: gate_generator_ownership own-output exclusion, 5/5 checks pass")
     return 0
 
 
