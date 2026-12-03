@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~09:5x slot): wrote the real CHG-2026-0026 through 0029 backfill, lost it to a live generator-ownership race, found and gated the race, rewrote it
+
+**Did.** Attached per Step 0 (unshallow, ff-only, 476 commits). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, `CLAUDE.md` section 0, and the real head of `ops/NIGHTLY-LOG.md`. Confirmed the standing state: epics 1-4 exhausted/Phil-gated, symptom picker (epic 5) closed at 114/114, room-guide mining lane diminishing-returns, 30 open issues all decision/P0/blocked-on-art, none from Phil since #65 (32 days). Picked up the one concrete, un-owner-gated handoff several prior cycles had named but never done: write the real `CHG-2026-0026` through `0029` entries CHG-2026-0025 said were still owed.
+
+**Went well, the hard way.** Wrote the four entries, grounded in real commit hashes. Preflight (backgrounded) then FAILed `gate_generator_ownership` on `CHANGELOG.md`, and the entries had vanished from disk with no commit, no stash, overwriting them. Traced it rather than just rewriting blind: CHANGELOG.md has no owning generator and was not in that gate's `_own_output` exclusion set, so my hand edit, landing mid-loop during the gate's own multi-minute generator pass, was swept into its post-loop `changed` snapshot and silently reverted by `_restore(changed)`, the exact race the gate's own comments already name for `ops/cold-read-ledger.json` and sixteen other hand-maintained files, just never closed for this one.
+
+**Fixed at the gate**, not just rewritten: added `CHANGELOG.md` to `_own_output`. Fail-then-pass proved directly (two new cases in `test_gate_generator_ownership_own_output.py`, failed without the fix, passed with it). Rewrote the four entries, re-verified `gate_changelog_current`'s mismatch at 6 days (threshold 10), `fix_dashes.py --check` clean, committed, merged a concurrent push cleanly (no file overlap), pushed.
+
+**Did not go well:** real work was silently discarded once before the cause was found; this is the second time this exact shape has hit a different victim file.
+
+**Changing next cycle:** nothing further; the general race (any non-generator file landing mid-loop) is still open per the gate's own comment, worth a structural fix if a third victim appears.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46.
+
+Pushed to main: `CHANGELOG.md`, `ops/preflight.py`, `ops/tests/test_gate_generator_ownership_own_output.py`, dashboard files, this entry.
+
 ## PM check-in, 2026-12-03 (~09:4x slot): previous work confirmed finished; both mining lanes re-verified exhausted, nothing newly closeable, handing the Phil-gated queue to the operator
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), because every unblocked, non-Phil-gated lane remains exhausted.
