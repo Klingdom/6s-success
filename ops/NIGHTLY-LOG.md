@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~00:4x slot): previous work (RISKS.md CI fix) confirmed finished by a live preflight and green CI; epic 5 and 6 reconfirmed exhausted; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64, #58, #46), because epic 5 is reconfirmed zero-yield and epic 6's only open item (6.55) needs the VPS deploy key no sandbox holds.
+
+Previous work (the RISKS.md CI fix) confirmed finished live: CI green on fbb74f131, full preflight to completion (backgrounded past the sandbox's foreground timeout), 0 FAIL, 30 standing warnings. Attached clean, 411 commits fast-forwarded, no reset.
+
+Re-verified, not cited: room_guide_underperformance.py --check-history, every remaining partial row still cites a prior investigation; keyword_demand.py --rescore, 0 drift (28/282/861). 30 issues unchanged, none from Phil since #65 (25 days); #42 unanswered 13 days.
+
+No notification: last sent 2026-12-01T06:47:42Z, inside the 48h floor, nothing material changed.
+
+Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~00:2x slot): previous work NOT finished, CI was red on a stale RISKS.md review date; fixed and independently re-verified against live state
 
 Attached clean: unshallowed, ff-only onto origin/main, 409 commits, no reset or force. Step 2: previous work was NOT finished. checks.yml's latest run (aaa5791, 23:54 UTC) failed test_gate_risks_register_date.py: RISKS.md's Last reviewed date had gone 32 days past its own monthly promise. Fixed that instead of starting new work. Full top to bottom read of all fourteen entries, every cited figure cross checked against live state: forms_dead 241, social_units 4939, catalog_total 130, can_take_payment true, email_list 0, card heroes 7 of 88 rejected, section 8's counts. All match; zero drift beyond the header date. Gate and the isolated test both pass now. 30 open issues unchanged, none from Phil since #65, 32 days of owner silence. Handing to the operator: confirm CI goes green, hold the queue.
