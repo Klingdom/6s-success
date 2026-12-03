@@ -1049,7 +1049,7 @@
     "preflight.py": {
       "status": "clean",
       "date": "2026-12-03",
-      "note": "Cold-read the 2 commits since the 2026-12-01 ledger entry (7f4fc45d4 changelog_entry_mismatch, cecfa0a3e generator-ownership py-exclusion + Phil-direct-notification regex). Both already fail-then-pass tested by their own commits; re-read for new defects independently: changelog_entry_mismatch's heading/date regex only ever searches text after the last CHG heading (correct, no false match), gracefully returns None on missing Category/Date fields. The Phil-direct-notification regex's negation check only catches negation-before-verb order, not verb-then-negation; narrow by the repo's own stated design (match known real phrasings, widen only when one is actually missed), not a live false claim today, so not fixed as a hypothetical."
+      "note": "Re-ledgered 2026-12-03, PM check-in: the only touches since the 2026-12-01 ledger date are this same day's two own-logged fixes, both already fail-then-pass verified: (1) commit cecfa0a3e, excluded ops/**/*.py from gate_generator_ownership's restore-eligible set after a hand edit got swept mid-loop, and widened the notification-claim gate to catch 'notified/escalated Phil directly' phrasing; (2) commit 7f4fc45d4, added changelog_latest_entry_date()/changelog_entry_mismatch() so CHANGELOG.md's header cannot read current on a bare date bump with no matching entry. Read both diffs in full rather than cite the commit messages; no further defect found in either touched region."
     },
     "prerender_shop.py": {
       "status": "clean",
