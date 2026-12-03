@@ -1,6 +1,6 @@
 # 6S Success: Live Executive Dashboard
 
-> Generated 2026-12-03 15:56 by `ops/dashboard.py`. Every figure is measured, not typed.
+> Generated 2026-12-03 15:53 by `ops/dashboard.py`. Every figure is measured, not typed.
 > Do not hand-edit. Re-run the script instead.
 
 ## The 60-second read
