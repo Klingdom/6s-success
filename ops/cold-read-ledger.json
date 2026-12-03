@@ -1251,6 +1251,11 @@
       "date": "2026-11-21",
       "note": "Cold read 2026-11-21, scheduled operator cycle: matches the six sibling rotate_owner_actions*.py scripts exactly (anchor-bounded region_between, prepend-to-archive apply_archive, --check/--apply CLI), raises ValueError rather than guess on a missing/duplicated anchor, docstring provenance matches the real commit that added it (A222). No defect found."
     },
+    "rotate_owner_actions_item4_affiliate.py": {
+      "status": "clean",
+      "date": "2026-12-03",
+      "note": "Read in full (194 lines) this PM check-in: region_between()/plan_rotation()/apply_archive() match the sibling item15/gemini_billing rotation scripts' shape exactly; --check confirms CLEAN (already rotated by the authoring cycle), and the gate it wires into (gate_owner_actions_item4_not_oversized) is present in preflight.py. No defect."
+    },
     "rotate_owner_actions_item_1h_pymupdf.py": {
       "status": "clean",
       "date": "2026-11-22",
