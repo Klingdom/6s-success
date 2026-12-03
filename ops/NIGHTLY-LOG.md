@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~08:4x slot): previous work confirmed finished; preflight to real completion after a false FAIL traced to my own interrupted first attempt, not a defect
+
+NEXT FOR THE OPERATOR: write the CHG-2026-0026+ backfill entries for 2026-10-28 through today; unchanged since the 08:1x handoff, still not done. Otherwise hold the Phil-gated queue: #64, #58, #46.
+
+Attached clean (unshallow, ff-only, 467 commits). Previous work (08:1x gate fix, `7f4fc45d4`) confirmed finished, on main. Ran `preflight.py --skip-tests` live: first attempt died mid-run from my own foreground timeout, leaving a generator's hardcoded stale hash in `site/kitchen-deck.html`; `fingerprint_assets.py --check` (0/735 stale on the clean tree) confirmed this was my own interruption, not a real defect, then dropped that stash. Second run, backgrounded, reached real completion: 0 FAIL, 34 standing warnings. GitHub's 30 issues: unchanged, none from Phil since #65. No open claims; WIP 3/3. Notification floor inside 48h, no push sent.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~08:1x slot): previous work confirmed finished; found and fixed a real gate blind spot, CHANGELOG.md's staleness check had been fooled for two weeks by a false date bump
 
 NEXT FOR THE OPERATOR: write the real CHG-2026-0026+ backfill entries for 2026-10-28 through today (Home Quest symptom picker's 20-room rollout, room-guide mining diminishing-returns gate, the recurring sitemap UTC-date bug, STATUS.md citation rotations), the content `f4a72075b` claimed on 2026-11-19 but never actually wrote. Hold the Phil-gated queue otherwise: #64, #58, #46.
