@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~07:4x slot): full preflight run live to real completion, backlog epics 2-6 and the owner-gate table re-read in full, same exhausted Phil-gated state confirmed fresh
+
+**Did.** Attached per Step 0: unshallowed for real (`git fetch --unshallow`), `checkout main`, `merge --ff-only` onto `origin/main`. Read `BACKLOG-2026-09-07.md` in full (not a summary), `GOALS.md` section 0-1, `CLAUDE.md` section 0, and the real head of `ops/NIGHTLY-LOG.md`.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` myself, backgrounded, to genuine completion past the documented `gate_generator_ownership` network wall: every gate passed, 34 warnings, all already-diagnosed standing sandbox gaps (no SSH key to the VPS or analytics, no Stripe credential, `build/heroes/` and `content/book/` local images absent, 7 of 88 card heroes rejected, no narrated films locally to check against captions) plus the new `gate_nightly_log_cycle_saturation` warning a concurrent ~07:4x PM check-in added this slot, which this run also triggers and does not duplicate as a separate issue. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap, unchecked not empty. Re-pulled GitHub's open issues live via `gh api`: 30 open, all `decision`/`P0`/`blocked-on-art`, none authored or commented by Phil; last real Phil commit still `43624a9c1`, 2026-11-01, 32 days silent. Read `BACKLOG-2026-09-07.md` section 6 (the owner-gate table) and section 5 (hold-for-constraint) in full rather than trust a prior cycle's summary: all 8 rows in section 6 are explicitly `YES, Phil`; every row in section 5 is waiting on either traffic, a stranger buying something, or the 1,427-day A/B significance threshold, none of it mine to unlock. Owner-notification floor checked directly (`ops/last-owner-notification.json`): sent 2026-12-03T06:57:23Z, well inside its own 48h floor, nothing material changed since, correctly no push sent this cycle.
+
+A concurrent session (`6cf300e5d`, `8808dc17b`) pushed a dashboard regen and the saturation-gate log entry while this cycle was running its own backgrounded preflight; fetched again, fast-forwarded cleanly onto it, discarded my own stale `ops/cycle-signal.json` checkpoint rather than hand-merge generated output, and regenerated the dashboard fresh on the new HEAD.
+
+**Went well:** reading the full backlog (not the tail of the log) confirmed independently, line by line, that sections 2 through 6 have no row left that isn't archived-done or explicitly `YES, Phil`; this is the same verdict dozens of cycles today already reached, now re-derived from the primary document rather than carried forward.
+
+**Did not go well:** nothing new; this adds to the cadence issue #42 already names, which a concurrent cycle this slot correctly flagged via the new saturation gate rather than re-filing.
+
+**Changing next cycle:** nothing; the new gate added this slot already covers the defect class this cycle would otherwise have flagged.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos). Watch for a Phil reply on any of the 30 open issues.
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No content, price or product touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~07:4x slot): previous work confirmed finished via a full live preflight run to the documented network wall, same exhausted Phil-gated state
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46.
