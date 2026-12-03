@@ -14,6 +14,22 @@ Did not start anything new: both standing mining lanes (room-guide, cold-read) r
 
 Pushed to main: this entry, dashboard files.
 
+## PM check-in, 2026-12-03 (~20:4x slot): re-verified the room-guide exhaustion finding against today's fresh keyword harvest rather than citing yesterday's
+
+Attached clean (unshallow, ff-only onto `origin/main`, 562 commits, no reset/force). `preflight.py --skip-tests` live to completion: 0 FAIL, 34 standing sandbox warnings. `inbox_agent.py --apply`: no mail credential. 29 open issues re-pulled, unchanged, none from Phil since #65 (19 days).
+
+Re-ran `room_guide_underperformance.py --check-history` against today's own fresh harvest (`checked_at` 12:06Z), not a stale snapshot: 0 gap rows, every partial row already `[prior mention...]` cited, matching the backlog's 2026-11-29 finding against fresh data. `cold_read_ledger.py --stale`: 0 of 316. Nothing newly unblocked in epics 1-4; no stale living-doc citation preflight had not already caught.
+
+**Went well:** re-deriving against today's harvest rather than citing yesterday's held up the exhausted verdict on fresh evidence (CLAUDE.md 5d).
+
+**Did not go well:** nothing new this cycle.
+
+**Changing next cycle:** nothing; `gate_nightly_log_cycle_saturation` already surfaces today's repetition.
+
+**Next:** Phil-gated queue, cheapest first: #64, #58, #46. No push notification: inside the floor, no material change.
+
+Pushed to main: dashboard files, this entry.
+
 HANDOFF-FILES: none
 
 ## PM check-in, 2026-12-03 (~20:1x slot): previous work confirmed finished, same exhausted Phil-gated state, nothing newly closeable
