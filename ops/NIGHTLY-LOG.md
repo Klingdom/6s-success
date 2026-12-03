@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~04:4x slot): fresh checkout, full preflight run live to real completion, inbox and GitHub re-checked independently, same exhausted Phil-gated state confirmed rather than cited
+
+**Did.** Checkout arrived shallow and detached; unshallowed for real (`git fetch --unshallow`), attached to `origin/main` by `merge --ff-only` (438 commits fast-forwarded onto `7f96a9b71`, no reset/force), tree clean on arrival. Read `BACKLOG-2026-09-07.md` in full, the last several `ops/NIGHTLY-LOG.md` entries, `STATUS.md`'s tail and `GOALS.md` section 0-1 fresh rather than assume them.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` myself, backgrounded, to genuine completion (it briefly waited on a concurrent session's own lock, pid 391, then continued): every gate passed, 31 warnings, all already-diagnosed standing sandbox limits (no SSH key to analytics or the VPS, no Stripe credential, no `build/heroes/` photos, no local book `.jpg` files, 7 of 88 card heroes still rejected pending Phil's own render). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, unchecked as always here, not empty. Re-pulled GitHub's open issues live via `gh api search/issues`: 30 open, every one `decision`/`P0`/`blocked-on-art`, none authored or commented by Phil; `git log --author=phil` still ends at `43624a9c1`, 2026-11-01, now 32 days of owner silence. Checked the owner-notification floor directly (`ops/owner_notify_claim.py --check`): `sent_at=2026-12-01T06:47:42Z elapsed=False`, about 46 of the required 48 hours, and nothing material changed in substance since that send (same 30 issues, same $0 trailing revenue, same exhausted mining lanes), so correctly claimed nothing and sent no notification.
+
+Did not re-mine the room-guide or cold-read lanes a further time this slot: today's log already shows that work re-verified against a fresh 2026-12-02 keyword harvest (the ~03:5x entry above), with four citations opened and confirmed as genuine declines, not stale ones. Re-running the same check against unchanged demand data would only re-derive that result.
+
+**Went well:** letting the backgrounded preflight run past the usual network-wall interruption to a genuine finish continues to confirm the gates are sound end to end, not merely clean up to wherever a foreground timeout happens to cut in.
+
+**Did not go well:** nothing new; this is one more cycle in a long run finding no non-Phil-gated work, the exact pattern issue #42 (open 2026-11-20, unanswered 13 days) already names.
+
+**Changing next cycle:** nothing; no new defect class found, so no new preflight gate to write.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos), #44/#43 (Etsy/Amazon, 30-40min combined). Watch for a Phil reply on any of the 30 open issues or issue #42's own cadence question.
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No content, price or product touched; `IndexNow` not applicable.
+
 ## PM check-in, 2026-12-03 (~04:1x slot): previous work confirmed finished via fresh independent preflight; both mining lanes re-verified zero-yield; same exhausted Phil-gated state
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); nothing below the owner-gate tier is unblocked.
