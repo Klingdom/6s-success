@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~02:5x slot): ran a full preflight to real completion in the background rather than foreground-killed, confirmed clean; same exhausted Phil-gated state
+
+Did: attached per Step 0 (shallow/detached arrival, fetch --unshallow, ff-only onto origin/main, 423 commits forwarded, tree clean). Read BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md's epic ordering, ROADMAP-2026-2029.md, CLAUDE.md and GOALS.md fresh, plus the last four NIGHTLY-LOG.md entries before touching anything.
+
+Verified, not cited: ran `python ops/preflight.py --skip-tests` backgrounded to real completion (two foreground attempts were killed at the documented `gate_generator_ownership` network wall; the background run went past it). Result: every gate passed, 30 warnings, all standing sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, no local hero photos or narrated video, GitHub cron throttling). Independently re-ran `room_guide_underperformance.py --check-history` live: every remaining partial row across every room still carries a prior-investigation citation tied to issue #42; nothing newly groundable. `cold_read_ledger.py --stale`: 0. `inbox_agent.py --apply`: no mail credential, unchanged. Checked epic 6.3 (monthly roadmap review) directly: `ROADMAP-2026-2029.md` was last substantively touched 2026-11-23 (10 days ago, inside the monthly window) and `RISKS.md`'s own monthly review was closed the same day as this cycle, so neither is due. Re-pulled all 30 open GitHub issues live via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest activity still issue #42's 2026-11-20 comment; `git log --author=phil` still 2026-11-01, 32 days silent. CI (`checks.yml` and the scheduled content workflows) green on current HEAD, checked live via the Actions API, not assumed. Checked the owner-notification floor directly (`ops/last-owner-notification.json`): last sent 2026-12-01T06:47:42Z, floor clears 2026-12-03T06:47:42Z, still inside it, and nothing material changed in substance (same issues, same $0 trailing revenue), so correctly did not fire a duplicate.
+
+A concurrent automated hourly check-in pushed a dashboard-only commit mid-cycle; fetched again, discarded my own stale dashboard/cycle-signal regen rather than hand-merge generated output, fast-forwarded cleanly, and regenerated the dashboard fresh on the new HEAD.
+
+Went well: let the backgrounded preflight run past the point every recent foreground attempt gets killed, which is the only way to get a real "every gate passed" readout instead of "0 FAIL through what was reached."
+
+Did not go well: nothing new. The pattern CHECKIN-LOG.md has been recording since 2026-11-25 ("nothing measurable moved") continues; this cycle found no lever beyond what issue #42 already names, and that issue is correctly a decision for Phil, not something to re-litigate here.
+
+Changing next cycle: nothing; no new defect class surfaced, and no gate was needed because nothing ungated was found broken.
+
+Next: unchanged. Hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). Watch issue #42 for Phil's own answer on the cadence question.
+
+Pushed to main: this entry, dashboard files, `ops/cycle-signal.json`. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~02:4x slot): previous work confirmed finished via fresh full preflight; same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because nothing below the owner-gate tier is unblocked.
