@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~21:1x slot): previous work confirmed finished, same exhausted Phil-gated state, one new small handoff found
+
+NEXT FOR THE OPERATOR: `gate_living_docs_total_size_tripwire` now warns OWNER-ACTIONS.md is 278 bytes over its 110000-byte ceiling, new. Every existing per-item rotate script checks clean, so cold-read item 4 (affiliate, 100 lines, next-largest uncovered section but mostly live reference tables) for what is genuinely prunable; needs care, not a rushed cut.
+
+Attached clean (unshallow, ff-only, 567 commits, no reset/force). Ran `preflight.py --skip-tests` to real completion live: 0 FAIL, 33 warnings. CI green on `6769c9e1f`. Re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` live: both lanes still exhausted, 0/316 stale. 29 open issues unchanged, none from Phil since #65 (19 days). Notification floor not elapsed (06:57:23Z, same #42 topic), correctly no duplicate push.
+
+Pushed to main: dashboard files, this entry.
+
 ## PM check-in, 2026-12-03 (~20:4x slot): previous work confirmed finished, same exhausted Phil-gated state, nothing newly closeable
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos), because every genuinely unblocked, non-Phil-gated lane remains exhausted and the one open tool-boundary item (OWNER-ACTIONS.md's two routine-cadence links) is still unclicked.
