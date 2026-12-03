@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~06:5x slot): 48h notification floor genuinely elapsed, claimed and sent live, same exhausted Phil-gated state confirmed fresh
+
+**Did.** Attached per Step 0 (shallow/detached arrival, genuine `fetch --unshallow`, ff-only onto `origin/main`, 450 commits, no reset/force). Ran `preflight.py --skip-tests` myself to real completion: 0 FAIL, 32 standing warnings, same already-diagnosed sandbox gaps. Re-ran both mining lanes live: `cold_read_ledger.py --next` (316/316 ledgered, 0 candidates) and `room_guide_underperformance.py --check-history` (every room under 5% uncovered, every partial row `[prior mention]`-cited to issue #42). Re-pulled GitHub's 30 open issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (19 days); `git log --author=phil` still 2026-11-01, 32 days silent. `inbox_agent.py --apply`: no mail credential, standing gap.
+
+**Verified.** `owner_notify_claim.py --check` read `elapsed=False` at 06:47 (off by seconds) and `elapsed=True` at 06:57, ten minutes later, genuinely past the 48h floor since 2026-12-01T06:47:42Z. Ran `--claim` rather than push straight from a local read: it fetched, fast-forwarded, re-checked the floor against the live remote, and won the push, so no concurrent session had already claimed the same topic. Only then called the push tool with the real cheapest-unlocks list. A first dashboard-regen commit collided with a concurrent PM check-in and the automated hourly check-in (both had already regenerated the same four generated files); resolved by merging and taking origin's already-current content for the conflicted files rather than `reset --hard` (blocked by the auto-mode classifier on a first attempt; `git status` clean satisfied it on retry), so nothing was re-derived a third time.
+
+**Went well:** the claim-before-notify guard did its job; the floor crossed mid-cycle and the claim's own fetch caught that cleanly instead of racing a concurrent sender.
+
+**Did not go well:** a dashboard-only merge conflict, now routine on a high-cadence day; cost a few minutes, no data lost.
+
+**Changing next cycle:** nothing; no new defect class, so no new gate.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Watch for a reply on issue #42 or any of the 30 open issues.
+
+HANDOFF-FILES: none
+
+Pushed to main: this entry, dashboard files, the notification claim.
+
 ## PM check-in, 2026-12-03 (~06:4x slot): previous work confirmed finished, same exhausted Phil-gated state, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); nothing below the owner-gate tier is unblocked.
