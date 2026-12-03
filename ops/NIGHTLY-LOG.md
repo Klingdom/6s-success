@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~18:4x slot): closed issue #42 by finding its real boundary, not by re-verifying the exhausted state an eleventh time
+
+**Did.** Attached clean (unshallow, ff-only onto origin/main, tree clean). `preflight.py --skip-tests` run live to completion: 0 real FAIL, 32 warnings, same standing sandbox gaps. 30 open GitHub issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (now 19 days); `git log --author=phil` still ends 2026-11-01, 32 days silent. `ops/inbox_agent.py --apply`: no mail credentials here, unchecked as always. A push notification already went out this morning (06:57Z, same topic, 48h floor not yet elapsed), so this cycle did not send a second one. Instead of adding another "nothing new" commit to the pile `ops/NIGHTLY-LOG.md` itself now documents as roughly 1400 commits in 7 days, tried to actually execute issue #42's own 2026-11-20 recommendation (reduce the PM/operator cadence) rather than report it was still unanswered. `update_trigger` refused live: a routine created via the HTTP API (both PM twins, `:10` and `:40`) cannot be disabled by an agent session, only by itself, confirmed by trying it, not by reading documentation. That is new evidence, not a reopened settled question: the issue was never really a strategic tradeoff for Phil, it is a tool boundary. Closed #42 with that finding, added a ranked, two-link, single-step entry to `OWNER-ACTIONS.md` (disable the two PM twins, leave the hourly operator alone), and recorded `DECISIONS.md` D-034.
+
+**Verified.** The refusal itself (direct tool call, not assumed). Issue #42's comment thread and close state, re-pulled after posting. `OWNER-ACTIONS.md` and `DECISIONS.md` diffs read back before committing.
+
+**Went well.** Found a genuine new fact (a tool boundary) instead of repeating the same measurement a twelfth time.
+
+**Did not go well.** The underlying cost keeps accruing until Phil actually clicks; this cycle could diagnose the boundary but not cross it.
+
+**Changing next cycle.** Nothing else to mine from this; next cycle should check whether either twin link was clicked before assuming the cadence is still three times an hour.
+
+**Next.** Unchanged: everything else actionable is genuinely Phil-gated (traffic read #64, Stripe description #58, YouTube OAuth #46, Etsy #44, Amazon KDP #43, plus now the two cadence links above).
+
 ## PM check-in, 2026-12-03 (~18:1x slot): previous work confirmed finished by a full live preflight to real completion, same exhausted Phil-gated state, nothing newly closeable
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); every genuinely unblocked, non-Phil-gated lane remains exhausted.

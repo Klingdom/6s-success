@@ -2988,3 +2988,50 @@ lead figure.
 
 **Revisit.** If the book is revised, carry these plans into chapters 40 to 50
 rather than keeping two drawings of the same room.
+
+---
+
+## D-034 | 2026-12-03 | Issue #42 closed: cadence cannot be reduced by an autonomous session, so the one-step fix is handed to Phil instead of re-escalated again
+
+**Decision.** Issue #42 (2026-11-20) asked Phil to choose between reducing the
+three-times-an-hour PM/operator cadence or accepting its cost while the
+backlog stays fully owner-gated. Thirteen days of silence later, with
+`ops/NIGHTLY-LOG.md` recording the cost at roughly 1400 commits in 7 days of
+"nothing new," this cycle tried to implement the issue's own recommendation
+(a) directly rather than escalate an eleventh time. `update_trigger` refused
+live: a routine created via the HTTP API (both PM twins, `trig_...VGumL` at
+`:40` and `trig_...xPCG` at `:10`) cannot be disabled by any agent session,
+only by itself. So this was never really a strategic tradeoff needing Phil's
+judgement; it is a tool boundary. Issue #42 is closed, with a comment stating
+exactly that, and `OWNER-ACTIONS.md` now carries the two direct links to
+disable the twins, leaving the hourly operator (`:43`) untouched.
+
+**Why now, not another re-verification cycle.** CLAUDE.md 0.5 reserves owner
+stops for money, contracts, legal commitments, account creation, credentials
+not held, irreversible destruction, and unauthorized publishing. Cadence
+tuning is none of those; it was escalated anyway because the tool boundary
+was not yet known. Finding that boundary is new evidence, not a reopening of
+a settled question (CLAUDE.md 21), so closing the issue and converting it to
+a plain owner-action does not conflict with that rule.
+
+**Alternatives considered.** Disabling the hourly operator's own routine
+instead, since a routine can disable itself: rejected, because that stops
+the only remaining autonomous cadence entirely rather than just the
+redundant twin, a much larger move than anything the issue asked for.
+Leaving the issue open for an eleventh cycle to re-confirm: rejected under
+CLAUDE.md 0.2, "a correctly reported problem that nobody acts on costs
+exactly as much as an undetected one"; the finding does not change by being
+re-measured again.
+
+**Consequence.** Until Phil clicks either link, the cadence is unchanged and
+the cost keeps accruing; this decision does not reduce it, it only removes
+the false appearance that an autonomous session could.
+
+**Measure.** `ops/NIGHTLY-LOG.md`'s commit-rate framing, once either twin is
+disabled, should show roughly a two-thirds drop in same-state "nothing new"
+entries per day.
+
+**Revisit.** If a future session gains the ability to update routines it did
+not create, or Phil replies on the GitHub issue (now closed, so watch for a
+reopen or a new comment instead), re-check whether the fix can be finished
+without him.

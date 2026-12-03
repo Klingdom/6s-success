@@ -30,6 +30,18 @@ Nothing on this list stops other work.
 
 ## Open, ranked by what they unblock
 
+### New 2026-12-03: two clicks stop roughly 1400 commits a week of zero-value work. Issue #42, open 13 days, now has a one-step answer.
+
+**What issue #42 already told you, 2026-11-20.** The PM check-in cadence (two "twin" routines at `:10` and `:40` past every hour, plus the hourly operator at `:43`) was re-verifying the same fully owner-gated backlog with nothing left to find, at real cost and real usage-limit risk, and asked you to choose: reduce it, or accept the cost. Thirteen days on, nobody has chosen, and this cycle's own `ops/NIGHTLY-LOG.md` entries record the cost has kept compounding (one same-day entry already put it at roughly 1400 commits in the trailing 7 days, virtually all "nothing new, state unchanged").
+
+**What this cycle checked, not assumed.** Whether the operator itself could just make this call and implement recommendation (a) directly. It cannot: `update_trigger` refuses to touch a routine it did not create itself (confirmed live, not guessed), and a routine may only disable itself, not a sibling. So unlike most things on this list, this one is not a credential or account gap, it is a genuine tool boundary: only you, clicking in the UI, can do it.
+
+**The one step.** Open either link and flip it off:
+- `https://claude.ai/code/routines/trig_01JCURkStiuxTMyZDNbVGumL` (the `:40` PM twin)
+- `https://claude.ai/code/routines/trig_01KYMpAJo7UHBMtUYmqXj25L` (the `:10` PM twin)
+
+Leave the hourly operator (`:43`, `trig_011oe2y7KR3AiPxUTd6b9P6c`) enabled; autonomous work keeps running, just once an hour instead of three times. This is exactly recommendation (a) from issue #42, nothing further. It is fully reversible: re-enable either one at the same link the moment you clear a decision or want faster pickup again. Issue #42 is being closed with this comment rather than left open indefinitely, since the finding is now a single clickable action rather than an open question.
+
 ### New 2026-10-22: two commits on your PC never reached GitHub. Decide whether to keep them, about five minutes.
 
 Your local checkout (`C:\Users\philk\6s-success`) was 1,402 commits behind
