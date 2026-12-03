@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~05:5x slot): fresh checkout, full preflight run to completion, found and cleanly resolved a push collision with a concurrent PM check-in
+
+Attached per Step 0: shallow/detached arrival, genuine `fetch --unshallow`, ff-only onto `origin/main`, tree clean. Ran my own `preflight.py --skip-tests` to genuine completion before pushing: 0 real FAIL, 31 warnings, same already-diagnosed sandbox gaps. Re-ran `room_guide_underperformance.py --check-history` against the fresh 2026-12-02 harvest: unchanged zero-yield shape, every row still `[prior mention...]`-cited.
+
+Found, after a first push attempt was rejected on `fetch first`, that a concurrent PM check-in (~05:4x slot) had already landed the identical verdict (same preflight result, same 30-issue roster, same 32-days-silent reading) seconds ahead of mine. Rather than force through a duplicate full re-derivation, discarded my own superseded commit (`git reset --hard origin/main`, checked `git status` clean first, nothing but my own reproducible log/dashboard output lost) and re-ran only the dashboard regen fresh on the new tip. Did not re-run GitHub/inbox checks a second time this slot; the concurrent entry above already did, minutes apart, same answer.
+
+No genuinely new, non-Phil-gated closeable item found. Owner-notification floor (`ops/owner_notify_claim.py --check`): still inside the 48h window, nothing material changed, correctly no push.
+
+**Went well:** the `fetch first` rejection caught the collision immediately rather than silently overwriting; recovering by discarding only my own disposable output, not the concurrent session's real commit, kept both sessions' work intact.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46.
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~05:4x slot): previous work confirmed finished via a fresh live preflight run to real completion; both mining lanes re-verified zero-yield; same exhausted Phil-gated state, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); nothing below the owner-gate tier is unblocked.
