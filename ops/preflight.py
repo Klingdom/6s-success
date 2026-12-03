@@ -21904,6 +21904,22 @@ def gate_changelog_current() -> None:
              "since and add real CHG entries (section 105), not just a "
              "date bump." % gap)
 
+    entry_gap = changelog_entry_mismatch(text, dt.date.today())
+    if entry_gap is not None and entry_gap > 10:
+        warn("changelog-current",
+             "CHANGELOG.md's 'Last updated' line is %d days newer than the "
+             "latest dated CHG entry actually in the file. Found "
+             "2026-12-03: a prior cycle (commit f4a72075b, 2026-11-19) "
+             "bumped 'Last updated' from 2026-10-28 to 2026-11-19 and "
+             "claimed 4 new CHG entries in its commit message and "
+             "ops/NIGHTLY-LOG.md, but the diff only ever touched the date "
+             "line; no CHG-2026-0025 through 0028 was ever written to this "
+             "file, and gate_changelog_current read 'current' for two "
+             "weeks on that false date alone. A bare date bump with no new "
+             "'## CHG-' entry is exactly the shape this check now catches; "
+             "write the real entries (section 105) or correct the date "
+             "back, not both left to diverge again." % entry_gap)
+
 
 def changelog_staleness(text, today):
     """Pure logic for gate_changelog_current: days between CHANGELOG.md's
@@ -21914,6 +21930,46 @@ def changelog_staleness(text, today):
         return None
     last_updated = dt.date.fromisoformat(m.group(1))
     return (today - last_updated).days
+
+
+def changelog_latest_entry_date(text):
+    """The latest date actually stated in the file's own entries: the
+    maximum date found on any '**Date:**' line of the highest-numbered
+    '## CHG-' entry. Entries state a single date, an 'X to Y' range, or
+    'X and Y'; this takes the latest date on that line either way. Returns
+    None if no '## CHG-' entry with a parseable '**Date:**' line exists.
+
+    Found 2026-12-03: 'Last updated' is free prose a cycle can bump by
+    hand without adding a matching entry (commit f4a72075b did exactly
+    that, 2026-11-19). This reads the file's own entries instead, which a
+    bare date-bump cannot fake without also writing the entry."""
+    headings = list(re.finditer(r"^## CHG-\d{4}-\d+", text, re.MULTILINE))
+    if not headings:
+        return None
+    last_start = headings[-1].start()
+    m = re.search(r"\*\*Date:\*\*\s*([^\n]+?)\s*\*\*Category:\*\*",
+                  text[last_start:])
+    if not m:
+        return None
+    dates = re.findall(r"\d{4}-\d{2}-\d{2}", m.group(1))
+    if not dates:
+        return None
+    return max(dt.date.fromisoformat(d) for d in dates)
+
+
+def changelog_entry_mismatch(text, today):
+    """Days by which CHANGELOG.md's 'Last updated' line is newer than the
+    latest date actually stated in its own entries, or None if either date
+    is missing. A large positive gap means the header was bumped without a
+    matching entry ever being written; see changelog_latest_entry_date."""
+    m = re.search(r"\*\*Last updated:\*\*\s*(\d{4}-\d{2}-\d{2})", text)
+    if not m:
+        return None
+    last_updated = dt.date.fromisoformat(m.group(1))
+    latest_entry = changelog_latest_entry_date(text)
+    if latest_entry is None:
+        return None
+    return (last_updated - latest_entry).days
 
 
 def gate_no_stale_checkout_count() -> None:

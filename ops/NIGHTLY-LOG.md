@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~08:1x slot): previous work confirmed finished; found and fixed a real gate blind spot, CHANGELOG.md's staleness check had been fooled for two weeks by a false date bump
+
+NEXT FOR THE OPERATOR: write the real CHG-2026-0026+ backfill entries for 2026-10-28 through today (Home Quest symptom picker's 20-room rollout, room-guide mining diminishing-returns gate, the recurring sitemap UTC-date bug, STATUS.md citation rotations), the content `f4a72075b` claimed on 2026-11-19 but never actually wrote. Hold the Phil-gated queue otherwise: #64, #58, #46.
+
+Attached per Step 0 (shallow/detached arrival, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 465 commits). Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live (unbuffered, backgrounded) to real completion, 0 real FAIL, 31 standing warnings, tree clean on arrival.
+
+Found a real defect while reading `CHANGELOG.md` for currency rather than trusting `gate_changelog_current`'s silence: commit `f4a72075b` (2026-11-19) bumped the file's "Last updated" line from 2026-10-28 to 2026-11-19 and its own commit message, plus that cycle's own `ops/NIGHTLY-LOG.md` entry, claimed four new CHG entries (CHG-2026-0025 through 0028). The actual diff only ever touched the date line. The real last entry stayed CHG-2026-0024, ending 2026-10-27, so the file was genuinely 37 days silent while `gate_changelog_current` read it as 14-days-current, because that gate only ever compared the prose header to the calendar, never to the file's own content.
+
+Fixed the gate itself rather than just the one stale date: added `changelog_latest_entry_date()` and `changelog_entry_mismatch()` to `ops/preflight.py`, which read the highest-numbered `## CHG-` entry's own `**Date:**` line and warn when the header is materially newer than that. A bare date-bump with no matching entry cannot pass silently again. Corrected the header to the honest 2026-12-03 (today, since this finding itself is a real, dated entry) and wrote CHG-2026-0025 documenting the finding and fix, explicitly not claiming to backfill 0026-0028's original subject matter.
+
+**Verified.** Fail-then-pass proved directly: stashed `ops/preflight.py` alone, re-ran the extended `test_gate_changelog_current.py`, `AttributeError` (the new functions did not exist), restored, 10/10. `changelog_entry_mismatch()` against the live file before the header fix: 23-day mismatch, confirmed the defect was real and live. `preflight.py --skip-tests` re-run to full completion after committing conceptually (checked against the working tree): 1 FAIL was `gate_generator_ownership` correctly refusing a dirty tree, the documented shape, not a defect; 29 other warnings, all standing. `fix_dashes.py --check`: 0/0. Cold-read ledger: 316/316, 0 candidates, that lane still exhausted. 30 open GitHub issues re-pulled live, unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Owner-notification floor: last sent 2026-12-03T06:57:23Z, well inside 48h, nothing new material beyond this gate fix to report, correctly no push sent.
+
+**Went well:** reading the file's own content instead of trusting a green gate caught a two-week-old false positive before it compounded further.
+
+**Did not go well:** the original defect, a commit message and a log entry both claiming work a diff did not contain, went unchallenged by a gate and by every cycle since for two weeks; nothing here catches that class generally, only this one file.
+
+**Changing next cycle:** `gate_changelog_current` now reads the file's own entries, not just its header.
+
+Pushed to main: `CHANGELOG.md`, `ops/preflight.py`, `ops/tests/test_gate_changelog_current.py`, dashboard files, this entry. No price, product or page touched; `IndexNow` not applicable.
+
 ## Scheduled operator cycle, 2026-12-03 (~07:4x slot): full preflight run live to real completion, backlog epics 2-6 and the owner-gate table re-read in full, same exhausted Phil-gated state confirmed fresh
 
 **Did.** Attached per Step 0: unshallowed for real (`git fetch --unshallow`), `checkout main`, `merge --ff-only` onto `origin/main`. Read `BACKLOG-2026-09-07.md` in full (not a summary), `GOALS.md` section 0-1, `CLAUDE.md` section 0, and the real head of `ops/NIGHTLY-LOG.md`.

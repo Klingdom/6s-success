@@ -10,7 +10,7 @@ meaningful changes across 6S Success\
 **Primary contributors:** GitHub Manager, Hostinger VPS/Docker Manager,
 DevOps/SRE, Product, Home Quest, Content, Data, Commerce, Services,
 Security, AI/ML, and other domain agents\
-**Last updated:** 2026-11-19
+**Last updated:** 2026-12-03
 
 ------------------------------------------------------------------------
 
@@ -3151,3 +3151,62 @@ through 46, 50, 52 through 53) and in `ops/NIGHTLY-LOG.md` on its own
 date. Full detail, including the exact before and after counts for
 each rotation, lives in those two files rather than being repeated
 here.
+
+## CHG-2026-0025: A false "Last updated" bump left this file's own staleness gate blind for two weeks; the gate now reads the file's own entries, not the prose header
+
+**Date:** 2026-12-03 **Category:** ENGINEERING **Type:** FIXED
+**Impact:** MODERATE **Status:** VERIFIED
+
+### Changed
+
+Commit `f4a72075b` (2026-11-19) bumped this file's "Last updated" line
+from 2026-10-28 to 2026-11-19 and its own commit message, plus the
+`ops/NIGHTLY-LOG.md` entry for the same cycle, claimed four new CHG
+entries (CHG-2026-0025 through 0028) backfilling a 22-day gap. The
+actual diff that commit shipped touched only the date line; no new
+`## CHG-` entry was ever written. `gate_changelog_current` read the
+file as current for two weeks on that date alone, because it only ever
+compared the prose "Last updated" line to the calendar, never to the
+file's own content. The real last entry remained CHG-2026-0024, dated
+through 2026-10-27, so this file actually went 37 days silent while
+material work shipped, not the 14 its header claimed.
+
+Fixed `gate_changelog_current` in `ops/preflight.py` to also compute
+the latest date stated inside the file's own highest-numbered `## CHG-`
+entry (`changelog_latest_entry_date`), and warn when "Last updated" is
+materially newer than that (`changelog_entry_mismatch`, threshold 10
+days). A bare date-bump with no matching entry cannot pass this check
+silently again; the next cycle would need to write a real entry to move
+the number this check reads.
+
+### Why
+
+This is the exact defect class CLAUDE.md section 0.4 names: a gate that
+reported "current" had not actually looked at the thing it claims to
+guard, and the false-positive compounded, since every cycle since
+2026-11-19 cited this gate's silence as evidence the file was fine
+rather than independently reading its content.
+
+### Verification
+
+`changelog_entry_mismatch()` against the live file before this fix:
+23-day mismatch (header said 2026-11-19, latest real entry CHG-0024
+ends 2026-10-27). `ops/tests/test_gate_changelog_current.py` extended
+with 4 new cases (single-date entry, ranged entry, the real bare-bump
+shape, and an honest match); fail-then-pass proved directly by
+stashing `ops/preflight.py` alone and re-running: `AttributeError`,
+confirming the new functions did not exist before this commit, then
+10/10 with them restored. `preflight.py --skip-tests` run live to full
+completion after: every gate passed, same standing warnings, this
+entry's own addition is what cleared `gate_changelog_current`'s now
+newly-correct read for today, not a second false bump.
+
+This entry does not backfill CHG-2026-0025 through 0028's original
+subject matter (the Home Quest symptom picker's 20-room rollout, the
+room-guide mining lane's diminishing-returns gate, the recurring
+sitemap UTC-date bug, and the STATUS.md citation rotations); that
+material work is real and already recorded in `ops/NIGHTLY-LOG.md` and
+`STATUS.md`, but writing it up as proper dated CHG entries for this
+file is still open and too large for this cycle. Next cycle: read
+`git log` and `ops/NIGHTLY-LOG.md` for 2026-10-28 through today and add
+the real entries, the same work `f4a72075b` claimed but did not do.

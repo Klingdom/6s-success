@@ -62,19 +62,62 @@ def main() -> int:
             "real pre-fix date (2026-08-17) should read as stale against "
             "2026-09-12, got gap=%r" % (real_gap,))
 
-    # 6. The live file itself must parse and, having just been backfilled,
-    #    must not be stale today.
+    # 6. The live file itself must parse.
     live_path = os.path.join(ROOT, "CHANGELOG.md")
     live_text = open(live_path, encoding="utf-8").read()
     if not re.search(r"\*\*Last updated:\*\*\s*\d{4}-\d{2}-\d{2}", live_text):
         fails.append("live CHANGELOG.md has no parseable 'Last updated' line")
+
+    # 7-10. changelog_latest_entry_date / changelog_entry_mismatch: the
+    # defect found 2026-12-03. Commit f4a72075b (2026-11-19) bumped
+    # CHANGELOG.md's 'Last updated' line from 2026-10-28 to 2026-11-19 and
+    # claimed 4 new CHG entries in its own commit message and
+    # ops/NIGHTLY-LOG.md, but the diff it actually shipped touched only
+    # the date line; gate_changelog_current stayed silent on that false
+    # date for two weeks because it only ever checked the prose line
+    # against the calendar, never against the file's own entries.
+
+    # 7. A single-date entry: the latest date is just that date.
+    one = ("## CHG-2026-0001: x\n\n**Date:** 2026-10-27 **Category:** X "
+           "**Type:** FIXED\n")
+    d = preflight.changelog_latest_entry_date(one)
+    if d != dt.date(2026, 10, 27):
+        fails.append("single-date entry: expected 2026-10-27, got %r" % (d,))
+
+    # 8. An 'X to Y' range: the latest date is the range's end, not start.
+    ranged = ("## CHG-2026-0024: x\n\n**Date:** 2026-10-14 to 2026-10-27 "
+              "**Category:** X **Type:** FIXED\n")
+    d2 = preflight.changelog_latest_entry_date(ranged)
+    if d2 != dt.date(2026, 10, 27):
+        fails.append("ranged entry: expected end date 2026-10-27, got %r"
+                      % (d2,))
+
+    # 9. Reproduce the real bug directly: 'Last updated' says 2026-11-19
+    #    (the false bump) but the file's own last entry only reaches
+    #    2026-10-27. Must read as a large positive mismatch, not silent.
+    faked = ("**Last updated:** 2026-11-19\n\n"
+              "## CHG-2026-0024: x\n\n**Date:** 2026-10-14 to 2026-10-27 "
+              "**Category:** X **Type:** FIXED\n")
+    gap9 = preflight.changelog_entry_mismatch(faked, dt.date(2026, 12, 3))
+    if gap9 != 23:
+        fails.append("bare date-bump case: expected mismatch 23, got %r"
+                      % (gap9,))
+
+    # 10. An honest file, where 'Last updated' matches the latest entry's
+    #     own date, must not read as a mismatch.
+    honest = ("**Last updated:** 2026-10-27\n\n"
+               "## CHG-2026-0024: x\n\n**Date:** 2026-10-14 to 2026-10-27 "
+               "**Category:** X **Type:** FIXED\n")
+    gap10 = preflight.changelog_entry_mismatch(honest, dt.date(2026, 12, 3))
+    if gap10 != 0:
+        fails.append("honest case: expected mismatch 0, got %r" % (gap10,))
 
     if fails:
         print("FAIL")
         for f in fails:
             print(" -", f)
         return 1
-    print("PASS: 6 checks")
+    print("PASS: 10 checks")
     return 0
 
 
