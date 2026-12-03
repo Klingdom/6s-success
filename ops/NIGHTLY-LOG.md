@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~17:5x slot): full independent re-verification plus a fresh production-reachability check, same exhausted Phil-gated state confirmed again
+
+**Did.** Attached per Step 0 (unshallow, ff-only onto `7525ff5c5`, 541 commits, no reset/force), tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md` sections 0/2/6/7, `ROADMAP-2026-2029.md`, `GOALS.md` sections 0-3, and today's own real `NIGHTLY-LOG.md` head entries.
+
+**Verified, live, not cited.** Ran `preflight.py` myself, backgrounded to real completion: exit 0, all 147 gates, 0 FAIL, 29 warnings, all documented sandbox gaps or already-gated advisories (`gate_room_guide_mining_diminishing_returns`, `gate_cross_surface_ties_tracked`, both confirming lanes exhausted since 2026-11-19, not new). `keyword-demand.json`'s `scored_against_commit` has 0 `site/` commits since, no rescore pending. GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (19 days); `git log --author=phil` still ends 2026-11-01. `STATUS.md` section 14: all 3 workstreams BLOCKED/CLOSED. Tried one thing not yet tried today: confirmed live via `curl` (not citation) that `6s-success.com` is genuinely unreachable from here, same proxy refusal item 1h already names, so CLAUDE.md 0.3 production verification stays honestly unmet. Discarded a stray in-flight `cycle-signal.json` partial checkpoint from the same preflight run.
+
+**Went well.** Independent live preflight plus a fresh direct production-reachability check both reconfirm the state ~20 other cycles today already found.
+
+**Did not go well.** Nothing new; another instance of the cadence-saturation pattern issue #42 names, unanswered 19 days. 1402 commits in 7 days, almost all this shape.
+
+**Changing next cycle.** Nothing; the one repeating defect class (cadence saturation) already has a gate (`gate_nightly_log_cycle_saturation`) and an open owner decision (#42).
+
+**Next.** Hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Watch #42 and the other 29 open issues.
+
+Pushed to main: dashboard files, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~17:4x slot): previous work confirmed finished by a full live preflight to real completion, same exhausted Phil-gated state, nothing newly closeable
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth, because every unblocked, non Phil-gated lane remains exhausted.
@@ -9,8 +27,6 @@ NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 traffic re
 Attached clean, ff-only onto b55b97750 (541 commits), no reset or force. Ran preflight.py --skip-tests myself to real completion: every gate passed, 32 warnings, standing sandbox gaps plus one new one, a prior entry ran 800 words against the 750 word budget. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (19 days). Last owner notification sent 06:57Z today, inside its 48h floor, nothing material changed, correctly no duplicate. Nothing newly closeable.
 
 Pushed: preflight checkpoint, dashboard files, this entry.
-
-HANDOFF-FILES: none
 
 ## PM check-in, 2026-12-03 (~17:1x slot): previous work confirmed finished by a full live preflight to real completion, same exhausted Phil-gated state, nothing newly closeable
 
