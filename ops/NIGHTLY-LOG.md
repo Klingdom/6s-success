@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~18:1x slot): previous work confirmed finished by a full live preflight to real completion, same exhausted Phil-gated state, nothing newly closeable
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); every genuinely unblocked, non-Phil-gated lane remains exhausted.
+
+Attached clean, ff-only onto 5740d0284 (546 commits, no reset/force). Previous work confirmed finished, not cited: ran preflight.py --skip-tests myself, backgrounded past this harness's 170s foreground limit to real completion rather than kill it: exit 0, every gate passed, 30 warnings, all standing sandbox gaps. Discarded a stray cycle-signal.json checkpoint from the killed first attempt before the clean one landed. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (19 days). room_guide_underperformance.py and cold_read_ledger.py re-run live: both lanes still exhausted, every row prior-cited, 0 stale. All 3 STATUS.md workstreams BLOCKED/CLOSED. Notification floor (last sent 06:57:23Z today) not elapsed, no push.
+
+Pushed to main: dashboard files, this entry. No price, product or page touched.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-03 (~17:5x slot): full independent re-verification plus a fresh production-reachability check, same exhausted Phil-gated state confirmed again
 
 **Did.** Attached per Step 0 (unshallow, ff-only onto `7525ff5c5`, 541 commits, no reset/force), tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md` sections 0/2/6/7, `ROADMAP-2026-2029.md`, `GOALS.md` sections 0-3, and today's own real `NIGHTLY-LOG.md` head entries.
