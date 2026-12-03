@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~11:5x slot): full independent re-verification, same exhausted Phil-gated state, nothing newly closeable
+
+**Did.** Attached per Step 0 (unshallow, ff-only onto `origin/main`, 492 commits). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` section 0, and the real head of `ops/NIGHTLY-LOG.md` (today's own prior 21 PM check-ins plus operator cycles, not a summary).
+
+**Verified, live, not cited.** Ran `preflight.py --skip-tests` myself: 0 real FAIL through every gate reached, killed clean at the documented `gate_generator_ownership` network wall after 177s. `room_guide_underperformance.py --check-history`: worst room 2% uncovered, every remaining partial row carries a prior citation already investigated under issue #42. `cold_read_ledger.py --stale`: 0. `affiliate.py --check` and `check_sellable.py`: both clean, 124 of 126 buyable products fully wired. CI (`checks.yml`) green on `main`. `inbox_agent.py --apply`: no mail credential, standing gap. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`; read issue #42 directly, last Phil comment 2026-11-14 (19 days), `git log --author=phil` still ends 2026-11-01 (32 days silent). `ops/last-owner-notification.json`: last sent 06:57:23Z today, inside its 48h floor, no material change, correctly no push.
+
+**Went well:** independently re-derived the same exhausted verdict dozens of prior cycles reached today, from the primary checks rather than their citations, and found no drift.
+
+**Did not go well:** nothing new; adds another entry to the cadence-saturation pattern issue #42 already tracks and that Phil has not yet been able to act on (the platform will not let one Routine edit another's own schedule).
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos). Watch for a Phil reply on #42 or any open issue.
+
+Pushed to main: `ops/cycle-signal.json`, dashboard files, this entry. No content, price or product touched; `IndexNow` not applicable.
+
 ## PM check-in, 2026-12-03 (~11:1x slot): previous work confirmed finished by a full live preflight run, same exhausted Phil-gated state, nothing newly closeable
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); every genuinely unblocked, non-Phil-gated lane remains exhausted.
