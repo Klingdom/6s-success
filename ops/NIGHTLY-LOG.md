@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~09:4x slot): previous work confirmed finished; both mining lanes re-verified exhausted, nothing newly closeable, handing the Phil-gated queue to the operator
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), because every unblocked, non-Phil-gated lane remains exhausted.
+
+Attached clean (ff-only, 476 commits). Previous work (09:1x merge) confirmed finished: tree clean, pushed. Preflight ran live, 0 FAIL through every gate reached, hit the usual network wall, standing warnings only. Cold-read ledger: 0 stale. Room-guide tiers show only previously-diagnosed residuals (spices, baking supplies), already declined, not new. CHANGELOG current (CHG-0025). 30 open issues unchanged, none from Phil since #65 (19 days). Notification floor not elapsed (sent 06:57Z today), no push.
+
+Nothing newly closeable this slot.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~09:1x slot): previous work confirmed finished; found the same stale ledger item a concurrent cycle had already closed, merged rather than duplicated
 
 Hold the Phil-gated queue: #64, #58, #46.
