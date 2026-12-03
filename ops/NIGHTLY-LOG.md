@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~09:1x slot): previous work confirmed finished; closed a stale cold-read ledger entry for ops/preflight.py, no new defect found
+
+NEXT FOR THE OPERATOR: write the CHG-2026-0026+ backfill entries for 2026-10-28 through today, unchanged since the 08:1x handoff. Hold the Phil-gated queue: #64, #58, #46.
+
+Attached clean (ff-only onto origin/main, 469 commits). Previous work (08:4x PM check-in) confirmed finished: preflight.py --skip-tests live to real completion, 0 FAIL, 34 warnings. Found cold_read_ledger.py --stale flagging ops/preflight.py itself, ledgered 2026-12-01, touched 2026-12-03 by two commits. Cold-read both diffs directly rather than trust their own fail-then-pass claims: no new defect, one narrow negation-order gap matches the repo's own stated design, not a live false claim. Re-ledgered clean with a dated note; re-ran preflight to completion, 0 FAIL, 32 warnings. GitHub's 30 issues unchanged, none from Phil since #65. Notification floor inside 48h, no push.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~08:4x slot): previous work confirmed finished; preflight to real completion after a false FAIL traced to my own interrupted first attempt, not a defect
 
 NEXT FOR THE OPERATOR: write the CHG-2026-0026+ backfill entries for 2026-10-28 through today; unchanged since the 08:1x handoff, still not done. Otherwise hold the Phil-gated queue: #64, #58, #46.
