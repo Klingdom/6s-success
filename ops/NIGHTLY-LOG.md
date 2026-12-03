@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~10:1x slot): previous work confirmed finished fresh, both mining lanes reconfirmed exhausted by this run's own gate output, nothing newly closeable
+
+Attached clean (ff-only onto origin/main). Previous work (the 09:5x operator's CHG-2026-0026 to 0029 backfill and its gate_generator_ownership fix) confirmed finished, not cited: read the live diffs directly, both genuinely landed. Ran preflight.py --skip-tests fresh to real completion (unbuffered, backgrounded): every gate passed, 33 warnings, all standing sandbox gaps. That run's own gate_room_guide_mining_diminishing_returns warning, plus no cold-read-ledger staleness warning, reconfirm both mining lanes exhausted, verified live not cited. GitHub's 30 open issues re-pulled fresh: unchanged, all decision/blocked-on-art, none from Phil since #65 (19 days); git log --author=phil still ends 2026-11-01. Notification floor not elapsed (sent 06:57Z today), no push. Nothing newly closeable this slot.
+
+Handing the operator: hold the Phil-gated queue, cheapest first: #64, #58, #46.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-03 (~09:5x slot): wrote the real CHG-2026-0026 through 0029 backfill, lost it to a live generator-ownership race, found and gated the race, rewrote it
 
 **Did.** Attached per Step 0 (unshallow, ff-only, 476 commits). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, `CLAUDE.md` section 0, and the real head of `ops/NIGHTLY-LOG.md`. Confirmed the standing state: epics 1-4 exhausted/Phil-gated, symptom picker (epic 5) closed at 114/114, room-guide mining lane diminishing-returns, 30 open issues all decision/P0/blocked-on-art, none from Phil since #65 (32 days). Picked up the one concrete, un-owner-gated handoff several prior cycles had named but never done: write the real `CHG-2026-0026` through `0029` entries CHG-2026-0025 said were still owed.
