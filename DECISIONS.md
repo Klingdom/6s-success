@@ -1417,6 +1417,7 @@ Maintain a compact index as the file grows.
 | D-031 | Basement and attic demand is answered as two method guides, not two new corpus rooms | ACTIVE | Content |
 | D-032 | Photos API built private-by-default and method-grounded; deploying it and choosing a vision provider are the owner's call | ACTIVE | Product |
 | D-033 | Room maps are drawn by the site and numbered in the page's order, not the book's | ACTIVE | UX |
+| D-034 | Issue #42 closed: cadence cannot be reduced by an autonomous session, so the one-step fix is handed to Phil instead of re-escalated again | ACTIVE | Operations |
 
 D-004 to D-013 and D-025 were never assigned; no record exists under those
 IDs anywhere in this repository. Not a gap to fill, just a numbering fact
