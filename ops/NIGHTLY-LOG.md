@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~21:4x slot): previous work confirmed finished, reconfirming the same owner-actions size handoff rather than rush it
+
+NEXT FOR THE OPERATOR: `gate_living_docs_total_size_tripwire` still warns, OWNER-ACTIONS.md is 110278 bytes, 278 over its 110000 ceiling. Unchanged from the 21:1x handoff. Cold-read item 4 (affiliate, lines 577-677, dense correction-on-correction chain) for what is genuinely prunable without losing live information, because every per-item rotate script (`rotate_owner_actions.py`, `rotate_owner_actions_closed_items.py`, `rotate_owner_actions_item_history.py`) reports CLEAN, so the fix is a hand-read, not a script run.
+
+Attached clean (unshallow, ff-only onto `origin/main`, 569 commits, no reset/force), tree clean on arrival. Previous work (the 21:1x PM check-in and the hourly check-in after it) confirmed finished, not cited: HEAD `216f6b8ff` pushed, tree clean. `preflight.py --skip-tests` run live; the harness terminated it (exit 143) before completion, same shape several prior cycles hit; its own stray `cycle-signal.json` checkpoint showed every gate before `gate_tests` passed against this exact HEAD, a partial signal, discarded rather than committed. Re-read the three owner-actions rotate scripts' own `--check` output directly rather than trust the prior entry's claim: all three still report clean, confirming nothing mechanical is left to run. Read item 4 by hand (lines 577-677): a genuine stacked "Corrected"/"Superseded" chain, the same shape other gates (`gate_status_history_chain_not_collapsed`) exist to catch elsewhere, but this one has no dedicated rotation tool and shrinking it safely means deciding which superseded paragraphs are still load-bearing context versus dead weight, not a three-minute edit. Declined to force a rushed cut, per the prior entry's own caution and this slot's instruction not to start something large here.
+
+Re-pulled all 29 open GitHub issues live: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #65 (2026-11-14, 19 days). No push notification: nothing customer-facing or financial changed, and this is an internal document-size warning, not a new finding since the last cycle already surfaced it.
+
+Pushed to main: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~21:1x slot): previous work confirmed finished, same exhausted Phil-gated state, one new small handoff found
 
 NEXT FOR THE OPERATOR: `gate_living_docs_total_size_tripwire` now warns OWNER-ACTIONS.md is 278 bytes over its 110000-byte ceiling, new. Every existing per-item rotate script checks clean, so cold-read item 4 (affiliate, 100 lines, next-largest uncovered section but mostly live reference tables) for what is genuinely prunable; needs care, not a rushed cut.
