@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~23:5x slot): found the same cold-read-ledger fix a concurrent session landed first, deduplicated rather than ship a redundant commit
+
+**Did.** Attached clean, ff-only onto origin/main. Pulled all 29 open GitHub issues live: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #65 (32 days, `git log --author=phil` still ends 2026-11-01). No mail credential.
+
+A first backgrounded `preflight.py --skip-tests` run had its early output silently lost to the harness's own foreground-timeout buffer and misreported a FAIL with no gate name attached; discarded rather than trusted or reported (CLAUDE.md 0.4). A full redirected rerun completed cleanly: 0 real FAIL, every gate passed, 32 warnings, all standing sandbox/credential limits except one real, fixable item, `gate_cold_read_ledger_entries_not_stale` warning `status_pdf.py` and `check_cron_cadence.py`, both touched by the 22:5x cycle's status-email throttle fix (`3a890b77f`) without being re-ledgered.
+
+Read both diffs, found no defect, and built a commit to re-ledger them clean, same conclusion the diff's own reasoning (the throttle mirrors `hourly_brief.py`'s proven pattern, production already fired it once and committed a real record) supports. Pushing collided: a concurrent PM check-in (`07a3d5ae5`) had landed the identical fix, same two files, same verdict, 90 seconds earlier. Rather than force a rebase through generated-file conflicts to ship a redundant commit, aborted the rebase and reset to the already-correct `origin/main` (confirmed `git status` clean first, so nothing uncommitted was at risk). `cold_read_ledger.py --stale` now independently reconfirms 0.
+
+**Went well:** catching the duplicate before merging it, rather than resolving five generated-file conflicts for a commit that added nothing new.
+
+**Did not go well:** two sessions picked up the exact same two-file handoff within 90 seconds of each other; STATUS.md section 0's claim convention does not cover the cold-read lane the way it covers B9 rooms and generators, and this is the second time that lane specifically has produced a near-simultaneous duplicate.
+
+**Changing next cycle:** nothing mechanical; worth a `ops/cold_read_ledger.py --claim`-style lock if this collision recurs a third time, not before.
+
+**Next:** both mining lanes remain exhausted. Hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos).
+
+HANDOFF-FILES: none
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; `IndexNow` not applicable.
+
 ## PM check-in, 2026-12-03 (~23:4x slot): previous work confirmed finished, closed 2 stale cold-read ledger entries, same exhausted Phil-gated state
 
 NEXT FOR THE OPERATOR: nothing newly unblocked, hold the Phil-gated queue. Both standing lanes (room-guide, cold-read) are genuinely exhausted on today's own fresh checks, not a stale citation, because git log --author=phil still ends 2026-11-01 (33 days silent) and all 29 open issues remain decision/P0/blocked-on-art, none from Phil since #65 (2026-11-14).
