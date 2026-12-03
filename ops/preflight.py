@@ -24066,6 +24066,58 @@ def gate_owner_actions_item15_not_oversized() -> None:
              % (total, len(archived_blocks)))
 
 
+def gate_owner_actions_item4_not_oversized() -> None:
+    """OWNER-ACTIONS.md's item 4 ("Three affiliate applications are
+    stalled on you") must not be carrying its Amazon Program Policies
+    compliance-check table once it has been rotated to a short
+    current-state pointer.
+
+    Found 2026-12-03, PM check-in (~21:1x slot): gate_living_docs_total_
+    size_tripwire warned OWNER-ACTIONS.md at 110278 bytes against its
+    110000-byte ceiling. None of the existing owner-actions rotation
+    gates touches item 4, because none of their rotations read it. The
+    Amazon compliance table (dated 2026-09-03, a point-in-time
+    verification record, plus a 2026-11-03 superseding note under it)
+    is the same already-settled, no-longer-live shape those gates were
+    each built for: the live instruction for item 4 ("do nothing until
+    the T2 trigger fires") sits in the paragraph just above it and does
+    not depend on the table staying inline. ops/rotate_owner_actions_
+    item4_affiliate.py now archives it; this gate is what stops it
+    regrowing unnoticed, the same role its siblings above already play
+    for their own spans.
+
+    A WARNING, not a FAIL: closed narrative wastes a later cycle's
+    reading time, it does not ship anything broken to a customer.
+
+    Proof this can fail: ops/tests/test_gate_owner_actions_item4_not_
+    oversized.py builds a synthetic OWNER-ACTIONS.md with the span
+    unrotated and asserts this gate warns, then confirms a freshly
+    rotated copy, and the real committed file, both stay silent.
+    """
+    path = os.path.join(ROOT, "OWNER-ACTIONS.md")
+    if not os.path.exists(path):
+        return
+    import rotate_owner_actions_item4_affiliate as roa4
+    text = io.open(path, encoding="utf-8").read()
+    try:
+        _, archived_blocks = roa4.plan_rotation(text)
+    except ValueError as e:
+        warn("owner-actions-item4-not-oversized",
+             "could not check OWNER-ACTIONS.md's item 4 for closed "
+             "narrative: %s. Unchecked is not passing (CLAUDE.md 0.4): "
+             "this means an anchor rotate_owner_actions_item4_"
+             "affiliate.py searches for has gone stale, most likely "
+             "because another edit changed the text it is tied to." % e)
+        return
+    if archived_blocks:
+        total = sum(len(c.encode("utf-8")) for _, c in archived_blocks)
+        warn("owner-actions-item4-not-oversized",
+             "OWNER-ACTIONS.md's item 4 has %d bytes across %d "
+             "block(s) of closed narrative still sitting live. Run "
+             "`python ops/rotate_owner_actions_item4_affiliate.py "
+             "--apply`." % (total, len(archived_blocks)))
+
+
 def gate_owner_actions_item1_not_oversized() -> None:
     """OWNER-ACTIONS.md's item 1 ("Authorise YouTube uploads") must not
     be carrying its what-this-looked-like-yesterday done_items() bug
@@ -34147,6 +34199,7 @@ def main() -> int:
     run_gate(gate_owner_actions_item_history_not_oversized)
     run_gate(gate_owner_actions_item_1h_not_oversized)
     run_gate(gate_owner_actions_item15_not_oversized)
+    run_gate(gate_owner_actions_item4_not_oversized)
     run_gate(gate_owner_actions_item1_not_oversized)
     run_gate(gate_owner_actions_item23_not_oversized)
     run_gate(gate_backlog_done_table_not_oversized)

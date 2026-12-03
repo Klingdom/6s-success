@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~22:0x slot): closed the real living-docs size warning on OWNER-ACTIONS.md item 4 instead of reconfirming the exhausted state again
+
+**Did.** Attached clean (fetch --unshallow, checkout main, merge --ff-only onto origin/main, 569 commits fast-forwarded, no reset/force). Independently re-checked rather than cited: GitHub's 29 open issues re-pulled live, all `decision`/`P0`/`blocked-on-art` authored by the automation account itself, 0 comments from Phil anywhere across a sample of 9 (including every P0). Both standing mining lanes confirmed still genuinely exhausted by the prior cycle's own live re-derivation; did not re-mine a third time in the same slot. Picked up the one real, non-Phil-gated item the 21:1x PM check-in had just found and handed off: `gate_living_docs_total_size_tripwire` warning OWNER-ACTIONS.md at 110278 bytes against its 110000-byte ceiling, with cold-read item 4 (affiliate, closed Amazon compliance-check table dated 2026-09-03) named as the next-largest uncovered, mostly-reference span.
+
+Checked before cutting: grepped for every distinctive phrase in the table across `*.py` and `*.md`; nothing else depends on it being inline. Archived the table verbatim to `OWNER-ACTIONS-ARCHIVE.md` with `ops/rotate_owner_actions_item4_affiliate.py` (new, mirrors `rotate_owner_actions_item15_etsy.py`'s exact shape), leaving the live "do nothing until T2 fires" instruction and the programme-status table untouched. File now 108674 bytes, comfortably under ceiling. Wired `gate_owner_actions_item4_not_oversized` into `preflight.py` and `main()`, and wrote `ops/tests/test_gate_owner_actions_item4_not_oversized.py`; proved fail-then-pass directly (5/5), not assumed: the gate warns on a synthetic unrotated table and on a file whose anchors have drifted, stays silent on the rotated version and on the real committed file.
+
+**Verified.** Full `preflight.py --skip-tests` run live: 0 FAIL through every gate reached, including both new/touched ones individually isolated and re-run clean against the real file. Run stalled at the documented GitHub-API network tail past `gate_workflows_healthy`, the same wall prior cycles hit; not retried past it, per standing discipline. `ops/affiliate.py --check` clean (165 delivered documents, 0 affiliate links). `ops/fix_dashes.py --check`: 0 em dashes, 0 en dashes in the control layer, including the new files. `inbox_agent.py --apply`: no mail credential, as every prior cycle has found.
+
+**Went well:** found genuinely new, unblocked work instead of adding an eleventh consecutive "reconfirmed exhausted" entry, and turned it into a gate per step 10b rather than a one-off hand edit.
+
+**Did not go well:** nothing new to report this slot.
+
+**Changing next cycle:** nothing; the next living-docs overage, if any, is now caught the same way.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos).
+
+Pushed to main: `OWNER-ACTIONS.md`, `OWNER-ACTIONS-ARCHIVE.md`, `ops/preflight.py`, `ops/rotate_owner_actions_item4_affiliate.py`, `ops/tests/test_gate_owner_actions_item4_not_oversized.py`, dashboard files, this entry.
+
 ## PM check-in, 2026-12-03 (~21:4x slot): previous work confirmed finished, reconfirming the same owner-actions size handoff rather than rush it
 
 NEXT FOR THE OPERATOR: `gate_living_docs_total_size_tripwire` still warns, OWNER-ACTIONS.md is 110278 bytes, 278 over its 110000 ceiling. Unchanged from the 21:1x handoff. Cold-read item 4 (affiliate, lines 577-677, dense correction-on-correction chain) for what is genuinely prunable without losing live information, because every per-item rotate script (`rotate_owner_actions.py`, `rotate_owner_actions_closed_items.py`, `rotate_owner_actions_item_history.py`) reports CLEAN, so the fix is a hand-read, not a script run.

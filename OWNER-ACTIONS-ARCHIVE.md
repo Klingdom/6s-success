@@ -4,6 +4,29 @@
 
 ---
 
+### Item 4, the Amazon compliance-check table, archived 2026-12-03
+
+**Everything on our side of Amazon's bar is now built (2026-09-03).** The
+catalogue and link tooling were already there. The disclosure Amazon and the
+FTC ask for is now a page of its own at `/affiliate-disclosure.html`, linked
+from the footer of all 188 site pages and in the sitemap.
+`/how-we-make-money.html` answers the wider revenue question and points at it.
+
+Checked against Amazon's own Program Policies and Operating Agreement, read
+directly today rather than remembered:
+
+| Amazon requirement, quoted from the policy | State |
+|---|---|
+| Site "must contain original content and be publicly available via the website address provided in the application" | met: 188 original pages, live |
+| Not an "unsuitable Site" (adult, violent, deceptive, illegal, directed at under-13s) | met |
+| Privacy disclosure of "the use of cookies, pixels, and other technologies ... and how you collect, use, store, and disclose data" | met: `/privacy.html`, which now also states there are no outbound tracking codes |
+| Compliance with the FTC endorsement guides | met: disclosure page plus the block above the links on `/kit.html` |
+| No Special Links "in connection with any printed material, ebook, mailing" | met and enforced: `ops/affiliate.py --check` reads all 311 delivered files and fails closed |
+| "As an Amazon Associate I earn from qualifying purchases." displayed clearly | correctly absent, because we are not Associates. `ops/affiliate.py` adds it automatically the moment a publisher id is pasted in |
+| You identify your Site(s) in the application | yours to do |
+
+**Superseded 2026-11-03: the deploy gap this paragraph described is the same one item 0 above now records as closed** (automatic deploy verified repeatedly since 2026-11-01). Original text archived to `OWNER-ACTIONS-ARCHIVE.md`. Whether `/affiliate-disclosure.html` and `/kit.html` now read correctly in production is unchecked from this sandbox (no egress to `6s-success.com`), not assumed passing; worth a two-minute look by whoever can reach the live site.
+
 ### Item 23, the 2026-10-17 cadence-cost narrative, archived 2026-11-21
 
 **Raised twice already (issue #40, issue #42) and not yet acted on.** Three
