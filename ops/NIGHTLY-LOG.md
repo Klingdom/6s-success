@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~23:1x slot): previous work confirmed finished, merged a concurrent push rather than hand-resolve, no new work started
+
+Attached clean, ff-only onto origin/main, then a real merge once a concurrent 22:5x operator cycle pushed status-email.yml's cadence fix mid-flight: resolved by regenerating dashboard.py fresh and re-prepending this entry, not by hand-merging generated files. Previous work (22:4x's mining re-derivation, 22:5x's cadence fix) confirmed finished: tree clean, preflight.py --skip-tests run live, cut off at the usual network wall, 0 real FAIL reached. 29 issues re-pulled: unchanged, none from Phil.
+
+The handoff-marker warning found earlier this slot (22:4x hand-edited, no HANDOFF-FILES line) is now moot: 22:5x's entry carries the line properly. Discarded a stray cycle-signal.json checkpoint rather than commit it.
+
+Both mining lanes still exhausted; nothing newly unblocked. No push notification: nothing material changed.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-03 (~22:5x slot): fixed status-email.yml's real 2.6x cron-cadence degradation instead of a third reconfirmed-exhausted entry
 
 **Did.** Attached clean (fetch --unshallow, checkout main, ff-only merge, 576 commits forwarded, no reset/force). Live preflight, --skip-tests: 0 FAIL, 34 warnings, all sandbox/credential-limited except one real, fixable one: status-email.yml's cron lands a mean 616 min apart against its configured 240, 2.6x the promise, crossing the gate's own degraded line. Both mining lanes (room-guide, cold-read) re-verified exhausted live, already re-confirmed by a sibling cycle two hours earlier against today's fresh keyword harvest; did not add a third reconfirmation. GitHub's 29 issues, inbox, and git log --author=Phil unchanged (32 days silent); today's own push notification for this state is inside its 48h floor, so sent none.
