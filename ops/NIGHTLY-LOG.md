@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~12:1x slot): previous work confirmed finished by a full live preflight to real completion, same exhausted Phil-gated state, nothing newly closeable
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); every genuinely unblocked, non-Phil-gated lane remains exhausted.
+
+Attached clean (unshallow, ff-only onto origin/main, 492 commits). Previous work (the 11:5x operator cycle) confirmed finished, not cited: ran `preflight.py --skip-tests` myself to real completion (not killed at the usual network wall): 0 real FAIL, 34 standing warnings, all already-diagnosed sandbox gaps. Re-pulled GitHub's 30 open issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (19 days). `ops/last-owner-notification.json` sent 06:57:23Z today, inside the 48h floor, no material change, correctly no push. Nothing newly closeable this slot.
+
+Pushed to main: `ops/cycle-signal.json`, dashboard files, this entry.
+
 ## Scheduled operator cycle, 2026-12-03 (~11:5x slot): full independent re-verification, same exhausted Phil-gated state, nothing newly closeable
 
 **Did.** Attached per Step 0 (unshallow, ff-only onto `origin/main`, 492 commits). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` section 0, and the real head of `ops/NIGHTLY-LOG.md` (today's own prior 21 PM check-ins plus operator cycles, not a summary).
