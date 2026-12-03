@@ -15,6 +15,22 @@ name: Four hourly status email
 # the actual work happens in the cloud routine, which runs on the same cadence
 # fifty minutes earlier, so each email describes a state that routine has just
 # finished producing.
+#
+# A SECOND WAY IN, because the schedule above does not fire as asked. Measured
+# by ops/check_cron_cadence.py (see gate_cron_cadence in preflight.py): this
+# cron's real gaps average 616 minutes against the configured 240, 2.6x the
+# promise, the same GitHub-scheduler throttling fulfil-orders.yml and
+# hourly-brief.yml already work around with their own `push` trigger. Copied
+# here, but NOT unguarded the way fulfil-orders.yml's is safe to be: that
+# workflow only emails a customer when a real unfulfilled order exists, so
+# running it on every commit costs nothing extra. This one emails Phil
+# unconditionally, so `ops/status_pdf.py` now throttles the actual send to
+# roughly once every 200 minutes (`MIN_SEND_INTERVAL_MINUTES`, tracked in the
+# committed `ops/last-status-email-sent.json` so the throttle survives the
+# fresh checkout every run starts from) regardless of how often this workflow
+# itself fires. The push trigger just gives GitHub many more chances a day to
+# land a run close to that floor instead of waiting out a multi-hour
+# scheduler delay.
 
 on:
   schedule:
@@ -25,6 +41,8 @@ on:
     # reports on a cycle that has just completed rather than one still
     # running.
     - cron: '23 1,5,9,13,17,21 * * *'      # six times a day at 23 past
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -38,8 +56,12 @@ jobs:
     # holding its concurrency group. Nothing has hung yet; this is
     # so that a hang cannot become a silent outage of the report.
     timeout-minutes: 20
+    # write, not read: the throttle record (ops/last-status-email-sent.json)
+    # is committed back to main every real send, the same shape
+    # hourly-brief.yml uses for ops/last-brief-sent.json, so the floor
+    # survives the fresh checkout every run starts from.
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,6 +94,19 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
         run: python ops/status_pdf.py --send "$OWNER_EMAIL"
+
+      - name: Commit the throttle record, if this run actually sent
+        # A push-triggered run that the script's own floor skipped writes no
+        # new record, so this stages nothing and the commit step below is a
+        # no-op. Only a real send moves this forward.
+        continue-on-error: true
+        run: |
+          git config user.name 'github-actions'
+          git config user.email 'actions@github.com'
+          git add ops/last-status-email-sent.json
+          git diff --cached --quiet || git commit -m 'Status email sent'
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
 
       - name: Say what was sent
         if: always()

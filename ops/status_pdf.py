@@ -13,6 +13,8 @@ Run:  python ops/status_pdf.py --build           write build/6S-Status-<date>.pd
       python ops/status_pdf.py --send ADDRESS    build it and email it
 """
 import datetime
+import io
+import json
 import os
 import sys
 
@@ -29,6 +31,38 @@ from status_report import gather, commits_7d_text      # noqa: E402
 from mailer import send                                # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# status-email.yml's cron is configured for 240 minutes (four hourly) but,
+# measured by ops/check_cron_cadence.py (see gate_cron_cadence in
+# preflight.py), GitHub's scheduler actually fires it a mean of 616 minutes
+# apart, 2.6x the promise, the same scheduler throttling fulfil-orders.yml
+# and hourly-brief.yml already work around with a `push` trigger. Copied
+# here with the same safety constraint hourly_brief.py's own comment names:
+# this workflow emails Phil unconditionally, so adding an unguarded push
+# trigger would replace "arrives hours late" with "arrives on every one of
+# a day's ~150 commits." This floor, checked inside the script rather than
+# in the YAML, keeps the push trigger from becoming that: the workflow can
+# fire as often as commits land, but the actual send stays throttled to
+# roughly the configured four hours regardless of how often it is triggered.
+SENT_STATE = os.path.join(ROOT, "ops", "last-status-email-sent.json")
+MIN_SEND_INTERVAL_MINUTES = 200
+
+
+def seconds_since_last_send() -> float | None:
+    """None if never sent (or the record is unreadable), else the real gap."""
+    try:
+        data = json.load(io.open(SENT_STATE, encoding="utf-8"))
+        last = datetime.datetime.fromisoformat(data["sent_at"])
+    except Exception:                                          # noqa: BLE001
+        return None
+    now = datetime.datetime.now(datetime.timezone.utc)
+    return (now - last).total_seconds()
+
+
+def record_sent() -> None:
+    now = datetime.datetime.now(datetime.timezone.utc)
+    json.dump({"sent_at": now.isoformat(timespec="seconds")},
+              io.open(SENT_STATE, "w", encoding="utf-8"), indent=1)
 
 # The site's own palette, so the report belongs to the same family as
 # everything else the business puts in front of a person.
@@ -313,12 +347,19 @@ def build(path=None):
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "--build"
+    if mode == "--send":
+        if len(sys.argv) < 3:
+            sys.exit("usage: python ops/status_pdf.py --send ADDRESS")
+        gap = seconds_since_last_send()
+        if gap is not None and gap < MIN_SEND_INTERVAL_MINUTES * 60:
+            print(f"skip: sent {gap / 60:.1f} min ago, next eligible in "
+                  f"{MIN_SEND_INTERVAL_MINUTES - gap / 60:.1f} min "
+                  f"(throttled so a push-triggered run cannot spam Phil)")
+            sys.exit(0)
     p, d = build()
     size = os.path.getsize(p)
     print(f"wrote {os.path.relpath(p, ROOT)}  {size/1024:.0f} KB")
     if mode == "--send":
-        if len(sys.argv) < 3:
-            sys.exit("usage: python ops/status_pdf.py --send ADDRESS")
         S = d["state"]
         _banner, live = site_state(S)
         subject = (f"6S Success status {datetime.datetime.now():%d %b}: site {live}, "
@@ -334,3 +375,4 @@ if __name__ == "__main__":
         print("sent", send(sys.argv[2], subject, body,
                            attachments=[(os.path.basename(p), data,
                                          "application", "pdf")]))
+        record_sent()

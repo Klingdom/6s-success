@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~22:5x slot): fixed status-email.yml's real 2.6x cron-cadence degradation instead of a third reconfirmed-exhausted entry
+
+**Did.** Attached clean (fetch --unshallow, checkout main, ff-only merge, 576 commits forwarded, no reset/force). Live preflight, --skip-tests: 0 FAIL, 34 warnings, all sandbox/credential-limited except one real, fixable one: status-email.yml's cron lands a mean 616 min apart against its configured 240, 2.6x the promise, crossing the gate's own degraded line. Both mining lanes (room-guide, cold-read) re-verified exhausted live, already re-confirmed by a sibling cycle two hours earlier against today's fresh keyword harvest; did not add a third reconfirmation. GitHub's 29 issues, inbox, and git log --author=Phil unchanged (32 days silent); today's own push notification for this state is inside its 48h floor, so sent none.
+
+**Built.** Fixed the cadence gap instead of reconfirming it: copied the push-trigger-plus-script-throttle pattern hourly-brief.yml proved 2026-09-28 onto status-email.yml. `ops/status_pdf.py` gained `seconds_since_last_send()`/`record_sent()` against a committed `ops/last-status-email-sent.json`, floor 200 min; the workflow gained `push: branches: [main]`, `contents: write`, and a record-commit step. Registered it in `ops/check_cron_cadence.py`'s `DELIVERY_RECORDS`/`SCRIPT_THROTTLED_PUSH` so the gate reads real delivery once it exists, as it already does for hourly-brief.yml.
+
+**Verified.** New `ops/tests/test_status_email_throttle.py` (mirrors the hourly-brief one) passes; the hourly-brief test, `test_check_cron_cadence.py` (12/12) and the workflow-registry gate test unaffected. `gate_schedule_fallback_race`/`gate_push_fallback_ledger_honest`/`gate_cron_cadence_workflows_registry_current` clean against the new file. `status_pdf.py --build` still produces a correct PDF. Live cadence check still honestly reports DEGRADED: no delivery record exists pre-deploy.
+
+**Not done:** confirming production delivery; nothing has pushed yet.
+
+**Next:** push this, then the standing Phil-gated queue, cheapest first.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~22:4x slot): previous work confirmed finished, both mining lanes re-derived fresh and still exhausted, no new Phil activity
 
 NEXT FOR THE OPERATOR: nothing newly unblocked. Both standing lanes are genuinely exhausted on today's own fresh harvest, not a stale citation: room-guide's remaining partial rows (Laundry Room's detergent tray, Home Office's bookshelf-by-color, Kitchen's bags of spices, Pantry's baking-in-cabinet, each 0-2% uncovered) all carry `[prior mention...]` citations tied to issue #42; cold-read shows 317 of 317 files ledgered, 0 un-ledgered candidates. The weekly keyword harvest (`checked_at` 12:06Z today) is the freshest data there is until Wednesday/Thursday's cron refires. Hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos).

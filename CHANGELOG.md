@@ -3377,3 +3377,53 @@ still scanned by the same stale-claim gates that scan the live file
 `gate_no_stale_listmonk_blocker`, `gate_corporate_buy_path_current`,
 `gate_critical_risks_escalated`), confirmed by `preflight.py` passing
 clean immediately after each rotation.
+
+## CHG-2026-0030: status-email.yml's four-hourly promise to Phil was actually landing every 616 minutes, 2.6x late; fixed with the same push-trigger-plus-throttle pattern hourly-brief.yml already proved
+
+**Date:** 2026-12-03 **Category:** ENGINEERING **Type:** FIXED
+**Impact:** MINOR **Status:** VERIFIED
+
+### Changed
+
+`ops/preflight.py`'s own `gate_scheduled_workflow_cadence` had been
+reporting `status-email.yml` as DEGRADED (real mean gap 616 minutes
+against its configured 240) for some time, measured by
+`ops/check_cron_cadence.py` against GitHub's own Actions API, the same
+scheduler-throttling shape `fulfil-orders.yml` and `hourly-brief.yml`
+had each already been fixed for with a `push` trigger. Copied the
+fix rather than report the gap again: `status-email.yml` gained
+`push: branches: [main]`, `permissions: contents: write`, and a step
+that commits a throttle record after a real send. `ops/status_pdf.py`
+gained `seconds_since_last_send()`/`record_sent()` against a newly
+committed `ops/last-status-email-sent.json`, floor 200 minutes, so a
+push-triggered run fires the script far more often than the cron alone
+but only actually emails Phil roughly once every four hours regardless.
+`ops/check_cron_cadence.py` now carries `status-email.yml` in its
+`DELIVERY_RECORDS`/`SCRIPT_THROTTLED_PUSH` sets, the same way
+`hourly-brief.yml` is, so the cadence gate will read the real delivery
+record instead of the raw (still-degraded) cron gap once a send has
+actually landed through the new path.
+
+### Why
+
+A promise Phil was given ("a summary every four hours, overnight
+included") was not what he was receiving (roughly every ten). The fix
+already existed in this repository for the identical failure mode on a
+sibling workflow; the only reason to leave this one alone would have
+been not noticing, and `preflight.py`'s own warning was the thing that
+noticed.
+
+### Verification
+
+New `ops/tests/test_status_email_throttle.py` (mirrors
+`test_hourly_brief_throttle.py` exactly) passes: no record reads as
+never-sent, a recent record stays inside the floor, an old record is
+eligible again, an unreadable record reads as never-sent, and
+`record_sent()` writes a readable timestamp. `gate_schedule_fallback_race`,
+`gate_push_fallback_ledger_honest` and
+`gate_cron_cadence_workflows_registry_current` all run clean against the
+changed files. `python ops/status_pdf.py --build` still produces a
+correct PDF with the throttle code in place. Not yet verified: real
+production delivery cadence, since no push had landed through the new
+path at the time this was written; `ops/check_cron_cadence.py` will show
+`delivery_on_time` once it has.
