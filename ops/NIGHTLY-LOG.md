@@ -2,7 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-03 (~05:1x slot): previous work confirmed finished via a fresh live preflight pass; both mining lanes re-verified zero-yield; same exhausted Phil-gated state, nothing newly unblocked
+## PM check-in, 2026-12-03 (~05:4x slot): previous work confirmed finished via a fresh live preflight run to real completion; both mining lanes re-verified zero-yield; same exhausted Phil-gated state, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); nothing below the owner-gate tier is unblocked.
+
+Attached per Step 0: checkout arrived shallow and detached, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (444 commits fast-forwarded, no reset/force), tree clean on arrival. Previous work (the 05:1x PM check-in) confirmed finished, not cited: ran `preflight.py --skip-tests` myself, backgrounded, and let it run to genuine completion rather than kill it or trust the prior entry's own claim: every gate passed, 0 real FAIL, 31 standing warnings, all already-diagnosed sandbox gaps (no SSH key to analytics or the VPS, no Stripe credential, no `build/heroes/` photos, no local book `.jpg` files, 7 of 88 card heroes still rejected pending Phil's own render). A stray mid-run `ops/cycle-signal.json` checkpoint, generated while the run was still only partway through (its own note said "partial pass... not a full preflight pass"), was found in `git status` before the real one landed and discarded via `git restore --source=HEAD` rather than committed, per CLAUDE.md 0.4 (unchecked is not passing).
+
+Re-ran both mining lanes live rather than cite them: `cold_read_ledger.py --next` (316 of 316 files ledgered, 0 un-ledgered candidates, lane confirmed exhausted) and `room_guide_underperformance.py --check-history` (worst room 13% uncovered, every partial row across the rooms with any gap still carries a `[prior mention...]` citation to issue #42, same zero-yield reading as every cycle since 2026-11-29). `ops/keyword-demand.json`'s `checked_at` is unchanged at 2026-12-02T14:22:30Z, confirming no fresh harvest landed since the last cycle that mined it, so nothing new to re-check there. Re-pulled GitHub's 30 open issues live via `gh api search/issues`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14, 19 days); `git log --author=phil` still ends at `43624a9c1`, 2026-11-01, 32 days of owner silence. Read issue #42 directly: still open, last comment 2026-11-20, 13 days unanswered. Owner-notification floor checked directly (`ops/last-owner-notification.json`): last sent 2026-12-01T06:47:42Z, about 47 of the required 48 hours elapsed, and nothing material changed in substance since (same 30 issues, same $0 revenue, same two exhausted mining lanes), so correctly no push sent.
+
+No genuinely new, non-Phil-gated closeable item found this slot.
+
+HANDOFF-FILES: none
+
+Pushed to main: `ops/cycle-signal.json`, this entry, dashboard files.
+
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); nothing below the owner-gate tier is unblocked.
 
