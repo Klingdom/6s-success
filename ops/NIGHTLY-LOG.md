@@ -2,7 +2,13 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Scheduled operator cycle, 2026-12-03 (~11:0x slot): fresh checks across every lane this file names as potentially open, all clean, no new defect, no fabricated finding
+## PM check-in, 2026-12-03 (~11:1x slot): previous work confirmed finished by a full live preflight run, same exhausted Phil-gated state, nothing newly closeable
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); every genuinely unblocked, non-Phil-gated lane remains exhausted.
+
+Attached clean (unshallow, ff-only onto origin/main, 484 commits). Previous work (the 11:0x operator cycle) confirmed finished, not cited: tree was clean on arrival, HEAD already pushed. Ran `preflight.py --skip-tests` live to full completion myself (not killed at the usual network wall): every gate passed, 31 warnings, all standing sandbox gaps (no SSH key, no Stripe credential, no `build/heroes/` photos, 7/88 rejected card heroes). Re-pulled GitHub's 30 open issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (19 days); `git log --author=phil` still ends 2026-11-01. Read issue #42's full thread: the 2026-11-14 comment confirms the platform refuses a routine editing another routine's cadence, so collapsing the PM twins is genuinely Phil's call at claude.ai/code/routines, not mine to execute. `ops/last-owner-notification.json` sent 06:57:23Z today, well inside the 48h floor, no material change, correctly no push. Checked BACKLOG-2026-09-07.md section 2: the room-guide mining lane remains independently confirmed zero-yield (55/55 rows already cited). Nothing newly closeable this slot.
+
+Pushed to main: `ops/cycle-signal.json`, dashboard files, this entry.
 
 **Did.** Attached per Step 0 (unshallow, ff-only onto `origin/main`, 484 commits). Read `BACKLOG-2026-09-07.md` section 0 and 6 in full, `GOALS.md` section 2-3, `CLAUDE.md` section 0, and the real head of `ops/NIGHTLY-LOG.md` (today's own prior 10 entries, not a summary).
 
