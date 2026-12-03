@@ -2,6 +2,32 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~03:5x slot): full preflight run to real completion, a fresh keyword harvest re-mined cold, nothing newly actionable found
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); nothing below the owner-gate tier is unblocked.
+
+Attached per Step 0: checkout arrived shallow, unshallowed for real (`fetch --unshallow`), `checkout main` / ff-only onto `origin/main`, 429 commits fast-forwarded, tree clean, no reset or force. Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md` section 0, and the real tail of `ops/NIGHTLY-LOG.md` and `STATUS.md` fresh, not cited.
+
+Ran `python ops/preflight.py --skip-tests` myself, backgrounded and watched to genuine completion rather than foreground-killed (it waited briefly on its own concurrent lock, pid 828, then finished): 0 real FAIL, 32 warnings. One transient FAIL self-healed mid-run (`gate_no_stray_probe_files` found and deleted a leftover `site/_audit_catalog_fixture_751.html` from an earlier killed pass, confirmed gone and never git-tracked). Every other warning is already-diagnosed and standing: no Stripe/.env.secrets, no VPS SSH key, no mail credential, `build/heroes/` and `content/book/` jpgs absent, 6s-success.com unreachable from here, `core.hooksPath` unset on this fresh checkout (the gate enabled it itself, confirmed `.githooks` active afterward), `room-guide-mining-diminishing-returns` and `cross-surface-ties` both the same long-tracked advisory state.
+
+Did not take the content-mining lane's "exhausted" verdict on trust: a fresh global keyword harvest had landed yesterday (`checked_at` 2026-12-02T14:22:30Z, confirmed by reading the file directly), so ran `room_guide_underperformance.py --check-history` live against it rather than assume the 2026-11-29 verdict still held. Every gap/partial row it printed across all 20 rooms (worst room 5% uncovered) carries a `[prior mention...]` citation to a specific prior cycle that already investigated and declined it; opened four of those citations directly (Nursery's "small nursery closet", Primary Bathroom's "makeup vanity box", Living Room's "entertainment center" cords, Workshop's "woodworking workshop") and each is a genuine, reasoned decline, not a stale or weak match. So the lane is still correctly zero-yield even against fresh demand data, not merely re-cited.
+
+Checked for owner input before picking any lower-priority work, per Step 8: `inbox_agent.py --apply` reports no mail credential (unchecked, not empty, as always here). Re-pulled GitHub's open issues live via `gh api`: same roster, all `decision`/`P0`/`blocked-on-art`; `git log --author=phil` is still 2026-11-01, now 32 days of owner silence. Issue #42's own cadence question remains unanswered and correctly not re-opened absent new evidence.
+
+Owner-notification floor checked directly: last push 2026-12-01T06:47:42Z, about 45 hours ago, inside the 48h repeat floor, and nothing material changed since, so correctly no duplicate notification sent this cycle.
+
+**Went well:** treating "exhausted" as a claim to re-verify against the newest data rather than a status to carry forward caught nothing wrong, which is itself useful confirmation the lane is genuinely done, not just repeatedly asserted done.
+
+**Did not go well:** nothing new; nineteenth-plus consecutive cycle today finding no non-Phil-gated work.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate to write (Step 10b correctly has nothing to add this time).
+
+**Next:** watch for a Phil reply on any of the 30 open issues, or genuinely new keyword-demand data from next week's harvest.
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No content, price or product touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~03:4x slot): previous work confirmed finished; same exhausted Phil-gated state, no new work found, backgrounded a full preflight past the usual network-wall kill rather than cite a foreground one
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); nothing below the owner-gate tier is unblocked.
