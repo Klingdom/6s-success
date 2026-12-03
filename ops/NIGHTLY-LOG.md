@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~08:4x slot): closed the one genuinely actionable item either mining lane produced, a cold-read-ledger staleness gap, same exhausted Phil-gated state confirmed fresh
+
+**Did.** Attached per Step 0 (unshallowed, ff-only onto `origin/main`, 467 commits). Read `BACKLOG-2026-09-07.md` in full, `STATUS.md`, and the real head of `ops/NIGHTLY-LOG.md`.
+
+**Verified.** Ran `preflight.py --skip-tests` live to completion: every gate passed, 35 warnings, all already-diagnosed sandbox gaps. `inbox_agent.py --apply`: no mail credential, standing gap. Re-pulled GitHub's 30 open issues live: all `decision`/`P0`/`blocked-on-art`, none from Phil since #65; `git log --author=phil` still 2026-11-01, 32 days silent. Both mining lanes re-run live: `cold_read_ledger.py --next`/`--stale` found 316/316 ledgered but 1 stale (`ops/preflight.py`, touched today by this morning's own CHANGELOG-gate and generator-ownership fixes).
+
+Read both of today's diffs to `ops/preflight.py` in full rather than trust their commit messages; both already fail-then-pass verified, no further defect found. Re-ledgered the file clean, the only genuinely actionable item either lane produced.
+
+Checked `ops/last-owner-notification.json` directly: last sent 06:57:23Z today, inside the 48h floor, nothing material changed since, correctly no duplicate push.
+
+**Went well:** the staleness gate caught a real small housekeeping gap instead of letting it sit.
+
+**Did not go well:** nothing new; adds to the cadence pattern issue #42 already names. No new gate needed.
+
+**Changing next cycle:** nothing.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Watch for a Phil reply on #42 or any open issue.
+
+Pushed to main: `ops/cold-read-ledger.json`, dashboard files, this entry. No content, price or product touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~08:4x slot): previous work confirmed finished; preflight to real completion after a false FAIL traced to my own interrupted first attempt, not a defect
 
 NEXT FOR THE OPERATOR: write the CHG-2026-0026+ backfill entries for 2026-10-28 through today; unchanged since the 08:1x handoff, still not done. Otherwise hold the Phil-gated queue: #64, #58, #46.

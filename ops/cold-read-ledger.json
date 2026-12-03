@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-01",
-      "note": "Re-read after 2026-12-01's own fix (gate_generator_ownership now excludes every ops/**/*.py path from its restore 'changed' set, closing the whole class of hand-edits-swept-mid-loop rather than one victim file at a time; new _sentence_claims_phil_notified_directly() catches the 'notified/escalated Phil directly' false-claim phrasing). Diff reviewed directly against the commit, not cited: both touched tests (test_gate_generator_ownership_restore_scope.py, test_gate_nightly_log_notification_claim_verified.py, 14/14) re-run live and pass, full preflight.py --skip-tests re-run live to a clean completion with the fix in place (0 FAIL, 29 standing warnings)."
+      "date": "2026-12-03",
+      "note": "Re-ledgered 2026-12-03, PM check-in: the only touches since the 2026-12-01 ledger date are this same day's two own-logged fixes, both already fail-then-pass verified: (1) commit cecfa0a3e, excluded ops/**/*.py from gate_generator_ownership's restore-eligible set after a hand edit got swept mid-loop, and widened the notification-claim gate to catch 'notified/escalated Phil directly' phrasing; (2) commit 7f4fc45d4, added changelog_latest_entry_date()/changelog_entry_mismatch() so CHANGELOG.md's header cannot read current on a bare date bump with no matching entry. Read both diffs in full rather than cite the commit messages; no further defect found in either touched region."
     },
     "prerender_shop.py": {
       "status": "clean",
