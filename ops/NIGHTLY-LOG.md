@@ -16,7 +16,9 @@ Checked the owner-notification floor directly: `ops/last-owner-notification.json
 
 No genuinely new, non-Phil-gated closeable item found this slot.
 
-Pushed to main: this entry, dashboard files. No content, price or product touched.
+**Addendum, same slot, after shipping.** The backgrounded preflight (started before `ops/ship.py` ran) finished with 1 gate FAILED: `fingerprints` reported 37 stale `measure.js` references, because it had read the tree during a transient concurrent-build race (the same A180-class shape prior entries describe: a page's cache-busting `?v=` hash briefly missing with no source change behind it). Found that race live in `git status` mid-cycle, confirmed by diff it was only the fingerprint query string moving, and restored the affected files from `HEAD` before committing anything, so the FAIL was against a snapshot already superseded by the time it printed, not against what shipped. Per CLAUDE.md 0.4 (a result after an error is void until re-run), re-ran `preflight.py --skip-tests` a third time, backgrounded, against the pushed, clean HEAD: this time every gate passed, 30 standing warnings, genuine completion past the `gate_generator_ownership` network wall. `fingerprint_assets.py --check` independently confirms 735/735 references current.
+
+Pushed to main: this entry, dashboard files, `ops/cycle-signal.json` (now recording the clean third pass). No content, price or product touched.
 
 HANDOFF-FILES: none
 
