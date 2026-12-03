@@ -124,9 +124,40 @@ review: when this should next be re-examined
 
 # 8. Register State
 
-**Re-reviewed 2026-11-01, PM check-in, closing the gate_tests failure
-`test_gate_risks_register_date.py` had been reporting this header as 32
-days past its own monthly promise.** Full top-to-bottom read of all
+**Re-reviewed 2026-12-03, PM check-in, closing the same gate_tests failure
+pattern again: `test_gate_risks_register_date.py` was failing CI (run
+46998801810, commit `aaa5791`) because the previous "Re-reviewed
+2026-11-01" header had gone 32 days past the file's own monthly promise,
+the exact recurring shape section 22 exists to catch.** Full top-to-bottom
+read of all fourteen entries, every severity, status, and cited figure
+cross-checked against the live `ops/state.json` and `ops/card-hero-
+verdicts.json` rather than trusted from the last dated note: `forms_dead`
+(RISK-0012) reads 241, matching the entry's own current headline bullet
+exactly (no drift since the 2026-11-01 review's 224, which was itself
+already superseded in the entry's own body before that review, the same
+"entry current, header stale" shape recurring again here in the header
+alone); `social_units` reads 4939, unchanged; `catalog_total` reads 130,
+`can_take_payment` is true and `email_list` is 0, all matching
+RISK-0001/RISK-0008's 129-of-130 closing figures and RISK-0012/RISK-0013's
+"no list to fall back on" claim; `ops/card-hero-verdicts.json` still shows
+exactly 7 `no` verdicts of 88, matching RISK-0003's own count (7 rejected,
+ET-003 the one IP case). Section 8's own open/closed/CRITICAL counts (7
+open, 7 closed, three CRITICAL: RISK-0007, RISK-0011, RISK-0013) were
+recounted directly from the table below rather than assumed and match.
+RISK-0014 (two sessions sharing one working directory) is still live, not
+historical: this cycle's own Step 0 attach needed a real `fetch
+--unshallow` and ff-only merge of 409 commits, and the git log this cycle
+read carries another "Merge remote-tracking branch 'origin/main'" from a
+concurrent cycle within the same window, the same collision shape this
+entry names, confirming `status: OPEN` is still correct rather than
+something this review should close on elapsed time alone. No status
+change needed anywhere in the register this pass; the only defect found
+was the header date itself, fixed here, same as every monthly review
+before it.
+
+Last reviewed before that: 2026-11-01, PM check-in, closing the gate_tests
+failure `test_gate_risks_register_date.py` had been reporting this header
+as 32 days past its own monthly promise. Full top-to-bottom read of all
 fourteen entries, every severity, status, and cited figure cross-checked
 against the live `ops/state.json` rather than trusted from the last dated
 note: `forms_dead` (RISK-0012) reads 224, matching the entry's own current

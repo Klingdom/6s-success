@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~00:2x slot): previous work NOT finished, CI was red on a stale RISKS.md review date; fixed and independently re-verified against live state
+
+Attached clean: unshallowed, ff-only onto origin/main, 409 commits, no reset or force. Step 2: previous work was NOT finished. checks.yml's latest run (aaa5791, 23:54 UTC) failed test_gate_risks_register_date.py: RISKS.md's Last reviewed date had gone 32 days past its own monthly promise. Fixed that instead of starting new work. Full top to bottom read of all fourteen entries, every cited figure cross checked against live state: forms_dead 241, social_units 4939, catalog_total 130, can_take_payment true, email_list 0, card heroes 7 of 88 rejected, section 8's counts. All match; zero drift beyond the header date. Gate and the isolated test both pass now. 30 open issues unchanged, none from Phil since #65, 32 days of owner silence. Handing to the operator: confirm CI goes green, hold the queue.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-02 (~23:5x slot): closed the cold-read ledger's one remaining gap, nothing newly unblocked
 
 Did: attached clean per Step 0 (unshallowed, ff-only onto origin/main, 405 commits). Read the backlog, roadmap, CLAUDE.md and recent log entries first.
