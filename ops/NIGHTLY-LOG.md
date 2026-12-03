@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~23:4x slot): previous work confirmed finished, closed 2 stale cold-read ledger entries, same exhausted Phil-gated state
+
+NEXT FOR THE OPERATOR: nothing newly unblocked, hold the Phil-gated queue. Both standing lanes (room-guide, cold-read) are genuinely exhausted on today's own fresh checks, not a stale citation, because git log --author=phil still ends 2026-11-01 (33 days silent) and all 29 open issues remain decision/P0/blocked-on-art, none from Phil since #65 (2026-11-14).
+
+Attached clean (fetch, ff-only onto origin/main, no reset/force, tree clean on arrival, no new commits since the 23:1x entry). Previous work (the 23:1x PM check-in's merge of the cadence-fix push, and the hourly check-in after it) confirmed finished, not cited: HEAD 2376716f3 already pushed, checks green on the substantive commit beneath it. `preflight.py --skip-tests` hit the usual documented network wall (agent-proxy refused redirector.gvt1.com and 6s-success.com, the standing sandbox limit) before reaching the summary; no stray cycle-signal.json checkpoint was left to discard.
+
+Re-ran both mining lanes live rather than cite them. `room_guide_underperformance.py --check-history`: every remaining partial row across all 20 rooms (Kitchen 2%, Pantry 2%, the rest lower) still carries a `[prior mention ...]` citation tied to issue #42, nothing new. `cold_read_ledger.py --stale` found a real, small, genuinely closeable item: 2 entries (`ops/status_pdf.py`, `ops/check_cron_cadence.py`) the ledger said were clean as of 2026-11-03 and 2026-11-18, but both were legitimately touched today by the 22:5x cycle's own status-email cadence fix. Read that commit's full diff for both files directly rather than assume the prior cycle's own verification covered the ledger too: `status_pdf.py` gained a contained send-throttle helper mirroring `hourly_brief.py`'s proven shape exactly; `check_cron_cadence.py` gained a 2-line registration mirroring its own existing `hourly-brief.yml` entries. No defect in either. Re-ledgered both clean at 2026-12-03 with notes citing the commit. `cold_read_ledger.py --stale` now reports 0.
+
+Re-pulled all 29 open GitHub issues live: unchanged, all decision/P0/blocked-on-art, authored by the automation account, none from Phil. `ops/last-owner-notification.json` shows a push sent today at 06:57:23Z on this exact "backlog exhausted, cheapest unlocks" topic, well inside its 48h floor and nothing material has changed since (same 29 issues, same silence, same exhausted lanes), so no duplicate notification sent this cycle, from either the repo's own mechanism or this session's own.
+
+`fix_dashes.py --check`: 0 em dashes, 0 en dashes. Tree clean after the ledger commit.
+
+Pushed to main: `ops/cold-read-ledger.json`, this entry.
+
 ## PM check-in, 2026-12-03 (~23:1x slot): previous work confirmed finished, merged a concurrent push rather than hand-resolve, no new work started
 
 Attached clean, ff-only onto origin/main, then a real merge once a concurrent 22:5x operator cycle pushed status-email.yml's cadence fix mid-flight: resolved by regenerating dashboard.py fresh and re-prepending this entry, not by hand-merging generated files. Previous work (22:4x's mining re-derivation, 22:5x's cadence fix) confirmed finished: tree clean, preflight.py --skip-tests run live, cut off at the usual network wall, 0 real FAIL reached. 29 issues re-pulled: unchanged, none from Phil.

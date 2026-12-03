@@ -602,9 +602,9 @@
       "note": "Pre-commit control-byte scanner. Read in full: BAD byte set, extension filter, and the heredoc-backslash failure mode it exists to catch are all correct. No defect."
     },
     "check_cron_cadence.py": {
-      "status": "fixed",
-      "date": "2026-11-18",
-      "note": "Re-ledgered 2026-11-18, PM check-in: the only touch since the 2026-10-23 ledger date is this cycle's own fix. last_changed() called git log -1 --format=%cI -- workflow_path with no guard against the shallow-clone boundary commit, the same false-positive shape just fixed in ops/cold_read_ledger.py and ops/build_seo.py this cycle: on a shallow checkout the boundary commit has no visible parent, so git credits it with every workflow file in its own tree, making a schedule look like it just changed when it did not, which would suppress gate_cron_cadence_workflows_registry_current's legitimate warn window after a real cron edit. Fixed by capturing the commit hash alongside the timestamp (now %H %cI) and refusing to report one that lands on a new _shallow_boundary_commits() helper's set, mirroring cold_read_ledger.py and preflight.py's own copies; also dropped the function's redundant local 'import subprocess' (already imported at module level, line 78). Added ops/tests/test_date_guard_shallow_boundary.py, which fakes the boundary via monkeypatching and proves the function returns None rather than the faked boundary commit's timestamp; 4/4 cases pass. Read the rest of the file during the same pass for a further instance: runs_since() and the rest of the module take an already-resolved ISO string or GitHub API data, never call git directly, so no further instance of this defect shape exists in this file."
+      "status": "clean",
+      "date": "2026-12-03",
+      "note": "Re-read against git history since the 2026-11-18 ledgered date. One commit since (3a890b77f, today): registered status-email.yml in DELIVERY_RECORDS and SCRIPT_THROTTLED_PUSH alongside hourly-brief.yml, same two-line pattern already used for that workflow. Read the full diff: no new logic, pure registration, mirrors the existing entries exactly. No defect."
     },
     "check_etsy.py": {
       "status": "fixed",
@@ -1348,8 +1348,8 @@
     },
     "status_pdf.py": {
       "status": "clean",
-      "date": "2026-11-03",
-      "note": "Re-read against git history since the 2026-10-14 ledgered date. One commit since then (4acb71430, 2026-11-02): corrects the 'Redeploy the site' paragraph's copy now that deploy.yml makes redeploys automatic, consistent with dashboard.py's own matching fix the same commit. Re-read the full diff; copy change only, no logic touched, no defect found."
+      "date": "2026-12-03",
+      "note": "Re-read against git history since the 2026-11-03 ledgered date. One commit since (3a890b77f, today): added a module-level send throttle (seconds_since_last_send/record_sent against ops/last-status-email-sent.json, 200-minute floor) so status-email.yml's new push trigger cannot spam Phil on every commit. Read the full diff: throttle check runs before the PDF is sent, record_sent() only called after send() succeeds, matches hourly_brief.py's proven shape exactly. No defect."
     },
     "status_report.py": {
       "status": "clean",
