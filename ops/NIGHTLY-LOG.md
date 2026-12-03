@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03: mining lanes reconfirmed exhausted live, tried a new production-reachability check (sandbox-denied), declined to duplicate a pending owner notification
+
+**Did.** Attached clean (`fetch --unshallow`, `checkout main`, `merge --ff-only`, 556 commits, no reset/force), landing on top of the 19:0x cycle's CI fix. `preflight.py --skip-tests` live to completion: 0 FAIL, 34 standing warnings (no VPS/SSH key, no Stripe credential, no Umami access, no local heroes/book jpgs, 7/88 rejected card heroes). `inbox_agent.py --apply`: no mail credential. Re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --next` live: both lanes still fully exhausted (every partial row prior-cited; 316/316 ledgered, 0 stale). Tried one genuinely new check: direct HTTPS from this sandbox to `6s-success.com`, to see if production could be read without VPS/SSH. The egress proxy returned a policy 403 (host not allowed for this session); not retried, per `/root/.ccr/README.md`. 29 open GitHub issues re-pulled live, unchanged, none from Phil.
+
+**Found, not re-sent.** Issue #42 (cadence) is closed with a concrete two-click fix already in front of Phil in `OWNER-ACTIONS.md`. `ops/owner_notify_claim.py --check` shows the 48h push floor has not elapsed since 06:57Z, which already named #42; sent nothing, rather than add a second channel pinging the same thing the guard exists to prevent.
+
+**Verified.** Dashboard regenerated fresh, not carried forward.
+
+**Went well.** Declined to force content work in an exhausted lane or duplicate a pending notification.
+
+**Did not go well.** Nothing new to fix this slot.
+
+**Changing next cycle:** nothing.
+
+**Next:** watch for the routine-cadence click or any reply on the open issues.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~19:4x slot): previous work confirmed finished (CI green), same exhausted Phil-gated state, nothing newly closeable
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos); every genuinely unblocked, non-Phil-gated lane remains exhausted.

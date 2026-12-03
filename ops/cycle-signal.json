@@ -1,13 +1,13 @@
 {
-  "combined_hash": "c61652a3b1b385efc8f7e352a2327b8663f13becec6fdb869eae21576ba251fa",
-  "git_head": "c22bc83cc6ded1e924999d7cec0d4340978899b3",
-  "note": "partial pass: every gate before gate_tests passed, gate_tests and everything after it not reached this run (cycle_signal checkpoint, not a full preflight pass), git HEAD c22bc83cc6",
-  "recorded_at": "2026-12-03T18:44:31Z",
+  "combined_hash": "63790de82c5946455b64107ae9d134c4d0eeb467b76bd2aa0e65057f0360f10a",
+  "git_head": "b2b5371416b3bfab1828e18ddc36cee829302251",
+  "note": "near-full pass via --skip-tests: every gate except gate_tests passed, test suite itself not run this pass, git HEAD b2b5371416",
+  "recorded_at": "2026-12-03T20:02:16Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "448fdd2f40089456944e449a5cc238c6a269470da20b4a61b88d6b7837d0a50a",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",
     "GOALS.md": "db2146dd03fa7dec6390d06659280ae39219b136bd830b2947632b937783cf51",
-    "OWNER-ACTIONS.md": "75c499437cf146dd1f28a2db68a152f2000dd914f2f50e685b31bcc422e4fcef",
+    "OWNER-ACTIONS.md": "13fd822284c08b4480b351613bcbbed30f379dc64068b52a5d45762ece8128f5",
     "STATUS.md": "a9eb4fb91b9b59b0201757ffd272cfaa1afeea11be1d477eebcc6a8c6fbf6add",
     "ops/deploy-verdict.json": "ca18b4346aa8100e1f4ae5eff2b7b7b124f0417cdd3ea12f633beb3aa2401523"
   }
