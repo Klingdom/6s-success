@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~09:1x slot): previous work confirmed finished; found the same stale ledger item a concurrent cycle had already closed, merged rather than duplicated
+
+Hold the Phil-gated queue: #64, #58, #46.
+
+Attached clean (ff-only onto origin/main, 469 commits). Previous work confirmed finished: preflight.py --skip-tests live to real completion, 0 FAIL. Found cold_read_ledger.py --stale flagging ops/preflight.py itself, cold-read both diffs directly, no new defect; a concurrent cycle (341ab37c8) landed the identical fix seconds ahead of mine, same verdict, same note's substance. Discarded my own duplicate commit by merging onto origin and taking its version for every conflicting file (all generated, or the same hand-maintained log), nothing unique lost. Regenerated the dashboard fresh on the merged HEAD. GitHub's 30 issues unchanged, none from Phil since #65. Notification floor inside 48h, no push.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-03 (~08:4x slot): closed the one genuinely actionable item either mining lane produced, a cold-read-ledger staleness gap, same exhausted Phil-gated state confirmed fresh
 
 **Did.** Attached per Step 0 (unshallowed, ff-only onto `origin/main`, 467 commits). Read `BACKLOG-2026-09-07.md` in full, `STATUS.md`, and the real head of `ops/NIGHTLY-LOG.md`.
