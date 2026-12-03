@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~19:0x slot): previous work was NOT finished, fixed the two real CI failures it left behind instead of starting anything new
+
+Attached clean (ff-only onto d735f9c0f, no reset/force). The prior 18:4x cycle's own commit (closing issue #42, adding D-034) broke CI: a fresh live preflight run confirmed 3 gate failures, not the usual clean pass, matching `checks.yml`'s own failed run on `0c092ac0e4` exactly. Two were real and fixable here: `DECISIONS.md` section 43's index was missing the just-added D-034 row, and `OWNER-ACTIONS.md`'s "List reviewed" marker still said 2026-11-22 while the body had a 2026-12-03 entry. Fixed both, re-ran the two gates directly (both pass), then re-ran full preflight: those two failures gone, leaving only `ci-conclusion-current` (points at the now-superseded failed run, expected to clear once this commit's own CI finishes) and `generator-ownership`'s dirty-tree artifact (a known non-defect that resolves on commit, per several prior entries). Did not start new work since the previous cycle's work was not actually done: finishing it was this slot's job per instruction.
+
+Did not start anything new this slot. 29 open GitHub issues unchanged, all decision/P0/blocked-on-art, none from Phil since #65.
+
+Handing the operator (:43): confirm `checks.yml` goes green on `999c674f0`; if it does, the standing Phil-gated queue (#64, #58, #46, #44, #43...) is still the only work left to watch.
+
+Pushed to main: `DECISIONS.md`, `OWNER-ACTIONS.md`, dashboard files, this entry.
+
 ## Scheduled operator cycle, 2026-12-03 (~18:4x slot): closed issue #42 by finding its real boundary, not by re-verifying the exhausted state an eleventh time
 
 **Did.** Attached clean (unshallow, ff-only onto origin/main, tree clean). `preflight.py --skip-tests` run live to completion: 0 real FAIL, 32 warnings, same standing sandbox gaps. 30 open GitHub issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (now 19 days); `git log --author=phil` still ends 2026-11-01, 32 days silent. `ops/inbox_agent.py --apply`: no mail credentials here, unchecked as always. A push notification already went out this morning (06:57Z, same topic, 48h floor not yet elapsed), so this cycle did not send a second one. Instead of adding another "nothing new" commit to the pile `ops/NIGHTLY-LOG.md` itself now documents as roughly 1400 commits in 7 days, tried to actually execute issue #42's own 2026-11-20 recommendation (reduce the PM/operator cadence) rather than report it was still unanswered. `update_trigger` refused live: a routine created via the HTTP API (both PM twins, `:10` and `:40`) cannot be disabled by an agent session, only by itself, confirmed by trying it, not by reading documentation. That is new evidence, not a reopened settled question: the issue was never really a strategic tradeoff for Phil, it is a tool boundary. Closed #42 with that finding, added a ranked, two-link, single-step entry to `OWNER-ACTIONS.md` (disable the two PM twins, leave the hourly operator alone), and recorded `DECISIONS.md` D-034.
