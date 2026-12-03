@@ -193,6 +193,7 @@ def configured_interval_minutes(workflow_file: str) -> float | None:
 # genuinely hourly, around the clock, and has been for days.
 DELIVERY_RECORDS = {
     "hourly-brief.yml": "ops/last-brief-sent.json",
+    "status-email.yml": "ops/last-status-email-sent.json",
 }
 
 
@@ -268,7 +269,7 @@ def has_push_trigger(workflow_file: str) -> bool:
     # conservative (reports hourly-brief.yml as still cron-degraded) even
     # after the throttle is doing its job; that costs a stale-sounding
     # warning, not a false claim of coverage, and is the safer side to err on.
-    SCRIPT_THROTTLED_PUSH = {"hourly-brief.yml"}
+    SCRIPT_THROTTLED_PUSH = {"hourly-brief.yml", "status-email.yml"}
     if workflow_file in SCRIPT_THROTTLED_PUSH:
         return False
     return "github.event_name" not in text
