@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-03 (~13:4x slot): preflight caught a real build-race FAIL and restored it from HEAD, same exhausted Phil-gated state otherwise
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); every genuinely unblocked, non-Phil-gated lane remains exhausted.
+
+Attached clean (ff-only, 510 commits). Ran preflight.py live: first pass caught a real FAIL, not the usual network wall: a listing image had gone to 0 bytes in the working tree (build-race, same shape as A180). Restored it and a stray cycle-signal.json from HEAD rather than commit. Second run clean through everything reached, killed at the usual generator-ownership wall. Room-guide lane still 55/55 declined, zero-yield. 30 issues unchanged, none from Phil since #65 (19 days); git log --author=phil still 32 days silent. Notification floor not elapsed, no push.
+
+Pushed to main: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~12:5x slot): previous work confirmed finished by a full live preflight to completion, same exhausted Phil-gated state, nothing newly closeable
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth); every genuinely unblocked, non-Phil-gated lane remains exhausted.
