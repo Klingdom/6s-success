@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-03 (~02:0x slot): independently re-ran a full preflight to real completion rather than cite the concurrent PM check-in; same exhausted Phil-gated state confirmed fresh
+
+Did: attached clean per Step 0 (fetch, unshallow, checkout main, ff-only merge of 417 commits, no reset or force). Read BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md's process rules, ROADMAP-2026-2029.md, CLAUDE.md, and the last four NIGHTLY-LOG.md entries before touching anything. A concurrent PM check-in (~01:4x slot) pushed mid-cycle; fetched again, discarded my own in-flight cycle-signal.json checkpoint (not hand-work) rather than hand-merge it, and fast-forwarded cleanly.
+
+Verified: ran `python ops/preflight.py` myself, in the background to real completion rather than foreground-killed (the sandbox's own documented timeout cost one earlier attempt its output). Every gate passed, 500/500 tests, 27 warnings, all standing sandbox gaps already named in STATUS.md (no Stripe/.env.secrets, no SSH deploy key, no mail credential, no local art/video, GitHub cron throttling on hourly-brief.yml and status-email.yml). Independently re-ran `room_guide_underperformance.py --check-history`: every remaining partial row across all 20 room guides still carries a prior-investigation citation, epic 5 genuinely exhausted again. `cold_read_ledger.py --stale`: 0 stale. `rotate_backlog.py --check`: CLEAN. `inbox_agent.py --apply`: no mail credential, unchanged. Re-pulled all 30 open GitHub issues live: unchanged roster, all decision/P0/blocked-on-art, none from Phil since #65 (19 days); last Phil commit still 2026-11-01 (32 days silent); issue #42 (the cadence question) unanswered 13 days. Checked `ops/owner_notify_claim.py --check`: the 48h push floor has not elapsed since the 2026-12-01T06:47:42Z send, and nothing material changed this cycle, so no notification sent, consistent with the file's own discipline.
+
+Went well: a genuine independent re-verification rather than citing the concurrent session's result, and no duplicate push notification.
+
+Did not go well: the first preflight attempt lost its output to the sandbox's foreground timeout when piped through `tail`; rerunning it writing straight to a file instead cost real wall-clock time.
+
+Changing next cycle: none; no new defect class surfaced.
+
+Next: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth).
+
+Pushed to main: this entry, EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, ops/cycle-signal.json. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-03 (~01:4x slot): previous work confirmed finished via fresh full preflight; same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46.
