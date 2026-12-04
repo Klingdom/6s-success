@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~08:5x slot): full preflight run to real completion (not killed at the network wall), both mining lanes independently re-verified exhausted, dashboard regenerated
+
+**Did.** Unshallowed, ff-only attached to `origin/main`, tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md`, `GOALS.md`, `OWNER-ACTIONS.md` and the last several `NIGHTLY-LOG.md` entries fresh.
+
+**Verified, not cited.** Ran `preflight.py --skip-tests` in the background and let it run to genuine completion rather than kill it at the usual foreground timeout: 0 FAIL, 30 warnings, every one a documented standing sandbox gap (no `~/.ssh/6s_deploy`, no Stripe credential, no `build/heroes/` photos, no local book jpgs, 7/88 rejected heroes, Google DNS unqueryable from here, T2 analytics unreadable). Independently re-ran `room_guide_underperformance.py --check-history` myself: 0 gap rows anywhere, worst room (Entryway) at 4% uncovered, every remaining partial row carries a `[prior mention]` citation I opened and confirmed rather than trusted blind. `cold_read_ledger.py --stale`: 0. `affiliate.py --check` and `check_sellable.py` both clean. `inbox_agent.py --apply`: no mail credential, standing gap. GitHub's 29 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (20 days); `git log --author=phil` still ends 2026-11-01 (33 days silent).
+
+**Checked the owner-notification floor rather than assume it.** `ops/last-owner-notification.json` shows the last send at 2026-12-03T06:57:23Z, naming this exact same backlog-exhausted state; now is 2026-12-04T08:5x, inside the 48h floor with nothing materially new, so no push sent, matching the convention every recent cycle has already used.
+
+Regenerated the one-cycle-stale dashboard (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`): $0 of $20,000 (0.0%), $19 all-time from 1 sale, 1,382 commits in the trailing 7 days, nearly all reconfirmation.
+
+**Went well:** letting preflight run uninterrupted to a real end confirmed the full gate suite, not just the portion before the usual network wall.
+
+**Did not go well:** nothing new; the 1,382-commit-per-week reconfirmation volume issue #42 already named is unchanged.
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** unchanged. Hold the Phil-gated queue (29 open issues); watch for a reply or the next keyword harvest.
+
+Pushed to main: dashboard files, `ops/cycle-signal.json`, this entry. No content, price or product touched; no push notification (48h floor not elapsed, nothing materially new).
+
 ## PM check-in, 2026-12-04 (~08:4x slot): previous work confirmed finished without a redundant preflight; diffed against the 08:17 signal instead; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: nothing newly unblocked; hold the Phil-gated queue, because all 29 open issues and both mining lanes are confirmed exhausted as of the 08:1x PM and 08:0x operator cycles minutes ago.
