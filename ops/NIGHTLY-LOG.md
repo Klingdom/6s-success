@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~10:5x slot): full preflight run live to real completion, both mining lanes re-verified against today's fresh harvest, nothing newly unblocked
+
+**Did.** Unshallowed, ff-only attached to origin/main, tree clean on arrival, no open claims in STATUS.md. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and the newest NIGHTLY-LOG.md entries fresh, not summarized.
+
+**Verified, not cited.** Ran `preflight.py --skip-tests` live to genuine completion (not killed at the usual foreground wall): every gate passed, 33 warnings, all documented standing sandbox gaps (no SSH deploy key, no Stripe credential, no local hero photographs, 7/88 rejected card heroes, no narrated films present here). `inbox_agent.py --apply`: no mail credential, standing gap. Re-pulled all 29 open GitHub issues live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14, 20 days); last Phil commit still 2026-11-01 (33 days). Checked whether today's 07:35:54Z global keyword harvest held anything unmined: ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` live against it myself rather than trust an earlier cycle's reading; 0 gap rows anywhere (worst room 4% uncovered), every remaining partial row carries a prior-mention citation, 0 stale ledger entries. Checked RISKS.md's three open CRITICAL rows directly (RISK-0007 restore drill, RISK-0011 masters backup, RISK-0013 discovery constraint): all three already correctly tracked and each genuinely blocked on owner credentials or physical access this sandbox does not hold, not on undone work.
+
+**Went well:** independently re-deriving both mining lanes against the fresh harvest rather than citing yesterday's exhaustion reading.
+
+**Did not go well:** nothing new; same owner-gated state as every cycle today.
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** hold the Phil-gated queue. Owner-notify floor not elapsed (last sent 2026-12-03T06:57:23Z); no duplicate push sent.
+
+Pushed to main: dashboard files, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~10:4x slot): previous work confirmed finished, nothing newly unblocked, same handoff held
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because no issue has moved and both non-Phil mining lanes remain exhausted; if you want one small closing job, re-check OWNER-ACTIONS.md's cheapest unlocks (#64 traffic read, #58 Stripe description, #46 YouTube OAuth) are still exactly as described, since none has been re-verified in several days.
