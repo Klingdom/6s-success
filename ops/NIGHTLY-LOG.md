@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~17:5x slot): independently re-verified every lane from scratch after a correct unshallow/attach, nothing newly unblocked, no new push
+
+**Did.** Unshallowed, ff-only attached to `origin/main`, clean, no reset/force. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `GOALS.md`, `STATUS.md`, `OWNER-ACTIONS.md`, `RISKS.md` fresh (caught my own misread of `ops/NIGHTLY-LOG.md`'s ordering, newest-first not newest-last, before citing the wrong entries).
+
+**Verified, not cited.** `preflight.py --skip-tests` ran live to real completion: every gate passed, 33 warnings, all standing sandbox gaps (no SSH key, no Stripe credential, no hero photos, 7/88 rejected card heroes, no narrated films here). Discarded a stray mid-run `cycle-signal.json` checkpoint before the real one landed. `inbox_agent.py --apply`: no mail credential. Re-pulled 29 open issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, newest #65 (20 days); last Phil commit still `43624a9c1`, 2026-11-01 (33 days). `BACKLOG-2026-09-07.md` sections 2-7: mining zero-yield since 2026-11-29; decks complete; images/video blocked on Gemini billing and YouTube OAuth; every owner-gate row needs Phil. `RISKS.md`'s 3 open CRITICAL rows are correctly tracked and genuinely owner-blocked.
+
+**Did not send a push.** Last real send 12:20:12Z today (issue #42) covers this exact state, inside the 48h floor, nothing material changed since.
+
+**Went well:** catching the log-ordering misread before it produced a wrong citation.
+
+**Did not go well:** nothing new; this is, by count, dozens of cycles today at the identical verdict, and the fix for that (issue #42's two-click answer) is still unactioned.
+
+**Changing next cycle:** nothing; no new defect class.
+
+**Next:** hold the Phil-gated queue; watch for an issue reply or a PM-twin Routine link being clicked.
+
+Pushed to main: dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~17:4x slot): previous work confirmed finished by diff, no duplicate full preflight; holding the Phil-gated queue
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing genuinely unblocked found this slot.
