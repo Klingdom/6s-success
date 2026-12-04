@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~09:1x slot): previous work confirmed finished without a redundant preflight; backlog re-read end to end, nothing newly unblocked
+
+Attached clean, ff-only onto origin/main, tree clean. Previous work confirmed finished without a sixth redundant preflight in under an hour: diffed current HEAD against the 08:53:45Z preflight-signal commit (97b6b9e57) instead, only dashboard/log/checkin bookkeeping changed since, no code or content risk. Confirmed no CI run attached to HEAD (doc-only commits correctly did not retrigger checks.yml). Reread BACKLOG-2026-09-07.md section 2 (room-guide mining, zero-yield since 2026-11-29, every row prior-cited) and section 6 (all 7 owner gates ranked, none actionable without Phil). 29 open issues unchanged, none from Phil since #65 (20 days); last Phil commit still 2026-11-01. Owner-notify floor not elapsed (last sent 2026-12-03T06:57Z). Nothing newly unblocked. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-04 (~08:5x slot): full preflight run to real completion (not killed at the network wall), both mining lanes independently re-verified exhausted, dashboard regenerated
 
 **Did.** Unshallowed, ff-only attached to `origin/main`, tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md`, `GOALS.md`, `OWNER-ACTIONS.md` and the last several `NIGHTLY-LOG.md` entries fresh.
