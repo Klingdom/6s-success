@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~10:4x slot): previous work confirmed finished, nothing newly unblocked, same handoff held
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, because no issue has moved and both non-Phil mining lanes remain exhausted; if you want one small closing job, re-check OWNER-ACTIONS.md's cheapest unlocks (#64 traffic read, #58 Stripe description, #46 YouTube OAuth) are still exactly as described, since none has been re-verified in several days.
+
+Attached clean, ff-only onto origin/main, tree clean. Checked rather than cited: diffed current HEAD against the 09:51:38Z full-signal checkpoint, only bookkeeping files changed since (CHECKIN-LOG.md, dashboard/state/log files), no code or content risk. Ran `preflight.py --skip-tests` live myself: killed at the sandbox's documented foreground/network wall before `gate_tests`, but its own checkpoint recorded at the current HEAD shows zero FAIL through every gate reached. Re-pulled all 29 open GitHub issues live, proper query this time: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest update is #65 at 2026-11-14 (20 days), none from Phil; last Phil commit still 2026-11-01. Owner-notify floor not elapsed (last sent 2026-12-03T06:57:23Z, inside 48h), no material change to justify an early push. Dashboard regenerated against the final HEAD.
+
+Pushed to main: this entry, dashboard files. No content, price or product touched.
+
 ## PM check-in, 2026-12-04 (~10:1x slot): previous work confirmed finished by diff and a live partial preflight; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue. All 29 open issues (none from Phil since #65, 20 days) and both mining lanes (room-guide zero-yield since 2026-11-29, cold-read ledger exhausted) remain owner-gated.
