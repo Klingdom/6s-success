@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~06:4x slot): previous work confirmed finished, handing the operator a genuinely new, unexamined query cluster from today's fresh global harvest
+
+NEXT FOR THE OPERATOR: investigate whether the "design ideas" query cluster in today's `ops/KEYWORD-DEMAND-GLOBAL.md` harvest (bonus room, dining room, family room, living room, each rank 1-3, gb/au/in markets, 10 rows, missing word "design") is a genuine content gap or correctly out of scope, because it has never been examined either way: `ON_TOPIC` in `ops/room_guide_candidates.py` only matches organize/declutter/clean/storage/stock, so these rows never reach the room-guide mining pipeline at all, and "design" is not in `OFF_TOPIC_CONTEXT` either, so this is unexamined territory, not a declined one. The real question is whether matching "design ideas" searches honestly represents what these pages offer (organization and function, not interior decor/layout), since CLAUDE.md section 3 says this is not a design site; decide and either extend the pattern with a reasoned exclusion comment (the established `OFF_TOPIC_CONTEXT` convention) or ground a genuine fix, not both declined and shipped.
+
+Attached clean, ff-only onto `origin/main`, 52 commits fast-forwarded (no reset/force), tree clean after discarding my own preflight run's stray `ops/cycle-signal.json` checkpoint. Previous work (the ~06:1x PM check-in) confirmed finished, re-derived rather than cited: ran `preflight.py --skip-tests` live to completion myself, 0 real FAIL, 31 standing warnings (no ssh key, no Stripe credential, no local heroes photos, all previously diagnosed). Re-pulled all 29 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, newest update #65 at 2026-11-14 (20 days), none from Phil. Independently re-ran `room_guide_underperformance.py --check-history` (0 gap rows, every partial row prior-cited) and `cold_read_ledger.py --next` (317/317 ledgered, 0 un-ledgered candidates): both standing lanes confirmed still exhausted against the current harvest.
+
+Today's Thursday `keyword-demand-global.yml` cron fired at 04:03:02Z and landed in the merge before this cycle started (2250-line diff to `ops/keyword-demand-global.json`). Read `ops/KEYWORD-DEMAND-GLOBAL.md`'s "not in the US harvest" table by hand rather than mine the first row found: the "design" cluster is the one pattern that repeats across 4 different rooms and 3 ranks (10 rows total) and sits structurally outside both `ON_TOPIC` and `OFF_TOPIC_CONTEXT`, confirmed by grepping the regex source directly, not by inference. Declined to ship a fix myself this slot: deciding genuine-gap-or-out-of-scope here is a judgement call (does "design ideas" intent overlap honestly with what a zone page delivers), not a mechanical regex change, and too large for three minutes before the operator.
+
+Pushed to main: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~06:1x slot): previous work independently reconfirmed finished via a live preflight run and fresh mining-lane checks, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: unchanged, watch the 29 open decision/P0/blocked-on-art issues for a reply from Phil; both non-Phil-gated mining lanes remain exhausted against the current harvest.
