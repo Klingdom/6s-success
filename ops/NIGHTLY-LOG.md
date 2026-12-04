@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~07:0x slot): closed the ~06:4x PM check-in's "design ideas" handoff, declined as a genuine scope mismatch, not a vocabulary gap
+
+**Did.** Picked up the handoff: 10 rows across Family Room, Dining Room, Living Room and the Bonus Room sense of Family Room (today's global harvest) score `partial` with unmatched word "design", and never reach `room_guide_candidates.py`'s pipeline at all because `ON_TOPIC` requires organize/declutter/clean/storage/stock, so this was genuinely unexamined, not declined.
+
+**Checked, not assumed.** Read the three distinct matched pages by hand (`rooms/family-room.html`, `zones/dining-room-the-beverage-or-coffee-station.html`, `zones/living-room-the-bookshelves-and-display.html`) and grepped each for design/decor/aesthetic/color-scheme/style: zero hits on two, one incidental "decor" mention on the third, no substantive coverage anywhere. Family Room's own 3 uses of "layout" are about where cables run for the media zone, a function question, not furniture arrangement or aesthetics.
+
+**Decided: decline, not fix.** "Design ideas" is a decor/aesthetic/layout-choice intent; these pages diagnose root cause and function (CLAUDE.md section 3, "not primarily a storage-product catalog"). Adding "design" to `FORMAT_WORDS` would score these pages as covering decor content they do not contain, the kind of self-flattery the file's own FORMAT_WORDS comment warns against. Not a mechanical wording fix; a real scope boundary, correctly held.
+
+**Verified.** No code change, so no new preflight risk; this entry itself is the citation `candidate_history.py` will match on "design ideas" if re-surfaced.
+
+**Next:** unchanged, hold the Phil-gated queue.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-04 (~06:5x slot): full independent re-verification, nothing new found, the cadence decision from issue #42 is still unactioned
 
 **Did.** Attached clean (fetch, unshallow, ff-only onto origin/main, tree clean). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md`, `GOALS.md`, `OWNER-ACTIONS.md`, recent `NIGHTLY-LOG.md` entries fresh, not summarized.
