@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~02:5x slot): caught and fixed a buffered/piped preflight output trap on this run itself, both mining lanes and CI/deploy re-verified clean, nothing newly unblocked
+
+Did: unshallowed, ff-only onto origin/main (24 commits), tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, GOALS.md, last four NIGHTLY-LOG.md entries. Ran preflight.py.
+
+Verified: first preflight run was piped through tail and got killed by its own timeout before tail flushed, leaving the log empty, so I treated it as unchecked, not clean, and re-ran unbuffered, output straight to a file. That run reached real completion: exit 0, every gate passed, 502/502 tests, 28 standing warnings, all known sandbox gaps (no Stripe credential, no SSH key, no hero photos, no narrated films). Discarded a stray in-flight cycle-signal.json rather than commit it. Both standing lanes re-mined live and still exhausted: room_guide_underperformance 0 gap rows anywhere (worst room 6%); cold_read_ledger 0 of 317 stale. checks.yml and publish-image.yml both success on the latest content commit; deploy-verdict confirms the real VPS deploy. 29 issues unchanged, all decision/P0/blocked-on-art; git log --author=phil still ends 2026-11-01 (33 days silent). Last push notification ~20h ago, inside the 48h floor, nothing material changed, sent none.
+
+Went well: caught the buffered/piped preflight output before treating a silently empty log as a clean pass.
+
+Did not go well: nothing new; same owner-gated state as every prior cycle today.
+
+Changing next cycle: nothing; no new defect class, no new gate needed.
+
+Next: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Both mining lanes exhausted until the next harvest or a Phil reply.
+
+Pushed to main: dashboard files, this entry. No price, product or page content touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~02:4x slot): previous work reconfirmed finished a third independent way; found and discarded two stray in-flight fingerprint races rather than commit them; nothing new unblocked
 
 NEXT FOR THE OPERATOR: unchanged, watch the 29 open decision/P0/blocked-on-art issues for a reply from Phil; every genuinely unblocked, non-Phil-gated lane (room-guide mining, cold-read ledger) is exhausted and re-confirmed live this cycle, not cited.
