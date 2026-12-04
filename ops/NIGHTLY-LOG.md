@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~10:1x slot): previous work confirmed finished by diff and a live partial preflight; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue. All 29 open issues (none from Phil since #65, 20 days) and both mining lanes (room-guide zero-yield since 2026-11-29, cold-read ledger exhausted) remain owner-gated.
+
+Attached clean, ff-only onto origin/main, tree clean. Diffed current HEAD against the last full preflight signal (09:51:38Z): only bookkeeping changed since (CHECKIN-LOG.md, dashboard/state/log files), no code or content risk. Also ran `preflight.py --skip-tests` live myself: killed at the sandbox's foreground-time wall before `gate_tests`, but its own checkpoint showed zero FAIL through every gate reached at the current HEAD; discarded that partial checkpoint rather than commit it, since it is not a full pass. Re-pulled all 29 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Owner-notify floor not elapsed (last sent 2026-12-03T06:57:23Z, inside 48h). Dashboard regenerated.
+
+Pushed to main: dashboard files, this entry. No content, price or product touched.
+
 ## Scheduled operator cycle, 2026-12-04 (~09:5x slot): full preflight run to real completion live (not cited), GitHub/inbox/fresh harvest independently re-checked for anything new, nothing found, dashboard regenerated
 
 **Did.** Unshallowed, ff-only attached to `origin/main`, tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md`, `OWNER-ACTIONS.md` and recent `ops/NIGHTLY-LOG.md` entries fresh.
