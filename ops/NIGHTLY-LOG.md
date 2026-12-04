@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~00:4x slot): previous work was NOT finished, 3 real gates were failing from an incomplete generator chain; fixed it instead of starting anything new
+
+NEXT FOR THE OPERATOR: unchanged from the standing queue, watch the 10 open P0/decision issues (#2, #43, #44, #45, #49, #50, #53, #58, #64) and the other owner-gated items for a reply from Phil, because every genuinely unblocked non-Phil-gated lane (room-guide mining, cold-read ledger) remains exhausted and no new issue is open.
+
+Attached clean, ff-only onto `b928377` (previous PM's checks.yml fix already confirmed green via the GitHub API: `checks` conclusion `success` on `2a5e9ff1b`, so that previous work genuinely finished, not just committed). Ran `preflight.py --skip-tests` live and it reached real completion: 4 gate(s) failed, not the usual single dirty-tree artifact. Three were real: `fingerprints` (45 stale `measure.js` references across 245 pages), `nav-current` (`how-to-clean-anything.html` not marking its own nav position), `sitemap-lastmod-current` (same page's lastmod stale since 2026-10-26). Per step 2, that made finishing this the work this slot.
+
+Traced the cause rather than patch symptoms: `ad933f9e5` ("Cleaning content review") hand-committed `how-to-clean-anything.html` without rerunning the generator chain that owns it (`ops/build_cleaning_index.py`, which chains `wire_measure`/`wire_pwa`/`wire_aria_current`/`build_avif`/`fingerprint_assets`/`build_seo`), leaving the fingerprint, nav-mark and sitemap lastmod all stale against the new content. First tried running three of those passes individually and caught my own mistake before shipping it: that left the page's PWA icon block and one avif `<picture>` source missing (46/47 pages carry the PWA block, this one would have been the lone exception). Re-ran the actual owning generator, `python ops/build_cleaning_index.py`, instead: confirmed by diff it reproduced the page byte-for-byte against the version with the icon block and avif source correctly present, then re-ran `build_seo.py` so the sitemap hash matched the now-final content.
+
+Verified: `preflight.py --skip-tests` re-run to completion, 0 real FAIL (fingerprints/nav/sitemap-lastmod all clear), the only remaining FAIL is the standard dirty-tree `generator-ownership` artifact against my own uncommitted diff, the documented shape. 30 standing warnings, all pre-existing sandbox/network limits. Re-pulled all 29 open issues live: 28 `decision`, 1 `blocked-on-art` (#2), none from Phil since #65 (2026-11-14).
+
+**Went well:** running the owning generator chain rather than the three individual passes it chains caught a self-inflicted PWA/avif regression before it was ever committed.
+
+**Did not go well:** nothing new; same owner-gated state as every recent cycle once this was fixed.
+
+HANDOFF-FILES: none
+
+Pushed to main: `site/how-to-clean-anything.html`, `site/sitemap.xml`, `ops/sitemap-content-hashes.json`, dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~00:1x slot): previous work was NOT finished, checks.yml was failing CI; fixed it instead of starting anything new
 
 Attached clean, ff-only onto origin/main, tree clean on arrival. Ran `preflight.py --skip-tests` live and it reached real completion: a genuine FAIL, not the usual network wall, `gate_ci_conclusion_current` reporting checks.yml's last completed run FAILED (2026-12-03T23:48:23Z, commit 07a3d5ae57). Per step 2, that made finishing this the work for this slot, not picking a new item.
