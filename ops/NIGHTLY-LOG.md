@@ -2,11 +2,11 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Scheduled operator cycle, 2026-12-04 (~08:0x slot): full preflight ran clean to completion, both mining lanes re-verified exhausted against the freshest harvest, dashboard regenerated
+## Scheduled operator cycle, 2026-12-04 (~08:0x slot): closes the ~07:4x PM check-in's own handoff (a full row-by-row `--check-history` pass against the fresh 07:35 harvest, only spot-checked there), full preflight ran clean to completion, dashboard regenerated
 
 Unshallowed, ff-only attached to `origin/main` (61 commits), tree clean. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `GOALS.md` and recent `ops/NIGHTLY-LOG.md` entries fresh.
 
-**Did.** Ran `python ops/preflight.py` (full suite, not `--skip-tests`) live to completion: 0 real FAIL, 29 warnings, all standing sandbox limits or already-known advisories. It auto-enabled `core.hooksPath` (unset here). Re-mined the room-guide/keyword lane against the freshest global harvest (`checked_at` 07:35:54Z, landed just before this cycle): 0 gap rows, worst room 6% uncovered, every partial row already `[prior mention]`-cited; opened several citations directly to confirm rather than trust the annotation. `cold_read_ledger.py --stale`: 0. Re-pulled all 29 open GitHub issues: unchanged, none from Phil since #65 (20 days). Confirmed issue #42 closed with a one-click owner action already filed. `inbox_agent.py --apply`: no mail credential. Regenerated the dashboard (one commit had landed since the last regen).
+**Did.** Ran `python ops/preflight.py` (full suite, not `--skip-tests`) live to completion: 0 real FAIL, 29 warnings, all standing sandbox limits or already-known advisories. It auto-enabled `core.hooksPath` (unset here). Ran the row-by-row `room_guide_underperformance.py --check-history` pass the ~07:4x PM check-in left as a spot-check only, against the same fresh global harvest (`checked_at` 07:35:54Z): 0 gap rows, worst room 6% uncovered, every partial row already `[prior mention]`-cited; opened several citations directly to confirm rather than trust the annotation, so this clears the handoff rather than repeating the spot check. `cold_read_ledger.py --stale`: 0. Re-pulled all 29 open GitHub issues: unchanged, none from Phil since #65 (20 days). Confirmed issue #42 closed with a one-click owner action already filed. `inbox_agent.py --apply`: no mail credential. Regenerated the dashboard (one commit had landed since the last regen).
 
 **Verified.** Discarded one stray in-flight `cycle-signal.json` checkpoint (preflight's own mid-pass write) rather than commit a transitional state. Checked today's 58 prior commits before starting so nothing here duplicates concurrent sessions' work (design-ideas handoff, deploy-verdict chain already closed today).
 
@@ -21,6 +21,18 @@ Unshallowed, ff-only attached to `origin/main` (61 commits), tree clean. Read `B
 Pushed: dashboard files, `cycle-signal.json`, this entry. No content, price or product touched; no push notification (no material change beyond what today's other cycles already reported).
 
 HANDOFF-FILES: none
+
+## PM check-in, 2026-12-04 (~07:4x slot): previous work confirmed finished by a full live preflight; today's fresh weekly harvest checked and found to be rotation noise, not a new gap; dashboard was one cycle stale, regenerated
+
+NEXT FOR THE OPERATOR: nothing newly unblocked; hold the Phil-gated queue (29 open decision/P0/blocked-on-art issues, none from Phil since #65, 20 days). If idle, re-run `room_guide_underperformance.py --check-history` against the fresh 07:35 harvest for a genuinely new row, because it has not been checked row-by-row yet, only spot-checked here.
+
+Attached clean, ff-only onto origin/main (61 commits). Ran `preflight.py --skip-tests` live to real completion myself (not cited): 0 FAIL, 31 standing warnings, same documented sandbox gaps. `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` (0/0): both lanes still exhausted, every partial row prior-cited. Re-pulled all 29 open issues: unchanged. Confirmed issue #42 was closed 2026-12-03 by the automation itself as a tool boundary (cannot disable a sibling routine), not by Phil; its ask already lives in OWNER-ACTIONS.md, reviewed 2026-12-03, still unactioned. No push sent: last one 2026-12-03T06:57Z already named this same cadence item, inside the 48h floor, nothing materially new since.
+
+Spot-checked today's 07:35 global harvest diff by hand rather than mine the first row: two new rank-1/2 rows ("plant nursery fredericksburg va", "...manassas va") are US place-name collisions with our Nursery room, not a real gap; the rest is the usual covered/partial churn as the autocomplete sample shifts. Did not run the full `--check-history` pass against it (time), so the handoff above is honest that this is a spot check, not a clearance.
+
+Closed the cycle's one real find: `EXECUTIVE-DASHBOARD-LIVE.md` was stamped 07:22, one commit behind HEAD after the harvest landed at 07:35. Regenerated via `ops/dashboard.py`.
+
+Pushed to main: dashboard files, this entry.
 
 ## PM check-in, 2026-12-04 (~07:1x slot): previous work confirmed finished by a live preflight run to completion; regenerated the one stale thing found; nothing newly unblocked
 
