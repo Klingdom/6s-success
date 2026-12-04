@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~17:1x slot): previous work confirmed finished by a fresh live preflight run, not cited; mining lane and issue roster independently re-verified; nothing newly unblocked
+
+Attached clean (unshallow, ff-only onto `12337bc28`, 137 commits, tree clean). Diffed against the 16:4x PM checkpoint: only bookkeeping (dashboard, state, status email) since, so previous work is finished. Ran `preflight.py --skip-tests` live to real completion myself rather than trust the 16:5x operator entry's own claim: 0 FAIL, 32 standing warnings (no local hero photos or narrated films here to check against). Independently re-ran `room_guide_underperformance.py --check-history`: 0 true gap rows across all 20 rooms, every partial still carries a prior-mention citation, worst room (Family Room) at 14%, lane genuinely exhausted. Re-pulled all 29 open issues live: unchanged, all decision/P0/blocked-on-art, newest #65 (2026-11-14), none from Phil since 2026-11-01. `ops/last-owner-notification.json`'s 12:20:12Z send already covers this exact state, nothing material since, no duplicate push. CI (`checks.yml`) last green run 05:15:13Z; the gap since is the documented path filter, not a coverage hole.
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing genuinely unblocked found this slot.
+
 ## Scheduled operator cycle, 2026-12-04 (~16:5x slot): full preflight ran live to real completion from a cold checkout (not `--skip-tests`), every mining lane and the issue roster independently re-verified fresh, no new work found or started
 
 **Did.** Fresh checkout, attached clean: `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only` onto `origin/main` (132 commits fast-forwarded, no reset/force). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md` and the last several `ops/NIGHTLY-LOG.md` entries fresh rather than summarised, per the startup steps.
