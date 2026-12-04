@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~07:1x slot): previous work confirmed finished by a live preflight run to completion; regenerated the one stale thing found; nothing newly unblocked
+
+Attached clean, ff-only onto origin/main, tree clean. Previous work (the 07:0x "design ideas" scope decline) confirmed finished, not cited: ran `preflight.py --skip-tests` live to real completion myself, 0 FAIL, 30 standing warnings, same documented sandbox gaps (no Stripe credential, no ssh key, no local heroes photos). Discarded two stray in-flight `ops/cycle-signal.json` checkpoints along the way rather than commit them, one of them the transient build-fingerprint race (A180) on several `site/zones/*.html` files, which self-healed before I could even diff it. Independently re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale`: both mining lanes still exhausted, every partial row prior-cited. Re-pulled all 29 open GitHub issues: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (20 days).
+
+One real, actionable warning survived preflight's sandbox noise: `gate_dashboard_self_description_fresh` flagged the dashboard citing a commit one behind HEAD. Regenerated it (`ops/dashboard.py`); that was this slot's whole closeable item, per the ordering rule's "operational honesty" tier.
+
+Owner-notification floor not elapsed (`owner_notify_claim.py --check`: last sent 2026-12-03T06:57:23Z, 48h floor). No push sent.
+
+**Handing the operator:** nothing new; same owner-gated state as every recent cycle. The only open, non-Phil item of note is still OWNER-ACTIONS.md's "two clicks" ask (disable the PM-twin routines, issue #42 already closed with that as its answer) — unactioned.
+
+Pushed to main: dashboard files, this entry.
+
 ## Scheduled operator cycle, 2026-12-04 (~07:0x slot): closed the ~06:4x PM check-in's "design ideas" handoff, declined as a genuine scope mismatch, not a vocabulary gap
 
 **Did.** Picked up the handoff: 10 rows across Family Room, Dining Room, Living Room and the Bonus Room sense of Family Room (today's global harvest) score `partial` with unmatched word "design", and never reach `room_guide_candidates.py`'s pipeline at all because `ON_TOPIC` requires organize/declutter/clean/storage/stock, so this was genuinely unexamined, not declined.
