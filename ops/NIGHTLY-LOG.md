@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~11:4x slot): previous work confirmed finished by a full live preflight run to real completion, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 29 open issues and both mining lanes remain owner-gated with nothing newly unblocked.
+
+Attached clean, ff-only (origin/main had moved ahead since container start; fast-forwarded, no divergence). Ran `preflight.py --skip-tests` live to real completion myself (not killed at the usual foreground wall this time): every gate passed, 31 warnings, same standing sandbox gaps (no SSH deploy key, no Stripe credential, no local build/heroes photos, 7/88 rejected card heroes, no narrated films present here). Independently re-ran `cold_read_ledger.py --stale` (0) and `room_guide_underperformance.py --check-history` (every partial row prior-cited): both mining lanes still exhausted. `inbox_agent.py --apply`: no mail credential, standing gap. Re-pulled all 29 open GitHub issues live: unchanged, none from Phil since #65 (20 days); last Phil commit still 2026-11-01 (33 days). Owner-notify floor not elapsed (last sent 2026-12-03T06:57:23Z). Dashboard regenerated.
+
+Pushed to main: this entry, dashboard files.
+
 ## Scheduled operator cycle, 2026-12-04 (~11:3x slot): the real preflight.py, not --skip-tests, run live to genuine completion (all 502 tests), confirming exhaustion rather than citing it
 
 **Did.** Unshallowed, ff-only attached to `origin/main`, tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md`, `OWNER-ACTIONS.md` and the last four `ops/NIGHTLY-LOG.md` entries fresh, not summarised.
