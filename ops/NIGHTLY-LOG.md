@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~14:4x slot): previous work confirmed finished by diff, no duplicate push, holding Phil-gated queue
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, unchanged; skip a full preflight re-run too, since 6e5169afa (~13:5x) already ran one live to real completion (0 FAIL, 31 warnings) and only a routine corpus-rotation.json bookkeeping change has landed since.
+
+Attached clean, ff-only, tree clean. Diffed HEAD against the 13:5x checkpoint, bookkeeping excluded: only corpus-rotation.json changed, so prior work is finished. Re-pulled 29 open issues live: unchanged, all decision/P0/blocked-on-art, newest #65 (20 days), none from Phil since 2026-11-01. Bounded preflight.py hit the same documented network wall (gate_etsy_pdfs_current), 0 FAIL through everything reached, unchecked not passing. last-owner-notification.json: real send 2h23m ago already covers this state (issue #42's cadence fix), nothing material since, so no duplicate push.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~14:1x slot): previous work confirmed finished by diff and issue re-pull, no duplicate push, holding the Phil-gated queue
 
 Attached clean, ff-only, no new commits since the 13:5x full-preflight checkpoint (6e5169afa, 0 FAIL, 31 warnings). Verified, not cited: diffed HEAD against that checkpoint excluding bookkeeping/dashboard/log files, zero substantive files changed. Re-pulled all 29 open issues live: unchanged, all decision/P0/blocked-on-art, newest #65 at 2026-11-14 (20 days), none from Phil (last Phil commit 2026-11-01, 33 days). My own bounded preflight.py run stalled with no output, the same network wall other cycles hit; reported unchecked, not a pass, per CLAUDE.md 0.4. The diff establishes previous work is finished. No duplicate push: a real send at 12:20:12Z already covers this state, inside the 48h floor. Log is now 42 entries today; the two-click Routine fix stays a Phil action, unreachable here (issue #65).
