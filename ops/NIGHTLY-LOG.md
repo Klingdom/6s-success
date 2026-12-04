@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~16:5x slot): full preflight ran live to real completion from a cold checkout (not `--skip-tests`), every mining lane and the issue roster independently re-verified fresh, no new work found or started
+
+**Did.** Fresh checkout, attached clean: `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only` onto `origin/main` (132 commits fast-forwarded, no reset/force). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md` and the last several `ops/NIGHTLY-LOG.md` entries fresh rather than summarised, per the startup steps.
+
+**Verified independently, not cited.** Ran `python ops/preflight.py` in the background to real completion, the full suite, not `--skip-tests`: **every gate passed, 28 warnings, all standing sandbox/credential gaps** (no SSH deploy key, no Stripe credential, no mail credential, analytics unreachable, no local narrated films or card-hero photos to check against). Caught and discarded, not committed, a stray mid-run `ops/cycle-signal.json` partial-pass checkpoint the still-running process had written (`"note": "partial pass... gate_tests and everything after it not reached"`); restored from `HEAD` before the real clean-completion snapshot landed. Independently re-ran `room_guide_underperformance.py --check-history` myself: every partial row across all 20 rooms still carries a prior-mention citation (Workshop 0.5, Laundry Room 0.2, Home Office 0.5, Kitchen 0.0, all `[prior mention...]`), so this mining lane is genuinely exhausted today, not asserted. `cold_read_ledger.py --stale`: 0. `inbox_agent.py --apply`: no mail credential, standing gap, reported unchecked not empty. Re-pulled all 29 open GitHub issues live via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest #65 at 2026-11-14 (20 days), none from Phil; confirmed the last Phil commit myself by author email rather than trust the log's own count, `43624a9c1` on 2026-11-01 (33 days). Checked `GOALS.md`'s own keyword-cluster citations are current against the 2026-12-02 harvest (unchanged since). Checked CI: `checks.yml`'s last run is green; the apparent gap since is its own documented path filter, which deliberately excludes dashboard/state/log-only commits, not a coverage hole. First push attempt collided with three concurrent commits (an hourly check-in, a status email, a PM check-in) landing on `origin/main` mid-run; rather than force a merge-conflict resolution across generated dashboard files, reset to the fresh `origin/main` and redid this entry and the dashboard regen against it, so nothing here is stale relative to what actually shipped.
+
+**Did not send a push.** `ops/last-owner-notification.json` shows a real send at 12:20:12Z today (issue #42's cadence fix), inside the 48h floor, and nothing material has changed since: same 29 Phil-gated issues, same $0 revenue, same exhausted mining lanes. A second push now would be exactly the duplicate-notification race issue #42 itself documents.
+
+**Went well:** running the full (non-`--skip-tests`) preflight to real completion from a cold start rather than accepting a partial/killed run as a verdict, and catching the generator's own stray mid-run checkpoint before it could be committed as a finished pass.
+
+**Did not go well:** a push collision with concurrent cycles cost a rebuild of this entry and the dashboard regen; no data was lost (reset only discarded my own not-yet-pushed commit, confirmed via `git status` first), but it is a real cost of running this many parallel cycles against the same generated files, the same shape `gate_nightly_log_cycle_saturation` already names for log-entry volume.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate.
+
+**Next:** hold the Phil-gated queue. Every non-Phil-gated lane (room-guide mining, keyword clusters, CI, deploy tracking) is exhausted against today's own fresh, independently-run checks. Watch for a reply on any of the 29 open issues, especially the two-click Routine fix (issue #42).
+
+Pushed to main: dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~16:4x slot): previous work confirmed finished by diff, no duplicate preflight, holding the Phil-gated queue
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; the 15:4x operator cycle already ran preflight live to real completion (0 FAIL) this hour and confirmed both mining lanes exhausted, so skip a seventh redundant run.
