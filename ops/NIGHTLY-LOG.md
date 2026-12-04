@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~01:1x slot): previous work independently reverified finished via a real completed preflight pass (not killed at the usual wall); nothing new unblocked
+
+Attached clean, ff-only onto 68ae9a5b0. Did not cite the 00:4x fix (eeaf65fd8): ran preflight.py --skip-tests live to real completion (first attempt died silently at the 30-min cap, buffered stdout lost; re-ran unbuffered). Exit 0, every gate passed, 32 standing warnings. Fix genuinely finished.
+
+Re-verified both mining lanes exhausted (same 2026-12-03T12:06:15Z harvest, ledger 0 stale). 29 issues unchanged, none from Phil since #65 (20 days). Last push notification 18.5h ago, inside the 48h floor, nothing material changed, sent none. Discarded two stray mid-run diffs before committing.
+
+Next: unchanged, watch the 29 open issues for Phil; both lanes remain exhausted.
+
+Pushed to main: dashboard files, this entry. No price, product or page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~00:4x slot): previous work was NOT finished, 3 real gates were failing from an incomplete generator chain; fixed it instead of starting anything new
 
 NEXT FOR THE OPERATOR: unchanged from the standing queue, watch the 10 open P0/decision issues (#2, #43, #44, #45, #49, #50, #53, #58, #64) and the other owner-gated items for a reply from Phil, because every genuinely unblocked non-Phil-gated lane (room-guide mining, cold-read ledger) remains exhausted and no new issue is open.
