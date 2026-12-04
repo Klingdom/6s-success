@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T04:03:02Z",
+  "checked_at": "2026-12-04T07:35:54Z",
   "markets": [
     "gb",
     "au",
@@ -33,7 +33,7 @@
   "rows": [
     {
       "query": "area craft activity",
-      "best_rank": 14,
+      "best_rank": 11,
       "seeds": [
         "how to organise craft area"
       ],
@@ -951,7 +951,7 @@
     },
     {
       "query": "basement ideas australia",
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "basement organisation ideas"
       ],
@@ -1383,7 +1383,7 @@
     },
     {
       "query": "basic basement ideas",
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "basement organisation ideas"
       ],
@@ -1972,6 +1972,26 @@
       "in_us_harvest": false
     },
     {
+      "query": "best way to organise a workshop",
+      "best_rank": 15,
+      "seeds": [
+        "how to organise a workshop"
+      ],
+      "room": "Workshop",
+      "best_page": "/zones/workshop-the-fastener-and-hardware-zone.html",
+      "best_page_title": "How to organize the workshop hardware storage",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/workshop-the-fastener-and-hardware-zone.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "gb"
+      ],
+      "in_us_harvest": true
+    },
+    {
       "query": "best way to organise baby clothes",
       "best_rank": 10,
       "seeds": [
@@ -1988,7 +2008,6 @@
       "unmatched_words": [],
       "markets": [
         "gb",
-        "au",
         "in"
       ],
       "in_us_harvest": false
@@ -2010,7 +2029,6 @@
       "unmatched_words": [],
       "markets": [
         "gb",
-        "au",
         "in"
       ],
       "in_us_harvest": false
@@ -2032,8 +2050,7 @@
       "unmatched_words": [],
       "markets": [
         "gb",
-        "au",
-        "in"
+        "au"
       ],
       "in_us_harvest": true
     },
@@ -2126,8 +2143,28 @@
       "in_us_harvest": true
     },
     {
-      "query": "best way to organize a laundry room",
+      "query": "best way to organize a home office",
       "best_rank": 8,
+      "seeds": [
+        "how to organize a home office"
+      ],
+      "room": "Home Office",
+      "best_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
+      "best_page_title": "How to organize the home office bookshelf",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "ca"
+      ],
+      "in_us_harvest": true
+    },
+    {
+      "query": "best way to organize a laundry room",
+      "best_rank": 7,
       "seeds": [
         "how to organise a laundry room",
         "how to organize a laundry room"
@@ -2171,7 +2208,7 @@
     },
     {
       "query": "best way to organize a nursery",
-      "best_rank": 6,
+      "best_rank": 8,
       "seeds": [
         "how to organize a nursery"
       ],
@@ -2191,7 +2228,7 @@
     },
     {
       "query": "best way to organize a nursery dresser",
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "how to organize a nursery"
       ],
@@ -2267,6 +2304,7 @@
       "unmatched_words": [],
       "markets": [
         "gb",
+        "au",
         "ca",
         "in"
       ],
@@ -2375,7 +2413,8 @@
       "markets": [
         "gb",
         "au",
-        "ca"
+        "ca",
+        "in"
       ],
       "in_us_harvest": true
     },
@@ -2407,6 +2446,7 @@
       "query": "best way to organize cleaning supplies",
       "best_rank": 10,
       "seeds": [
+        "how to organize cleaning equipment",
         "how to organise cleaning supplies",
         "how to organize cleaning supplies"
       ],
@@ -2420,9 +2460,9 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "ca",
         "gb",
         "au",
-        "ca",
         "in"
       ],
       "in_us_harvest": true
@@ -3496,7 +3536,7 @@
     },
     {
       "query": "car organiser diy",
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "how to organise car care supplies"
       ],
@@ -3516,7 +3556,7 @@
     },
     {
       "query": "car organization india",
-      "best_rank": 6,
+      "best_rank": 8,
       "seeds": [
         "how to organise car care supplies"
       ],
@@ -4130,6 +4170,26 @@
         "ca"
       ],
       "in_us_harvest": true
+    },
+    {
+      "query": "craft organisation ideas",
+      "best_rank": 13,
+      "seeds": [
+        "how to organise craft area"
+      ],
+      "room": "",
+      "best_page": "/zones/family-room-the-craft-and-activity-zone.html",
+      "best_page_title": "How to organize the family room craft area",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/family-room-the-craft-and-activity-zone.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "au"
+      ],
+      "in_us_harvest": false
     },
     {
       "query": "cupboard organisation ideas",
@@ -9538,6 +9598,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "gb",
         "au",
         "ca",
         "in"
@@ -9570,7 +9631,6 @@
       "query": "home office desk organization ideas",
       "best_rank": 13,
       "seeds": [
-        "home office organisation ideas",
         "home office organization ideas"
       ],
       "room": "Home Office",
@@ -9583,7 +9643,6 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "gb",
         "ca"
       ],
       "in_us_harvest": true
@@ -9631,26 +9690,6 @@
         "in"
       ],
       "in_us_harvest": true
-    },
-    {
-      "query": "home office organization ideas",
-      "best_rank": 2,
-      "seeds": [
-        "home office organisation ideas"
-      ],
-      "room": "Home Office",
-      "best_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
-      "best_page_title": "How to organize the home office bookshelf",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
-      ],
-      "in_us_harvest": false
     },
     {
       "query": "home office organization ideas for small spaces",
@@ -10225,7 +10264,7 @@
     },
     {
       "query": "how to arrange a home office layout",
-      "best_rank": 8,
+      "best_rank": 10,
       "seeds": [
         "how to organise a home office",
         "how to organize a home office"
@@ -10249,7 +10288,7 @@
     },
     {
       "query": "how to arrange a home office with two desks",
-      "best_rank": 10,
+      "best_rank": 12,
       "seeds": [
         "how to organize a home office"
       ],
@@ -10520,8 +10559,8 @@
       ],
       "markets": [
         "gb",
-        "in",
         "au",
+        "in",
         "ca"
       ],
       "in_us_harvest": true
@@ -10637,7 +10676,7 @@
     },
     {
       "query": "how to arrange a nursery",
-      "best_rank": 2,
+      "best_rank": 4,
       "seeds": [
         "how to organise a nursery",
         "how to organize a nursery"
@@ -10754,28 +10793,6 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to arrange a small nursery",
-      "best_rank": 14,
-      "seeds": [
-        "how to organise a nursery"
-      ],
-      "room": "Nursery",
-      "best_page": "/articles/zone-too-small-for-what-it-holds.html",
-      "best_page_title": "Small space organizing: why doesn't anything fit?",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/zone-too-small-for-what-it-holds.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb",
-        "au",
-        "in"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to arrange a stairway gallery wall",
       "best_rank": 11,
       "seeds": [
@@ -10825,7 +10842,7 @@
     },
     {
       "query": "how to arrange a workshop",
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organise a workshop",
         "how to organize a workshop"
@@ -10849,7 +10866,7 @@
     },
     {
       "query": "how to arrange baby clothes",
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "how to organise baby clothes"
       ],
@@ -10866,6 +10883,26 @@
         "gb",
         "au",
         "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
+      "query": "how to arrange baby crib",
+      "best_rank": 7,
+      "seeds": [
+        "how to organise crib"
+      ],
+      "room": "",
+      "best_page": "/downloads/6S-Standards-Pack.html",
+      "best_page_title": "The 6S Success Standards Pack",
+      "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "au"
       ],
       "in_us_harvest": false
     },
@@ -11055,6 +11092,26 @@
       "in_us_harvest": true
     },
     {
+      "query": "how to arrange bookshelf",
+      "best_rank": 2,
+      "seeds": [
+        "how to organise bookshelf"
+      ],
+      "room": "",
+      "best_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
+      "best_page_title": "How to organize the home office bookshelf",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
       "query": "how to arrange bookshelf around enchanting table",
       "best_rank": 7,
       "seeds": [
@@ -11076,8 +11133,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -11128,14 +11184,13 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
     {
       "query": "how to arrange bookshelf speakers",
-      "best_rank": 11,
+      "best_rank": 8,
       "seeds": [
         "how to organise bookshelf"
       ],
@@ -11423,7 +11478,7 @@
     },
     {
       "query": "how to arrange dresser",
-      "best_rank": 14,
+      "best_rank": 10,
       "seeds": [
         "how to organise dresser"
       ],
@@ -11445,7 +11500,7 @@
     },
     {
       "query": "how to arrange dresser drawers",
-      "best_rank": 12,
+      "best_rank": 9,
       "seeds": [
         "how to organise dresser"
       ],
@@ -11461,6 +11516,26 @@
       "markets": [
         "gb",
         "au",
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
+      "query": "how to arrange dresser top",
+      "best_rank": 12,
+      "seeds": [
+        "how to organise dresser"
+      ],
+      "room": "",
+      "best_page": "/zones/primary-bedroom-the-dresser-top.html",
+      "best_page_title": "How to organize the primary bedroom dresser top",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/primary-bedroom-the-dresser-top.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
         "in"
       ],
       "in_us_harvest": false
@@ -12319,7 +12394,7 @@
     },
     {
       "query": "how to bench a barbell",
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "how to organise bench"
       ],
@@ -12341,7 +12416,7 @@
     },
     {
       "query": "how to bench ball",
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "how to organise bench"
       ],
@@ -12386,7 +12461,7 @@
     },
     {
       "query": "how to best organise kitchen",
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "how to organise bench"
       ],
@@ -12408,7 +12483,6 @@
       "query": "how to best organize a home office",
       "best_rank": 8,
       "seeds": [
-        "how to organize a home office",
         "how to declutter a home office"
       ],
       "room": "Home Office",
@@ -12421,18 +12495,17 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "ca",
         "gb",
         "au",
+        "ca",
         "in"
       ],
       "in_us_harvest": true
     },
     {
       "query": "how to best organize a nursery",
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
-        "how to organise a nursery",
         "how to declutter a nursery"
       ],
       "room": "Nursery",
@@ -12470,8 +12543,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -12667,7 +12739,7 @@
     },
     {
       "query": "how to build bench storage",
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organise bench"
       ],
@@ -13277,26 +13349,6 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to declutter dining table",
-      "best_rank": 15,
-      "seeds": [
-        "how to declutter a dining room"
-      ],
-      "room": "",
-      "best_page": "/zones/dining-room-the-dining-table.html",
-      "best_page_title": "How to organize the dining room dining table",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/dining-room-the-dining-table.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": true
-    },
-    {
       "query": "how to declutter entryway",
       "best_rank": 1,
       "seeds": [
@@ -13510,26 +13562,6 @@
       "in_us_harvest": false
     },
     {
-      "query": "how to declutter my living room",
-      "best_rank": 10,
-      "seeds": [
-        "how to declutter a family room"
-      ],
-      "room": "Living Room",
-      "best_page": "/articles/how-to-organize-toys.html",
-      "best_page_title": "How to organize toys so a child can put them away",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-toys.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to declutter my shelves",
       "best_rank": 10,
       "seeds": [
@@ -13628,6 +13660,7 @@
       "unmatched_words": [],
       "markets": [
         "gb",
+        "au",
         "ca",
         "in"
       ],
@@ -13674,26 +13707,6 @@
         "gb"
       ],
       "in_us_harvest": false
-    },
-    {
-      "query": "how to declutter your dining room",
-      "best_rank": 9,
-      "seeds": [
-        "how to declutter a dining room"
-      ],
-      "room": "Dining Room",
-      "best_page": "/zones/dining-room-the-dining-table.html",
-      "best_page_title": "How to organize the dining room dining table",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/dining-room-the-dining-table.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": true
     },
     {
       "query": "how to declutter your home australia",
@@ -13850,46 +13863,6 @@
       "unmatched_words": [
         "perth"
       ],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to declutter your laundry room",
-      "best_rank": 6,
-      "seeds": [
-        "how to declutter a laundry room"
-      ],
-      "room": "Laundry Room",
-      "best_page": "/zones/laundry-room-the-utility-and-cleaning-zone.html",
-      "best_page_title": "How to organize the laundry room cleaning supplies",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/laundry-room-the-utility-and-cleaning-zone.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to declutter your living room",
-      "best_rank": 9,
-      "seeds": [
-        "how to declutter a family room"
-      ],
-      "room": "Living Room",
-      "best_page": "/articles/how-to-organize-toys.html",
-      "best_page_title": "How to organize toys so a child can put them away",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-toys.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
       "markets": [
         "au"
       ],
@@ -14863,7 +14836,7 @@
     },
     {
       "query": "how to hold a workshop",
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "how to organise a workshop",
         "how to organize a workshop"
@@ -14887,7 +14860,7 @@
     },
     {
       "query": "how to hold a workshop meeting",
-      "best_rank": 14,
+      "best_rank": 11,
       "seeds": [
         "how to organise a workshop"
       ],
@@ -14911,7 +14884,7 @@
     },
     {
       "query": "how to hold bench",
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "how to organize bench"
       ],
@@ -14924,6 +14897,50 @@
       "matched_on": "heading",
       "status": "covered",
       "unmatched_words": [],
+      "markets": [
+        "ca"
+      ],
+      "in_us_harvest": true
+    },
+    {
+      "query": "how to hold bench bar",
+      "best_rank": 5,
+      "seeds": [
+        "how to organize bench"
+      ],
+      "room": "",
+      "best_page": "/zones/entryway-the-bench-or-console.html",
+      "best_page_title": "How to organize the entryway bench or console",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/zones/entryway-the-bench-or-console.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "bar"
+      ],
+      "markets": [
+        "ca"
+      ],
+      "in_us_harvest": true
+    },
+    {
+      "query": "how to hold bench press",
+      "best_rank": 4,
+      "seeds": [
+        "how to organize bench"
+      ],
+      "room": "",
+      "best_page": "/zones/patio-or-deck-the-outdoor-seating-zone.html",
+      "best_page_title": "How to organize the patio or deck outdoor seating",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/zones/patio-or-deck-the-outdoor-seating-zone.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "bench"
+      ],
       "markets": [
         "ca"
       ],
@@ -14954,7 +14971,7 @@
     },
     {
       "query": "how to hold bench press bar correctly",
-      "best_rank": 4,
+      "best_rank": 6,
       "seeds": [
         "how to organize bench"
       ],
@@ -14978,7 +14995,7 @@
     },
     {
       "query": "how to hold bench press properly",
-      "best_rank": 8,
+      "best_rank": 9,
       "seeds": [
         "how to organize bench"
       ],
@@ -15041,6 +15058,29 @@
         "ca"
       ],
       "in_us_harvest": true
+    },
+    {
+      "query": "how to host a crib tournament",
+      "best_rank": 8,
+      "seeds": [
+        "how to organise crib"
+      ],
+      "room": "",
+      "best_page": "/zones/nursery-the-crib-and-sleep-zone.html",
+      "best_page_title": "How to organize the nursery crib",
+      "coverage": 0.333,
+      "heading_coverage": 0.333,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "title",
+      "status": "gap",
+      "unmatched_words": [
+        "host",
+        "tournament"
+      ],
+      "markets": [
+        "au"
+      ],
+      "in_us_harvest": false
     },
     {
       "query": "how to host a cribbage tournament",
@@ -15150,7 +15190,7 @@
     },
     {
       "query": "how to host a workshop map cs2",
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organise a workshop",
         "how to organize a workshop"
@@ -15175,6 +15215,52 @@
         "in"
       ],
       "in_us_harvest": true
+    },
+    {
+      "query": "how to host a workshop on bookmyshow",
+      "best_rank": 14,
+      "seeds": [
+        "how to organise a workshop"
+      ],
+      "room": "Workshop",
+      "best_page": "/zones/workshop-the-fastener-and-hardware-zone.html",
+      "best_page_title": "How to organize the workshop hardware storage",
+      "coverage": 0.333,
+      "heading_coverage": 0.333,
+      "heading_page": "/zones/workshop-the-fastener-and-hardware-zone.html",
+      "matched_on": "title",
+      "status": "gap",
+      "unmatched_words": [
+        "bookmyshow",
+        "host"
+      ],
+      "markets": [
+        "gb"
+      ],
+      "in_us_harvest": false
+    },
+    {
+      "query": "how to host a workshop online",
+      "best_rank": 13,
+      "seeds": [
+        "how to organise a workshop"
+      ],
+      "room": "Workshop",
+      "best_page": "/zones/workshop-the-fastener-and-hardware-zone.html",
+      "best_page_title": "How to organize the workshop hardware storage",
+      "coverage": 0.333,
+      "heading_coverage": 0.333,
+      "heading_page": "/zones/workshop-the-fastener-and-hardware-zone.html",
+      "matched_on": "title",
+      "status": "gap",
+      "unmatched_words": [
+        "host",
+        "online"
+      ],
+      "markets": [
+        "gb"
+      ],
+      "in_us_harvest": false
     },
     {
       "query": "how to host an ev charging station",
@@ -15293,7 +15379,7 @@
     },
     {
       "query": "how to make a guest bedroom cosy",
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "how to organise a guest bedroom",
         "how to declutter a guest bedroom"
@@ -15795,7 +15881,7 @@
     },
     {
       "query": "how to organise a baby bag",
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "how to organise diaper storage"
       ],
@@ -15835,7 +15921,7 @@
     },
     {
       "query": "how to organise a baby nursery",
-      "best_rank": 7,
+      "best_rank": 9,
       "seeds": [
         "how to organise a nursery"
       ],
@@ -16061,7 +16147,7 @@
     },
     {
       "query": "how to organise a bedroom cupboard",
-      "best_rank": 6,
+      "best_rank": 5,
       "seeds": [
         "how to organise a guest bedroom",
         "how to organise a mudroom",
@@ -16125,7 +16211,7 @@
     },
     {
       "query": "how to organise a boys room",
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organise a guest bedroom",
         "how to organise a kids bedroom"
@@ -16146,7 +16232,7 @@
     },
     {
       "query": "how to organise a car",
-      "best_rank": 3,
+      "best_rank": 5,
       "seeds": [
         "how to organise car care supplies"
       ],
@@ -16398,22 +16484,22 @@
       "in_us_harvest": false
     },
     {
-      "query": "how to organise a desk without drawers",
-      "best_rank": 14,
+      "query": "how to organise a deep bookshelf",
+      "best_rank": 15,
       "seeds": [
-        "how to organise desk drawers"
+        "how to organise bookshelf"
       ],
       "room": "",
-      "best_page": "/zones/home-office-the-desk-drawers-and-pedestal.html",
-      "best_page_title": "How to organize the home office desk drawers",
-      "coverage": 0.667,
+      "best_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
+      "best_page_title": "How to organize the home office bookshelf",
+      "coverage": 1.0,
       "heading_coverage": 1.0,
-      "heading_page": "/zones/home-office-the-desk-drawers-and-pedestal.html",
-      "matched_on": "heading",
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "title",
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "au"
+        "in"
       ],
       "in_us_harvest": false
     },
@@ -16678,6 +16764,26 @@
         "au"
       ],
       "in_us_harvest": false
+    },
+    {
+      "query": "how to organise a home office",
+      "best_rank": 7,
+      "seeds": [
+        "how to organize a home office"
+      ],
+      "room": "Home Office",
+      "best_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
+      "best_page_title": "How to organize the home office bookshelf",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "ca"
+      ],
+      "in_us_harvest": true
     },
     {
       "query": "how to organise a kids playroom",
@@ -16967,7 +17073,7 @@
     },
     {
       "query": "how to organise a laundry room",
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "how to organize a laundry room"
       ],
@@ -17136,7 +17242,7 @@
     },
     {
       "query": "how to organise a nappy bag",
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organise diaper storage"
       ],
@@ -17156,7 +17262,7 @@
     },
     {
       "query": "how to organise a nappy caddy",
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "how to organise diaper storage"
       ],
@@ -17502,7 +17608,7 @@
     },
     {
       "query": "how to organise a small laundry room",
-      "best_rank": 7,
+      "best_rank": 8,
       "seeds": [
         "how to organise a laundry room"
       ],
@@ -17538,6 +17644,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "gb",
         "au",
         "in"
       ],
@@ -17751,7 +17858,6 @@
         "event"
       ],
       "markets": [
-        "gb",
         "au",
         "in"
       ],
@@ -17823,7 +17929,7 @@
     },
     {
       "query": "how to organise baby changing bag",
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "how to organise diaper storage"
       ],
@@ -17997,7 +18103,7 @@
     },
     {
       "query": "how to organise baby nursery drawers",
-      "best_rank": 12,
+      "best_rank": 14,
       "seeds": [
         "how to organise a nursery"
       ],
@@ -18011,6 +18117,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "gb",
         "au",
         "in"
       ],
@@ -18038,7 +18145,7 @@
     },
     {
       "query": "how to organise bakeware",
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "how to organise baking supplies"
       ],
@@ -18058,7 +18165,7 @@
     },
     {
       "query": "how to organise baking dishes",
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "how to organise baking supplies"
       ],
@@ -18078,7 +18185,7 @@
     },
     {
       "query": "how to organise baking drawer",
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "how to organise baking supplies"
       ],
@@ -18122,7 +18229,7 @@
     },
     {
       "query": "how to organise baking pans",
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organise baking supplies"
       ],
@@ -18142,7 +18249,7 @@
     },
     {
       "query": "how to organise baking stuff",
-      "best_rank": 10,
+      "best_rank": 9,
       "seeds": [
         "how to organise baking supplies"
       ],
@@ -18552,7 +18659,7 @@
     },
     {
       "query": "how to organise bedroom cupboard",
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to organise bed"
       ],
@@ -18618,7 +18725,7 @@
     },
     {
       "query": "how to organise bedroom storage",
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organise bed"
       ],
@@ -18640,7 +18747,7 @@
     },
     {
       "query": "how to organise bedroom wardrobe",
-      "best_rank": 7,
+      "best_rank": 12,
       "seeds": [
         "how to organise bed"
       ],
@@ -18730,7 +18837,7 @@
     },
     {
       "query": "how to organise bedside table drawer",
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "how to organise nightstand"
       ],
@@ -18851,8 +18958,7 @@
       "unmatched_words": [],
       "markets": [
         "gb",
-        "au",
-        "in"
+        "au"
       ],
       "in_us_harvest": false
     },
@@ -18999,6 +19105,26 @@
       "in_us_harvest": false
     },
     {
+      "query": "how to organise books on bookshelf",
+      "best_rank": 14,
+      "seeds": [
+        "how to organise bookshelf"
+      ],
+      "room": "",
+      "best_page": "/downloads/6S-Standards-Pack.html",
+      "best_page_title": "The 6S Success Standards Pack",
+      "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
       "query": "how to organise books on bookshelves",
       "best_rank": 10,
       "seeds": [
@@ -19067,7 +19193,7 @@
     },
     {
       "query": "how to organise bookshelves",
-      "best_rank": 13,
+      "best_rank": 11,
       "seeds": [
         "how to organise bookshelf"
       ],
@@ -19509,7 +19635,7 @@
     },
     {
       "query": "how to organise craft",
-      "best_rank": 13,
+      "best_rank": 10,
       "seeds": [
         "how to organise craft area"
       ],
@@ -19564,6 +19690,7 @@
       "unmatched_words": [],
       "markets": [
         "gb",
+        "au",
         "in"
       ],
       "in_us_harvest": true
@@ -19955,6 +20082,26 @@
       "in_us_harvest": true
     },
     {
+      "query": "how to organise kids bookshelf",
+      "best_rank": 9,
+      "seeds": [
+        "how to organise bookshelf"
+      ],
+      "room": "",
+      "best_page": "/downloads/6S-Standards-Pack.html",
+      "best_page_title": "The 6S Success Standards Pack",
+      "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
       "query": "how to organise kids clothes",
       "best_rank": 8,
       "seeds": [
@@ -19978,7 +20125,7 @@
     },
     {
       "query": "how to organise kids craft",
-      "best_rank": 15,
+      "best_rank": 12,
       "seeds": [
         "how to organise craft area"
       ],
@@ -20231,42 +20378,22 @@
       "in_us_harvest": false
     },
     {
-      "query": "how to organise my craft room",
-      "best_rank": 9,
+      "query": "how to organise my dresser",
+      "best_rank": 14,
       "seeds": [
-        "how to organise craft area"
+        "how to organise dresser"
       ],
       "room": "",
-      "best_page": "/zones/family-room-the-craft-and-activity-zone.html",
-      "best_page_title": "How to organize the family room craft area",
+      "best_page": "/zones/guest-bedroom-the-guest-dresser.html",
+      "best_page_title": "How to organize the guest bedroom dresser",
       "coverage": 1.0,
       "heading_coverage": 1.0,
-      "heading_page": "/zones/family-room-the-craft-and-activity-zone.html",
+      "heading_page": "/zones/primary-bedroom-the-dresser-drawers.html",
       "matched_on": "title",
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "au"
-      ],
-      "in_us_harvest": true
-    },
-    {
-      "query": "how to organise my laundry room",
-      "best_rank": 13,
-      "seeds": [
-        "how to organise a laundry room"
-      ],
-      "room": "Laundry Room",
-      "best_page": "/zones/laundry-room-the-detergent-and-treatment-zone.html",
-      "best_page_title": "How to organize the laundry room detergent and supplies",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/laundry-room-the-detergent-and-treatment-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
+        "in"
       ],
       "in_us_harvest": false
     },
@@ -20375,7 +20502,7 @@
     },
     {
       "query": "how to organise nappies",
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organise diaper storage"
       ],
@@ -20435,7 +20562,7 @@
     },
     {
       "query": "how to organise nursery clothes",
-      "best_rank": 8,
+      "best_rank": 11,
       "seeds": [
         "how to organise a nursery"
       ],
@@ -20457,7 +20584,7 @@
     },
     {
       "query": "how to organise nursery drawers",
-      "best_rank": 8,
+      "best_rank": 10,
       "seeds": [
         "how to organise a nursery"
       ],
@@ -20471,6 +20598,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "gb",
         "au",
         "in"
       ],
@@ -20478,7 +20606,7 @@
     },
     {
       "query": "how to organise nursery dresser",
-      "best_rank": 10,
+      "best_rank": 13,
       "seeds": [
         "how to organise a nursery"
       ],
@@ -20500,7 +20628,7 @@
     },
     {
       "query": "how to organise nursery wardrobe",
-      "best_rank": 9,
+      "best_rank": 12,
       "seeds": [
         "how to organise a nursery"
       ],
@@ -20737,7 +20865,7 @@
     },
     {
       "query": "how to organise shelf wardrobe",
-      "best_rank": 15,
+      "best_rank": 12,
       "seeds": [
         "how to organise bookshelf"
       ],
@@ -20755,6 +20883,26 @@
       "markets": [
         "gb",
         "au",
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
+      "query": "how to organise shelving",
+      "best_rank": 13,
+      "seeds": [
+        "how to organise bookshelf"
+      ],
+      "room": "",
+      "best_page": "/articles/how-to-organize-a-basement.html",
+      "best_page_title": "How to organize a basement, one zone at a time",
+      "coverage": 0.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/how-to-organize-a-basement.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
         "in"
       ],
       "in_us_harvest": false
@@ -21618,6 +21766,26 @@
       "in_us_harvest": false
     },
     {
+      "query": "how to organise wardrobe",
+      "best_rank": 15,
+      "seeds": [
+        "how to organise dresser"
+      ],
+      "room": "",
+      "best_page": "/articles/how-to-organize-baby-clothes.html",
+      "best_page_title": "How to organize baby clothes by size, without drowning in them",
+      "coverage": 0.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/how-to-organize-baby-clothes.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
       "query": "how to organise your bed sheets",
       "best_rank": 7,
       "seeds": [
@@ -21640,7 +21808,7 @@
     },
     {
       "query": "how to organise your car boot",
-      "best_rank": 4,
+      "best_rank": 6,
       "seeds": [
         "how to organise car care supplies"
       ],
@@ -21683,26 +21851,6 @@
       "in_us_harvest": false
     },
     {
-      "query": "how to organise your craft room",
-      "best_rank": 10,
-      "seeds": [
-        "how to organise craft area"
-      ],
-      "room": "",
-      "best_page": "/zones/family-room-the-craft-and-activity-zone.html",
-      "best_page_title": "How to organize the family room craft area",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/family-room-the-craft-and-activity-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to organise your desk drawers",
       "best_rank": 3,
       "seeds": [
@@ -21727,48 +21875,28 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to organise your kitchen benchtops",
-      "best_rank": 6,
+      "query": "how to organise your dresser",
+      "best_rank": 13,
       "seeds": [
-        "how to organise bench"
+        "how to organise dresser"
       ],
-      "room": "Kitchen",
-      "best_page": "/zones/kitchen-the-primary-prep-counter.html",
-      "best_page_title": "How to organize the kitchen prep counter",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/kitchen-the-primary-prep-counter.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to organise your laundry room",
-      "best_rank": 12,
-      "seeds": [
-        "how to organise a laundry room"
-      ],
-      "room": "Laundry Room",
-      "best_page": "/zones/laundry-room-the-detergent-and-treatment-zone.html",
-      "best_page_title": "How to organize the laundry room detergent and supplies",
+      "room": "",
+      "best_page": "/zones/guest-bedroom-the-guest-dresser.html",
+      "best_page_title": "How to organize the guest bedroom dresser",
       "coverage": 1.0,
       "heading_coverage": 1.0,
-      "heading_page": "/zones/laundry-room-the-detergent-and-treatment-zone.html",
+      "heading_page": "/zones/primary-bedroom-the-dresser-drawers.html",
       "matched_on": "title",
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "gb"
+        "in"
       ],
       "in_us_harvest": false
     },
     {
       "query": "how to organise your nursery",
-      "best_rank": 11,
+      "best_rank": 15,
       "seeds": [
         "how to organise a nursery"
       ],
@@ -21785,26 +21913,6 @@
         "gb",
         "au",
         "in"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to organise your nursery drawers",
-      "best_rank": 12,
-      "seeds": [
-        "how to organise a nursery"
-      ],
-      "room": "Nursery",
-      "best_page": "/articles/how-to-organize-baby-clothes.html",
-      "best_page_title": "How to organize baby clothes by size, without drowning in them",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-baby-clothes.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
       ],
       "in_us_harvest": false
     },
@@ -21849,8 +21957,7 @@
       "markets": [
         "ca",
         "gb",
-        "au",
-        "in"
+        "au"
       ],
       "in_us_harvest": true
     },
@@ -22000,7 +22107,7 @@
     },
     {
       "query": "how to organize a church nursery",
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "how to organize a nursery",
         "how to declutter a nursery"
@@ -22130,7 +22237,6 @@
       ],
       "markets": [
         "gb",
-        "au",
         "ca",
         "in"
       ],
@@ -22157,7 +22263,6 @@
       ],
       "markets": [
         "gb",
-        "au",
         "ca",
         "in"
       ],
@@ -22217,7 +22322,7 @@
     },
     {
       "query": "how to organize a deep hall closet",
-      "best_rank": 6,
+      "best_rank": 7,
       "seeds": [
         "how to organise a hall closet",
         "how to organize a hall closet",
@@ -22242,7 +22347,7 @@
     },
     {
       "query": "how to organize a deep hallway closet",
-      "best_rank": 8,
+      "best_rank": 10,
       "seeds": [
         "how to organise a hall closet",
         "how to organize a hall closet",
@@ -22291,7 +22396,6 @@
       "query": "how to organize a dining room",
       "best_rank": 2,
       "seeds": [
-        "how to organise a dining room",
         "how to declutter a dining room"
       ],
       "room": "Dining Room",
@@ -22304,8 +22408,8 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "au",
         "gb",
+        "au",
         "ca",
         "in"
       ],
@@ -22432,7 +22536,7 @@
     },
     {
       "query": "how to organize a front hall closet",
-      "best_rank": 3,
+      "best_rank": 4,
       "seeds": [
         "how to organise a hall closet",
         "how to organize a hall closet",
@@ -22526,7 +22630,7 @@
     },
     {
       "query": "how to organize a garage full of stuff",
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "how to organise a garage",
         "how to organize a garage",
@@ -22645,7 +22749,7 @@
     },
     {
       "query": "how to organize a garage sale quickly",
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "how to organise a garage",
         "how to organize a garage",
@@ -22961,7 +23065,7 @@
     },
     {
       "query": "how to organize a hall linen closet",
-      "best_rank": 5,
+      "best_rank": 6,
       "seeds": [
         "how to organise a hall closet",
         "how to organize a hall closet",
@@ -23012,7 +23116,7 @@
     },
     {
       "query": "how to organize a hallway linen closet",
-      "best_rank": 7,
+      "best_rank": 9,
       "seeds": [
         "how to organize a entryway",
         "how to organise a hall closet",
@@ -23061,7 +23165,7 @@
     },
     {
       "query": "how to organize a home office closet",
-      "best_rank": 4,
+      "best_rank": 5,
       "seeds": [
         "how to organize a home office",
         "how to declutter a home office"
@@ -23085,7 +23189,7 @@
     },
     {
       "query": "how to organize a home office desk",
-      "best_rank": 2,
+      "best_rank": 1,
       "seeds": [
         "how to organize a home office",
         "how to declutter a home office"
@@ -23109,7 +23213,7 @@
     },
     {
       "query": "how to organize a home office filing system",
-      "best_rank": 1,
+      "best_rank": 2,
       "seeds": [
         "how to organize a home office",
         "how to declutter a home office"
@@ -23133,7 +23237,7 @@
     },
     {
       "query": "how to organize a home office for productivity",
-      "best_rank": 3,
+      "best_rank": 4,
       "seeds": [
         "how to organize a home office",
         "how to declutter a home office"
@@ -23156,29 +23260,10 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to organize a home office room",
-      "best_rank": 5,
-      "seeds": [
-        "how to organize a home office"
-      ],
-      "room": "Home Office",
-      "best_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
-      "best_page_title": "How to organize the home office bookshelf",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/home-office-the-bookshelf-and-reference-zone.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to organize a home office space",
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
+        "how to organize a home office",
         "how to declutter a home office"
       ],
       "room": "Home Office",
@@ -23191,9 +23276,9 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "ca",
         "gb",
         "au",
-        "ca",
         "in"
       ],
       "in_us_harvest": true
@@ -23248,7 +23333,6 @@
       "query": "how to organize a kitchen",
       "best_rank": 3,
       "seeds": [
-        "how to organise a kitchen",
         "how to declutter a kitchen"
       ],
       "room": "Kitchen",
@@ -23261,8 +23345,8 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "au",
         "gb",
+        "au",
         "ca",
         "in"
       ],
@@ -23293,7 +23377,7 @@
     },
     {
       "query": "how to organize a kitchen cabinets",
-      "best_rank": 4,
+      "best_rank": 5,
       "seeds": [
         "how to organize a kitchen"
       ],
@@ -23336,7 +23420,7 @@
     },
     {
       "query": "how to organize a kitchen counter",
-      "best_rank": 5,
+      "best_rank": 6,
       "seeds": [
         "how to organize a kitchen",
         "how to declutter a kitchen"
@@ -23519,8 +23603,9 @@
     },
     {
       "query": "how to organize a kitchen with limited cabinet space",
-      "best_rank": 14,
+      "best_rank": 12,
       "seeds": [
+        "how to organize a kitchen",
         "how to declutter a kitchen"
       ],
       "room": "Kitchen",
@@ -23533,16 +23618,16 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "ca",
         "gb",
         "au",
-        "ca",
         "in"
       ],
       "in_us_harvest": true
     },
     {
       "query": "how to organize a kitchen with no upper cabinets",
-      "best_rank": 6,
+      "best_rank": 4,
       "seeds": [
         "how to organize a kitchen",
         "how to declutter a kitchen"
@@ -23720,7 +23805,7 @@
     },
     {
       "query": "how to organize a laundry room cabinet",
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "how to organise a laundry room",
         "how to organize a laundry room",
@@ -23745,10 +23830,9 @@
     },
     {
       "query": "how to organize a laundry room closet",
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "how to organise a laundry room",
-        "how to organize a laundry room",
         "how to declutter a laundry room"
       ],
       "room": "Laundry Room",
@@ -23761,10 +23845,10 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "gb",
         "au",
-        "ca",
         "in",
-        "gb"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -23795,7 +23879,7 @@
     },
     {
       "query": "how to organize a laundry room shelf",
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "how to organise a laundry room",
         "how to organize a laundry room",
@@ -23836,10 +23920,10 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "gb",
         "au",
         "ca",
-        "in",
-        "gb"
+        "in"
       ],
       "in_us_harvest": true
     },
@@ -24005,8 +24089,8 @@
       "markets": [
         "gb",
         "au",
-        "in",
-        "ca"
+        "ca",
+        "in"
       ],
       "in_us_harvest": true
     },
@@ -24014,7 +24098,6 @@
       "query": "how to organize a messy home office",
       "best_rank": 10,
       "seeds": [
-        "how to organize a home office",
         "how to declutter a home office"
       ],
       "room": "Home Office",
@@ -24027,9 +24110,9 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "ca",
         "gb",
         "au",
+        "ca",
         "in"
       ],
       "in_us_harvest": true
@@ -24281,7 +24364,7 @@
     },
     {
       "query": "how to organize a pantry cabinet with deep shelves",
-      "best_rank": 7,
+      "best_rank": 3,
       "seeds": [
         "how to organize a pantry",
         "how to declutter a pantry"
@@ -24305,7 +24388,7 @@
     },
     {
       "query": "how to organize a pantry closet",
-      "best_rank": 3,
+      "best_rank": 5,
       "seeds": [
         "how to organize a pantry"
       ],
@@ -24325,7 +24408,7 @@
     },
     {
       "query": "how to organize a pantry closet with deep shelves",
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "how to organize a pantry"
       ],
@@ -24461,7 +24544,6 @@
       "query": "how to organize a pantry with deep pull out shelves",
       "best_rank": 11,
       "seeds": [
-        "how to organize a pantry",
         "how to declutter a pantry"
       ],
       "room": "Pantry",
@@ -24474,9 +24556,9 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "ca",
         "gb",
         "au",
+        "ca",
         "in"
       ],
       "in_us_harvest": true
@@ -24510,6 +24592,7 @@
       "query": "how to organize a pantry with dollar tree items",
       "best_rank": 14,
       "seeds": [
+        "how to organize a pantry",
         "how to declutter a pantry"
       ],
       "room": "Pantry",
@@ -24525,9 +24608,9 @@
         "tree"
       ],
       "markets": [
+        "ca",
         "gb",
         "au",
-        "ca",
         "in"
       ],
       "in_us_harvest": true
@@ -24554,7 +24637,7 @@
     },
     {
       "query": "how to organize a pantry with pull out shelves",
-      "best_rank": 6,
+      "best_rank": 4,
       "seeds": [
         "how to organise a pantry",
         "how to organize a pantry",
@@ -24652,7 +24735,7 @@
     },
     {
       "query": "how to organize a plant nursery",
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "how to declutter a nursery"
       ],
@@ -24675,7 +24758,7 @@
     },
     {
       "query": "how to organize a potting bench",
-      "best_rank": 13,
+      "best_rank": 15,
       "seeds": [
         "how to organize bench"
       ],
@@ -24715,14 +24798,14 @@
       "markets": [
         "gb",
         "au",
-        "in",
-        "ca"
+        "ca",
+        "in"
       ],
       "in_us_harvest": true
     },
     {
       "query": "how to organize a reloading bench",
-      "best_rank": 12,
+      "best_rank": 14,
       "seeds": [
         "how to organize bench"
       ],
@@ -24905,7 +24988,7 @@
     },
     {
       "query": "how to organize a small front hall closet",
-      "best_rank": 9,
+      "best_rank": 11,
       "seeds": [
         "how to organise a hall closet",
         "how to organize a hall closet",
@@ -24932,7 +25015,7 @@
     },
     {
       "query": "how to organize a small hall closet",
-      "best_rank": 4,
+      "best_rank": 5,
       "seeds": [
         "how to organise a hall closet",
         "how to organize a hall closet",
@@ -25054,26 +25137,6 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to organize a small living room space",
-      "best_rank": 12,
-      "seeds": [
-        "how to declutter a family room"
-      ],
-      "room": "Living Room",
-      "best_page": "/articles/how-to-organize-toys.html",
-      "best_page_title": "How to organize toys so a child can put them away",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-toys.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to organize a small mudroom",
       "best_rank": 3,
       "seeds": [
@@ -25100,9 +25163,8 @@
     },
     {
       "query": "how to organize a small nursery",
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
-        "how to organise a nursery",
         "how to organize a nursery",
         "how to declutter a nursery"
       ],
@@ -25116,16 +25178,16 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "ca",
         "gb",
         "au",
-        "ca",
         "in"
       ],
       "in_us_harvest": true
     },
     {
       "query": "how to organize a small nursery closet",
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "how to organize a nursery",
         "how to declutter a nursery"
@@ -25363,7 +25425,6 @@
       "query": "how to organize a utility room",
       "best_rank": 5,
       "seeds": [
-        "how to organise a laundry room",
         "how to organize a laundry room",
         "how to declutter a laundry room"
       ],
@@ -25377,8 +25438,8 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "gb",
         "ca",
+        "gb",
         "au",
         "in"
       ],
@@ -25437,6 +25498,7 @@
       "query": "how to organize a workshop",
       "best_rank": 1,
       "seeds": [
+        "how to organise a workshop",
         "how to declutter a workshop"
       ],
       "room": "Workshop",
@@ -25654,8 +25716,28 @@
       "in_us_harvest": true
     },
     {
+      "query": "how to organize baby clothes",
+      "best_rank": 7,
+      "seeds": [
+        "how to organise baby clothes"
+      ],
+      "room": "",
+      "best_page": "/zones/nursery-the-baby-clothing-zone.html",
+      "best_page_title": "How to organize the nursery baby clothes",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/nursery-the-baby-clothing-zone.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "au"
+      ],
+      "in_us_harvest": false
+    },
+    {
       "query": "how to organize baby clothes by months",
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -25695,7 +25777,7 @@
     },
     {
       "query": "how to organize baby clothes for garage sale",
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "how to organize baby clothes"
       ],
@@ -25746,6 +25828,7 @@
       "query": "how to organize baby clothes in bins",
       "best_rank": 8,
       "seeds": [
+        "how to organise baby clothes",
         "how to organize baby clothes"
       ],
       "room": "",
@@ -25758,6 +25841,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "au",
         "ca"
       ],
       "in_us_harvest": true
@@ -25787,32 +25871,10 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to organize baby clothes in cube storage",
-      "best_rank": 13,
-      "seeds": [
-        "how to organize baby clothes"
-      ],
-      "room": "",
-      "best_page": "/zones/nursery-the-baby-clothing-zone.html",
-      "best_page_title": "How to organize the nursery baby clothes",
-      "coverage": 0.5,
-      "heading_coverage": 0.5,
-      "heading_page": "/zones/nursery-the-baby-clothing-zone.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "cube",
-        "storage"
-      ],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": true
-    },
-    {
       "query": "how to organize baby clothes in drawers",
       "best_rank": 5,
       "seeds": [
+        "how to organise baby clothes",
         "how to organize baby clothes"
       ],
       "room": "",
@@ -25825,6 +25887,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "au",
         "ca"
       ],
       "in_us_harvest": true
@@ -25847,7 +25910,6 @@
       "unmatched_words": [],
       "markets": [
         "gb",
-        "au",
         "ca",
         "in"
       ],
@@ -26091,9 +26153,8 @@
     },
     {
       "query": "how to organize baking equipment",
-      "best_rank": 7,
+      "best_rank": 11,
       "seeds": [
-        "how to organise baking supplies",
         "how to organize baking supplies"
       ],
       "room": "",
@@ -26106,14 +26167,13 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "au",
         "ca"
       ],
       "in_us_harvest": true
     },
     {
       "query": "how to organize baking items",
-      "best_rank": 6,
+      "best_rank": 7,
       "seeds": [
         "how to organise baking supplies",
         "how to organize baking supplies"
@@ -26176,26 +26236,6 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to organize baking supplies",
-      "best_rank": 1,
-      "seeds": [
-        "how to organise baking supplies"
-      ],
-      "room": "",
-      "best_page": "/zones/pantry-the-baking-zone.html",
-      "best_page_title": "How to organize the pantry baking supplies",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/pantry-the-baking-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to organize baking supplies in kitchen",
       "best_rank": 2,
       "seeds": [
@@ -26237,6 +26277,7 @@
       "unmatched_words": [],
       "markets": [
         "gb",
+        "au",
         "ca",
         "in"
       ],
@@ -26318,7 +26359,7 @@
     },
     {
       "query": "how to organize basement",
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "basement organisation ideas"
       ],
@@ -26731,7 +26772,7 @@
     },
     {
       "query": "how to organize bedding in closet",
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "how to organize bed"
       ],
@@ -26891,7 +26932,7 @@
     },
     {
       "query": "how to organize bedside cart for baby",
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "how to organize bed"
       ],
@@ -26932,7 +26973,7 @@
     },
     {
       "query": "how to organize bedside table drawer",
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "how to organise nightstand"
       ],
@@ -27317,8 +27358,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -27479,7 +27519,8 @@
       "markets": [
         "gb",
         "au",
-        "ca"
+        "ca",
+        "in"
       ],
       "in_us_harvest": true
     },
@@ -27532,7 +27573,7 @@
     },
     {
       "query": "how to organize car wash supplies",
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "how to organise car care supplies",
         "how to organize car care supplies"
@@ -27686,9 +27727,10 @@
     },
     {
       "query": "how to organize cleaning products",
-      "best_rank": 5,
+      "best_rank": 4,
       "seeds": [
         "how to organise cleaning equipment",
+        "how to organize cleaning equipment",
         "how to organise cleaning supplies",
         "how to organize cleaning supplies"
       ],
@@ -27704,8 +27746,8 @@
       "markets": [
         "gb",
         "au",
-        "in",
-        "ca"
+        "ca",
+        "in"
       ],
       "in_us_harvest": true
     },
@@ -27733,46 +27775,6 @@
         "in"
       ],
       "in_us_harvest": true
-    },
-    {
-      "query": "how to organize cleaning products under kitchen sink",
-      "best_rank": 11,
-      "seeds": [
-        "how to organize cleaning equipment"
-      ],
-      "room": "Kitchen",
-      "best_page": "/zones/kitchen-the-sink-and-dishwashing-zone.html",
-      "best_page_title": "How to organize the kitchen sink area",
-      "coverage": 0.4,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/kitchen-the-sink-and-dishwashing-zone.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to organize cleaning products under sink",
-      "best_rank": 8,
-      "seeds": [
-        "how to organize cleaning equipment"
-      ],
-      "room": "",
-      "best_page": "/shop.html",
-      "best_page_title": "Shop: books, guides, consulting, and the free app",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/shop.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": false
     },
     {
       "query": "how to organize cleaning supplies",
@@ -28069,7 +28071,7 @@
     },
     {
       "query": "how to organize cleaning tools",
-      "best_rank": 7,
+      "best_rank": 8,
       "seeds": [
         "how to organize cleaning equipment",
         "how to organize cleaning supplies"
@@ -28087,6 +28089,26 @@
         "ca"
       ],
       "in_us_harvest": true
+    },
+    {
+      "query": "how to organize closet",
+      "best_rank": 2,
+      "seeds": [
+        "how to organise closet"
+      ],
+      "room": "",
+      "best_page": "/zones/hall-closet-the-cleaning-equipment-zone.html",
+      "best_page_title": "How to organize the hall closet cleaning equipment",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/primary-bedroom-the-primary-closet.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "au"
+      ],
+      "in_us_harvest": false
     },
     {
       "query": "how to organize closet adhd",
@@ -28239,7 +28261,6 @@
       ],
       "markets": [
         "gb",
-        "au",
         "in"
       ],
       "in_us_harvest": false
@@ -28552,7 +28573,6 @@
       "query": "how to organize craft room",
       "best_rank": 1,
       "seeds": [
-        "how to organise craft area",
         "how to organize craft area"
       ],
       "room": "",
@@ -28565,7 +28585,6 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "au",
         "ca"
       ],
       "in_us_harvest": true
@@ -28636,30 +28655,11 @@
       "unmatched_words": [],
       "markets": [
         "gb",
+        "au",
         "ca",
         "in"
       ],
       "in_us_harvest": true
-    },
-    {
-      "query": "how to organize craft space",
-      "best_rank": 3,
-      "seeds": [
-        "how to organise craft area"
-      ],
-      "room": "",
-      "best_page": "/articles/more-storage-wont-fix-clutter.html",
-      "best_page_title": "More storage will not fix a messy room",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/more-storage-wont-fix-clutter.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
     },
     {
       "query": "how to organize craft supplies",
@@ -28840,26 +28840,6 @@
       "in_us_harvest": false
     },
     {
-      "query": "how to organize desk drawers",
-      "best_rank": 1,
-      "seeds": [
-        "how to organise desk drawers"
-      ],
-      "room": "",
-      "best_page": "/zones/home-office-the-desk-drawers-and-pedestal.html",
-      "best_page_title": "How to organize the home office desk drawers",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-a-kids-bedroom.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to organize desk drawers diy",
       "best_rank": 1,
       "seeds": [
@@ -28951,7 +28931,6 @@
       "query": "how to organize diaper caddy",
       "best_rank": 1,
       "seeds": [
-        "how to organise diaper storage",
         "how to organize diaper storage"
       ],
       "room": "",
@@ -28964,7 +28943,6 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "gb",
         "ca"
       ],
       "in_us_harvest": true
@@ -29172,6 +29150,26 @@
       "in_us_harvest": true
     },
     {
+      "query": "how to organize dresser",
+      "best_rank": 4,
+      "seeds": [
+        "how to organise dresser"
+      ],
+      "room": "",
+      "best_page": "/zones/guest-bedroom-the-guest-dresser.html",
+      "best_page_title": "How to organize the guest bedroom dresser",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/primary-bedroom-the-dresser-drawers.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
       "query": "how to organize dresser and closet",
       "best_rank": 8,
       "seeds": [
@@ -29190,8 +29188,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -29214,8 +29211,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -29282,8 +29278,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -29354,8 +29349,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -29378,8 +29372,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -29568,7 +29561,7 @@
     },
     {
       "query": "how to organize entryway closet",
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "how to organise a entryway",
         "how to organize a entryway",
@@ -30024,9 +30017,8 @@
     },
     {
       "query": "how to organize kitchen bench",
-      "best_rank": 9,
+      "best_rank": 13,
       "seeds": [
-        "how to organise bench",
         "how to organize bench"
       ],
       "room": "Kitchen",
@@ -30039,7 +30031,6 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "gb",
         "ca"
       ],
       "in_us_harvest": true
@@ -30214,9 +30205,9 @@
     },
     {
       "query": "how to organize laundry room shelves",
-      "best_rank": 13,
+      "best_rank": 15,
       "seeds": [
-        "how to declutter a laundry room"
+        "how to organize a laundry room"
       ],
       "room": "Laundry Room",
       "best_page": "/articles/more-storage-wont-fix-clutter.html",
@@ -30228,7 +30219,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "au"
+        "ca"
       ],
       "in_us_harvest": false
     },
@@ -30728,26 +30719,6 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to organize my craft area",
-      "best_rank": 8,
-      "seeds": [
-        "how to organise craft area"
-      ],
-      "room": "",
-      "best_page": "/zones/family-room-the-craft-and-activity-zone.html",
-      "best_page_title": "How to organize the family room craft area",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/family-room-the-craft-and-activity-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to organize my craft room",
       "best_rank": 8,
       "seeds": [
@@ -30766,46 +30737,6 @@
         "ca"
       ],
       "in_us_harvest": true
-    },
-    {
-      "query": "how to organize my desk drawers",
-      "best_rank": 10,
-      "seeds": [
-        "how to organise desk drawers"
-      ],
-      "room": "",
-      "best_page": "/zones/home-office-the-desk-drawers-and-pedestal.html",
-      "best_page_title": "How to organize the home office desk drawers",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-a-kids-bedroom.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to organize my hall closet",
-      "best_rank": 10,
-      "seeds": [
-        "how to declutter a hall closet"
-      ],
-      "room": "Hall Closet",
-      "best_page": "/zones/hall-closet-the-cleaning-equipment-zone.html",
-      "best_page_title": "How to organize the hall closet cleaning equipment",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/hall-closet-the-cleaning-equipment-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
-      ],
-      "in_us_harvest": false
     },
     {
       "query": "how to organize my hallway closet",
@@ -30855,26 +30786,6 @@
         "in"
       ],
       "in_us_harvest": true
-    },
-    {
-      "query": "how to organize my work.bench",
-      "best_rank": 15,
-      "seeds": [
-        "how to organize bench"
-      ],
-      "room": "",
-      "best_page": "/downloads/6S-Standards-Pack.html",
-      "best_page_title": "The 6S Success Standards Pack",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/downloads/6S-Standards-Pack.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": false
     },
     {
       "query": "how to organize night table",
@@ -31034,7 +30945,7 @@
     },
     {
       "query": "how to organize nursery cart",
-      "best_rank": 15,
+      "best_rank": 10,
       "seeds": [
         "how to declutter a nursery"
       ],
@@ -31057,9 +30968,8 @@
     },
     {
       "query": "how to organize nursery clothes",
-      "best_rank": 13,
+      "best_rank": 9,
       "seeds": [
-        "how to organize a nursery",
         "how to declutter a nursery"
       ],
       "room": "Nursery",
@@ -31072,9 +30982,9 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "ca",
         "gb",
         "au",
+        "ca",
         "in"
       ],
       "in_us_harvest": true
@@ -31083,7 +30993,6 @@
       "query": "how to organize nursery drawers",
       "best_rank": 12,
       "seeds": [
-        "how to organize a nursery",
         "how to declutter a nursery"
       ],
       "room": "Nursery",
@@ -31096,10 +31005,9 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
-        "ca",
         "gb",
         "au",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -31121,8 +31029,7 @@
       "markets": [
         "gb",
         "au",
-        "ca",
-        "in"
+        "ca"
       ],
       "in_us_harvest": true
     },
@@ -31145,10 +31052,51 @@
       "markets": [
         "ca",
         "gb",
-        "au",
-        "in"
+        "au"
       ],
       "in_us_harvest": true
+    },
+    {
+      "query": "how to organize nursery furniture",
+      "best_rank": 11,
+      "seeds": [
+        "how to declutter a nursery"
+      ],
+      "room": "Nursery",
+      "best_page": "/zones/nursery-the-baby-clothing-zone.html",
+      "best_page_title": "How to organize the nursery baby clothes",
+      "coverage": 0.5,
+      "heading_coverage": 0.5,
+      "heading_page": "/zones/nursery-the-baby-clothing-zone.html",
+      "matched_on": "title",
+      "status": "partial",
+      "unmatched_words": [
+        "furniture"
+      ],
+      "markets": [
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
+      "query": "how to organize nursery room",
+      "best_rank": 12,
+      "seeds": [
+        "how to declutter a nursery"
+      ],
+      "room": "Nursery",
+      "best_page": "/zones/nursery-the-baby-clothing-zone.html",
+      "best_page_title": "How to organize the nursery baby clothes",
+      "coverage": 0.5,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/nursery-the-baby-clothing-zone.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "in"
+      ],
+      "in_us_harvest": false
     },
     {
       "query": "how to organize office desk drawers",
@@ -31994,7 +31942,8 @@
       "query": "how to organize tool bench",
       "best_rank": 7,
       "seeds": [
-        "how to organise bench"
+        "how to organise bench",
+        "how to organize bench"
       ],
       "room": "",
       "best_page": "/zones/workshop-the-main-workbench.html",
@@ -32006,7 +31955,9 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "gb",
         "au",
+        "ca",
         "in"
       ],
       "in_us_harvest": true
@@ -32644,26 +32595,6 @@
       "in_us_harvest": true
     },
     {
-      "query": "how to organize your baking supplies",
-      "best_rank": 9,
-      "seeds": [
-        "how to organise baking supplies"
-      ],
-      "room": "",
-      "best_page": "/zones/pantry-the-baking-zone.html",
-      "best_page_title": "How to organize the pantry baking supplies",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/pantry-the-baking-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "how to organize your bed box",
       "best_rank": 8,
       "seeds": [
@@ -32705,7 +32636,7 @@
     },
     {
       "query": "how to organize your bedside table",
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organise nightstand"
       ],
@@ -32720,46 +32651,6 @@
       "unmatched_words": [],
       "markets": [
         "in"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to organize your hall closet",
-      "best_rank": 11,
-      "seeds": [
-        "how to declutter a hall closet"
-      ],
-      "room": "Hall Closet",
-      "best_page": "/zones/hall-closet-the-cleaning-equipment-zone.html",
-      "best_page_title": "How to organize the hall closet cleaning equipment",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/hall-closet-the-cleaning-equipment-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to organize your hallway closet",
-      "best_rank": 14,
-      "seeds": [
-        "how to declutter a hall closet"
-      ],
-      "room": "",
-      "best_page": "/zones/hall-closet-the-cleaning-supply-zone.html",
-      "best_page_title": "How to organize the hall closet cleaning supplies",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/hall-closet-the-cleaning-supply-zone.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
       ],
       "in_us_harvest": false
     },
@@ -32804,26 +32695,6 @@
       ],
       "markets": [
         "in"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "how to organize your work bench",
-      "best_rank": 14,
-      "seeds": [
-        "how to organize bench"
-      ],
-      "room": "",
-      "best_page": "/downloads/6S-Standards-Pack.html",
-      "best_page_title": "The 6S Success Standards Pack",
-      "coverage": 0.5,
-      "heading_coverage": 1.0,
-      "heading_page": "/downloads/6S-Standards-Pack.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
       ],
       "in_us_harvest": false
     },
@@ -32973,7 +32844,7 @@
     },
     {
       "query": "how to plan a home office",
-      "best_rank": 7,
+      "best_rank": 9,
       "seeds": [
         "how to organise a home office",
         "how to organize a home office"
@@ -32999,7 +32870,7 @@
     },
     {
       "query": "how to plan a home office layout",
-      "best_rank": 11,
+      "best_rank": 13,
       "seeds": [
         "how to organize a home office"
       ],
@@ -33021,7 +32892,7 @@
     },
     {
       "query": "how to plan a home office space",
-      "best_rank": 9,
+      "best_rank": 11,
       "seeds": [
         "how to organise a home office",
         "how to organize a home office"
@@ -33090,6 +32961,7 @@
       ],
       "markets": [
         "gb",
+        "au",
         "in"
       ],
       "in_us_harvest": false
@@ -33230,7 +33102,7 @@
     },
     {
       "query": "how to plan a nursery layout",
-      "best_rank": 6,
+      "best_rank": 8,
       "seeds": [
         "how to organise a nursery",
         "how to organize a nursery"
@@ -33256,7 +33128,7 @@
     },
     {
       "query": "how to plan a nursery room",
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "how to organise a nursery",
         "how to organize a nursery"
@@ -33282,7 +33154,7 @@
     },
     {
       "query": "how to plan a utility room",
-      "best_rank": 8,
+      "best_rank": 9,
       "seeds": [
         "how to organise a laundry room"
       ],
@@ -33323,7 +33195,6 @@
         "plan"
       ],
       "markets": [
-        "gb",
         "au",
         "ca",
         "in"
@@ -33350,7 +33221,6 @@
         "plan"
       ],
       "markets": [
-        "gb",
         "au",
         "ca",
         "in"
@@ -33377,7 +33247,6 @@
         "students"
       ],
       "markets": [
-        "gb",
         "au",
         "ca",
         "in"
@@ -33386,7 +33255,7 @@
     },
     {
       "query": "how to plan a workshop layout",
-      "best_rank": 13,
+      "best_rank": 10,
       "seeds": [
         "how to organise a workshop",
         "how to organize a workshop"
@@ -33412,7 +33281,7 @@
     },
     {
       "query": "how to plan a workshop templates",
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "how to organise a workshop",
         "how to organize a workshop"
@@ -33436,28 +33305,6 @@
         "in"
       ],
       "in_us_harvest": true
-    },
-    {
-      "query": "how to properly hold the bench bar",
-      "best_rank": 7,
-      "seeds": [
-        "how to organize bench"
-      ],
-      "room": "",
-      "best_page": "/zones/entryway-the-bench-or-console.html",
-      "best_page_title": "How to organize the entryway bench or console",
-      "coverage": 0.333,
-      "heading_coverage": 0.667,
-      "heading_page": "/zones/entryway-the-bench-or-console.html",
-      "matched_on": "heading",
-      "status": "partial",
-      "unmatched_words": [
-        "bar"
-      ],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": false
     },
     {
       "query": "how to protect gear",
@@ -35668,7 +35515,7 @@
     },
     {
       "query": "kitchen organization ideas cabinets",
-      "best_rank": 13,
+      "best_rank": 11,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -35688,7 +35535,7 @@
     },
     {
       "query": "kitchen organization ideas dollar tree",
-      "best_rank": 12,
+      "best_rank": 13,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -35711,7 +35558,7 @@
     },
     {
       "query": "kitchen organization ideas for pots and pans",
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -35837,7 +35684,7 @@
     },
     {
       "query": "kitchen organization ideas in tamil",
-      "best_rank": 6,
+      "best_rank": 8,
       "seeds": [
         "kitchen organisation ideas",
         "kitchen organization ideas"
@@ -35889,7 +35736,7 @@
     },
     {
       "query": "kitchen organization ideas on a budget",
-      "best_rank": 11,
+      "best_rank": 12,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -35909,7 +35756,7 @@
     },
     {
       "query": "kitchen organization ideas pinterest",
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "kitchen organization ideas"
       ],
@@ -37239,34 +37086,15 @@
         "kmart"
       ],
       "markets": [
+        "gb",
         "au",
         "in"
       ],
       "in_us_harvest": false
     },
     {
-      "query": "linen closet organization",
-      "best_rank": 12,
-      "seeds": [
-        "linen closet organisation"
-      ],
-      "room": "",
-      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
-      "best_page_title": "How to organize the hall closet linen storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "linen closet organization amazon",
-      "best_rank": 12,
+      "best_rank": 13,
       "seeds": [
         "linen closet organization"
       ],
@@ -37288,7 +37116,7 @@
     },
     {
       "query": "linen closet organization baskets",
-      "best_rank": 9,
+      "best_rank": 10,
       "seeds": [
         "linen closet organization"
       ],
@@ -37308,7 +37136,7 @@
     },
     {
       "query": "linen closet organization bins",
-      "best_rank": 10,
+      "best_rank": 11,
       "seeds": [
         "linen closet organization"
       ],
@@ -37348,7 +37176,7 @@
     },
     {
       "query": "linen closet organization deep shelves",
-      "best_rank": 13,
+      "best_rank": 14,
       "seeds": [
         "linen closet organization"
       ],
@@ -37367,28 +37195,8 @@
       "in_us_harvest": true
     },
     {
-      "query": "linen closet organization diy",
-      "best_rank": 15,
-      "seeds": [
-        "linen closet organization"
-      ],
-      "room": "",
-      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
-      "best_page_title": "How to organize the hall closet linen storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "linen closet organization dollar tree",
-      "best_rank": 14,
+      "best_rank": 15,
       "seeds": [
         "linen closet organization"
       ],
@@ -37404,6 +37212,26 @@
         "dollar",
         "tree"
       ],
+      "markets": [
+        "ca"
+      ],
+      "in_us_harvest": true
+    },
+    {
+      "query": "linen closet organization hacks",
+      "best_rank": 9,
+      "seeds": [
+        "linen closet organization"
+      ],
+      "room": "",
+      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
+      "best_page_title": "How to organize the hall closet linen storage",
+      "coverage": 1.0,
+      "heading_coverage": 1.0,
+      "heading_page": "/zones/guest-bathroom-the-guest-linen-zone.html",
+      "matched_on": "title",
+      "status": "covered",
+      "unmatched_words": [],
       "markets": [
         "ca"
       ],
@@ -37541,7 +37369,7 @@
     },
     {
       "query": "linen closet organization tips",
-      "best_rank": 11,
+      "best_rank": 12,
       "seeds": [
         "linen closet organization"
       ],
@@ -37580,28 +37408,8 @@
       "in_us_harvest": true
     },
     {
-      "query": "linen closet organizers and storage",
-      "best_rank": 15,
-      "seeds": [
-        "linen closet organisation"
-      ],
-      "room": "",
-      "best_page": "/zones/hall-closet-the-linen-shelf-zone.html",
-      "best_page_title": "How to organize the hall closet linen storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-a-guest-bathroom.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "gb"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "linen cupboard organisation",
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37623,7 +37431,7 @@
     },
     {
       "query": "linen cupboard organisation australia",
-      "best_rank": 10,
+      "best_rank": 12,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37645,7 +37453,7 @@
     },
     {
       "query": "linen cupboard organisation bunnings",
-      "best_rank": 5,
+      "best_rank": 7,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37669,7 +37477,7 @@
     },
     {
       "query": "linen cupboard organisation ideas",
-      "best_rank": 3,
+      "best_rank": 5,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37691,7 +37499,7 @@
     },
     {
       "query": "linen cupboard organisation ikea",
-      "best_rank": 4,
+      "best_rank": 6,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37713,7 +37521,7 @@
     },
     {
       "query": "linen cupboard organisation inspo",
-      "best_rank": 8,
+      "best_rank": 10,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37751,6 +37559,7 @@
         "kmart"
       ],
       "markets": [
+        "gb",
         "au",
         "in"
       ],
@@ -37758,7 +37567,7 @@
     },
     {
       "query": "linen cupboard organisation labels",
-      "best_rank": 6,
+      "best_rank": 8,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37780,7 +37589,7 @@
     },
     {
       "query": "linen cupboard organisation shelf dividers",
-      "best_rank": 11,
+      "best_rank": 13,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37802,7 +37611,7 @@
     },
     {
       "query": "linen cupboard organisation storage baskets",
-      "best_rank": 7,
+      "best_rank": 9,
       "seeds": [
         "linen closet organisation"
       ],
@@ -37824,7 +37633,7 @@
     },
     {
       "query": "linen cupboard organisation target",
-      "best_rank": 9,
+      "best_rank": 11,
       "seeds": [
         "linen closet organisation"
       ],
@@ -38101,6 +37910,7 @@
       ],
       "markets": [
         "gb",
+        "au",
         "in"
       ],
       "in_us_harvest": false
@@ -38227,28 +38037,6 @@
         "gb",
         "au",
         "in"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "living room design ideas tv on wall",
-      "best_rank": 15,
-      "seeds": [
-        "living room organisation ideas"
-      ],
-      "room": "Living Room",
-      "best_page": "/zones/living-room-the-bookshelves-and-display.html",
-      "best_page_title": "How to organize the living room bookshelves and display",
-      "coverage": 0.5,
-      "heading_coverage": 0.75,
-      "heading_page": "/zones/living-room-the-bookshelves-and-display.html",
-      "matched_on": "heading",
-      "status": "partial",
-      "unmatched_words": [
-        "design"
-      ],
-      "markets": [
-        "au"
       ],
       "in_us_harvest": false
     },
@@ -40297,7 +40085,7 @@
     },
     {
       "query": "night stand organisation",
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "how to organise nightstand"
       ],
@@ -40858,7 +40646,7 @@
     },
     {
       "query": "organise bedside drawer",
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "how to organise nightstand"
       ],
@@ -40878,7 +40666,7 @@
     },
     {
       "query": "organise bedside table drawer",
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "how to organise nightstand"
       ],
@@ -41519,7 +41307,7 @@
     },
     {
       "query": "pantry organisation ideas australia",
-      "best_rank": 2,
+      "best_rank": 3,
       "seeds": [
         "pantry organisation ideas"
       ],
@@ -41563,7 +41351,7 @@
     },
     {
       "query": "pantry organisation ideas ikea",
-      "best_rank": 3,
+      "best_rank": 4,
       "seeds": [
         "pantry organisation ideas"
       ],
@@ -41602,13 +41390,14 @@
       ],
       "markets": [
         "gb",
+        "au",
         "in"
       ],
       "in_us_harvest": false
     },
     {
       "query": "pantry organisation ideas nz",
-      "best_rank": 6,
+      "best_rank": 7,
       "seeds": [
         "pantry organisation ideas"
       ],
@@ -41630,7 +41419,7 @@
     },
     {
       "query": "pantry organisation ideas pinterest",
-      "best_rank": 4,
+      "best_rank": 5,
       "seeds": [
         "pantry organisation ideas"
       ],
@@ -41652,7 +41441,7 @@
     },
     {
       "query": "pantry organisation ideas uk",
-      "best_rank": 5,
+      "best_rank": 6,
       "seeds": [
         "pantry organisation ideas"
       ],
@@ -41673,28 +41462,8 @@
       "in_us_harvest": false
     },
     {
-      "query": "pantry organization ideas",
-      "best_rank": 7,
-      "seeds": [
-        "pantry organisation ideas"
-      ],
-      "room": "Pantry",
-      "best_page": "/zones/pantry-the-backstock-and-bulk.html",
-      "best_page_title": "How to organize the pantry bulk storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/pantry-the-backstock-and-bulk.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au"
-      ],
-      "in_us_harvest": false
-    },
-    {
       "query": "pantry organization ideas amazon",
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -41716,7 +41485,7 @@
     },
     {
       "query": "pantry organization ideas cans",
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -41736,7 +41505,7 @@
     },
     {
       "query": "pantry organization ideas deep shelves",
-      "best_rank": 6,
+      "best_rank": 4,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -41756,7 +41525,7 @@
     },
     {
       "query": "pantry organization ideas diy",
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -41795,34 +41564,37 @@
       ],
       "markets": [
         "gb",
+        "au",
         "ca",
         "in"
       ],
       "in_us_harvest": true
     },
     {
-      "query": "pantry organization ideas for deep shelves",
-      "best_rank": 12,
+      "query": "pantry organization ideas for chips",
+      "best_rank": 15,
       "seeds": [
-        "pantry organisation ideas"
+        "pantry organization ideas"
       ],
       "room": "Pantry",
-      "best_page": "/zones/pantry-the-dry-goods-shelves.html",
-      "best_page_title": "How to organize the pantry dry goods shelves",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/pantry-the-dry-goods-shelves.html",
+      "best_page": "/zones/pantry-the-backstock-and-bulk.html",
+      "best_page_title": "How to organize the pantry bulk storage",
+      "coverage": 0.5,
+      "heading_coverage": 0.5,
+      "heading_page": "/zones/pantry-the-backstock-and-bulk.html",
       "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
+      "status": "partial",
+      "unmatched_words": [
+        "chips"
+      ],
       "markets": [
-        "au"
+        "ca"
       ],
       "in_us_harvest": false
     },
     {
       "query": "pantry organization ideas for small spaces",
-      "best_rank": 2,
+      "best_rank": 1,
       "seeds": [
         "pantry organisation ideas",
         "pantry organization ideas"
@@ -41846,7 +41618,7 @@
     },
     {
       "query": "pantry organization ideas for snacks",
-      "best_rank": 7,
+      "best_rank": 6,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -41866,7 +41638,7 @@
     },
     {
       "query": "pantry organization ideas for wire shelving",
-      "best_rank": 3,
+      "best_rank": 2,
       "seeds": [
         "pantry organisation ideas",
         "pantry organization ideas"
@@ -41882,6 +41654,7 @@
       "unmatched_words": [],
       "markets": [
         "gb",
+        "au",
         "ca",
         "in"
       ],
@@ -41889,7 +41662,7 @@
     },
     {
       "query": "pantry organization ideas ikea",
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -41909,7 +41682,7 @@
     },
     {
       "query": "pantry organization ideas indian",
-      "best_rank": 4,
+      "best_rank": 3,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -41931,7 +41704,7 @@
     },
     {
       "query": "pantry organization ideas on a budget",
-      "best_rank": 9,
+      "best_rank": 8,
       "seeds": [
         "pantry organisation ideas",
         "pantry organization ideas"
@@ -41954,30 +41727,8 @@
       "in_us_harvest": true
     },
     {
-      "query": "pantry organization ideas pinterest",
-      "best_rank": 1,
-      "seeds": [
-        "pantry organisation ideas",
-        "pantry organization ideas"
-      ],
-      "room": "Pantry",
-      "best_page": "/zones/pantry-the-backstock-and-bulk.html",
-      "best_page_title": "How to organize the pantry bulk storage",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/pantry-the-backstock-and-bulk.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "au",
-        "ca"
-      ],
-      "in_us_harvest": true
-    },
-    {
       "query": "pantry organization ideas reddit",
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -41999,7 +41750,7 @@
     },
     {
       "query": "pantry organization ideas with baskets",
-      "best_rank": 8,
+      "best_rank": 7,
       "seeds": [
         "pantry organization ideas"
       ],
@@ -42110,7 +41861,7 @@
     },
     {
       "query": "plant nursery",
-      "best_rank": 3,
+      "best_rank": 5,
       "seeds": [
         "how to organise a nursery",
         "how to organize a nursery"
@@ -42131,6 +41882,58 @@
         "in"
       ],
       "in_us_harvest": true
+    },
+    {
+      "query": "plant nursery fredericksburg va",
+      "best_rank": 1,
+      "seeds": [
+        "how to organise a nursery",
+        "how to organize a nursery"
+      ],
+      "room": "Nursery",
+      "best_page": "/downloads/6S-Standards-Pack.html",
+      "best_page_title": "The 6S Success Standards Pack",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "fredericksburg"
+      ],
+      "markets": [
+        "gb",
+        "au",
+        "ca",
+        "in"
+      ],
+      "in_us_harvest": false
+    },
+    {
+      "query": "plant nursery manassas va",
+      "best_rank": 2,
+      "seeds": [
+        "how to organise a nursery",
+        "how to organize a nursery"
+      ],
+      "room": "Nursery",
+      "best_page": "/downloads/6S-Standards-Pack.html",
+      "best_page_title": "The 6S Success Standards Pack",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/downloads/6S-Standards-Pack.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "manassas"
+      ],
+      "markets": [
+        "gb",
+        "au",
+        "ca",
+        "in"
+      ],
+      "in_us_harvest": false
     },
     {
       "query": "porch organisation",
@@ -42515,7 +42318,7 @@
     },
     {
       "query": "shelf organiser",
-      "best_rank": 12,
+      "best_rank": 10,
       "seeds": [
         "how to organise bookshelf"
       ],
@@ -42871,6 +42674,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "gb",
         "au",
         "in"
       ],
@@ -44193,8 +43997,30 @@
       "in_us_harvest": true
     },
     {
+      "query": "utility room ideas ireland",
+      "best_rank": 15,
+      "seeds": [
+        "utility room organization"
+      ],
+      "room": "",
+      "best_page": "/zones/laundry-room-the-utility-and-cleaning-zone.html",
+      "best_page_title": "How to organize the laundry room cleaning supplies",
+      "coverage": 0.333,
+      "heading_coverage": 0.667,
+      "heading_page": "/zones/laundry-room-the-utility-and-cleaning-zone.html",
+      "matched_on": "heading",
+      "status": "partial",
+      "unmatched_words": [
+        "ireland"
+      ],
+      "markets": [
+        "ca"
+      ],
+      "in_us_harvest": false
+    },
+    {
       "query": "utility room ideas pinterest",
-      "best_rank": 14,
+      "best_rank": 13,
       "seeds": [
         "utility room organization"
       ],
@@ -44214,7 +44040,7 @@
     },
     {
       "query": "utility room ideas small",
-      "best_rank": 11,
+      "best_rank": 10,
       "seeds": [
         "utility room organization"
       ],
@@ -44254,7 +44080,7 @@
     },
     {
       "query": "utility room layout",
-      "best_rank": 12,
+      "best_rank": 11,
       "seeds": [
         "utility room organization"
       ],
@@ -44338,7 +44164,7 @@
     },
     {
       "query": "utility room storage cabinets",
-      "best_rank": 13,
+      "best_rank": 12,
       "seeds": [
         "utility room organization"
       ],
@@ -44357,28 +44183,8 @@
       "in_us_harvest": true
     },
     {
-      "query": "utility room storage ikea",
-      "best_rank": 10,
-      "seeds": [
-        "utility room organization"
-      ],
-      "room": "",
-      "best_page": "/articles/how-to-organize-a-basement.html",
-      "best_page_title": "How to organize a basement, one zone at a time",
-      "coverage": 0.667,
-      "heading_coverage": 1.0,
-      "heading_page": "/articles/how-to-organize-a-basement.html",
-      "matched_on": "heading",
-      "status": "covered",
-      "unmatched_words": [],
-      "markets": [
-        "ca"
-      ],
-      "in_us_harvest": true
-    },
-    {
       "query": "utility room storage shelves",
-      "best_rank": 15,
+      "best_rank": 14,
       "seeds": [
         "utility room organization"
       ],
@@ -44542,7 +44348,6 @@
       "unmatched_words": [],
       "markets": [
         "gb",
-        "au",
         "ca",
         "in"
       ],
@@ -44552,6 +44357,7 @@
       "query": "walk in closet organization ideas",
       "best_rank": 1,
       "seeds": [
+        "walk in closet organisation",
         "walk in closet organization"
       ],
       "room": "",
@@ -44564,6 +44370,7 @@
       "status": "covered",
       "unmatched_words": [],
       "markets": [
+        "au",
         "ca"
       ],
       "in_us_harvest": true
@@ -44591,6 +44398,26 @@
       "in_us_harvest": false
     },
     {
+      "query": "walk in closet organization ideas on a budget",
+      "best_rank": 15,
+      "seeds": [
+        "walk in closet organisation"
+      ],
+      "room": "",
+      "best_page": "/articles/more-storage-wont-fix-clutter.html",
+      "best_page_title": "More storage will not fix a messy room",
+      "coverage": 0.333,
+      "heading_coverage": 1.0,
+      "heading_page": "/articles/more-storage-wont-fix-clutter.html",
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": [],
+      "markets": [
+        "au"
+      ],
+      "in_us_harvest": false
+    },
+    {
       "query": "walk in closet organization ideas pinterest",
       "best_rank": 14,
       "seeds": [
@@ -44607,7 +44434,6 @@
       "unmatched_words": [],
       "markets": [
         "gb",
-        "au",
         "in"
       ],
       "in_us_harvest": false
@@ -45145,28 +44971,6 @@
       "unmatched_words": [
         "working"
       ],
-      "markets": [
-        "gb",
-        "au",
-        "in"
-      ],
-      "in_us_harvest": false
-    },
-    {
-      "query": "ways to organize nightstand",
-      "best_rank": 10,
-      "seeds": [
-        "how to organise nightstand"
-      ],
-      "room": "",
-      "best_page": "/zones/guest-bedroom-the-guest-nightstand.html",
-      "best_page_title": "How to organize the guest bedroom nightstand",
-      "coverage": 1.0,
-      "heading_coverage": 1.0,
-      "heading_page": "/zones/guest-bedroom-the-guest-nightstand.html",
-      "matched_on": "title",
-      "status": "covered",
-      "unmatched_words": [],
       "markets": [
         "gb",
         "au",
@@ -46326,7 +46130,7 @@
     },
     {
       "query": "why is my kitchen always a mess",
-      "best_rank": 1,
+      "best_rank": 3,
       "seeds": [
         "why is my kitchen always messy"
       ],
@@ -47700,6 +47504,5 @@
       "in_us_harvest": true
     }
   ],
-  "scored_against_commit": "21f65587c",
-  "scored_at": "2026-12-04T04:06:21Z"
+  "scored_against_commit": "643744900"
 }
