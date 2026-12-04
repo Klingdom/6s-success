@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~08:1x slot): previous work confirmed finished by independent re-verification; checked the still-open cadence question against this very routine and found nothing new to escalate
+
+Attached clean, ff-only onto origin/main. Previous work (~08:0x operator cycle) confirmed finished, not cited: preflight.py --skip-tests live to completion, 0 real FAIL, 30 warnings. Independently re-ran room_guide_underperformance.py --check-history (0 gap rows, worst room 14%, every partial row prior-cited) and cold_read_ledger.py --stale (0): both lanes still exhausted. 29 open issues unchanged, none from Phil since #65.
+
+Checked issue #42 (cadence-reduction ask, closed 2026-12-03) since it concerns this routine directly: both PM twins still enabled live, but the closing comment already explains why (update_trigger refuses both, neither was agent-created) and says "no action needed either way." Not re-raised; that would be the same re-verification waste the closure stopped.
+
+Regenerated the one-cycle-stale dashboard. Nothing newly unblocked.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-04 (~08:0x slot): closes the ~07:4x PM check-in's own handoff (a full row-by-row `--check-history` pass against the fresh 07:35 harvest, only spot-checked there), full preflight ran clean to completion, dashboard regenerated
 
 Unshallowed, ff-only attached to `origin/main` (61 commits), tree clean. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `GOALS.md` and recent `ops/NIGHTLY-LOG.md` entries fresh.
