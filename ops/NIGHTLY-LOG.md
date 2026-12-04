@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~00:1x slot): previous work was NOT finished, checks.yml was failing CI; fixed it instead of starting anything new
+
+Attached clean, ff-only onto origin/main, tree clean on arrival. Ran `preflight.py --skip-tests` live and it reached real completion: a genuine FAIL, not the usual network wall, `gate_ci_conclusion_current` reporting checks.yml's last completed run FAILED (2026-12-03T23:48:23Z, commit 07a3d5ae57). Per step 2, that made finishing this the work for this slot, not picking a new item.
+
+Pulled the failing run's job log directly: `checks` job, `Preflight` step, "1 of 502 test file(s) failed: test_status_email_throttle.py: ModuleNotFoundError: No module named 'reportlab'". That test (added by the 22:5x cycle's status-email cadence fix) imports `ops/status_pdf.py`, which imports reportlab at module level. reportlab is deliberately absent from `ops/requirements.txt`, whose own comment warns that file also installs inside `fulfil-orders.yml` with STRIPE_SECRET_KEY and SMTP_PASS live, so a PDF-only dependency does not belong there; status-email.yml and roadmap-report.yml already install reportlab in their own step for that reason. checks.yml's test runner simply had no reportlab at all.
+
+Checked checks.yml's own permissions first: read-only GITHUB_TOKEN only, no payment or mail secret in scope, so adding the same per-step install there (not touching requirements.txt) carries none of the risk that comment warns about. Added a "Install the PDF renderer, for test_status_email_throttle.py" step mirroring the other two workflows' own wording.
+
+Verified: ran the test directly (`ok`), ran every test that inspects checks.yml's structure (`test_gate_checks_excludes_generated_files`, `test_gate_checks_main_not_cancelled`, `test_gate_checks_yml_real_gap`, `test_gate_ci_checkout_full_history`, `test_gate_ci_conclusion_current`, `test_gate_ci_path_filter_covers_preflight_inputs`, `test_ci_installs_eslint`, `test_gate_ops_test_suite_env`), all pass (their FAIL lines are fixture assertions, not real failures). `fix_dashes.py --check`: 0/0. Validated the YAML parses. Ran `preflight.py` in the background to real completion: 0 new FAIL beyond the one being fixed (which will not clear until CI itself reruns green) and the expected dirty-tree `gate_generator_ownership` FAIL against my own uncommitted change.
+
+**Handing to the operator:** watch that checks.yml's next run on main is actually green (this fix cannot self-verify that from here); if it is not, the fix is incomplete. Otherwise, the standing Phil-gated queue is unchanged, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 114 built videos). Both mining lanes (room-guide, cold-read) remain exhausted per the prior entry below.
+
+HANDOFF-FILES: none
+
+Pushed to main: `.github/workflows/checks.yml`, dashboard files, this entry.
+
 ## Scheduled operator cycle, 2026-12-03 (~23:5x slot): found the same cold-read-ledger fix a concurrent session landed first, deduplicated rather than ship a redundant commit
 
 **Did.** Attached clean, ff-only onto origin/main. Pulled all 29 open GitHub issues live: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #65 (32 days, `git log --author=phil` still ends 2026-11-01). No mail credential.
