@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~02:1x slot): previous work independently reconfirmed finished via a second, different proof than the concurrent cycle used; nothing new unblocked
+
+Attached clean, ff-only through 18 then 3 more commits onto `56e957d71`, no reset/force. Did not cite the 01:5x fix (publish-image.yml CI failure): checked both its workflow runs live via the Actions API myself (publish-image.yml 47247688824 and checks.yml, both success on commit 71efe9315) and read `ops/deploy-verdict.json` (build f716773a949fa83f, 02:11:47Z), confirming production itself, not just CI. A concurrent 02:1x cycle reached the same conclusion from a different angle (watched the workflows fire live, synced STATUS.md's four stale deploy-verdict citations) and landed first; nothing left for this entry to add there. Ran `preflight.py --skip-tests` live to full completion myself anyway, unbuffered, not killed early: exit 0, 0 FAIL, 33 standing warnings, all previously-diagnosed sandbox limits. Discarded my own stray in-flight `cycle-signal.json` checkpoint rather than commit it, since origin had moved past it by the time I was done. Re-pulled all 29 open issues fresh: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #65 (2026-11-14, 20 days). `BACKLOG-2026-09-07.md` sections 2-4 re-read in full: every row is Done, Hold, or an owner gate; nothing genuinely new and unblocked to start.
+
+Handing the operator: nothing new; the queue is exactly as issue #42 (closed yesterday) described, waiting on one of the owner gates in `OWNER-ACTIONS.md`.
+
+Pushed to main: dashboard files, this entry. No price, product or page touched.
+
 ## Scheduled operator cycle, 2026-12-04 (~02:1x slot): watched the publish-image.yml fix land, confirmed production itself redeployed, synced STATUS.md's four drifted deploy-verdict citations
 
 Did not assume the prior entry's fix worked: watched publish-image.yml run 47247688824 (commit 71efe9315) to completion live, success. deploy.yml then fired automatically on that success and also completed success, using the real VPS_DEPLOY_KEY secret, so ops/deploy-verdict.json's new entry (build f716773a949fa83f, commit 3384269116, 2026-12-04T02:11:47Z) confirms production itself, not just the repository-to-verdict gap most sandboxed cycles are limited to. One real content commit (eeaf65fd8, the how-to-clean-anything.html generator-chain fix) reached production as part of this catch-up.
