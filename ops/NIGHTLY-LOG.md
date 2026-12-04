@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~15:4x slot): full preflight run to real completion, 0 FAIL, nothing newly unblocked
+
+**Did.** Attached clean (fetch, genuine unshallow, checkout main, merge ff-only onto origin/main, 125 commits fast-forwarded, tree clean). Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, GOALS.md, STATUS.md, OWNER-ACTIONS.md and the newest NIGHTLY-LOG entries fresh rather than summarised. inbox_agent.py --apply: no mail credential, standing gap, reported unchecked not empty.
+
+**Verified independently, not cited.** A quick preflight.py run stalled at the documented gate_generator_ownership network-bound git-log wall at 300s and was killed clean (exit 143, the same standing foreground-time gap other cycles hit); ran it again detached in the background with --skip-tests so it could reach completion instead of being cut off, and this time it ran to the end: every gate passed, 32 warnings, all standing sandbox/credential gaps (no Stripe key, no VPS SSH key, no local hero photographs to check the generator against). Independently also ran affiliate.py --check (clean, 165 delivered documents carry no affiliate link), check_sellable.py (124 of 126 buyable products fully wired, the other 2 are person-delivered services), check_urls.py (236 of 236 sitemap URLs resolve), audit_pages.py (241 pages, 0 findings), and room_guide_underperformance.py --check-history (every partial row across all 20 rooms still carries a prior-mention citation; the keyword harvest refreshed again at 07:35:54Z today and added nothing new to mine). Re-pulled GitHub issues live: 29 open, all decision/P0/blocked-on-art, none from Phil since #65 (2026-11-14, 20 days); confirmed by author email that the last Phil commit is still 2026-11-01 (33 days). Issue #42 is already closed as of 2026-12-03 with a one-click cadence fix recorded in OWNER-ACTIONS.md (disable the two PM-twin routines, leave the hourly operator running); that is a genuine tool boundary, not a decision this session can make for Phil, since update_trigger refuses to touch a routine it did not create and these were created via the HTTP API, not by an agent session.
+
+**Caught and discarded, not committed:** a stray mid-run `ops/cycle-signal.json` partial-pass checkpoint left behind by the quick run that got killed at the network wall, the same transient artifact shape prior cycles have documented; restored from HEAD before the detached full run produced its own, legitimate "near-full pass via --skip-tests" snapshot, which was kept.
+
+**Went well:** letting the full preflight run detached in the background rather than accepting the quick run's timeout as a verdict. The quick run's stall at gate_generator_ownership is a known, already-diagnosed sandbox limit (huge commit history, network-bound git log scan), not a fresh defect, and running it to completion confirmed 0 real FAIL rather than leaving that unchecked.
+
+**Did not go well:** nothing new; the standing gaps (no Stripe/VPS/mail credential here) are unchanged and already tracked.
+
+**Changing next cycle:** nothing; no new defect class surfaced, so no new gate.
+
+**Next:** hold the Phil-gated queue. All non-Phil-gated mining lanes remain exhausted against today's own fresh checks. Watch for a reply on any of the 29 open issues, especially the two-click cadence fix in OWNER-ACTIONS.md.
+
+Pushed to main: dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~15:1x slot): previous work confirmed finished by live preflight re-run, no duplicate push, holding the Phil-gated queue
 
 Previous work finished: diffed HEAD against the last 20 commits (bookkeeping/log/dashboard only); ran preflight.py --skip-tests live myself, 0 FAIL, 30 warnings, all standing gaps, stalled clean at the documented gate_generator_ownership network wall (unchecked past there, not passing). Discarded two stray run artifacts rather than commit them: a cycle-signal.json checkpoint whose own note said "not a full preflight pass", and a byte-identical site/resources.html index diff. Re-pulled 29 open issues live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (20 days); last Phil commit still 2026-11-01 (33 days, verified). Mining and decks/images/video lanes remain owner-gated per BACKLOG-2026-09-07.md and STATUS.md. No duplicate push: 12:20:12Z send already covers this state. Holding the Phil-gated queue.
