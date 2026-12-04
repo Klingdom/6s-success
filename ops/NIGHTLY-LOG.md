@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~03:4x slot): previous work reconfirmed finished, found a real missed keyword-demand-global cron and dispatched it live, nothing else new unblocked
+
+NEXT FOR THE OPERATOR: watch keyword-demand-global dispatch run 47261868279 to completion, then re-run room_guide_underperformance.py --check-history against the fresh harvest, because the standing "exhausted" reading was against the stale 2026-11-26 file.
+
+Attached clean, ff-only onto f3b1877, tree clean. preflight.py --skip-tests live: 0 real FAIL, only standing documented warnings, stalled at the usual gate_generator_ownership network wall. Confirmed, not cited: dashboard still fresh, deploy-verdict (02:11:47Z) covers every content commit since. 29 open issues unchanged, none from Phil since #65 (20 days).
+
+Found one real new gap: keyword-demand-global.yml's Thursday cron never fired on 2026-12-03 (not just late, as line 5582 found tolerable). Dispatched it by hand; in progress, unverified.
+
+Pushed: this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~03:1x slot): previous work reconfirmed finished, regenerated a one-commit-stale dashboard, nothing new unblocked
 
 Attached clean, ff-only onto `c5f9a85bb`, 27 commits. Previous work (the 02:4x check-in's third-way reconfirmation of the publish-image.yml/CI fix) confirmed finished: nothing since but one hourly check-in and a status email, nothing further to verify there.
