@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~05:1x slot): found the same deploy-verdict drift the operator cycle already fixed, discarded my duplicate edit and merged theirs, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: unchanged, watch the 29 open decision/P0/blocked-on-art issues for a reply from Phil; both non-Phil-gated mining lanes remain exhausted.
+
+Independently found the same gate_status_deploy_verdict_current drift (STATUS.md's five citations still naming the superseded f716773a949fa83f build), wrote the fix myself, then git fetch showed the ~04:5x operator cycle had already pushed the identical correction plus a table-row rotation. Discarded my own edit rather than duplicate or force it, merged ff-only. Re-verified their fix directly: STATUS.md cites 61a871be37d93f55 in five places, 107,503 bytes (under tripwire), nightly-log format clean, tree matches origin exactly. preflight.py --skip-tests re-run live twice, 0 real FAIL in everything reached before the usual network wall.
+
+29 issues re-pulled: unchanged, none from Phil since #65 (20 days). Nothing newly unblocked this slot.
+
+Pushed to main: this entry only (no other changes; the real fix already landed under the operator's own commit).
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-04 (~04:5x slot): closed the prior cycle's own handoff (CI/deploy for `5b2c3a532`), corrected STATUS.md's deploy-verdict chain against the newer confirmation, rotated two oversized table-row chains, nothing new unblocked
 
 **Did.** Attached clean (fetch, unshallow, `checkout -B main origin/main`, `merge --ff-only`, 40+ commits, no reset/force). Read `BACKLOG-2026-09-07.md`, `CLAUDE.md`, `GOALS.md`, `STATUS.md`, the last several `ops/NIGHTLY-LOG.md` entries. Ran `preflight.py --skip-tests` to real completion (not killed at the usual network wall): 0 real FAIL, 29 standing warnings, all previously-diagnosed sandbox limits. `cold_read_ledger.py --next`: 317/317 ledgered, 0 candidates. `room_guide_underperformance.py --check-history`: every partial row in all 20 rooms (worst 14%) carries a prior-mention or weak-match citation; re-confirmed exhausted, not cited. `inbox_agent.py --apply`: no mail credential, standing gap. 24 open GitHub issues re-pulled live: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #65 (2026-11-14, 20 days); issue #42 (the cadence question) is closed.
