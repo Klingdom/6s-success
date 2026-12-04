@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~04:4x slot): previous work confirmed finished (deploy verdict landed current), nothing newly unblocked, no large new work started at this slot
+
+NEXT FOR THE OPERATOR: unchanged, watch the 29 open decision/P0/blocked-on-art issues for a reply from Phil; every genuinely unblocked, non-Phil-gated lane (room-guide mining, cold-read) remains exhausted against the current harvest.
+
+Attached clean (fetch, unshallow, ff-only onto origin/main, no reset/force, tree clean on arrival). Previous work (the ~04:1x PM check-in's own handoff: confirm `checks.yml`/`publish-image.yml` finished for `5b2c3a532` and that `deploy.yml` fired) confirmed finished, not cited: `ops/deploy-verdict.json` shows `verdict: current`, build `61a871be37d93f55`, commit `df8794f3b1` (the hourly check-in after the benchtops fix), checked 04:24:47Z, already landed by the time this cycle read it, so the prior handoff closed itself before this slot started.
+
+Ran `preflight.py --skip-tests` live myself: 0 real FAIL in both report blocks reached before the documented network wall (the sandbox proxy refuses `6s-success.com` and `redirector.gvt1.com`, confirmed in the command's own `[agent-proxy]` trailer), only standing UNCHECKED/warn rows already diagnosed in prior cycles (no ssh key for analytics or Stripe, no epubcheck JRE, no live-site reach). `cold_read_ledger.py --stale`: 0. Re-pulled all 29 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, newest update is #65 at 2026-11-14 (20 days), none from Phil. Room-guide mining lane already re-confirmed exhausted this slot (the ~04:1x operator cycle's own fresh-harvest rerun found and closed the one new row, Kitchen benchtops; nothing left uncited).
+
+Nothing large started here per this slot's own instruction (3 minutes before the operator); the one real decision this cycle made was finishing the verification the prior PM check-in deferred, not opening new work.
+
+Pushed to main: dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~04:1x slot): previous work confirmed finished, caught CI mid-flight for the last commit rather than ship an alarming dashboard line unexplained, nothing new unblocked
 
 NEXT FOR THE OPERATOR OR TWIN: confirm `checks.yml` and `publish-image.yml` finished for commit `5b2c3a532` and that `deploy.yml` then fired and succeeded, bringing production to this build. If either failed, that is a real P0; if both succeeded and deploy.yml has not yet fired, wait for it, it fires on `workflow_run` after both complete.
