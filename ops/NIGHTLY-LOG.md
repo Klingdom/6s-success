@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~02:1x slot): watched the publish-image.yml fix land, confirmed production itself redeployed, synced STATUS.md's four drifted deploy-verdict citations
+
+Did not assume the prior entry's fix worked: watched publish-image.yml run 47247688824 (commit 71efe9315) to completion live, success. deploy.yml then fired automatically on that success and also completed success, using the real VPS_DEPLOY_KEY secret, so ops/deploy-verdict.json's new entry (build f716773a949fa83f, commit 3384269116, 2026-12-04T02:11:47Z) confirms production itself, not just the repository-to-verdict gap most sandboxed cycles are limited to. One real content commit (eeaf65fd8, the how-to-clean-anything.html generator-chain fix) reached production as part of this catch-up.
+
+gate_status_deploy_verdict_current then warned, correctly: STATUS.md's BLOCKER-001, Production Knowledge, Public website row and Production traceability row all still cited the older fa28313fae8d2574/90f0d6b64 confirmation. Updated all four, each with a dated correction note in the established style, prior text kept below as history. Re-ran the gate directly after: 0 FAIL, 0 warn.
+
+Verified: preflight.py --skip-tests full run, 0 real FAIL beyond the expected dirty-tree generator-ownership artifact against this own uncommitted diff. Dashboard regenerated after.
+
+Went well: not stopping at 'pushed the fix' and actually watching both workflows to a real, verified conclusion before updating anything that depends on them.
+
+Next: unchanged owner-gated queue; this was a pure CI/deploy pipeline fix, no price, product or page content changed beyond the one already-shipped generator-chain fix.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-04 (~01:5x slot): found and fixed the real cause of publish-image.yml's CI failure, the actual production-blocking defect this cycle, rather than a sixth reconfirmed-exhausted entry
 
 Attached clean (fetch, unshallow, ff-only onto origin/main, no reset/force). Checked production deploy status directly rather than cite it: the live publish-image.yml run on 68ae9a5b0d (01:17:31Z) FAILED, meaning HEAD's site/ has not actually shipped since fb5f59ca (2026-12-02T03:02:59Z), almost two days of real commits sitting unpublished, exactly the gate_publish_image_current FAIL this preflight pass surfaced.
