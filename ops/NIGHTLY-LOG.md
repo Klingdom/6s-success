@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~13:5x slot): full preflight reverified live to real completion, both mining lanes independently re-confirmed exhausted, no duplicate push
+
+**Did.** Unshallowed (`git fetch --unshallow`), attached `main` ff-only onto `origin/main` (108 commits fast-forwarded, no reset/force). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md` and the last four `ops/NIGHTLY-LOG.md` entries fresh, not summarised.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` in the background to real completion: every gate passed, 31 warnings, all documented standing sandbox gaps (no SSH deploy key, no Stripe credential, no mail credential, no local build/heroes photos, 7/88 rejected card heroes, no narrated films here). Caught a stray mid-run `ops/cycle-signal.json` checkpoint the still-running process wrote and discarded it rather than commit a partial pass. Independently re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` myself rather than trust the day's prior entries: both mining lanes still exhausted (worst room 2% uncovered, every partial row carries a prior-mention citation; 0 stale ledger entries). Checked the global keyword harvest's own timestamp directly (07:35:54Z, unchanged since this morning): re-mining it again would only re-derive the same zero-yield verdict already reached several times today. `inbox_agent.py --apply`: no mail credential, standing gap, reported unchecked not empty. Re-pulled all 29 open GitHub issues and 0 open PRs live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (20 days); last Phil commit still 2026-11-01 (33 days). Checked the owner-notify floor directly: a real push covering this exact state (issue #42's two-click cadence fix) already went out at 12:20:12Z today, under two hours before this cycle, with nothing material changed since, so sending another now would be exactly the duplicate-notification race issue #42 itself documents.
+
+**Went well:** catching my own stray `cycle-signal.json` checkpoint before it could be committed as if it were a finished pass.
+
+**Did not go well:** nothing new; `gate_nightly_log_cycle_saturation` already flags today's log as dominated by no-op reconfirmations, this one included, and the one-click fix for that sits unactioned in `OWNER-ACTIONS.md`.
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** hold the Phil-gated queue. Watch for either PM-twin Routine link to be clicked, or a new reply on any of the 29 open issues.
+
+Pushed to main: this entry, dashboard files.
+
 ## PM check-in, 2026-12-04 (~13:4x slot): previous work confirmed finished by diff, same holding pattern, no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, unchanged; do not re-run a full preflight this slot either, since `802e72658` (~12:5x) already ran one live to real completion (0 FAIL, 31 warnings) and nothing code- or content-bearing has changed since.
@@ -11,6 +27,8 @@ Attached clean, ff-only, 105 commits fast-forwarded onto origin/main. Diffed cur
 Pushed to main: this entry.
 
 HANDOFF-FILES: none
+
+## PM check-in, 2026-12-04 (~13:1x slot): previous work confirmed finished by diff; no duplicate push, backlog unchanged
 
 Attached clean, ff-only, 105 commits fast-forwarded onto origin/main. Previous work confirmed finished by diff, not a third full preflight within the hour: current HEAD against the last live checkpoint (c1257e013, 0 FAIL, 31 warnings) shows only bookkeeping files changed since, no code or content risk. Re-pulled all 29 open GitHub issues live: unchanged, newest still #65 at 2026-11-14 (20 days), none from Phil; last Phil commit still 2026-11-01. Checked the owner-notify floor directly (ops/owner_notify_claim.py --check): inside 48 hours, last real push 12:20:12Z, nothing new since, so no duplicate push sent. Saturation gate: 15 of 39 entries today are no-op reconfirmations, already closed in issue #42, fix pending Phil's two-click action. Holding the Phil-gated queue.
 
