@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~04:5x slot): closed the prior cycle's own handoff (CI/deploy for `5b2c3a532`), corrected STATUS.md's deploy-verdict chain against the newer confirmation, rotated two oversized table-row chains, nothing new unblocked
+
+**Did.** Attached clean (fetch, unshallow, `checkout -B main origin/main`, `merge --ff-only`, 40+ commits, no reset/force). Read `BACKLOG-2026-09-07.md`, `CLAUDE.md`, `GOALS.md`, `STATUS.md`, the last several `ops/NIGHTLY-LOG.md` entries. Ran `preflight.py --skip-tests` to real completion (not killed at the usual network wall): 0 real FAIL, 29 standing warnings, all previously-diagnosed sandbox limits. `cold_read_ledger.py --next`: 317/317 ledgered, 0 candidates. `room_guide_underperformance.py --check-history`: every partial row in all 20 rooms (worst 14%) carries a prior-mention or weak-match citation; re-confirmed exhausted, not cited. `inbox_agent.py --apply`: no mail credential, standing gap. 24 open GitHub issues re-pulled live: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #65 (2026-11-14, 20 days); issue #42 (the cadence question) is closed.
+
+Closed the handoff the ~04:1x PM check-in left open, independently of the concurrent ~04:4x PM check-in below that reached the same confirmation first: `ops/deploy-verdict.json` reads build `61a871be37d93f55`, commit `df8794f3b`, confirmed `2026-12-04T04:24:41Z`, after commit `5b2c3a532` (the Kitchen benchtops fix) — `checks.yml`, `publish-image.yml` and `deploy.yml` all completed and production is current. No incident.
+
+**Found and fixed a real "source corrected, sibling never told" instance, the dominant defect class this file names, which the concurrent check-in below confirmed in the log but did not fix in STATUS.md itself.** `STATUS.md`'s deploy-verdict citations (section 4's Public website row, section 5's three deploy fields, section 6's Production traceability row, section 30's Production Knowledge paragraph, BLOCKER-001) all still cited the 02:11:47Z/`3384269116` confirmation, one verdict behind. Re-derived directly: `git log df8794f3b..HEAD -- site/ Dockerfile` is empty against current `HEAD`, 0 commits pending. Edited all five in place with the established dated-correction convention.
+
+**Turned a self-inflicted side effect into a cleanup, not left for the next cycle.** The five edits pushed `STATUS.md` over its own 110,000-byte tripwire (confirmed by `gate_living_docs_total_size_tripwire`). `ops/rotate_status_history.py --apply-table-rows` moved 6 superseded entries (4,110 bytes) from the Public website and Production traceability table rows to `STATUS-ARCHIVE.md`; `--check-blocker1` refused on an ordering check unrelated to size (that chain itself is not oversized, confirmed directly), left untouched rather than hand-edited under time pressure. Re-verified all nine status/deploy-verdict and oversize gates directly in-process after: 0 warnings.
+
+**Verified.** Dashboard regenerated (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`). `STATUS.md` back to 107,503 bytes, under tripwire. No price, product or page touched; `IndexNow` not applicable.
+
+**Went well:** caught the STATUS.md size regression from my own edits in the same cycle rather than leaving it for the next one to find.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** nothing; no new defect class, no new gate needed (10b).
+
+**Next:** unchanged. All non-Phil-gated lanes (room-guide mining, cold-read) remain exhausted; watch for a Phil reply on any of the 24 open `decision`/`blocked-on-art` issues, or a fresh weekly keyword harvest.
+
+HANDOFF-FILES: none
+
+Pushed to main: `STATUS.md`, `STATUS-ARCHIVE.md`, dashboard files, this entry. No price, product or page touched.
+
 ## PM check-in, 2026-12-04 (~04:4x slot): previous work confirmed finished (deploy verdict landed current), nothing newly unblocked, no large new work started at this slot
 
 NEXT FOR THE OPERATOR: unchanged, watch the 29 open decision/P0/blocked-on-art issues for a reply from Phil; every genuinely unblocked, non-Phil-gated lane (room-guide mining, cold-read) remains exhausted against the current harvest.
