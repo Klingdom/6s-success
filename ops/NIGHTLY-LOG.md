@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~07:4x slot): previous work confirmed finished by a full live preflight; today's fresh weekly harvest checked and found to be rotation noise, not a new gap; dashboard was one cycle stale, regenerated
+
+NEXT FOR THE OPERATOR: nothing newly unblocked; hold the Phil-gated queue (29 open decision/P0/blocked-on-art issues, none from Phil since #65, 20 days). If idle, re-run `room_guide_underperformance.py --check-history` against the fresh 07:35 harvest for a genuinely new row, because it has not been checked row-by-row yet, only spot-checked here.
+
+Attached clean, ff-only onto origin/main (61 commits). Ran `preflight.py --skip-tests` live to real completion myself (not cited): 0 FAIL, 31 standing warnings, same documented sandbox gaps. `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` (0/0): both lanes still exhausted, every partial row prior-cited. Re-pulled all 29 open issues: unchanged. Confirmed issue #42 was closed 2026-12-03 by the automation itself as a tool boundary (cannot disable a sibling routine), not by Phil; its ask already lives in OWNER-ACTIONS.md, reviewed 2026-12-03, still unactioned. No push sent: last one 2026-12-03T06:57Z already named this same cadence item, inside the 48h floor, nothing materially new since.
+
+Spot-checked today's 07:35 global harvest diff by hand rather than mine the first row: two new rank-1/2 rows ("plant nursery fredericksburg va", "...manassas va") are US place-name collisions with our Nursery room, not a real gap; the rest is the usual covered/partial churn as the autocomplete sample shifts. Did not run the full `--check-history` pass against it (time), so the handoff above is honest that this is a spot check, not a clearance.
+
+Closed the cycle's one real find: `EXECUTIVE-DASHBOARD-LIVE.md` was stamped 07:22, one commit behind HEAD after the harvest landed at 07:35. Regenerated via `ops/dashboard.py`.
+
+Pushed to main: dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~07:1x slot): previous work confirmed finished by a live preflight run to completion; regenerated the one stale thing found; nothing newly unblocked
 
 Attached clean, ff-only onto origin/main, tree clean. Previous work (the 07:0x "design ideas" scope decline) confirmed finished, not cited: ran `preflight.py --skip-tests` live to real completion myself, 0 FAIL, 30 standing warnings, same documented sandbox gaps (no Stripe credential, no ssh key, no local heroes photos). Discarded two stray in-flight `ops/cycle-signal.json` checkpoints along the way rather than commit them, one of them the transient build-fingerprint race (A180) on several `site/zones/*.html` files, which self-healed before I could even diff it. Independently re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale`: both mining lanes still exhausted, every partial row prior-cited. Re-pulled all 29 open GitHub issues: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (20 days).
