@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~12:5x slot): full preflight run live to real completion, independently re-verified both mining lanes, no new push
+
+**Did.** Attached clean: unshallowed, `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only` onto `origin/main` (100 commits fast-forwarded, no reset/force). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `GOALS.md`, `STATUS.md`, `OWNER-ACTIONS.md` and the last four log entries fresh.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` in the background to real completion: every gate passed, 31 warnings, all standing sandbox gaps. `inbox_agent.py --apply`: no mail credential. `affiliate.py --check`: pass, 165 documents clean. Re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` myself: both mining lanes still exhausted (every partial row prior-cited, 0 stale ledger entries). Checked the global keyword harvest's own timestamp (07:35:55Z) directly: unchanged since the 10:5x/11:3x cycles already checked it today, so re-mining would only re-derive the same zero-yield verdict. Re-pulled all 29 open GitHub issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (20 days); last Phil commit still 2026-11-01 (33 days).
+
+**Did not send a push.** `ops/last-owner-notification.json` shows a real send at 12:20:12Z today, about 30 minutes before this cycle started, covering the one genuinely new item (issue #42's two-click cadence fix). Nothing has changed since. Sending a second push about the same unchanged state would be exactly the duplicate-notification race issue #42 itself documents.
+
+**Went well:** independently re-deriving both mining-lane exhaustion claims instead of citing them, in a cycle that otherwise had nothing new to report.
+
+**Did not go well:** `dashboard.py` now reads 1,382 commits in the trailing 7 days against $0 revenue this month, the clearest single number for the cost issue #42 named; it has not moved because the two-click fix sits unclicked.
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** hold the Phil-gated queue. Watch for the two routine-disable links to get clicked, or any new issue reply.
+
+Pushed to main: this entry, dashboard files.
+
 ## PM check-in, 2026-12-04 (~12:4x slot): previous work confirmed finished by diff, not a third full preflight in 20 minutes; no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; skip a full preflight re-run this slot too, since two already completed live in the last ~20 minutes with 0 FAIL and nothing has changed since.
