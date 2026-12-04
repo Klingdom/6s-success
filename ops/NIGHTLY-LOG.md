@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~14:1x slot): previous work confirmed finished by diff and issue re-pull, no duplicate push, holding the Phil-gated queue
+
+Attached clean, ff-only, no new commits since the 13:5x full-preflight checkpoint (6e5169afa, 0 FAIL, 31 warnings). Verified, not cited: diffed HEAD against that checkpoint excluding bookkeeping/dashboard/log files, zero substantive files changed. Re-pulled all 29 open issues live: unchanged, all decision/P0/blocked-on-art, newest #65 at 2026-11-14 (20 days), none from Phil (last Phil commit 2026-11-01, 33 days). My own bounded preflight.py run stalled with no output, the same network wall other cycles hit; reported unchecked, not a pass, per CLAUDE.md 0.4. The diff establishes previous work is finished. No duplicate push: a real send at 12:20:12Z already covers this state, inside the 48h floor. Log is now 42 entries today; the two-click Routine fix stays a Phil action, unreachable here (issue #65).
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-04 (~13:5x slot): full preflight reverified live to real completion, both mining lanes independently re-confirmed exhausted, no duplicate push
 
 **Did.** Unshallowed (`git fetch --unshallow`), attached `main` ff-only onto `origin/main` (108 commits fast-forwarded, no reset/force). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md` and the last four `ops/NIGHTLY-LOG.md` entries fresh, not summarised.
