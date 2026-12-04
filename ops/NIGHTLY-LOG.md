@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~20:4x slot): previous work confirmed finished, issue #42's self-disable refusal re-read rather than re-tried, holding the Phil-gated queue
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found, because all 29 open issues are decision/P0/blocked-on-art and the cadence fix issue #42 names is now a one-click item for Phil in OWNER-ACTIONS.md, not something a session can do.
+
+Attached clean (fetch, checkout main, ff-only onto origin/main, 7 commits fast-forwarded, tree clean). Diffed HEAD against the 20:1x PM checkpoint (05c672c0f): only dashboard/state/status-email bookkeeping changed since, so previous work is finished. Ran preflight.py --skip-tests live: 0 FAIL in every gate reached, killed clean at the documented gate_etsy_pdfs_current network wall (~90s, Etsy fee page still 403), not assumed passing past that point. Re-pulled all 29 open issues live: unchanged, all decision/P0/blocked-on-art, newest #65 (20 days), none from Phil; last Phil commit still 43624a9c1 (33 days). Read issue #42's full thread instead of re-attempting update_trigger: confirmed live as recently as 2026-12-03 that the platform refuses to let any agent session touch either PM-twin routine it did not create, so that call is not worth repeating. ops/last-owner-notification.json's 12:20:12Z send today already covers this exact state inside the 48h floor; no duplicate push. Running a few minutes past :43 while reading state; watched for an operator collision on push, saw none.
+
+Pushed to main: this entry, dashboard files.
+
 ## PM check-in, 2026-12-04 (~20:1x slot): previous work confirmed finished by diff, independently re-verified issues, Phil silence and the backlog by hand, no new work started, no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found.
