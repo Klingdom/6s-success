@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~09:5x slot): full preflight run to real completion live (not cited), GitHub/inbox/fresh harvest independently re-checked for anything new, nothing found, dashboard regenerated
+
+**Did.** Unshallowed, ff-only attached to `origin/main`, tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md`, `OWNER-ACTIONS.md` and recent `ops/NIGHTLY-LOG.md` entries fresh.
+
+**Verified, not cited.** `preflight.py --skip-tests` run live to real completion (several minutes, not killed at the usual wall): every gate passed, 31 warnings, all documented standing sandbox gaps. Re-pulled all 29 open GitHub issues and newest comments live: unchanged, every comment still self-authored under `Klingdom`, none from Phil since #65 (20 days); last Phil commit still 2026-11-01. `inbox_agent.py --apply`: no mail credential, standing gap. Checked whether the fresh 07:35:54Z global harvest held anything the ~08:0x cycle's row-by-row pass had not already consumed: it had already closed that handoff (0 gap rows, every partial row prior-cited), so re-mining it would only re-derive the same zero-yield verdict. `RISKS.md` checked against `ops/state.json`: no drift.
+
+**Found nothing new.** No owner reply, no new harvest signal, no fresh defect beyond the 31 already-tracked warnings. Regenerated the one-cycle-stale dashboard: $0 of $20,000, $19 all-time from 1 sale, 1,383 commits in the trailing 7 days.
+
+**Went well:** letting preflight run to a genuine, uninterrupted end rather than assuming the usual network-wall truncation.
+
+**Did not go well:** nothing new; the still-cycling pattern issue #42 named, and OWNER-ACTIONS.md's 2026-12-03 one-click fix for, is unchanged.
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** hold the Phil-gated queue. Watch for a reply, the next harvest, or Phil acting on the PM-twin-cadence click.
+
+Pushed to main: dashboard files, `ops/cycle-signal.json`, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~09:1x slot): previous work confirmed finished without a redundant preflight; backlog re-read end to end, nothing newly unblocked
 
 Attached clean, ff-only onto origin/main, tree clean. Previous work confirmed finished without a sixth redundant preflight in under an hour: diffed current HEAD against the 08:53:45Z preflight-signal commit (97b6b9e57) instead, only dashboard/log/checkin bookkeeping changed since, no code or content risk. Confirmed no CI run attached to HEAD (doc-only commits correctly did not retrigger checks.yml). Reread BACKLOG-2026-09-07.md section 2 (room-guide mining, zero-yield since 2026-11-29, every row prior-cited) and section 6 (all 7 owner gates ranked, none actionable without Phil). 29 open issues unchanged, none from Phil since #65 (20 days); last Phil commit still 2026-11-01. Owner-notify floor not elapsed (last sent 2026-12-03T06:57Z). Nothing newly unblocked. Dashboard regenerated.
