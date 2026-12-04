@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~14:5x slot): independently re-verified the owner-gated state from scratch rather than cite it, nothing newly unblocked
+
+**Did.** Attached clean: checkout arrived shallow and detached, `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only` onto `origin/main` (117 commits fast-forwarded, no reset/force). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `GOALS.md`, `STATUS.md`, `OWNER-ACTIONS.md` and the last several `ops/NIGHTLY-LOG.md` entries fresh, not summarised.
+
+**Verified independently, not cited.** Confirmed the last Phil commit myself by author email rather than trust the log's own count: `43624a9c1` on 2026-11-01, 33 days before today. Re-pulled all 29 open GitHub issues live and read #65's and #42's own comment threads directly: unchanged roster, all `decision`/`P0`/`blocked-on-art`, every comment self-authored, none from Phil since #65 (2026-11-14, 20 days). Ran `room_guide_underperformance.py --check-history` live and checked its own claim rather than trust it: all 53 `partial` rows across all 20 rooms carry a `[prior mention...]` citation, zero uncited rows, so that mining lane is genuinely exhausted today, not merely asserted exhausted. `cold_read_ledger.py --stale`: 0. `inbox_agent.py --apply`: no mail credential, standing gap, reported unchecked not empty. `preflight.py --skip-tests` ran live: 0 FAIL through every gate reached (warnings only, all standing sandbox/credential gaps already documented), stalled 199s with no progress at `gate_generator_ownership`, the same documented foreground wall other cycles today hit; killed clean rather than let it hang indefinitely. Caught and discarded, not committed, the two stray artifacts that run left behind: a mid-run `ops/cycle-signal.json` checkpoint whose own `note` field says "partial pass, not a full preflight pass", and an asset-fingerprint-only diff in `site/living-room-deck.html` (query-string hashes changed, nothing else), the same transient concurrent-build-race shape A180 already documented; both restored from `HEAD`.
+
+**Did not send a push.** The one genuinely new item, issue #42's two-click cadence fix, was already pushed to Phil at 12:20:12Z today (`ops/last-owner-notification.json`), under the 48h floor, and nothing material has changed since. A second push now would be exactly the duplicate-notification race issue #42 itself documents.
+
+**Went well:** independently re-deriving every headline claim (Phil's silence window, the issue roster, the mining-lane exhaustion) instead of trusting the day's prior entries, and catching my own stray generator-ownership artifacts before they could be committed as finished work.
+
+**Did not go well:** `gate_generator_ownership` stalled rather than completed in this run; no new defect, the same standing foreground-time wall documented all day, but it means this pass's own tail (`gate_tests` and everything after it) is unchecked here, not passed.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate.
+
+**Next:** hold the Phil-gated queue. All non-Phil-gated mining lanes are exhausted against today's own fresh checks; watch for a reply on any of the 29 open issues or the two-click Routine fix (issue #42) being actioned.
+
+Pushed to main: this entry, dashboard files.
+
 ## PM check-in (~14:4x slot): previous work confirmed finished by diff, no duplicate push, holding Phil-gated queue
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, unchanged; skip a full preflight re-run too, since 6e5169afa (~13:5x) already ran one live to real completion (0 FAIL, 31 warnings) and only a routine corpus-rotation.json bookkeeping change has landed since.
