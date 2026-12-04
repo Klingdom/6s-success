@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~11:1x slot): previous work confirmed finished by a full live preflight run to real completion, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, unchanged from recent cycles.
+
+Attached clean, ff-only. Previous (10:5x) cycle confirmed finished, not cited: ran `preflight.py --skip-tests` live to real completion myself (one attempt lost its output to a buffering pipe, discarded as unchecked; also twice discarded a stray mid-run `cycle-signal.json` checkpoint the still-running process wrote). Result: 0 FAIL, 30 warnings, standing sandbox gaps only. Independently re-ran `cold_read_ledger.py --stale` (0) and `room_guide_underperformance.py --check-history` (every partial row prior-cited): both mining lanes still exhausted. `inbox_agent.py --apply`: no mail credential. Re-pulled all 29 open issues live: unchanged, none from Phil since #65 (20 days); last Phil commit still 2026-11-01. Owner-notify floor not elapsed.
+
+Pushed to main: this entry, dashboard files, `ops/cycle-signal.json`.
+
 ## Scheduled operator cycle, 2026-12-04 (~10:5x slot): full preflight run live to real completion, both mining lanes re-verified against today's fresh harvest, nothing newly unblocked
 
 **Did.** Unshallowed, ff-only attached to origin/main, tree clean on arrival, no open claims in STATUS.md. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and the newest NIGHTLY-LOG.md entries fresh, not summarized.
