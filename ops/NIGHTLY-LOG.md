@@ -2,7 +2,17 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-04 (~23:1x slot): previous work confirmed finished live, nothing newly unblocked, no duplicate push
+## PM check-in, 2026-12-04 (~23:4x slot): previous work confirmed finished live, nothing newly unblocked, no duplicate push
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found.
+
+Attached clean (fetch, genuine unshallow, ff-only, 32 commits fast-forwarded, tree clean before this cycle's own run). Previous work (the 23:1x check-in and the hourly bookkeeping after it) confirmed finished: diffed HEAD, only dashboard/state bookkeeping landed since, tree clean, main pushed.
+
+Ran `preflight.py --skip-tests` live myself rather than cite a sibling run: killed at the sandbox's own 170s foreground wall (exit 124) at the documented `gate_generator_ownership` network gate; every gate reached before that wall read 0 FAIL, same standing warnings as every recent cycle (no SSH key for analytics, no Stripe credential, no narrated films here, 7 of 88 rejected card heroes, 11 of 20 room pages on a drawing instead of a photo, Etsy fee page 403). Confirmed the last real `checks.yml` run (`92fde7970`, 05:15:13Z today) still reads success, and diffed every commit since it against HEAD by filename: the only non-bookkeeping files touched since were the weekly keyword-harvest data files, so no code change was left unverified by CI.
+
+Independently re-pulled rather than cited: 29 open GitHub issues via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest still #65 (2026-11-08, 26 days), none from Phil; `git log --author=phil` confirmed myself, still `43624a9c1`, 2026-11-01, 33 days of owner silence. `BACKLOG-2026-09-07.md` sections 2 to 7 read fresh: the room-guide mining lane remains the recorded zero-yield state (55 of 55 rows declined), sections 3 and 4 show nothing left that is not already owner-gated (C5/C6 behind Gemini billing and YouTube OAuth), and section 6's owner-gate table is unchanged, every row still waiting on a Phil click. `ops/last-owner-notification.json` shows a real send at 2026-12-04T12:20:12Z (issue #42's cadence-fix finding) already covering this exact state, inside its own 48h floor, nothing material changed since, so no duplicate push sent.
+
+Regenerated the dashboard and shipped this entry plus the preflight checkpoint. No price, product or page touched; `IndexNow` not applicable.
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found.
 
