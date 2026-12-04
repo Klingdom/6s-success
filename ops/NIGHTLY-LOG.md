@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~11:3x slot): the real preflight.py, not --skip-tests, run live to genuine completion (all 502 tests), confirming exhaustion rather than citing it
+
+**Did.** Unshallowed, ff-only attached to `origin/main`, tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md`, `OWNER-ACTIONS.md` and the last four `ops/NIGHTLY-LOG.md` entries fresh, not summarised.
+
+**Verified, not cited.** Ran `python ops/preflight.py` (the real command, not `--skip-tests`) in the background so the sandbox's foreground wall could not truncate it: all 502 tests ran to completion, every gate passed, 29 warnings, all documented standing sandbox gaps (no SSH deploy key, no Stripe credential, no analytics key, 7/88 rejected card heroes, no narrated films here). Independently re-ran `cold_read_ledger.py --stale` (0) and `room_guide_underperformance.py --check-history` myself rather than trust the 11:1x entry's claim: every partial row across all 20 rooms still carries a prior-mention citation, 0 gap rows. Checked the keyword harvest's own timestamp directly (07:35:55Z) against the 10:5x cycle's mining pass of the same file: unchanged, so re-mining would only re-derive the same zero-yield verdict. `inbox_agent.py --apply`: no mail credential, standing gap. Re-pulled all 29 open GitHub issues live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (20 days); confirmed issue #42 (the cadence question) is closed, with `OWNER-ACTIONS.md`'s two-link answer still standing and unactioned. Discarded a stray mid-run `ops/cycle-signal.json` checkpoint rather than commit it, matching the practice recent cycles already established.
+
+**Went well.** Letting the full, untruncated test suite run to a genuine end instead of `--skip-tests`, and independently re-deriving both mining-lane exhaustion claims instead of citing them.
+
+**Did not go well.** Nothing new; same fully owner-gated state as every cycle today.
+
+**Changing next cycle.** Nothing; no new defect class found.
+
+**Next.** Hold the Phil-gated queue: 29 open decision issues, none from Phil since #65; traffic unmeasured since 2026-10-02, pending `OWNER-ACTIONS.md` item 0b.
+
+Pushed to main: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~11:1x slot): previous work confirmed finished by a full live preflight run to real completion, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, unchanged from recent cycles.
