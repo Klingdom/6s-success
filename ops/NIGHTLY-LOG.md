@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~06:5x slot): full independent re-verification, nothing new found, the cadence decision from issue #42 is still unactioned
+
+**Did.** Attached clean (fetch, unshallow, ff-only onto origin/main, tree clean). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md`, `GOALS.md`, `OWNER-ACTIONS.md`, recent `NIGHTLY-LOG.md` entries fresh, not summarized.
+
+**Verified, not cited.** `preflight.py --skip-tests` to real completion: 0 FAIL, 31 standing warnings, all previously-diagnosed sandbox gaps. Independently re-ran `room_guide_underperformance.py --check-history` (0 gap, worst room 4%, every partial row prior-cited) and `cold_read_ledger.py --stale` (0 of 317): both mining lanes genuinely exhausted. `check_sellable.py`, `affiliate.py --check` clean. 29 open issues re-pulled live: unchanged, `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (20 days); `git log --author=phil` still ends 2026-11-01 (33 days silent). CI green on the latest content commit; `git log df8794f3b..HEAD -- site/ Dockerfile` empty, production current. No mail credential, inbox unchecked.
+
+**Checked something no recent entry had: whether issue #42's own recommendation was taken.** It was not. `list_triggers` shows both PM-twin routines (`:10`/`:40`) still enabled alongside the hourly operator; 1,391 commits in the trailing 7 days, nearly all reconfirmation. `OWNER-ACTIONS.md` already states the two disable links; not re-escalated, since it is already a single pending action.
+
+**Went well:** independently confirmed the exhausted state rather than trusting the chain of prior entries.
+
+**Did not go well:** the cadence decision remains unactioned 14 days on.
+
+**Next:** unchanged, hold the Phil-gated queue; no new workstream opened.
+
+HANDOFF-FILES: none
+
+Pushed to main: dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~06:1x slot): previous work independently reconfirmed finished via a live preflight run and fresh mining-lane checks, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: unchanged, watch the 29 open decision/P0/blocked-on-art issues for a reply from Phil; both non-Phil-gated mining lanes remain exhausted against the current harvest.
