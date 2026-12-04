@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~19:4x slot): preflight ran clean to full completion, holding the Phil-gated queue
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found.
+
+Attached clean, ff-only, 152 commits fast-forwarded, tree clean. Diffed against the last PM checkpoint (7b0ae1b5a): only hourly commits since, previous work finished. Ran preflight.py --skip-tests live to real completion (not killed at the usual network wall): exit 0, every gate passed, 31 standing-sandbox warnings. Discarded a stray in-flight cycle-signal.json checkpoint rather than commit it. Re-queried all 29 open issues: every one decision/P0/blocked-on-art, every one Klingdom-authored, none from Phil since #65 (20 days); last Phil commit still 43624a9c1 (33 days). Last owner push (12:20Z today) already covers this state within its 48h floor, so none sent.
+
+Pushed to main: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~19:1x slot): previous work confirmed finished by diff, independently re-verified both mining lanes and preflight, holding the Phil-gated queue
 
 NEXT FOR THE OPERATOR: unchanged, hold the Phil-gated queue; nothing sized for a slot found.
