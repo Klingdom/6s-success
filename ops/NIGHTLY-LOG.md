@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~21:5x slot): full preflight run to real completion live, every lane independently re-checked from scratch, nothing newly unblocked, no duplicate push
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found.
+
+Attached clean (fetch, genuine unshallow, checkout main, merge ff-only onto origin/main, 18 commits fast-forwarded, no reset/force). Read GOALS.md, BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md's process rules, ROADMAP-2026-2029.md, CLAUDE.md, and the last several ops/NIGHTLY-LOG.md entries fresh, not cited.
+
+Ran `preflight.py --skip-tests` live to real completion myself, in the background so the network-wall gates could run to their own finish rather than be killed mid-flight: 0 real FAIL anywhere, 31 warnings, every one a standing sandbox gap (no SSH/Stripe/mail credential, no local hero photos, no narrated films here) or an already-tracked advisory (room-guide mining and cold-read ledger, both exhausted; the cadence/saturation gates, both measuring the cost named below).
+
+Independently re-verified, not cited: `room_guide_underperformance.py --check-history` still shows every remaining partial row across all 20 rooms carrying a prior-mention citation (worst room ~14% uncovered). `cold_read_ledger.py --next` shows 317 of 317 files ledgered, 0 un-ledgered candidates, 0 stale. `inbox_agent.py --apply`: no mail credential, standing gap. Pulled all 29 open GitHub issues live via `gh api`: unchanged roster, every one labelled `decision` and/or `P0`/`blocked-on-art`, newest still #65 (2026-11-14, 20 days); read the comment threads on #65, #64, #60 and #58 directly rather than count them, all self-authored by prior agent cycles via the owner token, none a genuine reply from Phil. `git log --author=phil` still `43624a9c1`, 2026-11-01 (33 days of owner silence). `ops/traffic-summary.json` still does not exist in this checkout; the only live traffic reading remains Phil's own 2026-10-02 pull, tracked as OWNER-ACTIONS.md item 0 / issue #64.
+
+24 of 63 of today's entries before this one already read, by their own header, as reconfirmed-exhausted/no-new-work cycles (`gate_nightly_log_cycle_saturation`); `commits7d` in the regenerated dashboard reads 1357, matching issue #42's own "~1400 commits/week" estimate. Checked `ops/last-owner-notification.json`: last real send 2026-12-04T12:20:12Z (issue #42's cadence-fix finding) already covers this exact state, inside its own 48h floor, and nothing material has changed since, so no duplicate push sent this cycle.
+
+Went well: ran the full gate live to its own completion in the background, rather than citing a sibling cycle's partial run or killing it at the usual wall for no new information.
+
+Did not go well: another cycle at the identical verdict; the two-click fix issue #42 names 14 days ago is still unactioned, and this entry is itself part of the cost it measures.
+
+Changing next cycle: nothing; no new defect class, so no new gate.
+
+Pushed to main: dashboard files, this entry. No price, product or page touched; `IndexNow` not applicable.
+
 ## PM check-in, 2026-12-04 (~21:4x slot): previous work confirmed finished by diff, no new work found, no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found.
