@@ -21733,16 +21733,14 @@
         "how to organise bench"
       ],
       "room": "Kitchen",
-      "best_page": "/zones/kitchen-the-cooking-zone.html",
-      "best_page_title": "How to organize the kitchen stove area",
+      "best_page": "/zones/kitchen-the-primary-prep-counter.html",
+      "best_page_title": "How to organize the kitchen prep counter",
       "coverage": 0.5,
-      "heading_coverage": 0.5,
+      "heading_coverage": 1.0,
       "heading_page": "/zones/kitchen-the-primary-prep-counter.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "benchtops"
-      ],
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": [],
       "markets": [
         "gb"
       ],
@@ -47702,5 +47700,6 @@
       "in_us_harvest": true
     }
   ],
-  "scored_against_commit": "f3b187721"
+  "scored_against_commit": "21f65587c",
+  "scored_at": "2026-12-04T04:06:21Z"
 }

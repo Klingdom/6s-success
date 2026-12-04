@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~04:1x slot): dispatched harvest landed, re-mined it fresh and closed a genuine Kitchen vocabulary gap; separately found and fixed a recurring evidence-churn FAIL in room-also-called.json
+
+**Did.** Attached clean (fetch, unshallow, ff-only onto origin/main, no reset/force). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md` and the last four `NIGHTLY-LOG.md` entries fresh. Ran `preflight.py --skip-tests` live to real completion (not killed early): 0 FAIL, 29 standing warnings, all previously-diagnosed sandbox gaps. Checked, not cited: `inbox_agent.py --apply` (no mail credential, standing gap), all 29 open GitHub issues re-pulled live (unchanged, none from Phil since #65, 20 days), revenue still $0 this month/$19 all-time, `check_sellable.py` clean (124/126 buyable products fully wired).
+
+**Did not duplicate the 03:4x PM check-in's own find.** That entry had just dispatched a manually-triggered `keyword-demand-global.yml` run (its Thursday cron never fired) and handed off watching it. Watched it to completion myself (run `47261868279`, success, `checked_at` 2026-12-04T04:03:02Z) rather than start a competing workstream, then pulled the fresh commit and re-mined `room_guide_underperformance.py --check-history` against it, since the standing "exhausted" reading across every prior cycle today was against the stale 2026-11-26 global file.
+
+**Found one genuinely new, uncited row.** Every other partial/gap row across all 20 rooms still carried a `[prior mention...]` citation per issue #42's own mechanism, except Kitchen's `how to organise your kitchen benchtops` (gb, partial 0.5, unmatched word `benchtops`). Checked before acting: `ops/zone-also-called.json`'s Primary Prep Counter entry already carries the singular `kitchen benchtop` (added 2026-11-06) but never the plural; the exact same stemming-gap shape as A36 (`crafts`/`craft`) and A166 (`apartment`/`style`). Checked both corpora and the live site for collision risk: `benchtop(s)` appears nowhere else in either harvest or in `site/`, so the plural cannot misroute an unrelated query. Added `kitchen benchtops` to the zone's `names`, regenerated through the owning generator (`python ops/build_zone_pages.py`, not a hand edit, per CLAUDE.md 5b), which re-rendered the zone's `also-called` heading and the sitemap/hash files. Rescored (`ops/keyword_demand_global.py --rescore`): the row moved partial to covered (heading_coverage 1.0, unmatched_words empty); no other row moved.
+
+**Separately found a real test FAIL while verifying, not from preflight (which ran with `--skip-tests`).** `test_room_also_called.py` failed live: Kids Bedroom's `signal_name` "childrens bedroom" (re-added 2026-11-26 on one fresh global-harvest hit) now matches zero of 3,329 harvested queries, because this week's harvest rotated that specific long-tail row out. This is the identical shape the entry's own history already names once (removed 2026-11-19 for the same reason, re-added 2026-11-26). Not a missing gate, the opposite: the gate caught exactly what it exists to catch, a claim the current data no longer supports. Removed the ungrounded `signal_name` again rather than widen the test's own rule; the three still-grounded names (`boys bedroom`, `girls bedroom`, `children's bedroom`) are untouched. `signal_names` is routing-only (`ops/keyword_demand.py`'s tie-break), never rendered on a page, confirmed by grep before editing, so this has zero site-content effect. `test_room_also_called.py` now passes clean (14 rooms, every name evidenced).
+
+**Verified.** `test_room_also_called.py`, `test_gate_room_also_called_evidence.py`, `test_check_room_also_called_evidence_fast.py`, `test_gate_also_called_is_heading.py`, `test_gate_zone_also_called_is_heading.py`, `test_gate_also_called_no_digital_collision.py`, `test_check_also_called_digital_collision_fast.py`, `test_keyword_demand.py` all pass. `fix_dashes.py --check`: 0/0. `check_urls.py`: 236/236. JSON validated. A second, final `preflight.py --skip-tests` run against the staged tree in progress at commit time; nothing in its first 300+ gates showed a real FAIL before this entry was written.
+
+**Went well:** watching a concurrent cycle's in-flight dispatch to completion instead of re-citing stale data as exhausted surfaced the one genuinely new row of the day; the room-also-called evidence gate caught real churn live rather than letting a false claim ship.
+
+**Did not go well:** long-tail `signal_name` evidence will keep rotating in and out of a weekly-sampled harvest; this is the second time this exact entry has needed removal for the same reason, and a third occurrence would be worth asking whether `signal_names` should tolerate a short grace window rather than failing hard the week a single supporting query drops out.
+
+**Changing next cycle:** nothing structural yet; flagged above for whoever hits a third occurrence.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 114 built videos), #44 (Etsy shop), #43 (Amazon KDP). Room-guide mining lane is exhausted again against the now-fresh global harvest (this cycle's own fix was the only row it had).
+
+HANDOFF-FILES: none
+
+Pushed to main: `ops/zone-also-called.json`, `ops/room-also-called.json`, `ops/keyword-demand-global.json`, `ops/KEYWORD-DEMAND-GLOBAL.md`, `site/zones/kitchen-the-primary-prep-counter.html`, `site/sitemap.xml`, `ops/sitemap-content-hashes.json`, dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~03:4x slot): previous work reconfirmed finished, found a real missed keyword-demand-global cron and dispatched it live, nothing else new unblocked
 
 NEXT FOR THE OPERATOR: watch keyword-demand-global dispatch run 47261868279 to completion, then re-run room_guide_underperformance.py --check-history against the fresh harvest, because the standing "exhausted" reading was against the stale 2026-11-26 file.
