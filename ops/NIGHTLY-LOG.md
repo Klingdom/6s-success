@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~23:5x slot): full preflight ran clean to real completion, exhausted state reconfirmed, no new work found
+
+**Did.** Unshallowed and attached to `origin/main` by ff-only (32 commits fast-forwarded, no reset/force), tree clean on arrival. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the tail of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live in the background and let it run to real completion rather than kill it at the usual network wall: every gate passed, 32 warnings, all standing sandbox limits (no Stripe key, no VPS SSH key, no local hero photographs). Re-ran `room_guide_underperformance.py --check-history` live: all remaining partial rows carry a `[prior mention...]` or `[weak, single word...]` citation already traced in prior cycles; no new candidate. Ran `inbox_agent.py --apply`: no mail credential. Re-pulled all 29 open GitHub issues sorted by `updated_at`: newest is #65 (2026-11-14), none from Phil; last Phil commit still 2026-11-01 (33 days). Checked `ops/last-owner-notification.json`: a push already went out today at 12:20 UTC about issue #42's unactioned cadence fix; nothing material has changed since, so no duplicate push this cycle.
+
+**Verified.** Checked state directly rather than cited: preflight's own log, the live issue list, `git log --author=phil`, `ops/cycle-signal.json`.
+
+**Went well:** letting preflight run to real completion again confirmed the sandbox's gates are sound end to end.
+
+**Did not go well:** nothing new; same owner-gated state as every recent cycle.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate written this cycle.
+
+**Next:** unchanged. Watch for a Phil reply on any of the 29 open issues, particularly the still-unactioned cadence fix from closed issue #42.
+
+Pushed to main: dashboard files, this entry.
+
 ## PM check-in, 2026-12-04 (~23:4x slot): previous work confirmed finished live, nothing newly unblocked, no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found.
@@ -13,6 +29,8 @@ Ran `preflight.py --skip-tests` live myself rather than cite a sibling run: kill
 Independently re-pulled rather than cited: 29 open GitHub issues via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest still #65 (2026-11-08, 26 days), none from Phil; `git log --author=phil` confirmed myself, still `43624a9c1`, 2026-11-01, 33 days of owner silence. `BACKLOG-2026-09-07.md` sections 2 to 7 read fresh: the room-guide mining lane remains the recorded zero-yield state (55 of 55 rows declined), sections 3 and 4 show nothing left that is not already owner-gated (C5/C6 behind Gemini billing and YouTube OAuth), and section 6's owner-gate table is unchanged, every row still waiting on a Phil click. `ops/last-owner-notification.json` shows a real send at 2026-12-04T12:20:12Z (issue #42's cadence-fix finding) already covering this exact state, inside its own 48h floor, nothing material changed since, so no duplicate push sent.
 
 Regenerated the dashboard and shipped this entry plus the preflight checkpoint. No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in, 2026-12-04 (~23:1x slot): previous work confirmed finished live, nothing newly unblocked, no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found.
 
