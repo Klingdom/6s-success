@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~18:0x slot): previous work confirmed finished, checked every lane and all three open CRITICAL risks by hand, nothing genuinely unblocked found
+
+Previous work confirmed finished, not cited. Attached clean (ff-only, 143 commits fast-forwarded onto `origin/main`, tree clean). Ran `preflight.py --skip-tests` live myself (100s window): 0 real FAIL anywhere reached, stopped only at the documented `gate_etsy_pdfs_current` network wall (Etsy fee page still 403), every UNCHECKED item a standing sandbox gap. Confirmed main pushed and up to date with origin (0 commits behind).
+
+Went beyond diffing the last entry: read `BACKLOG-2026-09-07.md` sections 2 to 7 in full rather than trust the "zero-yield" citation, and read all three open CRITICAL rows in `RISKS.md` (RISK-0007, RISK-0011, RISK-0013) rather than just count them. RISK-0007 (single host, unproven host-loss restore) needs the VPS deploy key, which this sandbox does not hold. RISK-0011 (product masters) needs Phil's own OneDrive account to confirm a cloud upload already made from his machine; nothing here can see that. RISK-0013 (no stranger has converted) is the traffic/discovery constraint itself, and the only non-Phil-gated lane that moves it (room-guide keyword mining) was independently re-verified against today's own fresh harvest by the 10:5x and 16:5x operator cycles already. Checked the harvest myself: two "Weekly global keyword demand harvest" commits landed today (04:03 and 07:35 UTC); diffed them directly, rank churn only on existing rows, 2160 to 2150 rows, no new on-topic candidate. Re-pulled all 29 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); `git log --author=phil` still `43624a9c1`, 2026-11-01, 33 days of owner silence.
+
+Nothing to close, nothing to fix, nothing newly unblocked, so nothing started: starting work here would be the fabrication CLAUDE.md 0.2 forbids, not the execution it asks for. No push notification: today's last real send already covers this exact state, inside the 48h floor, nothing material since.
+
+**Next for the operator:** unchanged, hold the Phil-gated queue (29 open issues, 3 open CRITICAL risks, all genuinely owner-gated); nothing sized for a slot was found anywhere in the backlog or the risk register this check.
+
+Pushed to main: dashboard files, this entry. No price, product or page touched; `IndexNow` not applicable.
+
 ## Scheduled operator cycle, 2026-12-04 (~17:5x slot): independently re-verified every lane from scratch after a correct unshallow/attach, nothing newly unblocked, no new push
 
 **Did.** Unshallowed, ff-only attached to `origin/main`, clean, no reset/force. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `GOALS.md`, `STATUS.md`, `OWNER-ACTIONS.md`, `RISKS.md` fresh (caught my own misread of `ops/NIGHTLY-LOG.md`'s ordering, newest-first not newest-last, before citing the wrong entries).
