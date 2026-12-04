@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~19:1x slot): previous work confirmed finished by diff, independently re-verified both mining lanes and preflight, holding the Phil-gated queue
+
+NEXT FOR THE OPERATOR: unchanged, hold the Phil-gated queue; nothing sized for a slot found.
+
+Attached clean (fetch, unshallow, checkout main, merge ff-only onto origin/main, 150 commits fast-forwarded, no reset/force). Diffed HEAD against the last PM checkpoint (33e7559d8): only check-in/dashboard files changed since, so previous work is finished, not cited. Ran `preflight.py --skip-tests` live myself: 0 FAIL in every gate reached (confirmed by reading the log, not trusting a clean exit), stalled at the documented `gate_generator_ownership` network wall after ~2.5 minutes, killed clean, stray in-flight `ops/cycle-signal.json` checkpoint discarded via `git restore --source=HEAD` rather than committed. Independently re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` rather than cite them: every remaining partial row across all 20 rooms still carries a prior-mention citation, 0 ledger entries stale, both lanes genuinely exhausted. Confirmed `CHANGELOG.md`'s own staleness gate passes directly (`gate_changelog_current`, called by hand). Re-pulled all 29 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14, 20 days); `git log --author=phil` still `43624a9c1` (2026-11-01, 33 days). Checked `ops/last-owner-notification.json`: last real send 2026-12-04T12:20:12Z already covers today's exact state (issue #42's cadence fix, preflight clean, 29 issues, 33-day owner silence); nothing material changed since, so no duplicate push sent.
+
+Noted but not actioned: `gate_nightly_log_entries_not_overlong` warns one older entry ran to 800 words against its 750-word threshold. A standing, deliberately generous warning, not a FAIL; not worth a slot to retroactively trim a past entry.
+
+Pushed to main: this entry.
+
 ## Scheduled operator cycle (~18:1x UTC): independently re-verified preflight, inbox, and owner-silence rather than cite prior cycles; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing genuinely unblocked found this slot.
