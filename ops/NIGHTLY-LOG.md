@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~08:0x slot): full preflight ran clean to completion, both mining lanes re-verified exhausted against the freshest harvest, dashboard regenerated
+
+Unshallowed, ff-only attached to `origin/main` (61 commits), tree clean. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `GOALS.md` and recent `ops/NIGHTLY-LOG.md` entries fresh.
+
+**Did.** Ran `python ops/preflight.py` (full suite, not `--skip-tests`) live to completion: 0 real FAIL, 29 warnings, all standing sandbox limits or already-known advisories. It auto-enabled `core.hooksPath` (unset here). Re-mined the room-guide/keyword lane against the freshest global harvest (`checked_at` 07:35:54Z, landed just before this cycle): 0 gap rows, worst room 6% uncovered, every partial row already `[prior mention]`-cited; opened several citations directly to confirm rather than trust the annotation. `cold_read_ledger.py --stale`: 0. Re-pulled all 29 open GitHub issues: unchanged, none from Phil since #65 (20 days). Confirmed issue #42 closed with a one-click owner action already filed. `inbox_agent.py --apply`: no mail credential. Regenerated the dashboard (one commit had landed since the last regen).
+
+**Verified.** Discarded one stray in-flight `cycle-signal.json` checkpoint (preflight's own mid-pass write) rather than commit a transitional state. Checked today's 58 prior commits before starting so nothing here duplicates concurrent sessions' work (design-ideas handoff, deploy-verdict chain already closed today).
+
+**Went well:** letting preflight run uninterrupted to a real, complete end rather than killing it at the usual wall.
+
+**Did not go well:** nothing new; same owner-gated state dozens of cycles today already confirmed.
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** unchanged. Every unblocked lane is exhausted against today's freshest data. Watch for a Phil reply on any of the 28 remaining decision/P0 issues, or the next harvest.
+
+Pushed: dashboard files, `cycle-signal.json`, this entry. No content, price or product touched; no push notification (no material change beyond what today's other cycles already reported).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~07:1x slot): previous work confirmed finished by a live preflight run to completion; regenerated the one stale thing found; nothing newly unblocked
 
 Attached clean, ff-only onto origin/main, tree clean. Previous work (the 07:0x "design ideas" scope decline) confirmed finished, not cited: ran `preflight.py --skip-tests` live to real completion myself, 0 FAIL, 30 standing warnings, same documented sandbox gaps (no Stripe credential, no ssh key, no local heroes photos). Discarded two stray in-flight `ops/cycle-signal.json` checkpoints along the way rather than commit them, one of them the transient build-fingerprint race (A180) on several `site/zones/*.html` files, which self-healed before I could even diff it. Independently re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale`: both mining lanes still exhausted, every partial row prior-cited. Re-pulled all 29 open GitHub issues: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (20 days).
