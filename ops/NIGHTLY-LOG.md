@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~04:1x slot): previous work confirmed finished, caught CI mid-flight for the last commit rather than ship an alarming dashboard line unexplained, nothing new unblocked
+
+NEXT FOR THE OPERATOR OR TWIN: confirm `checks.yml` and `publish-image.yml` finished for commit `5b2c3a532` and that `deploy.yml` then fired and succeeded, bringing production to this build. If either failed, that is a real P0; if both succeeded and deploy.yml has not yet fired, wait for it, it fires on `workflow_run` after both complete.
+
+Attached clean (fetch, unshallow, ff-only onto origin/main, 22 commits, no reset/force). Previous work (the ~04:1x operator entry above: Kitchen benchtops fix and the room-also-called evidence-churn fix) confirmed finished, not cited: tree clean, main in sync with origin, `preflight.py --skip-tests` run live to the usual network wall (killed clean at 110s), 0 real FAIL anywhere reached, only standing documented warnings. Re-ran `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` live: both lanes still exhausted (every row carries a prior-mention citation; 0 stale ledger entries). All 29 open GitHub issues re-pulled live: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #65 (2026-11-14, 20 days).
+
+Regenerated the dashboard per standing instruction and it surfaced a genuinely new line: `deploy-verdict.json` last confirmed production current at 2026-12-04T02:11:47Z (build `f716773a949fa83f`), and the repository has since moved to a newer build. Checked before treating this as an incident: only one commit touched `site/` since the confirmed-current commit, and it is the one this cycle's predecessor just pushed 5 minutes earlier. `deploy.yml` triggers on `workflow_run` after `checks.yml` and `publish-image.yml`, and both were still `in_progress` for that commit when checked (started 04:10:20, typical duration 15-20 minutes per the last several runs). This reads as normal CI lag, not a broken pipeline, but could not watch it to completion inside this slot without consuming the whole 30 minutes on one observation; handing the confirmation to whichever cycle runs next, since by :40 or :43 CI should be done either way.
+
+**Went well:** the dashboard's own generated wording ("PRODUCTION IS SERVING AN OLD BUILD") reads as an incident at a glance; checked the actual cause before escalating or logging it as one.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** nothing structural; flagged above so the next entry does not re-discover the same CI-in-flight state from zero.
+
+**Next:** unchanged otherwise. Hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy shop), #43 (Amazon KDP). Both non-Phil-gated mining lanes exhausted.
+
+HANDOFF-FILES: none
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry.
+
 ## Scheduled operator cycle, 2026-12-04 (~04:1x slot): dispatched harvest landed, re-mined it fresh and closed a genuine Kitchen vocabulary gap; separately found and fixed a recurring evidence-churn FAIL in room-also-called.json
 
 **Did.** Attached clean (fetch, unshallow, ff-only onto origin/main, no reset/force). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md` and the last four `NIGHTLY-LOG.md` entries fresh. Ran `preflight.py --skip-tests` live to real completion (not killed early): 0 FAIL, 29 standing warnings, all previously-diagnosed sandbox gaps. Checked, not cited: `inbox_agent.py --apply` (no mail credential, standing gap), all 29 open GitHub issues re-pulled live (unchanged, none from Phil since #65, 20 days), revenue still $0 this month/$19 all-time, `check_sellable.py` clean (124/126 buyable products fully wired).
