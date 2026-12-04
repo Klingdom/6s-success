@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-04 (~06:1x slot): previous work independently reconfirmed finished via a live preflight run and fresh mining-lane checks, nothing newly unblocked
+
+NEXT FOR THE OPERATOR: unchanged, watch the 29 open decision/P0/blocked-on-art issues for a reply from Phil; both non-Phil-gated mining lanes remain exhausted against the current harvest.
+
+Attached clean, ff-only onto origin/main, tree clean, 0 ahead/behind. Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live to real completion, 0 real FAIL, 30 standing warnings. Independently re-ran `room_guide_underperformance.py --check-history` (0 gap, worst room 6% uncovered, every partial row prior-cited) and `cold_read_ledger.py` (317/317, 0 candidates, 0 stale). Re-pulled all 29 open issues: unchanged, all `decision`/`P0`/`blocked-on-art`, newest #65 at 2026-11-14 (20 days), none from Phil. Deploy-verdict and STATUS.md citations already match. `last-owner-notification.json` shows a send 23h ago, inside its 48h floor, no material change, so no push sent.
+
+Pushed to main: dashboard files, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~05:4x slot): previous work confirmed finished, nothing newly unblocked, no large new work started at this slot
 
 NEXT FOR THE OPERATOR: unchanged, watch the 29 open decision/P0/blocked-on-art issues for a reply from Phil; both non-Phil-gated mining lanes (room-guide, cold-read) remain exhausted against the current harvest, and the next scheduled keyword harvest does not fire until Wednesday/Thursday.
