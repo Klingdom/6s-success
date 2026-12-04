@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-04 (~01:5x slot): found and fixed the real cause of publish-image.yml's CI failure, the actual production-blocking defect this cycle, rather than a sixth reconfirmed-exhausted entry
+
+Attached clean (fetch, unshallow, ff-only onto origin/main, no reset/force). Checked production deploy status directly rather than cite it: the live publish-image.yml run on 68ae9a5b0d (01:17:31Z) FAILED, meaning HEAD's site/ has not actually shipped since fb5f59ca (2026-12-02T03:02:59Z), almost two days of real commits sitting unpublished, exactly the gate_publish_image_current FAIL this preflight pass surfaced.
+
+Pulled the failed job's own log rather than guess: gate_tests failed two files. One was test_status_email_throttle.py: ModuleNotFoundError, reportlab. checks.yml, status-email.yml and roadmap-report.yml each install reportlab in their own step (deliberately kept out of ops/requirements.txt, which also installs inside fulfil-orders.yml with live payment/mail secrets); publish-image.yml, which runs the identical gate_tests pass, never got that same step when the others did (00:1x cycle fixed checks.yml only). Added the identical step there, same reasoning, same no-secret-in-scope scope. The second failing file, test_gate_keyword_demand_global_rescored_current.py, resolved itself on a fresh rescore (free, no network); ops/keyword-demand-global.json re-derived against current HEAD.
+
+Verified: test_status_email_throttle.py and the rescore test both pass locally with the fix; preflight.py --skip-tests run twice to full completion, 0 new FAIL beyond the one being fixed (will not clear until the workflow itself reruns green) and the standard dirty-tree generator-ownership FAIL against this own uncommitted diff.
+
+Not done: confirming the next publish-image.yml run is actually green; this push retriggers it (the workflow's own path filter covers its own file) but cannot self-verify from here.
+
+Next: watch this push's publish-image.yml run. If green, production catches up on everything shipped since fb5f59ca. Owner-gated queue otherwise unchanged.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-04 (~01:1x slot): previous work independently reverified finished via a real completed preflight pass (not killed at the usual wall); nothing new unblocked
 
 Attached clean, ff-only onto 68ae9a5b0. Did not cite the 00:4x fix (eeaf65fd8): ran preflight.py --skip-tests live to real completion (first attempt died silently at the 30-min cap, buffered stdout lost; re-ran unbuffered). Exit 0, every gate passed, 32 standing warnings. Fix genuinely finished.
