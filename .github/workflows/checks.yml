@@ -281,6 +281,18 @@ jobs:
       - name: Install python dependencies
         run: pip install --quiet -r ops/requirements.txt
 
+      # test_status_email_throttle.py imports ops/status_pdf.py, which imports
+      # reportlab at module level for the PDF it renders elsewhere. reportlab
+      # is deliberately not in ops/requirements.txt (see that file's own
+      # comment): that file also installs inside fulfil-orders.yml, which runs
+      # with STRIPE_SECRET_KEY and SMTP_PASS in the environment, so a PDF-only
+      # dependency does not belong there. status-email.yml and
+      # roadmap-report.yml already install reportlab in their own step for the
+      # same reason; this does the same, here, where no payment or mail
+      # credential is in scope.
+      - name: Install the PDF renderer, for test_status_email_throttle.py
+        run: pip install --quiet reportlab
+
       # WITHOUT THIS, ONE GATE HAS NEVER ACTUALLY RUN HERE.
       #
       # gate_no_dangling_js_references scans every shipped script for a
