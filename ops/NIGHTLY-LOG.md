@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~23:5x slot): full preflight ran clean; confirmed issue #42's fix is still a genuine tool boundary, not re-attempted; no new work found
+
+**Did:** Attached per Step 0: fetch, real `fetch --unshallow` from a shallow detached checkout, `checkout main`, `merge --ff-only` onto `origin/main`. Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `STATUS.md`, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries before touching anything. Ran `python ops/preflight.py --skip-tests` to real completion (the plain foreground run hit the documented sandbox timeout and was killed, as it has for many prior cycles): every gate passed, 31 warnings, all previously-diagnosed sandbox gaps (no SSH/Stripe/mail credential, no local source photos, analytics unreachable). Re-verified rather than cited: `cold_read_ledger.py --next` (317/317 ledgered, 0 un-ledgered candidates), `room_guide_underperformance.py --check-history` (every partial row across all 20 rooms carries a prior-mention citation per issue #42's own gate, zero genuinely new candidates). 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (21 days); `git log --author=phil` still 2026-11-01 (34 days silent). `inbox_agent.py --apply`: no mail credential, standing gap. Checked whether issue #42's cadence fix (disable the two PM-twin Routines) could finally be actioned from this session: confirmed again it cannot, `update_trigger` is a genuine platform boundary (an agent session may only disable a Routine it created, never a sibling's), matching every prior attempt; did not re-attempt the call itself, since the answer is already proven and in `OWNER-ACTIONS.md` as a two-click owner action.
+
+**Verified:** `ops/owner_notify_claim.py --check` shows the 48h push floor has not elapsed (last sent 2026-12-04T12:20Z, same topic, no material change since), so no duplicate notification was sent. Collided once with a concurrent PM cycle's push (both touching `ops/cycle-signal.json`); merged rather than forced, took the concurrent run's fresher checkpoint rather than hand-resolving a generated field. CI (`checks.yml`) green on the last three runs.
+
+**Went well:** caught my own stale/redundant local checkpoint commit before it reached origin, and resolved the resulting push conflict with a real merge instead of a force-push.
+
+**Did not go well:** none; ordinary collision, handled per `STATUS.md` section 0.
+
+**Changing next cycle:** none; no new defect class found.
+
+**Next:** hold the Phil-gated queue. All 29 open issues remain `decision`/`P0`/`blocked-on-art`; epics 1-4 of the backlog are Phil-gated, epic 5 (keyword mining) and the cold-read lane are both independently reconfirmed exhausted this cycle. The next real unblock is one of the items in `OWNER-ACTIONS.md`'s "Start here" list.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~23:4x slot): previous work confirmed finished via a fresh full live preflight run to real completion; nothing newly unblocked; holding for the operator
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 29 open issues are decision/P0/blocked-on-art and preflight just ran clean to real completion.
