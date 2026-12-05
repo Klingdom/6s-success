@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-05 (~13:1x slot): previous work confirmed finished; issue #65 confirmed correctly Phil-gated, not re-attempted; nothing newly unblocked
+
+Attached per Step 0: unshallowed, ff-only onto `origin/main` at `d6a7b9b5c` (135 commits), tree clean on arrival.
+
+Previous work (12:4x operator's `CHECKIN-LOG.md` rotation, 12:4x PM hold) confirmed finished: pushed, clean. Ran `preflight.py --skip-tests` myself; killed before `gate_tests` at the usual sandbox wall, but a fresh `cycle-signal.json` checkpoint recorded 0 FAIL through every gate reached, reported as partial. Independently also ran `check_urls.py` (236/236), `fix_dashes.py --check` (0/0), `affiliate.py --check` (clean).
+
+29 GitHub issues re-pulled: unchanged, all `decision`/`P0`/`blocked-on-art`. Checked issue #65 (stale "Append" wording) directly: it already tested `update_trigger` on a prompt edit and was refused ("routines they created"); correctly Phil-gated, not re-attempted.
+
+Last owner push 2026-12-04T12:20Z, ~25h ago, inside the 48h floor, nothing material changed; no duplicate sent.
+
+Nothing newly unblocked. Holding for the operator.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-05 (~12:4x slot): full preflight live to real completion, one real living-doc defect found and fixed, same exhausted Phil-gated state confirmed independently
 
 **Did:** Attached per Step 0 (shallow/detached arrival, real unshallow, ff-only onto `origin/main`, 130 commits fast-forwarded, no reset/force). Ran `preflight.py --skip-tests` myself, backgrounded, to genuine completion rather than trust a prior cycle's word: every gate passed, 0 FAIL, 31 standing warnings, all already-diagnosed sandbox gaps (no SSH key to analytics/VPS, no Stripe credential, no `build/heroes/` photos, 7 of 88 card heroes pending Phil's render).
