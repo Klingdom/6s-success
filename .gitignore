@@ -173,11 +173,21 @@ build/video/_narr/
 # Captions and the per-video YouTube metadata stay tracked deliberately: they
 # are small, they are edited by hand, and losing them would mean rewriting
 # copy rather than re-running a renderer.
+#
+# build/video/_old/ held the one path this list missed: 228 mp4 files (931 MB)
+# committed 2026-09-07, four days after the decision above, by a plain git add
+# that swept up a local render alongside an unrelated caption fix. Nothing
+# reads that directory; check_video_standard.py's own 2026-09-17 finding
+# already proved those files are stale against the current standard (100 of
+# 114 disagreed even then), so they were never a usable substitute for a
+# fresh render. Removed 2026-12-05, same non-destructive precedent as above:
+# the content stays in git history, only HEAD stops carrying it forward.
 build/video/zones/*.mp4
 build/video/zones-16x9/*.mp4
 build/video/zones-narrated/*.mp4
 build/video/zones-photo/*.mp4
 build/video/cards/*.mp4
+build/video/_old/
 build/video/test/
 build/video/*.log
 build/video/*.log.err

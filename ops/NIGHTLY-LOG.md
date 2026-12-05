@@ -14813,3 +14813,19 @@ HANDOFF-FILES: none
 
 HANDOFF-FILES: none
 
+
+## Scheduled operator cycle, 2026-12-05: removed 931 MB of stale, policy-violating tracked video rather than mine the exhausted keyword lane again
+
+**Did:** Attached per Step 0 (unshallow, ff-only onto `d8d6654da`, 183 commits). Confirmed epics 1-4 genuinely owner-gated (31 open GitHub issues, all `decision`, none from Phil since #65) and epic 5 genuinely zero-yield (fresh `room_guide_underperformance.py --check-history` run live: every one of 55 partial rows across 20 rooms carries a prior-mention or weak-match citation, nothing new). Picked epic 6. Checking why `youtube_upload.py --check` reports 0 ready despite the backlog's "102 finished" framing led to `build/video/_old/`: 228 .mp4 files (931 MB) tracked in git since 2026-09-07 (`b6fe71651`), four days after Phil's own `6d0094dd1` ("keep video out of git going forward," the reason being exactly this kind of bloat) and in a path `.gitignore` never covered.
+
+**Verified:** the YouTube-ready finding is not a bug: `jobs()` correctly finds no narrated mp4 here because real renders only ever exist on Phil's machine (CLAUDE.md 5d, checked before acting). The `_old` files are not a usable substitute either, confirmed rather than assumed: `check_video_standard.py`'s own 2026-09-17 finding already proved all of them predate the caption/standard fix and 100 of 114 disagree with it. So removing them loses nothing live.
+
+**Went well:** the generic `gate_no_tracked_gitignored_dirs` needed no new code, only the new `.gitignore` line; proved it still fires by planting a stray tracked file at the path and watching it name it, then restoring.
+
+**Did not go well:** this sat for three months because every prior cycle's video work looked at `zones-narrated` (the correct, checked path) and never had reason to look at a sibling directory nothing reads.
+
+**Changing next cycle:** none; the existing gate already generalises, so no new gate class was needed, just closing the one path it didn't know about yet.
+
+**Next:** `git rm --cached`, non-destructive (history keeps the content). Full `preflight.py --skip-tests` and `affiliate.py --check` clean before and after. Dashboard regenerated. Nothing in epics 1-4 newly unblocked; no price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
