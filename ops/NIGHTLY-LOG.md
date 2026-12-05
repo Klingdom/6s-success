@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~17:5x slot): preflight clean after self-healing one stray fixture, fresh harvest re-confirms epic 5 zero-yield, holding Phil-gated queue
+
+**Did:** Attached per Step 0: real unshallow from a shallow detached checkout, `checkout main`, ff-only onto `origin/main` at `505c4bc29`. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `GOALS.md`, recent `NIGHTLY-LOG.md` entries. Ran `preflight.py --skip-tests` live to real completion (not killed): one self-healing FAIL (a leftover `_audit_catalog_fixture` file from an earlier interrupted run, which the gate deletes itself), 33 standing sandbox-limit warnings, otherwise clean. `affiliate.py --check` clean. `inbox_agent.py --apply`: no mail credentials here, standing gap. 29 open GitHub issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. CI (`checks.yml`, `publish-image.yml`, `deploy.yml`) all green.
+
+**Verified:** `room_guide_underperformance.py --check-history` re-run against the 2026-12-04 keyword harvest (newer than the 2026-11-29 zero-yield finding): all rows across every room still carry a prior-decline citation. Genuinely still zero-yield, checked against fresh data, not cited stale.
+
+**Went well:** the pre-push hook caught stale asset fingerprints on `site/family-room-deck.html` left by my own earlier foreground `preflight.py` run that I killed by timeout; `ops/fingerprint_assets.py` and `ops/sync_push.py` (regenerates true outputs on conflict instead of merging them) handled both that and a concurrent push cleanly, no hand-resolved generated file.
+
+**Did not go well:** lost real time to my own two mistakes (running preflight in the foreground with a timeout that killed it mid-write, and not reaching for `sync_push.py` before a plain `git push`).
+
+**Changing next cycle:** nothing in tooling; the mistakes were operator error, not a gap `preflight.py` or `sync_push.py` failed to catch.
+
+**Next:** dashboard regenerated. No price, product or page touched; `IndexNow` not applicable. Holding the Phil-gated queue (issue #42's two-click cadence fix still unactioned).
+
+HANDOFF-FILES: none
+
 ## PM check-in
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 29 open issues are labelled decision or blocked-on-art and none moved this cycle.
