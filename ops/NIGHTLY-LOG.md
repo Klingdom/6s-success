@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~14:0x slot): full preflight live to completion, two transient concurrency FAILs independently disproved, state confirmed exhausted below the Phil-gated line, no duplicate notification sent
+
+**Did:** Attached per Step 0, real unshallow from a shallow detached checkout, ff-only onto `origin/main`, tree clean. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `STATUS.md`, `OWNER-ACTIONS.md`, and the most recent `ops/NIGHTLY-LOG.md` entries directly (the file is newest-first; an early read of this cycle mistakenly read the oldest end, 2026-11-21, before catching the ordering and rereading the real top). Ran `check_urls.py` (236/236), `audit_pages.py` (0 findings), `fix_dashes.py --check` (clean), `affiliate.py --check` (clean), `cold_read_ledger.py --stale` (0), `inbox_agent.py --apply` (no mail credential, unchecked not zero).
+
+**Verified:** ran `preflight.py --skip-tests` backgrounded to real completion past the sandbox's usual wall: 2 FAIL, 31 warnings. Did not take either FAIL at face value (CLAUDE.md 5d). `zero-byte-tracked-file` on `how-to-declutter-a-bedroom.html`: checked the actual file, 29889 bytes, matches `HEAD` exactly; a concurrent session's write caught mid-flight. `fingerprints` STALE on 13 refs: `git status` showed 12 unstaged files preflight's own bootstrap had rewritten (stripped `?v=` query strings); `git stash` proved `HEAD` itself was already clean (735/735 current), so discarded the working-tree churn (`git checkout --`) rather than commit it. Both FAILs were artifacts of concurrent agents sharing this sandbox, not real defects.
+
+**Went well:** catching my own misreading of the nightly log's own ordering before writing a redundant "last four entries" summary from the wrong end.
+
+**Did not go well:** losing time to the same preflight-lock/concurrent-write contention several recent entries already name; no new gate needed, `gate_no_stray_probe_files`-style self-healing already covers this class.
+
+**Next:** 29 open GitHub issues, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); last Phil commit 2026-11-01, 34 days. `OWNER-ACTIONS.md`'s two-click cadence fix (issue #42) still unclicked. Checked `ops/last-owner-notification.json` before notifying: a push covering this exact state went out 2026-12-04T12:20Z, inside the 48h floor, nothing material changed since, so no duplicate sent this cycle. Dashboard regenerated. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~13:4x slot): previous work confirmed finished; nothing newly unblocked; holding for the operator
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because every item below the Phil-gated line has already been investigated and correctly declined across many recent cycles, and this cycle's own fresh checks found nothing new.
