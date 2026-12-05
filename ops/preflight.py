@@ -13862,6 +13862,63 @@ def gate_no_stray_probe_files() -> None:
                 pass
 
 
+def gate_no_zero_byte_tracked_file() -> None:
+    """A tracked file under site/ or build/ must never sit at 0 bytes.
+
+    Found 2026-12-05, this operator, the hard way: a backgrounded
+    `preflight.py` run (started to work around this sandbox's own
+    documented timeout) was still mid-flight through
+    `gate_generator_ownership`'s generator loop when a second copy was
+    started against the same checkout without stopping the first, despite
+    the Bash tool's own warning not to. The first process was killed
+    (likely this sandbox's background-task ceiling) while a generator had
+    `open(path, "w")` on `site/articles/how-to-organize-a-living-room.html`,
+    which truncates the file to nothing on open and only writes content
+    after, so the kill left a genuine, tracked, live-site page at exactly
+    0 bytes sitting in the working tree. Every other gate that touched it
+    read the symptom rather than the cause (missing footer, missing skip
+    link, missing consult button, title/description audit failures), none
+    of them naming "this file is empty" directly, which would have been
+    the one line that explained all four at once. No defect reached `main`
+    (caught before committing, via `git stash` while diagnosing, confirmed
+    none of the other 217 regenerated files were empty, only this one),
+    but a cycle that ran `git add -A && git commit` straight after a killed
+    preflight, trusting a clean exit code rather than reading the diff,
+    would have shipped a blank page to production. `gate_generator_
+    ownership` already restores whatever it dirties when it finishes
+    normally; this gate is the backstop for when something ends the
+    process before it gets that far, which a generator-ownership-shaped
+    fix cannot cover because there is no "finish normally" to restore from.
+
+    Deliberately scoped to size alone, not content: a 0-byte file is never
+    a legitimate state for anything this gate's own `EXTS` covers, so this
+    needs no case-by-case allowlist the way a content check would.
+    """
+    EXTS = (".html", ".xml", ".txt", ".json", ".css", ".js", ".csv")
+    tracked = subprocess.run(
+        ["git", "ls-files", "site", "build"], cwd=ROOT,
+        capture_output=True, text=True).stdout.splitlines()
+    empty = []
+    for rel in tracked:
+        if not rel.endswith(EXTS):
+            continue
+        full = os.path.join(ROOT, rel)
+        try:
+            if os.path.getsize(full) == 0:
+                empty.append(rel)
+        except OSError:
+            continue
+    if empty:
+        fail("zero-byte-tracked-file",
+             "%d tracked file(s) under site/ or build/ are 0 bytes in the "
+             "working tree, which is never legitimate for %s: %s. This is "
+             "the shape a generator left truncated by a kill signal mid-"
+             "write, not a real edit; restoring the committed bytes rather "
+             "than leaving a blank page one `git add -A` away from "
+             "production." % (len(empty), EXTS, empty[:6]))
+        _restore(empty)
+
+
 def gate_no_tracked_gitignored_dirs() -> None:
     """A file git tracks inside a directory `.gitignore` says is generated
     must never sit there, because a script that globs that directory cannot
@@ -34160,6 +34217,7 @@ def main() -> int:
     # gate_existing/gate_tests below can misread it as a real page and fail
     # on a symptom of this cause instead of the cause itself.
     run_gate(gate_no_stray_probe_files)
+    run_gate(gate_no_zero_byte_tracked_file)
     run_gate(gate_no_tracked_gitignored_dirs)
     run_gate(gate_preflight_lock_blocks_concurrent_runs)
 

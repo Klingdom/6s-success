@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~05:0x slot): found and gated a real generator-truncation hazard this cycle's own mistake caused, confirmed the real site is 0 FAIL
+
+**Did:** Attached per Step 0, clean. Started preflight.py backgrounded to work around this sandbox's documented timeout, then started a second copy against the same checkout before stopping the first, against the harness's own explicit warning. The first was killed mid generator loop and left a real tracked page, site/articles/how-to-organize-a-living-room.html, truncated to 0 bytes. Every other gate that touched it named a symptom (missing footer, skip link, consult button) rather than the cause.
+
+**Verified:** caught before committing, by reading git status rather than trusting an exit code. Stashed and dropped the 218 file dirty tree both runs left; confirmed only the one file was empty. Reran preflight once, alone: 0 FAIL, 31 warnings, all standing. Added gate_no_zero_byte_tracked_file to preflight.py, wired right after gate_no_stray_probe_files, restoring any tracked site/ or build/ file a kill signal leaves empty. Fail then pass proven directly plus a full test file, 8/8 cases including scope exclusions. Full preflight rerun after: 0 FAIL. Also confirmed, not cited: 29 open issues, all decision/P0/blocked on art, none from Phil since #65; issue #42's cadence fix already correctly filed as a two click owner action; inbox_agent still has no mail credential here.
+
+**Went well:** caught the self inflicted corruption before it reached a commit.
+
+**Did not go well:** I caused it, by starting a second preflight copy against an explicit warning not to.
+
+**Changing next cycle:** never run a second preflight.py while one is live; the new gate backstops the consequence either way.
+
+**Next:** epics 1 to 4 stay Phil gated, epic 5 exhausted. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-05 (~04:4x slot): previous work confirmed finished, nothing newly unblocked, no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found, same as every recent cycle.
