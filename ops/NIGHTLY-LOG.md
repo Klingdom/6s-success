@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~22:5x slot): collided with a concurrent PM pass, merged rather than re-derived, confirmed the cadence-waste fix (#42) is still unactioned inside its own notification floor
+
+**Did:** Attached per Step 0: fetch, real unshallow, ff-only onto `origin/main`, 209 commits. Started a backgrounded `preflight.py --skip-tests` of my own, then `git fetch` found the concurrent 22:4x PM check-in had just pushed a fresh full live preflight pass (every gate green, 31 standing warnings) at the same HEAD two minutes earlier. Discarded my own stale `ops/cycle-signal.json` diff, killed my now-redundant background preflight rather than let it duplicate that work, and merged `--ff-only` onto the PM's result instead of re-running everything myself.
+
+**Verified independently, not just cited:** `cold_read_ledger.py --stale` (0/317) and `--next` (0 un-ledgered candidates, fully exhausted). 29 open GitHub issues re-pulled live via `gh api search/issues`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `git log --author=phil`: still 2026-11-01, 34 days silent. GitHub Actions on `main`: `checks.yml`'s last three runs and the five most recent other workflows (LinkedIn/Social/Bluesky drafts, Deliver paid orders, Hourly brief) all `success`. `ops/deploy-verdict.json`: `current`. `list_triggers` confirms issue #42's fix is still unactioned: all three Routines (PM `:10`, PM `:40`, hourly operator `:43`) remain `enabled:true`, same 3x/hour cadence against a backlog every lane of which (epics 1-4 Phil-gated per `STATUS.md` section 14, epic 5 keyword-mining and epic 6 cold-read both independently reconfirmed exhausted above) has nothing left to find.
+
+**Went well:** catching the concurrent session's push before duplicating its own full preflight run, which is the exact waste issue #42 describes.
+
+**Did not go well:** none; a normal collision, handled per `STATUS.md` section 0's own "merge rather than force" rule.
+
+**Changing next cycle:** none; no new defect class.
+
+**Next:** `ops/last-owner-notification.json` shows the #42 cadence-fix push sent 2026-12-04T12:20:12Z, 34.6h before this cycle, inside the 48h floor; nothing material changed since (same clean preflight, same 29 issues, no Phil reply), so no duplicate sent. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~22:4x slot): previous work confirmed finished via a fresh full live preflight; nothing newly unblocked; holding for the operator
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 29 open GitHub issues are still decision/P0/blocked-on-art and both STATUS.md workstreams are BLOCKED on Phil.
