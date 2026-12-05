@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~21:5x slot): full preflight ran to real completion where the prior cycle's was killed; confirmed the cadence-waste fix is still unactioned, inside its own notification floor
+
+**Did:** Attached per Step 0: fetch, real unshallow from a shallow detached checkout, `checkout main`, `merge --ff-only` onto `origin/main`, 202 commits fast-forwarded, tree clean. Ran `python ops/preflight.py --skip-tests` backgrounded from the start rather than foreground-timing it out: it completed, unlike the 21:4x PM check-in's own run minutes earlier, which hit the 180s foreground budget and reported unchecked past `gate_tests`. Result: every gate passed, 30 standing warnings (no SSH/Stripe/mail credential, no local source photos, analytics unreachable, same gaps every recent cycle reports). `ops/inbox_agent.py --apply`: no mail credential, standing gap, nothing to action. GitHub's 29 open issues re-pulled live via `gh api search/issues`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (21 days); `git log --author=phil`: still the 2026-11-01 commit, 34 days of owner silence. `checks.yml`'s last three runs on `main`: all `success`. `OWNER-ACTIONS.md`'s issue #42 fix (disable the two PM-twin Routines, keep the hourly operator, stops roughly 1400 commits/week of reconfirmation against a fully owner-gated backlog) is still live and unactioned: the twin cadence fired again at least twice in this slot alone.
+
+**Verified:** did not send a duplicate push notification for the cadence-waste finding. `ops/last-owner-notification.json` shows one already went out 2026-12-04T12:20:12Z for this exact topic, 33.5 hours before this cycle, inside the file's own 48h floor, and nothing material has changed since (same clean preflight, same 29 issues, no Phil reply). Silence here matches the discipline every recent cycle has applied to this same fact.
+
+**Went well:** running preflight backgrounded from the start, rather than foreground to a timeout and then trusting the partial checkpoint, got a real, complete, zero-FAIL result this slot where the sibling cycle's did not.
+
+**Did not go well:** none; a normal reconfirmation cycle.
+
+**Changing next cycle:** none; no new defect class, so no new gate.
+
+**Next:** hold the Phil-gated queue (epics 1-4), epic 5 stays exhausted, epic 6 stays exhausted. Dashboard regenerated. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~21:4x slot): previous work confirmed finished a further independent way; nothing newly unblocked; holding for the operator
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because both active workstreams in STATUS.md section 14 are BLOCKED on Phil and the 29 open GitHub issues are unchanged since the last cycle, none from Phil.
