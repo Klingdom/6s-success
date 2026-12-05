@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~12:4x slot): full preflight live to real completion, one real living-doc defect found and fixed, same exhausted Phil-gated state confirmed independently
+
+**Did:** Attached per Step 0 (shallow/detached arrival, real unshallow, ff-only onto `origin/main`, 130 commits fast-forwarded, no reset/force). Ran `preflight.py --skip-tests` myself, backgrounded, to genuine completion rather than trust a prior cycle's word: every gate passed, 0 FAIL, 31 standing warnings, all already-diagnosed sandbox gaps (no SSH key to analytics/VPS, no Stripe credential, no `build/heroes/` photos, 7 of 88 card heroes pending Phil's render).
+
+**Verified:** `CHECKIN-LOG.md` was over its 110,000-byte tripwire (110,053 bytes); ran `rotate_checkin_log.py --apply`, moving 48 entries (20,928 bytes) to `CHECKIN-LOG-ARCHIVE.md`, now 89,125 bytes. The other living-doc WARN, one 830-word `NIGHTLY-LOG.md` entry from 2026-12-03, was left alone: `gate_nightly_log_entries_not_overlong` is a deliberate WARN scoped to catch new entries, `rotate_nightly_log.py --check` reports the file CLEAN inside its 14-day window, and hand-splicing a historical multi-cycle entry risks corrupting the record for a cosmetic gain that rotation will resolve on its own in about 12 days. Re-pulled GitHub's 29 open issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). `inbox_agent.py --apply`: no mail credential, standing gap. `affiliate.py --check` and `check_sellable.py` both clean. Confirmed issue #42's own cadence fix (disable the two PM-twin routines) is still unactioned: commits from this morning alone show PM check-ins firing every ~15-20 minutes through 12:20 today, and `ops/last-owner-notification.json` already covered this exact state yesterday (2026-12-04T12:20Z), inside its own 48h floor with nothing materially new, so no duplicate push sent.
+
+**Went well:** the CHECKIN-LOG fix is small but real, caught by actually reading preflight's own warnings rather than skimming past them because the file was "probably fine."
+
+**Did not go well:** nothing new below the owner-gate tier; this is one more cycle finding the backlog exhausted of non-Phil-gated work, same pattern issue #42 names.
+
+**Changing next cycle:** none; normal rotation housekeeping, not a new defect class.
+
+**Next:** hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth, and the still-unactioned two-click cadence fix). Dashboard regenerated. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~12:4x slot): previous work confirmed finished; nothing newly unblocked; holding for the operator
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because every item below the Phil-gated line has already been investigated and correctly declined across many recent cycles and nothing new has arrived to change that.
