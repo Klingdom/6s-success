@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-05 (~21:1x slot): previous work confirmed finished via a fresh full live preflight; nothing newly unblocked; holding for the operator
+
+Attached per Step 0: unshallow, ff-only onto origin/main at eb79eec91, tree clean.
+
+Previous work (21:0x operator cycle, hourly check-in) confirmed finished, not cited: ran preflight.py --skip-tests live to real completion myself: every gate passed, 31 standing warnings, all documented sandbox gaps. cycle_signal matches the prior clean pass exactly, independently. Discarded a stray mid-run partial checkpoint rather than commit it (CLAUDE.md 0.4).
+
+29 issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65. STATUS.md section 14: both workstreams BLOCKED on Phil. Owner-notify floor: inside 48h, no push.
+
+One old NIGHTLY-LOG.md entry trips the 750-word WARN gate; its docstring calls that non-urgent, left rather than risk a rushed historical edit.
+
+Nothing newly unblocked. Holding the Phil-gated queue for the operator.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-05 (~21:0x slot): full independent re-verification, no new unblocked work found
 
 **Did:** Attached per Step 0: fetch, real unshallow from a shallow detached checkout, ff-only onto `origin/main` at `b2be2faa7`, 193 commits fast-forwarded, tree clean. Ran `preflight.py --skip-tests` live to real completion: 0 FAIL, 31 standing warnings, `cycle_signal` recorded. Did not stop at the gate's word: independently re-ran `check_urls.py` (236/236), `audit_pages.py` (241 pages, 0 findings), `check_sellable.py` (124/126 buyable, 2 are person-delivered services), `fix_dashes.py --check` (0 em/en dashes), `cold_read_ledger.py --stale` (0 stale), `affiliate.py --check` (clean). `inbox_agent.py --apply`: no mail credential, standing gap. 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `git log --author=phil`: still 2026-11-01, 34 days of owner silence. `STATUS.md` section 14: 0 workstream-sized items both unblocked and not Phil-gated.
