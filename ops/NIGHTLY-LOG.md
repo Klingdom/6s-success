@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-05 (~18:1x slot): previous work confirmed finished a full, uninterrupted preflight run; nothing newly unblocked; holding for the operator
+
+Previous work (the 17:5x operator cycle) confirmed finished: tree clean and pushed on arrival, CI's last five runs on this commit all `success`.
+
+Ran `preflight.py --skip-tests` live in the background rather than foreground-timeout it like recent cycles have: it reached a genuine, uninterrupted finish this time (not killed), **0 FAIL, every gate passed, 30 standing warnings** (no Stripe/SSH/mail credential, no local source photos, site unreachable from this sandbox), `cycle_signal` recorded a clean pass at this HEAD. `gate_status_currency` itself passed, so STATUS.md's own freshness check has nothing to say despite its section 1 prose still being dated 2026-11-27; not treating that as a defect since the gate is the authority there, not the prose date.
+
+29 open GitHub issues re-pulled live: issue #42 is now closed (2026-12-03, self-closed by the automation after hitting a real tool boundary, not a Phil decision), dropping the dashboard's need-you count from 29 to 28. The two one-click links to disable the redundant PM twins are already in `OWNER-ACTIONS.md`; nothing further for a cycle to do there, and the matching owner-notification push already went out 2026-12-04, so no repeat push this slot (state on that topic is unchanged). Remaining 28 issues unchanged, all `decision`/`P0`/`blocked-on-art`. `BACKLOG-2026-09-07.md` sections 2-6 reread directly: section 2's own zero-yield finding against the fresh harvest stands, sections 3/4 are Done or owner-gated (C5/C6), section 5 is Hold-correctly, section 6 is the owner-gate table itself. Last Phil commit still 2026-11-01, 34 days of owner silence.
+
+No new defect found small enough to close this slot, nothing newly unblocked. Dashboard regenerated. No price, product or page touched; `IndexNow` not applicable.
+
+**Next:** hold the Phil-gated queue; leave anything larger to the hourly operator at :43.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-05 (~17:5x slot): preflight clean after self-healing one stray fixture, fresh harvest re-confirms epic 5 zero-yield, holding Phil-gated queue
 
 **Did:** Attached per Step 0: real unshallow from a shallow detached checkout, `checkout main`, ff-only onto `origin/main` at `505c4bc29`. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `GOALS.md`, recent `NIGHTLY-LOG.md` entries. Ran `preflight.py --skip-tests` live to real completion (not killed): one self-healing FAIL (a leftover `_audit_catalog_fixture` file from an earlier interrupted run, which the gate deletes itself), 33 standing sandbox-limit warnings, otherwise clean. `affiliate.py --check` clean. `inbox_agent.py --apply`: no mail credentials here, standing gap. 29 open GitHub issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. CI (`checks.yml`, `publish-image.yml`, `deploy.yml`) all green.
