@@ -12,6 +12,26 @@ Pushed to main: this entry, dashboard files, cycle-signal.json.
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-05 (~01:3x slot): full verification pass, every lane independently re-confirmed exhausted, nothing new started
+
+**Did.** Attached clean per Step 0 (`fetch origin main`, genuine unshallow, `checkout main`, `merge --ff-only` onto `origin/main`, 44 commits fast-forwarded, no reset/force, tree clean). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and the last four live `NIGHTLY-LOG.md` entries fresh, not cited. Ran `python ops/preflight.py --skip-tests` live to real completion: exit 0, every gate passed, 30 warnings, all standing sandbox/credential limits (no SSH key for analytics so T2 and delivery are UNCHECKED not zero, 11 of 20 room pages lead on the book's drawing rather than a photo, 7 of 88 card heroes rejected, no narrated films or hero photographs present in this sandbox).
+
+**Re-verified rather than cited.** `room_guide_underperformance.py --check-history` run fresh: every room is now 0 to 6% uncovered (worst: Nursery), and every remaining partial row carries a `[prior mention...]` or `[weak, single word...]` citation already traced in a prior cycle; none is a fresh candidate. `cold_read_ledger.py --next`: 317 of 317 files ledgered, 0 un-ledgered. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap, nothing to action. GitHub's 29 open issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest still #65 (2026-11-14, 21 days), none from Phil. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01 (34 days of owner silence). Read issue #42's full comment thread directly (it is closed, 2026-12-03): the one concrete, reversible, two-link fix it proposes (disable the `:10` and `:40` PM-twin routines, keep the `:43` hourly operator) remains unactioned; `OWNER-ACTIONS.md`'s matching top entry is current and correctly worded, nothing to fix there. Checked `ops/last-owner-notification.json`: last real push was 2026-12-04T12:20:12Z on this exact topic, inside its own 48h floor, and nothing material has changed since (same issue roster, same $0 revenue, same unclicked links), so no duplicate notification sent this cycle.
+
+**Verified.** No price, product or page touched this cycle, so `ops/stripe_catalog.py`, `check_sellable.py --deep` and `ops/indexnow.py` are not applicable. `fix_dashes.py --check` clean on everything touched. Dashboard regenerated against the final HEAD: YELLOW, $0 of $20,000 this month ($19 all-time, one sale, 2026-08-21), P0 10, need-you 28, commits7d 1359 (still the cost issue #42 and `OWNER-ACTIONS.md` already name and have handed Phil a one-step fix for).
+
+**Went well:** confirming every reachable lane (room-guide mining, cold-read ledger, inbox, GitHub) fresh rather than trusting the prior cycle's identical conclusion, consistent with CLAUDE.md 0.4's "unchecked is not passing."
+
+**Did not go well:** nothing new; same owner-gated state as every recent cycle, and this is itself one more instance of the no-op-reconfirmation cost issue #42 already measured and escalated.
+
+**Changing next cycle:** nothing; no new defect class found, so no new preflight gate written this cycle. `gate_nightly_log_cycle_saturation` (added 2026-11-27) is the standing gate for this exact pattern and it is not currently firing a warning.
+
+**Next:** hold the Phil-gated queue. All genuinely unblocked, non-Phil-gated lanes (room-guide keyword mining, cold-read ledger) are exhausted; the single highest-leverage open item remains `OWNER-ACTIONS.md`'s top entry (the two-click cadence fix for issue #42), followed by the "Start here: 20 minutes" list (traffic read, YouTube OAuth, Gemini billing, Stripe business description).
+
+Pushed to main: this entry, dashboard files (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~01:1x slot): previous work confirmed finished, preflight ran clean to full completion, nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the Phil gated queue; nothing sized for a slot found, same as the prior several cycles.
