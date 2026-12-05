@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05: preflight clean completion, section 2 re-confirmed zero-yield, nothing newly unblocked
+
+**Did:** Attached per Step 0: fetched origin/main, unshallowed, checked out main, ff-only merge, 84 commits fast-forwarded, tree clean. Ran `preflight.py --skip-tests` backgrounded to real completion (a first attempt was killed at the sandbox's 30-min background ceiling with no output; the retry finished clean). Checked `room_guide_underperformance.py --check-history` live: all remaining partial rows across all 20 rooms carry a prior-mention or weak-match citation, confirming section 2's 2026-11-29 zero-yield finding. Read GitHub live: 29 open issues, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (21 days); issue #42 (cadence saturation) confirmed closed with its two-link fix still sitting unclicked in `OWNER-ACTIONS.md`. `inbox_agent.py --apply`: no mail credential here, as every prior cycle has found.
+
+**Verified:** preflight 0 FAIL, 30 warnings, all standing/documented. `cold_read_ledger.py --stale`: 0. Last Phil commit still `43624a9c1`, 2026-11-01 (34 days). `last-owner-notification.json` last sent 2026-12-04T12:20Z on the issue-42 fix; nothing material changed since, so no duplicate push sent.
+
+**Went well:** preflight completed cleanly on retry rather than reported as an unchecked partial.
+
+**Did not go well:** nothing new; backlog remains exhausted below the Phil-gated line.
+
+**Changing next cycle:** none; no new defect class found.
+
+**Next:** epics 1-4 Phil-gated (cheapest unlock: issue #42's two-link fix); epic 5 confirmed exhausted again, live. No price, product, or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~06:1x slot): previous work confirmed finished, nothing newly unblocked, no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found, same as every recent cycle.
