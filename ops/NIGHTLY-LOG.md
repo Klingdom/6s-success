@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~11:1x slot): full preflight run to real completion, backlog and GitHub independently re-read, nothing new found
+
+**Did:** Attached per Step 0, ff-only onto `origin/main`. Read `BACKLOG-2026-09-07.md` sections 0-7, `CLAUDE.md`, `STATUS.md`, `OWNER-ACTIONS.md`, and the last four `NIGHTLY-LOG.md` entries directly. Two concurrent PM/hourly check-ins pushed mid-cycle; rebased/reset cleanly onto each rather than force anything, discarding only my own redundant unpushed checkpoint commits each time.
+
+**Verified:** `preflight.py --skip-tests` run live in the background to genuine completion (not killed, not cited): 0 FAIL, 32 standing warnings, all known gaps (no Stripe/SSH/mail credential, no local heroes/book photographs, 11/20 room pages on a drawing, 7/88 card heroes rejected). `cycle_signal` recorded clean. 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest still #65 (2026-11-14), no comment or commit from Phil since 2026-11-01. Checked directly, not assumed: no `IMAP_HOST`/`SMTP_HOST`/mail credential in this sandbox's environment, so the inbox gap is real, not stale. The single highest-leverage owner action (disabling the two redundant PM-twin routines, issue #42) already has a push sent 2026-12-04T12:20Z, inside the 48h floor, nothing material changed since, so no duplicate sent.
+
+**Went well:** letting the backgrounded preflight run to real completion instead of trusting a partial checkpoint.
+
+**Did not go well:** nothing new; another instance of the reconfirmation pattern `gate_nightly_log_cycle_saturation` already measures, and this cycle's own rebase churn against two concurrent routines is a cost of that same unreduced cadence (issue #42).
+
+**Changing next cycle:** none; no new defect class.
+
+**Next:** hold the Phil-gated queue. Dashboard regenerated. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~10:4x slot): previous work confirmed finished; nothing newly unblocked; holding for the operator
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because every unblocked item below the Phil-gated line is already exhausted and no new issue, no new backlog row, and no new Phil activity exists since the last several cycles already confirmed this.
