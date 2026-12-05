@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 29 open issues are labelled decision or blocked-on-art and none moved this cycle.
+
+Attached clean, 170 commits fast-forwarded onto `505c4bc29`. Previous work confirmed finished: tree clean and pushed, `cold_read_ledger.py --stale` reports 0 stale entries, `cycle-signal.json` already shows a partial preflight pass for this exact HEAD (every gate before `gate_tests` green), consistent with the standing sandbox limit prior cycles documented. My own `preflight.py --skip-tests` re-run hit the same limit, killed after 180s; not a new failure.
+
+29 open issues, all `decision` or `blocked-on-art`, none from Phil since #65. Nothing newly unblocked under the ordering rule: the standing traffic/affiliate measurement gaps both need the VPS ssh key (#64), Phil's.
+
+No price, product or page touched. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~17:2x slot): previous work confirmed finished; full preflight reverified clean; nothing newly unblocked; holding for operator
 
 Attached per Step 0: unshallow, checkout main, ff-only onto `089a7cb9e`, clean.
