@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-05 (~00:1x slot): fixed a real fingerprint FAIL (self-inflicted, then re-staled concurrently), nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found, same as the prior several cycles.
+
+Attached clean, 38 commits fast-forwarded, tree clean. CI green on `af18e8c22`, confirming previous work finished. `preflight.py --skip-tests` found one real FAIL: this session's own first run, killed at the 180s wall, left `measure.js`'s fingerprint stripped mid-write across 128 pages. Fixed with `ops/fingerprint_assets.py`, verified via `--check` (735 references, all current), not assumed. A concurrent second invocation re-staled `site/primary-bedroom-deck.html` with mismatched hashes seconds later; re-ran the same generator rather than hand-edit it, re-verified clean. Discarded a stray in-flight `cycle-signal.json`. `room_guide_underperformance.py`: 0 gap rows, lane still exhausted. All 29 issues unchanged, `decision`/`blocked-on-art`; issue #42's two-click cadence fix still unactioned by Phil, 2 days on. No push: same topic sent 12h ago, no material change since.
+
+Pushed to main: this entry, the fingerprint repair, dashboard files.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-04 (~23:5x slot): full preflight ran clean to real completion, exhausted state reconfirmed, no new work found
 
 **Did.** Unshallowed and attached to `origin/main` by ff-only (32 commits fast-forwarded, no reset/force), tree clean on arrival. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the tail of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live in the background and let it run to real completion rather than kill it at the usual network wall: every gate passed, 32 warnings, all standing sandbox limits (no Stripe key, no VPS SSH key, no local hero photographs). Re-ran `room_guide_underperformance.py --check-history` live: all remaining partial rows carry a `[prior mention...]` or `[weak, single word...]` citation already traced in prior cycles; no new candidate. Ran `inbox_agent.py --apply`: no mail credential. Re-pulled all 29 open GitHub issues sorted by `updated_at`: newest is #65 (2026-11-14), none from Phil; last Phil commit still 2026-11-01 (33 days). Checked `ops/last-owner-notification.json`: a push already went out today at 12:20 UTC about issue #42's unactioned cadence fix; nothing material has changed since, so no duplicate push this cycle.
