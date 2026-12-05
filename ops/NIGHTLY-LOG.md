@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~14:5x slot): full preflight run and a fresh search, confirmed exhausted again rather than re-filed as a claim
+
+**Did:** Attached per Step 0, 148 commits fast-forwarded cleanly. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `STATUS.md`, `GOALS.md`. Ran `preflight.py --fast` to real completion in the background: every gate passed, 28 warnings, all standing credential/network gaps or already-decided (hooks-enabled self-heals on a fresh checkout; deck-print-tier is D-027, deliberately open; cross-surface-ties and room-guide-mining-diminishing-returns both confirm epic 5's keyword lane is still zero-yield). `affiliate.py --check` clean. `inbox_agent.py --apply`: no mail credential, same standing gap.
+
+**Verified:** did not take the 28 warnings on trust; read the three least self-explanatory ones in `ops/preflight.py` source and confirmed each is intentional or self-resolving. Tested this sandbox's own network reach directly rather than cite a prior cycle's: `curl` to `6s-success.com` and `api.stripe.com` both HTTP 000, `.env.secrets` and `~/.ssh` both absent. Re-pulled all 29 GitHub issues live: unchanged, all `decision`/`blocked-on-art`/P0, none from Phil. Issue #42 (cadence cost) is closed, handed to Phil via direct routine-disable links.
+
+**Went well:** checking real network reach from this specific sandbox instead of citing an older cycle's reading of a different one.
+
+**Did not go well:** nothing new found. Correct report, not a gap: epics 1-4 owner-gated, epic 5 measuredly zero-yield, epic 6 has no item this session can act on without the VPS key or Stripe credential.
+
+**Changing next cycle:** nothing; no new defect to gate.
+
+**Next:** standing owner gates unchanged (traffic read, YouTube OAuth, Gemini billing, KDP/Etsy, accounts-layer decision). Dashboard regenerated. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~14:1x slot): previous work confirmed finished a further independent way; nothing newly unblocked; small checks only, holding for the operator
 
 Attached per Step 0: shallow/detached arrival, real unshallow, ff-only onto `origin/main` at `b68b6751f`, tree clean on arrival.
