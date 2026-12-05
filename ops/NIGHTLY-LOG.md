@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~08:4x slot): full fresh preflight run to real completion, backlog sections 2-6 independently re-read end to end, no new unblocked work found
+
+**Did:** Attached per Step 0 (fetch, genuine unshallow, checkout main, ff-only merge onto `origin/main`, tree clean, no reset or force). Read `BACKLOG-2026-09-07.md` sections 0 through 7 directly rather than cite a summary: section 0 unchanged since 2026-10-02 (49 visitors/121 visits/30 days, one $19 sale, no later database reading possible from this sandbox); section 2 (micro zones) still the 2026-11-29 zero-yield finding, every one of its 55 partial rows prior-cited; sections 3 and 4 (decks, images/video) are Done or owner-gated (C5 Gemini billing, C6 YouTube OAuth); section 5 correctly Hold (traffic-gated); section 6 is the owner-gates table. `OWNER-ACTIONS.md` reread: the top item (issue #42's two-click PM-twin cadence fix) is still open, both routines (`trig_01JCURkStiuxTMyZDNbVGumL` at `:40`, `trig_01KYMpAJo7UHBMtUYmqXj25L` at `:10`) confirmed still `enabled:true` via `list_triggers`, neither clicked.
+
+**Verified:** Ran `preflight.py --skip-tests` live in the background to genuine completion this time (202s, not killed): every gate passed, 0 FAIL, 32 standing warnings (no SSH key for analytics, no Stripe credential, no local heroes/book photographs, Etsy fee page 403, 11/20 room pages on a drawing, 7/88 card heroes rejected), `cycle_signal` recorded a clean snapshot at current HEAD. Re-derived the deploy gap directly rather than trust `STATUS.md`'s citation: `git log df8794f3b..HEAD -- site/ Dockerfile` against the verdict's own recorded commit is empty, 0 pending, matching the claim. GitHub Actions' last several runs across all workflows: `success` or `in_progress`, none `failure`. 29 open issues re-pulled live via `gh api search/issues`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest still #65 (2026-11-14, 21 days), none from Phil; last Phil commit still `43624a9c1`, 2026-11-01 (34 days). `inbox_agent.py --apply`: no mail credential here, standing gap. `last-owner-notification.json` last sent `2026-12-04T12:20:12Z` on the issue-42 cadence topic; nothing material changed since, so no duplicate push sent.
+
+**Went well:** letting the backgrounded preflight run past the `gate_generator_ownership` wall that kills most same-day foreground attempts, confirmed by watching its own child process (`build_guest_bathroom_deck_page.py`) actually working rather than assuming a hang; did not touch any tracked file while it was mid-run, per the lesson several 2026-12-05 entries above already record.
+
+**Did not go well:** nothing new; this is itself another instance of the no-op-reconfirmation pattern issue #42 already named and closed with a fix still sitting unclicked.
+
+**Changing next cycle:** nothing procedural; no new defect class found, so no new gate written. `gate_nightly_log_cycle_saturation` already names and measures this exact pattern (18 of 25 entries so far today read as reconfirmed-exhausted).
+
+**Next:** hold the Phil-gated queue; the two-click Routines cadence fix remains the single cheapest unlock, followed by `OWNER-ACTIONS.md`'s "Start here" list. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in ~08:1x: previous work confirmed finished independently; found and fixed a real nightly-log ordering defect before it reached main
 
 Attached per Step 0: fetch, unshallow, ff-only onto origin/main at 9865977, tree clean throughout. Previous work (07:4x PM, 07:5x operator, hourly check-in) confirmed finished independently, not cited: clean and pushed on arrival. preflight.py --skip-tests ran live to the standing sandbox limit before gate_tests, 0 FAIL, only standing warnings plus gate_nightly_log_cycle_saturation (18/23 entries today are no-op reconfirmations, matching issue #42's already-closed finding and its owner-gated fix). cold_read_ledger.py --stale and --next both confirm 317/317 ledgered, 0 candidates, epic 5 still exhausted. 29 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (21 days); last Phil commit 34 days ago.
