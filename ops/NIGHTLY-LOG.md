@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~11:4x slot): full preflight run to real completion past the sandbox's usual foreground wall, a real transient FAIL found and self-healed, nothing new to work below the Phil-gated line
+
+**Did:** Attached per Step 0, genuine unshallow from a shallow detached checkout, ff-only onto `origin/main`. Read `BACKLOG-2026-09-07.md` sections 0-7, `CLAUDE.md`, `STATUS.md` section 14, `OWNER-ACTIONS.md`, and the last four `ops/NIGHTLY-LOG.md` entries directly, not cited. Ran `ops/preflight.py --skip-tests` detached in the background three times rather than foreground (every prior cycle today was killed at the documented 170s wall reaching `gate_generator_ownership`): first run completed clean, every gate passed; a concurrent session's push during my own git housekeeping (rebase/stash conflict resolving a `cycle-signal.json` checkpoint collision, resolved by discarding my own superseded intermediate commit rather than force-pushing) meant a second run was needed, which found one real, self-healing FAIL (`gate_no_stray_probe_files`: a leftover `site/_audit_catalog_fixture_833.html` from a run killed mid-audit elsewhere; the gate deleted it and reported FAIL rather than silently passing); a third run confirmed clean, 32 warnings, cycle_signal recorded.
+
+**Verified:** independently re-checked rather than carried forward: 29 open GitHub issues via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest still #65 (2026-11-14). Last commit authored by Phil Kling (not Claude, not github-actions): `43624a9c1`, 2026-11-01, 34 days of owner silence, confirmed by author field, not commit-message text. `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history`: every remaining partial row across all 20 rooms (worst 4% uncovered) carries a prior-mention citation, re-confirming the standing zero-yield finding live rather than trusting it. No mail credential in this sandbox (`inbox_agent.py --apply`), matching every recent cycle.
+
+**Went well:** running preflight fully detached (`nohup ... &` plus a `Monitor` watch on the pid) got past the sandbox's recurring 170s foreground-timeout wall that every single cycle today hit at `gate_generator_ownership`, so this is the first full, real `every gate passed` result logged today rather than a partial checkpoint.
+
+**Did not go well:** resolving the `cycle-signal.json` merge conflict by hand-editing the JSON first (to avoid a second preflight run) silently dropped the `combined_hash` field, corrupting the file; caught before committing by validating the file with `python3 -c "import json; json.load(...)"`, not by trusting the edit. Discarded and let the real tool regenerate it instead.
+
+**Changing next cycle:** none; `gate_no_stray_probe_files` already exists and did its job (self-healed, reported FAIL rather than silently passing), so no new gate is needed for this.
+
+**Next:** hold the Phil-gated queue; 29 open issues, all owner decisions, none actionable from here. The `0.2`/`0.8` instinct to "fix it, don't just report it" has nothing left to fix below that line, independently reconfirmed, not cited. Dashboard regenerated. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~11:4x slot): previous work confirmed finished a further independent way; nothing newly unblocked; holding for the operator
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue; nothing below it is sized for a slot.
