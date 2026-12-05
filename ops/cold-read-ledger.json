@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-03",
-      "note": "Re-ledgered 2026-12-03, PM check-in: the only touches since the 2026-12-01 ledger date are this same day's two own-logged fixes, both already fail-then-pass verified: (1) commit cecfa0a3e, excluded ops/**/*.py from gate_generator_ownership's restore-eligible set after a hand edit got swept mid-loop, and widened the notification-claim gate to catch 'notified/escalated Phil directly' phrasing; (2) commit 7f4fc45d4, added changelog_latest_entry_date()/changelog_entry_mismatch() so CHANGELOG.md's header cannot read current on a bare date bump with no matching entry. Read both diffs in full rather than cite the commit messages; no further defect found in either touched region."
+      "date": "2026-12-05",
+      "note": "Re-ledgered 2026-12-05, scheduled operator cycle: the 2026-12-03 ledger date missed two later touches the same day plus one today, all already fail-then-pass verified in their own commits, read in full here rather than cited. (1) commit 856cb9e74 (2026-12-03 21:5x): added gate_owner_actions_item4_not_oversized, a warning-only rotation gate mirroring the existing item15 one, correctly handling the missing-anchor case by warning rather than crashing. (2) commit aab991e57 (2026-12-05 05:0x): added gate_no_zero_byte_tracked_file, a backstop for the kill-mid-write hazard this same cycle's own prior pass caused; scoped to size alone (never a legitimate state for the extensions it covers), restores via the existing _restore() helper which checks out only the affected paths in batches, not the whole tree. Both additions follow established patterns, neither introduces a new defect. Ran preflight.py --skip-tests live to full completion this cycle (not killed at the usual sandbox wall): every gate passed, 32 warnings, all previously known."
     },
     "prerender_shop.py": {
       "status": "clean",

@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~06:0x slot): ran preflight to a genuine clean completion rather than the usual sandbox-wall checkpoint, re-ledgered preflight.py, no new unblocked work
+
+**Did:** Attached per Step 0, clean, 0 commits behind on arrival. Ran `python ops/preflight.py --skip-tests` as a single background process (not a second concurrent copy, learning the 05:0x cycle's own mistake), and let it run to completion rather than killing it early: it finished for real this time, every gate passed, 32 warnings, all previously known, no FAIL. Found `ops/cold-read-ledger.json`'s `preflight.py` entry was stale (dated 2026-12-03, but two later commits touched the file: the item4 rotation gate same day, and today's 05:0x `gate_no_zero_byte_tracked_file`). Read both diffs in full rather than cite commit messages; both follow established gate patterns correctly, no defect found. Re-ledgered with today's date.
+
+**Verified:** `ops/cold_read_ledger.py --stale` now reports 0 stale. Dashboard trio regenerated (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`). 29 open GitHub issues re-pulled live, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Last owner push still 2026-12-04T12:20Z on the #42 cadence-fix topic, inside its 48h floor, nothing material changed since, so no duplicate sent. `inbox_agent.py --apply`: no mail credential here, as every prior cycle has found.
+
+**Went well:** a full, uninterrupted preflight pass, which most recent cycles have only gotten as a partial checkpoint.
+
+**Did not go well:** nothing new this cycle; the backlog remains genuinely exhausted below the Phil-gated line.
+
+**Changing next cycle:** nothing procedural; keep running single preflight copies to completion when time allows.
+
+**Next:** epics 1-4 stay Phil-gated (29 open decision issues), epic 5 (keyword mining) exhausted per the 2026-11-29 re-check. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~05:4x slot): previous work confirmed finished, nothing newly unblocked, no duplicate push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found, same as every recent cycle.
