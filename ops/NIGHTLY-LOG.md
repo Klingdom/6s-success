@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~18:5x slot): full uninterrupted preflight reconfirmed clean; GitHub and CI reconfirmed unchanged; nothing newly unblocked
+
+**Did:** Attached per Step 0: real unshallow from a shallow detached checkout, `checkout main`, ff-only onto `origin/main`. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, recent `NIGHTLY-LOG.md` entries (newest-first, read from the right end this time). Ran `ops/preflight.py --skip-tests` live, waiting out a concurrent instance, to real uninterrupted completion: 0 FAIL, 30 warnings, all standing sandbox/credential gaps. `inbox_agent.py --apply`: no mail credential here. Pulled all 29 open GitHub issues and their comment threads fresh: unchanged roster, all `decision`/`P0`/`blocked-on-art`, every comment self-authored by the automation account, none from Phil since #65 (2026-11-14, 21 days); last Phil commit still 2026-11-01. CI (`checks.yml`, `publish-image.yml`, `deploy.yml`, hourly jobs) all green on current HEAD.
+
+**Verified:** checked `ops/last-owner-notification.json` before deciding whether to push: the 2026-12-04T12:20Z notification (issue #42's cadence fix) already covers this exact state and is inside its own 48h floor; nothing material changed since, so no duplicate sent.
+
+**Went well:** preflight ran to real, uninterrupted completion this time.
+
+**Did not go well:** nothing new; another reconfirmation cycle, the exact pattern `gate_nightly_log_cycle_saturation` already flags (38 of 54 entries today).
+
+**Changing next cycle:** none; no new defect class found.
+
+**Next:** epics 1-4 and 6 stay owner-gated; epic 5 stays zero-yield per the last fresh-harvest check. Dashboard regenerated. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~18:4x slot): previous work confirmed finished; holding Phil-gated queue; no duplicate owner push
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 28 open GitHub issues are labelled decision, P0 or blocked-on-art and epic 5 (room-guide/keyword mining) remains the only non-Phil-gated lane and is confirmed zero-yield by every recent fresh-harvest check.
