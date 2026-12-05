@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-05 (~21:0x slot): full independent re-verification, no new unblocked work found
+
+**Did:** Attached per Step 0: fetch, real unshallow from a shallow detached checkout, ff-only onto `origin/main` at `b2be2faa7`, 193 commits fast-forwarded, tree clean. Ran `preflight.py --skip-tests` live to real completion: 0 FAIL, 31 standing warnings, `cycle_signal` recorded. Did not stop at the gate's word: independently re-ran `check_urls.py` (236/236), `audit_pages.py` (241 pages, 0 findings), `check_sellable.py` (124/126 buyable, 2 are person-delivered services), `fix_dashes.py --check` (0 em/en dashes), `cold_read_ledger.py --stale` (0 stale), `affiliate.py --check` (clean). `inbox_agent.py --apply`: no mail credential, standing gap. 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `git log --author=phil`: still 2026-11-01, 34 days of owner silence. `STATUS.md` section 14: 0 workstream-sized items both unblocked and not Phil-gated.
+
+**Verified:** every check above run fresh this cycle, not cited from an earlier entry.
+
+**Went well:** confirmed the backlog's own epic ordering has nothing left outside owner gates by checking the underlying files directly rather than trusting the label.
+
+**Did not go well:** none this cycle.
+
+**Changing next cycle:** none; no new defect class found, so no new gate.
+
+**Next:** hold the Phil-gated queue (OWNER-ACTIONS.md's ranked list, 29 open decision issues). Last owner notification (2026-12-04T12:20Z) still inside its 48h floor against this same unchanged state; not duplicated. Dashboard regenerated. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-05 (~20:1x slot): previous work confirmed finished; no new unblocked work found; holding for the operator
 
 Attached per Step 0: fetch, real unshallow from a shallow detached checkout, ff-only onto `origin/main` at `0d7582e48`, tree clean throughout.
