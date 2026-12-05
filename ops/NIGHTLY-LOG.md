@@ -14673,3 +14673,19 @@ HANDOFF-FILES: none
 
 HANDOFF-FILES: none
 
+
+## Scheduled operator cycle, 2026-12-05 (~15:5x slot): confirmed epic 5 still exhausted against two fresh harvests, discarded leftover cache-bust noise from a prior killed run, nothing newly unblocked
+
+**Did:** Attached per Step 0, 156 commits fast-forwarded onto `8dacb9c6b`. Found 233 files with uncommitted cache-bust/checkpoint noise from an earlier killed preflight bootstrap step (asset version hashes, `ops/cycle-signal.json`), confirmed no real content differed, discarded with `git checkout --`. `preflight.py --skip-tests` run live twice: one transient 0-byte `site/articles/family-wont-put-things-back.html` FAIL self-healed before the second run (a generator mid-write, not a real defect); both runs 0 real FAIL through everything reached before the sandbox's documented foreground-time wall (gate_tests). `inbox_agent.py --apply`: no mail credentials in this sandbox, standing gap. 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/P0, none from Phil since #65 (last owner commit still 2026-11-01).
+
+**Verified:** `keyword-demand.yml` and `keyword-demand-global.yml` both ran fresh on 2026-12-03/04, after the 2026-11-29 "epic 5 zero-yield" finding. Ran `room_guide_underperformance.py --check-history` against that fresh harvest rather than trust the stale verdict: every one of the 55 gap/partial rows across 14 rooms still carries a prior-mention citation. Genuinely zero-yield again, not merely cited as such.
+
+**Went well:** catching the stray noise before it could be committed as if it were real work.
+
+**Did not go well:** nothing new to report; same Phil-gated hold as the last several dozen cycles.
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** dashboard regenerated (honest `unknown` for site-live checks this sandbox's network cannot reach, not a stale `true`). No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
