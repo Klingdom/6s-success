@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-05 (~16:0x slot): previous work confirmed finished independently; discarded self-inflicted cache-bust noise twice, nothing newly unblocked
+
+Attached per Step 0: unshallow, ff-only onto `6652567`, clean. Previous work (15:5x operator cycle) reconfirmed a further way: audit_pages, check_urls, fix_dashes, affiliate.py, cold_read_ledger --stale all independently clean; room_guide_underperformance --check-history reconfirmed epic 5 zero-yield again. 29 issues unchanged, all Phil-gated.
+
+Ran full preflight.py twice end to end (no artificial timeout): both times one page's cache-bust hash drifted mid-run (living-room-deck.html, then guest-bathroom-deck.html on the second, unaided run), same shape as the 15:5x entry's noise but this time with no concurrent script and no external kill. Discarded both with `git checkout --`, reverified `fingerprint_assets.py --check` clean each time (735/735 current). Worth a closer look next time it recurs: the generator-ownership chain may not re-stamp every page before its own diff check.
+
+Shipped dashboard trio, this entry. No content/price/page touched.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-05 (~15:5x slot): confirmed epic 5 still exhausted against two fresh harvests, discarded leftover cache-bust noise from a prior killed run, nothing newly unblocked
 
 **Did:** Attached per Step 0, 156 commits fast-forwarded onto `8dacb9c6b`. Found 233 files with uncommitted cache-bust/checkpoint noise from an earlier killed preflight bootstrap step (asset version hashes, `ops/cycle-signal.json`), confirmed no real content differed, discarded with `git checkout --`. `preflight.py --skip-tests` run live twice: one transient 0-byte `site/articles/family-wont-put-things-back.html` FAIL self-healed before the second run (a generator mid-write, not a real defect); both runs 0 real FAIL through everything reached before the sandbox's documented foreground-time wall (gate_tests). `inbox_agent.py --apply`: no mail credentials in this sandbox, standing gap. 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/P0, none from Phil since #65 (last owner commit still 2026-11-01).
