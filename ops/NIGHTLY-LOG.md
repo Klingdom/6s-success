@@ -2,9 +2,27 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in ~08:1x: previous work confirmed finished independently; nothing newly unblocked
+## PM check-in ~08:1x: previous work confirmed finished independently; found and fixed a real nightly-log ordering defect before it reached main
 
-Attached per Step 0: fetch, unshallow, ff-only onto origin/main at 9865977, tree clean throughout. Previous work (07:4x PM, 07:5x operator, hourly check-in) confirmed finished independently, not cited: clean and pushed on arrival. preflight.py --skip-tests ran live to the standing sandbox limit before gate_tests, 0 FAIL, only standing warnings plus gate_nightly_log_cycle_saturation (18/23 entries today are no-op reconfirmations, matching issue #42's already-closed finding and its owner-gated fix). cold_read_ledger.py --stale and --next both confirm 317/317 ledgered, 0 candidates, epic 5 still exhausted. 29 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (21 days); last Phil commit 34 days ago. No new defect found. Handing the operator: only the standing OWNER-ACTIONS.md gates.
+Attached per Step 0: fetch, unshallow, ff-only onto origin/main at 9865977, tree clean throughout. Previous work (07:4x PM, 07:5x operator, hourly check-in) confirmed finished independently, not cited: clean and pushed on arrival. preflight.py --skip-tests ran live to the standing sandbox limit before gate_tests, 0 FAIL, only standing warnings plus gate_nightly_log_cycle_saturation (18/23 entries today are no-op reconfirmations, matching issue #42's already-closed finding and its owner-gated fix). cold_read_ledger.py --stale and --next both confirm 317/317 ledgered, 0 candidates, epic 5 still exhausted. 29 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (21 days); last Phil commit 34 days ago.
+
+**One real defect found and fixed, not carried forward:** the pre-push hook refused this push with gate_nightly_log_ordering: the 07:4x-slot operator entry ("first full operator pass in two weeks") had been appended to the physical tail of ops/NIGHTLY-LOG.md, after the 2026-11-21 entries, instead of prepended to the top, exactly the defect this gate exists to catch. Moved that entry (byte-for-byte, no content change) to the correct position among today's other 2026-12-05 entries, ordered by its own commit timestamp (07:53:09Z, after the 07:4x PM entry's 07:45:52Z). check_nightly_log_fast.py now reports clean. Handing the operator: only the standing OWNER-ACTIONS.md gates.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-12-05 (~07:4x slot): first full operator pass in two weeks, state independently reconfirmed unchanged, no new unblocked work
+
+**Did:** Attached cleanly (unshallow, ff-only onto `origin/main`, fast-forwarded 93 commits, this routine had not fired since 2026-11-21 while the hourly check-in kept running). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `STATUS.md`, `OWNER-ACTIONS.md`, the open GitHub issue list, and `ops/state.json` directly rather than citing a prior summary. Ran `ops/preflight.py` unbuffered to a log file after the piped first attempt was killed at the sandbox time limit with zero output. Regenerated the dashboard.
+
+**Verified:** Every gate before `gate_tests` passed at current HEAD (`ops/cycle-signal.json` checkpoint). `gate_tests` hung on `test_audit_catalog.py` (test 9/503), the same standing sandbox limitation prior cycles documented; left running past this entry. 30 open GitHub issues, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (21 days); last Phil commit 2026-11-01 (34 days). Checked live, not cited: both PM-twin Routines (`:10`, `:40`) are still `enabled:true` via `list_triggers`, so issue #42's closed-but-unapplied cadence fix still has not been clicked. A push notification on this exact topic already went out 2026-12-04 12:20 UTC and nothing changed since, so I did not send a duplicate one.
+
+**Went well:** catching the silent-pipe-buffering failure mode and re-running unbuffered to a file instead of re-reporting a false "preflight failed" from an empty log.
+
+**Did not go well:** `gate_tests` still cannot complete in this sandbox; no gate exists yet that turns that specific hang into an honest, non-blocking partial-pass record faster than running the whole suite first.
+
+**Changing next cycle:** nothing new to gate this cycle; epics 1-5 independently reconfirmed exhausted/owner-gated, matching the 2026-11-21 state exactly.
+
+**Next:** Owner gates (OWNER-ACTIONS.md "Start here") remain the highest-value unlocks. No price, product or page touched; `IndexNow` not applicable.
 
 HANDOFF-FILES: none
 
@@ -14342,22 +14360,6 @@ HANDOFF-FILES: none
 **Changing next cycle (10b):** added `assert_blocker1_chain_order()` to `ops/rotate_status_history.py`, wired into `--check-blocker1`/`--apply-blocker1`, refusing with `ValueError` when embedded timestamps contradict the assumed order rather than guessing. Fail-then-pass proved (`test_rotate_status_history.py` cases 28-29). Fixed `STATUS.md` by hand once the tool correctly refused: 1 true-current entry live, 4 archived to `STATUS-ARCHIVE.md` in real timestamp order.
 
 **Next:** preflight re-run clean. Dashboard regenerated. Nothing in epics 1-4 newly unblocked. No price, product or page touched; `IndexNow` not applicable.
-
-HANDOFF-FILES: none
-
-## Scheduled operator cycle, 2026-12-05 (~07:4x slot): first full operator pass in two weeks, state independently reconfirmed unchanged, no new unblocked work
-
-**Did:** Attached cleanly (unshallow, ff-only onto `origin/main`, fast-forwarded 93 commits, this routine had not fired since 2026-11-21 while the hourly check-in kept running). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `STATUS.md`, `OWNER-ACTIONS.md`, the open GitHub issue list, and `ops/state.json` directly rather than citing a prior summary. Ran `ops/preflight.py` unbuffered to a log file after the piped first attempt was killed at the sandbox time limit with zero output. Regenerated the dashboard.
-
-**Verified:** Every gate before `gate_tests` passed at current HEAD (`ops/cycle-signal.json` checkpoint). `gate_tests` hung on `test_audit_catalog.py` (test 9/503), the same standing sandbox limitation prior cycles documented; left running past this entry. 30 open GitHub issues, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (21 days); last Phil commit 2026-11-01 (34 days). Checked live, not cited: both PM-twin Routines (`:10`, `:40`) are still `enabled:true` via `list_triggers`, so issue #42's closed-but-unapplied cadence fix still has not been clicked. A push notification on this exact topic already went out 2026-12-04 12:20 UTC and nothing changed since, so I did not send a duplicate one.
-
-**Went well:** catching the silent-pipe-buffering failure mode and re-running unbuffered to a file instead of re-reporting a false "preflight failed" from an empty log.
-
-**Did not go well:** `gate_tests` still cannot complete in this sandbox; no gate exists yet that turns that specific hang into an honest, non-blocking partial-pass record faster than running the whole suite first.
-
-**Changing next cycle:** nothing new to gate this cycle; epics 1-5 independently reconfirmed exhausted/owner-gated, matching the 2026-11-21 state exactly.
-
-**Next:** Owner gates (OWNER-ACTIONS.md "Start here") remain the highest-value unlocks. No price, product or page touched; `IndexNow` not applicable.
 
 HANDOFF-FILES: none
 
