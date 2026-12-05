@@ -8,6 +8,24 @@ NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found
 
 Attached clean (fetch, genuine unshallow, ff-only, 40 commits fast-forwarded, tree clean). Previous work (the 00:1x check-in's fingerprint repair) confirmed finished, not cited: `fingerprint_assets.py --check` re-run live, 735 references across 245 pages, all current. Ran `preflight.py --skip-tests` live myself in the background rather than cite a sibling run: killed by its own 170s timeout (exit 124) at the documented `gate_generator_ownership` network wall, every gate reached before that wall read `FAIL (none)`, same standing warnings as every recent cycle (no SSH key for analytics so T2 and delivery are UNCHECKED not zero, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected). `room_guide_underperformance.py` also run live: worst room (Laundry Room) at 2% uncovered, the three remaining partial rows (Laundry Room's detergent tray, Home Office's bookshelf-by-color, Kitchen's bags of spices) all previously diagnosed content-word ties with no room signal to break them, same exhausted shape as every recent cycle. `cold_read_ledger.py --stale`: 0. Re-pulled all 29 open GitHub issues live, sorted by `updated_at`: unchanged roster, all `decision`/P0/`blocked-on-art`, newest still #65 (2026-11-14, 21 days), none from Phil. `git log --author=phil`: still `43624a9c1`, 2026-11-01, 34 days of owner silence. Issue #42 (the PM-twin cadence fix) remains closed by automation, not actioned by Phil.
 
+## Scheduled operator cycle, 2026-12-05 (~00:5x slot): full verification pass, exhausted state reconfirmed fresh, one transient CI blip found and left to self-heal
+
+**Did.** Attached clean: fetch, genuine unshallow, checkout main, ff-only merge onto `origin/main`, 40 commits fast-forwarded, tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, and the last four `NIGHTLY-LOG.md` entries fresh, not cited. Ran `preflight.py --skip-tests` live to the documented 170s network wall: 0 real FAIL through everything reached, same standing warnings (room-guide mining diminishing returns, cross-surface ties, page/deck art, affiliate-trigger and delivery unchecked for lack of credentials). `cold_read_ledger.py --next`: 317/317 ledgered, 0 candidates. `room_guide_underperformance.py --check-history`: every remaining partial row already carries a prior-mention citation. `inbox_agent.py --apply`: no mail credential, standing gap. `affiliate.py --check` and `check_sellable.py` both clean (124/126 buyable products fully wired; the other 2 are person-delivered services).
+
+**Found, verified, did not escalate.** The "Hourly brief" workflow's 00:47Z run failed on `SMTPServerDisconnected`, a transient blip (14 of the prior 15 runs succeeded). Checked `ops/last-brief-sent.json`: still shows the last real send (23:50Z), so no false "sent" state landed. The workflow's own push trigger retries naturally once this cycle's commit lands, the same self-heal `bluesky-drafts.yml` already used for the identical failure mode. Not a new defect class; not gating it.
+
+**Verified.** 29 open GitHub issues re-pulled live, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (21 days); last Phil commit still 2026-11-01 (34 days). Issue #42's two-link cadence fix remains unactioned, 2 days; not mine to action (tool boundary plus not my decision, confirmed by five prior cycles' own direct tests).
+
+**Went well:** catching the live CI failure instead of missing it, and confirming it self-heals rather than reflexively building a new gate for one transient occurrence.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** nothing; no new defect class, so no new gate.
+
+**Next:** hold the Phil-gated queue; nothing sized for a slot found. Watch for a Phil reply on any of the 29 open issues, especially #42's unclicked links.
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; `IndexNow` not applicable.
+
 HANDOFF-FILES: none
 
 ## PM check-in, 2026-12-05 (~00:1x slot): fixed a real fingerprint FAIL (self-inflicted, then re-staled concurrently), nothing newly unblocked
