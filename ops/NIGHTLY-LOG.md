@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~13:5x UTC): full live preflight reconfirmed clean, no new unblocked work found, holding
+
+**Did:** Attached per Step 0 (arrived shallow and detached, real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, fast forwarded cleanly, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live, backgrounded past the foreground time limit rather than killed by an external timeout. Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`.
+
+**Verified:** Preflight ran to full completion, exit clean, every gate passed, 31 standing warnings, same sandbox and credential gaps as every recent cycle (no SSH key for the traffic read, no Stripe credential, no local hero photographs, no narrated films on disk here, 11 of 20 room pages leading on a zone diagram rather than a photo, 7 of 88 card heroes rejected). Inbox agent: no mail credential, standing gap. GitHub's 30 open issues re pulled live: unchanged, all `decision`, `P0`, or `blocked on art`; issue #67 (filed earlier the same day, asking Phil to point the three Routines at `ops/run_preflight.sh`) already has its self serve half done and needs only Phil's own two minute paste into the live Routine editor, which no sandboxed session can do. Checked `BACKLOG-2026-09-07.md` sections 2 through 6 directly rather than cite them: the room guide lane is recorded zero yield as of 2026-11-29 (every remaining partial row already investigated and declined), decks and images and video are Done or Phil gated, section 5 is explicitly Hold pending traffic, section 6 is nine owner gates. `ops/last-owner-notification.json` shows the last push was 2026-12-04 about issue #42's still unactioned two click fix; nothing material has changed since, so no repeat notification was sent this cycle.
+
+**Went well:** did not re mine the room guide tiers a further time against a lane this repository's own backlog already marked zero yield; checked that claim against the live backlog text instead of assuming it.
+
+**Did not go well:** this is one more cycle in a long run with nothing new to ship. Over a thousand commits in the trailing 7 days, nearly all reconfirmation, against $0 revenue this month and $19 all time.
+
+**Changing next cycle:** nothing new; no new defect class found, so no new gate under 10b.
+
+**Next:** the next real unlock remains an owner decision, most materially the YouTube OAuth paste, Gemini billing, the Amazon KDP and Etsy accounts, and the accounts layer yes or no call, none of which a sandboxed session can do for him.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~13:4x slot): previous work confirmed finished via a full live preflight through ops/run_preflight.sh, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because a full preflight run's combined signal hash (16ba4745d1e97cbc...) matches the prior clean-pass checkpoint exactly, meaning nothing in substance has moved since the 12:4x check, and every unblocked lane (room-guide synonym mining, zero-yield since 2026-11-29's check-history pass) is still exhausted.
@@ -14534,20 +14552,3 @@ Regenerated the dashboard. Pushed to main.
 HANDOFF-FILES: none
 
 
-## Scheduled operator cycle, 2026-12-06 (~13:5x UTC): full live preflight reconfirmed clean, no new unblocked work found, holding
-
-**Did:** Attached per Step 0 (arrived shallow and detached, real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, fast forwarded cleanly, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live, backgrounded past the foreground time limit rather than killed by an external timeout. Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`.
-
-**Verified:** Preflight ran to full completion, exit clean, every gate passed, 31 standing warnings, same sandbox and credential gaps as every recent cycle (no SSH key for the traffic read, no Stripe credential, no local hero photographs, no narrated films on disk here, 11 of 20 room pages leading on a zone diagram rather than a photo, 7 of 88 card heroes rejected). Inbox agent: no mail credential, standing gap. GitHub's 30 open issues re pulled live: unchanged, all `decision`, `P0`, or `blocked on art`; the one new item since the last cycle, issue #67 (filed about two hours earlier, asking Phil to point the three Routines at `ops/run_preflight.sh`), already has its self serve half done and needs only Phil's own two minute paste into the live Routine editor, which no sandboxed session can do. Checked `BACKLOG-2026-09-07.md` sections 2 through 6 directly rather than cite them: the room guide lane is recorded zero yield as of 2026-11-29 (every remaining partial row already investigated and declined), decks and images and video are Done or Phil gated, section 5 is explicitly Hold pending traffic, section 6 is nine owner gates. `ops/last-owner-notification.json` shows the last push was 2026-12-04 about issue #42's still unactioned two click fix; nothing material has changed since, so no repeat notification was sent this cycle.
-
-**Went well:** did not re mine the room guide tiers a further time against a lane this repository's own backlog already marked zero yield; checked that claim against the live backlog text instead of assuming it.
-
-**Did not go well:** this is one more cycle in a long run with nothing new to ship. 1353 commits in the trailing 7 days, nearly all reconfirmation, against $0 revenue this month and $19 all time.
-
-**Changing next cycle:** nothing new; no new defect class found, so no new gate under 10b.
-
-**Next:** the next real unlock remains an owner decision, most materially the YouTube OAuth paste, Gemini billing, the Amazon KDP and Etsy accounts, and the accounts layer yes or no call, none of which a sandboxed session can do for him.
-
-Pushed to main.
-
-HANDOFF-FILES: none
