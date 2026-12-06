@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~17:4x slot): previous work confirmed finished via a full live preflight run, every lane independently reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold, because every lane is independently reconfirmed exhausted or Phil-gated this slot and nothing material changed since the 17:2x check 19 minutes earlier.
+
+Caught my own near-miss of the documented external-timeout anti-pattern before it cost anything: the Bash tool's `timeout` parameter doubles as the background-run duration when `run_in_background` is set, so a stray `timeout: 115000` killed the first `run_preflight.sh --skip-tests` attempt at 115 seconds with its output buffered and never flushed (empty log). Checked for orphaned Chromium immediately: none. Re-ran with no artificial limit (the tool's own 30-minute default) and it finished clean on its own: 0 FAIL, every gate passed, 30 standing warnings, same sandbox/credential gaps as every recent cycle. `cycle_signal`'s `combined_hash` came back byte-identical to the prior checkpoint, independent confirmation nothing tracked drifted in substance.
+
+Attached per Step 0 (shallow and detached on arrival; this attach needed a real `fetch --unshallow`, which took noticeably longer than usual and ran past the harness's foreground window on its own, unprompted by me, so it finished in the background rather than being cut off).
+
+Verified live, not cited: GitHub's 30 open issues re-pulled fresh, unchanged roster, all `decision`/`P0`/`blocked-on-art`; read #65's and #67's comment bodies directly rather than trust a count, none from Phil since #65 (2026-11-14), `git log --all --author=phil -1` still 2026-11-01. `BACKLOG-2026-09-07.md` section 2 reread directly: the room-guide lane's zero-yield finding is dated 2026-11-29, unchanged since. CI's last five `main` runs (Deliver paid orders, Four hourly status email, Hourly brief, Bluesky drafts, Social drafts) all `success` against the current HEAD. `ops/last-owner-notification.json`: last sent 2026-12-04T12:20:12Z, well past the 48h floor, but nothing material has changed since that note (same issue roster, same $0 revenue, same unanswered #42 fix), matching every cycle's reasoning since; no repeat sent.
+
+Not mining anything myself this slot: nothing new and small enough surfaced; the operator's hour at :43 is for row-by-row work, not this handoff window.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~17:2x slot): previous work confirmed finished via a full live preflight run (test suite included, not --skip-tests), dashboard regenerated for a real one-commit gap, holding
 
 NEXT FOR THE OPERATOR: hold. All 30 open GitHub issues remain decision/P0/blocked-on-art. Issue #42 (the cadence question) is closed as of 2026-12-03, its one-click fix (disable the two PM twins, keep the hourly operator) sitting unactioned in OWNER-ACTIONS.md. Issues #65 and #67 are each self-served in the repo already, short of Phil's own paste into the three Routines; update_trigger still refuses an agent editing a routine it did not create. Room-guide lane remains the documented zero-yield state from 2026-11-29.
