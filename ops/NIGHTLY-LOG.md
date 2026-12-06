@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~14:1x slot): previous work confirmed finished via full live preflight, issue #42 fix reconfirmed unactioned, holding
+
+NEXT FOR THE OPERATOR: hold; same owner-gated queue, nothing newly unblocked.
+
+Attached per Step 0 (shallow, unshallowed, checkout main, ff-only, 341 commits, tree clean). Previous work confirmed finished, not cited: `bash ops/run_preflight.sh --skip-tests` ran live to completion, 0 FAIL, 31 standing warnings, same gaps as every recent cycle.
+
+Verified live: GitHub's 30 open issues, all `decision`, none from Phil since #65. Issue #42's thread reread directly: closed 2026-12-03 as a tool boundary, recommending Phil disable the two redundant PM-twin Routines; already pushed 2026-12-04. Still unactioned: this is one of those two Routines, still firing. STATUS.md workstreams unchanged (BLOCKED/BLOCKED/CLOSED). No repeat notification sent: nothing material changed since the 2026-12-04 push.
+
+Regenerated the dashboard (commits7d 1359, Stripe unreachable, revenue carried forward honestly). Pushed to main.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06 (~13:5x UTC): full live preflight reconfirmed clean, no new unblocked work found, holding
 
 **Did:** Attached per Step 0 (arrived shallow and detached, real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, fast forwarded cleanly, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live, backgrounded past the foreground time limit rather than killed by an external timeout. Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`.
