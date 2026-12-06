@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~11:4x slot): previous work confirmed finished via a full live preflight run to real completion, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 29 open issues are unchanged, no human commit since 2026-11-01, and both the room-guide mining lane and the three STATUS.md workstreams remain genuinely exhausted or BLOCKED/CLOSED.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 312 commits fast-forwarded, tree clean before starting).
+
+Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live to full completion (let it run past the foreground window rather than wrap it in an external timeout, which this log has repeatedly documented as a self-inflicted failure mode): every gate passed, 30 warnings, all previously-diagnosed sandbox/credential gaps (no SSH key, no Stripe credential, no mail credential, no local heroes/narrated films). `cycle_signal` recorded a fresh clean-pass snapshot.
+
+Verified, not cited: GitHub's 29 open issues re-pulled live via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14) and 0 open PRs. `BACKLOG-2026-09-07.md` section 2 reread directly: the room-guide mining lane is at true zero yield (55/55 remaining rows already cited and declined). `STATUS.md` section 14: all 3 workstreams BLOCKED or CLOSED. `rotate_nightly_log.py --check`: CLEAN, 1009 entries inside the 14-day window, nothing to rotate. `ops/last-owner-notification.json`: last push 2026-12-04T12:20:12Z, 48h floor clears 2026-12-06T12:20:12Z, about 33 minutes out at this run's time, not yet elapsed, nothing materially new since, no repeat sent.
+
+Not mining anything myself: nothing new and small enough surfaced this slot.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~11:2x slot): previous work confirmed finished via a full live preflight run to real completion, nothing newly unblocked, holding
 
 Attached per Step 0 (unshallowed, ff-only onto `origin/main`, 310 commits, tree clean).
