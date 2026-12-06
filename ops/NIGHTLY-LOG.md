@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~22:1x slot): previous work confirmed finished, killed-timeout dirty tree caught and fixed, cadence tool-boundary re-verified not re-decided, kept light given 66 prior entries today, holding
+
+NEXT FOR THE OPERATOR: hold; same exhausted/Phil-gated state as every recent cycle.
+
+Attached clean (unshallow, ff-only, 20 commits, tree clean). Previous work confirmed finished: caught a killed-timeout dirty tree from a first foreground preflight run, restored both files with `git checkout --`, reran in the background with no wrapper, clean pass, 30 standing warnings.
+
+Verified fresh: 30 GitHub issues unchanged, all decision/P0/blocked-on-art; last Phil commit still 43624a9c1 (Nov 1). Confirmed this session was itself the ":10" PM twin firing, and re-tested `update_trigger` on the sibling ":40" twin live: still refuses, same tool boundary issue #42 already closed with Phil's one-click links.
+
+Did not repeat the full room-guide/cold-read sweep: section 2 is zero-yield since 2026-11-29, and today's log already holds 66 entries, nearly all no-op. Kept this slot light on purpose rather than add a 67th identical reconfirmation.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06 (~21:4x UTC): full independent re-verification, same exhausted/Phil-gated state, no padding beyond that
 
 **Did:** Attached per Step 0 (fetch, ff-only onto origin/main, 13 commits fast-forwarded, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and this file read from its own top (newest-first), not by byte-offset tail. Ran `python ops/preflight.py --skip-tests` live, backgrounded past a concurrent cycle's own run holding the lock: exit clean, 0 FAIL, warnings all standing (no Stripe/SSH/mail credential, site unreachable from here, deck-print-tier is D-027 deliberately open, caption-vs-film unchecked with no local renders).
