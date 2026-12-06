@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~00:5x slot): full live preflight and both exhaustion lanes reconfirmed directly, no new non-Phil-gated work found
+
+**Did:** Attached per Step 0: real `fetch --unshallow` from a shallow detached checkout, `checkout main`, `merge --ff-only` onto `origin/main` at `fdee83617`, clean. Read the backlog, roadmap, `CLAUDE.md`, and the last four log entries first. Ran `preflight.py --skip-tests` in the background to real completion: every gate passed, 30 warnings, all previously diagnosed sandbox/credential gaps or already-triaged advisory items (cross-surface-ties, room-guide-mining-diminishing-returns). `inbox_agent.py --apply`: no mail credential here, reported unchecked, not assumed empty.
+
+**Verified:** re-ran both exhaustion lanes live, not cited. `cold_read_ledger.py --next`: 317/317 ledgered, 0 stale. `room_guide_underperformance.py --check-history`: every partial row, all 20 rooms, still carries a prior-mention citation, matching the 2026-11-29 zero-yield finding. GitHub's 24 open issues unchanged, all `decision`/`P0`/`blocked-on-art`; issue #42 (cadence duplication) closed, reflected in `OWNER-ACTIONS.md`; no reply from Phil since #65, last commit still 2026-11-01. The 2026-12-04T12:20Z owner push is still inside its 48h floor, nothing material changed, so no duplicate sent.
+
+**Went well:** prior cycles' history-citation tooling answered "already investigated?" in minutes, not a fresh 20-room trace.
+
+**Did not go well:** none; ordinary exhausted-queue cycle.
+
+**Changing next cycle (10b):** none; no new defect class found, so no new gate written.
+
+**Next:** hold the Phil-gated queue. Epics 1-4 unchanged, epic 5 reconfirmed exhausted, epic 6's gates all pass. Highest-leverage open owner actions remain the two-click cadence fix (item 23, issue #42) and the "Start here" list. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~00:1x slot): previous work confirmed finished via a fresh live preflight run to real completion; fixed a real gate warning instead of starting new work; same exhausted Phil-gated state, nothing newly unblocked
 
 Attached per Step 0: real unshallow, ff-only onto `origin/main` at `2c6247c96`, 221 commits, tree clean on arrival. Previous work (the 23:5x operator cycle) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` myself, backgrounded to genuine completion (a capped 170s foreground attempt was killed first, reported unchecked past that point, not assumed clean): every gate passed, 28 warnings, all standing sandbox/credential gaps. 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65; last Phil commit still 2026-11-01, 35 days silent.
