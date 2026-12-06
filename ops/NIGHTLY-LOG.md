@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~09:1x slot): previous work confirmed finished without a redundant full preflight; cadence-fix links still unclicked; holding
+
+NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same as every recent cycle.
+
+Attached per Step 0 (fast-forwarded 294 commits, tree clean). Made and caught the exact `tail` vs. newest-first mistake this log warns about in its own previous entry: first read the log with `tail` and saw stale 2026-11-22 text, caught it, reread the real head.
+
+Previous work (the ~08:5x operator cycle) confirmed finished without a third full preflight in under 40 minutes: `git diff --stat` between that cycle's `cycle-signal.json` checkpoint (HEAD `f50ed2524c`, every gate passed, 29 warnings) and this cycle's HEAD showed only dashboard/state/log churn, no code or content drift, so the clean pass still holds.
+
+Verified, not cited: 29 open GitHub issues unchanged, all `decision`/`P0`/`blocked-on-art`. `list_triggers` shows both PM-twin routines (`:10`, `:40`) still `enabled: true`, confirming issue #42's two-click cadence fix (closed 2026-12-03, logged in `OWNER-ACTIONS.md`) remains unclicked by Phil; this is a tool boundary an agent cannot act on for another routine, so left alone. `OWNER-ACTIONS.md` and `BACKLOG-2026-09-07.md` section headers reread directly: unchanged, nothing newly closeable. Owner-notification floor: last sent 2026-12-04T12:20:12Z, clears 12:20Z today, not yet cleared, no repeat sent.
+
+Regenerated the dashboard (revenue $0 this month, carried forward, Stripe unreachable this run; $19 all-time; P0 10; need-you 28; commits7d 1359). Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06 (~08:5x slot): fresh re-verification against the newest keyword harvests, preflight clean, owner-notification floor not yet cleared, holding
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 286 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `CLAUDE.md`, and the four most recent real log entries (the log is newest-first; an earlier read of this cycle mistakenly `tail`ed the file and saw 2026-11-22 entries, caught and corrected before acting on it).
