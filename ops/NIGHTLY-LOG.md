@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~20:1x slot): previous work confirmed finished via a fresh full live preflight, every lane independently re-verified, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold; same exhausted/owner-gated state, nothing non-Phil-gated unblocked this slot.
+
+Attached per Step 0 (unshallowed, checkout main, ff-only onto origin/main, tree clean before starting). Previous work confirmed finished: ran preflight.py --skip-tests live to completion in the background, no external timeout wrapper, 0 FAIL, 31 standing warnings, cycle_signal recorded a clean pass.
+
+Verified fresh, not cited: 30 open GitHub issues re-pulled live, unchanged, all decision/P0/blocked-on-art, 0 comments since the 2026-12-04T12:20:12Z owner push; last Phil commit still 43624a9 (2026-11-01, 35 days). room_guide_underperformance.py --check-history: every remaining partial row already carries a prior-decline citation. cold_read_ledger.py --next: 317/317 ledgered, 0 stale. fix_dashes.py --check: 0 em dashes, 0 en dashes. Weekly keyword-demand harvest is 3 days old on a weekly cadence, nothing fresh to mine yet. Owner-notification floor elapsed but nothing material changed since the last push, so none repeated, matching the last several cycles' own reasoning.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06 (~19:4x slot): full live operator pass confirms nothing new, holding
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only onto origin/main, 378 commits fast-forwarded, tree clean). Ran preflight.py --skip-tests live to completion: 0 FAIL, 31 standing warnings, same sandbox gaps as every recent cycle. inbox_agent.py --apply: no mail credential. room_guide_underperformance.py --check-history: every room 0-4% uncovered, every remaining partial row already carries a prior-decline citation.
