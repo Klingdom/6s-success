@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~13:4x slot): previous work confirmed finished via a full live preflight through ops/run_preflight.sh, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, because a full preflight run's combined signal hash (16ba4745d1e97cbc...) matches the prior clean-pass checkpoint exactly, meaning nothing in substance has moved since the 12:4x check, and every unblocked lane (room-guide synonym mining, zero-yield since 2026-11-29's check-history pass) is still exhausted.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, merge --ff-only onto origin/main, tree clean before starting).
+
+Previous work confirmed finished, not cited: ran bash ops/run_preflight.sh --skip-tests live to full completion in the background (avoided the foreground-timeout mistake named in issue #67): 0 FAIL, 31 standing warnings (no SSH deploy key, no Stripe credential, analytics unreachable, no local heroes/book-image assets here, same gaps as every recent cycle). cycle_signal recorded a fresh snapshot; its combined_hash is byte-identical to the 12:47:45Z checkpoint, the strongest available confirmation that the six commits since then were bookkeeping only.
+
+Verified, not cited: GitHub's 29 open issues re-pulled live via gh api, unchanged roster, all decision/P0/blocked-on-art, none from Phil since #65 (22 days); 0 open PRs. Issue #67 (opened ~11:55 today) asks Phil to paste the ops/run_preflight.sh substitution into the three live Routines, which this check-in used anyway; not mine to click. BACKLOG-2026-09-07.md sections 2-4 reread directly: section 2's room-guide lane is explicitly zero-yield (55 of 55 partial rows carry a prior-decline citation, last re-verified 2026-11-29), sections 3-4 have no open row short of the owner gates in section 6. STATUS.md section 14: all 3 workstreams BLOCKED or CLOSED, unchanged. last-owner-notification.json: last sent 2026-12-04T12:20:12Z on the issue #42 topic; nothing material has changed since, so no repeat push sent.
+
+Running past the :43 operator handoff target while the preflight wrapper completed; shipping now rather than leaving the tree dirty for the operator to inherit.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~13:1x slot): previous work confirmed finished via checkpoint hash diff, nothing newly unblocked, holding
 
 Attached per Step 0 (shallow, fetch unshallow, checkout main, ff-only onto origin/main, 331 commits fast forwarded, tree clean). Previous work confirmed finished without a redundant preflight: diffed all six signal files against the 12:47:45Z clean-pass checkpoint (HEAD 6ef22a7ef), every hash identical now; the six commits since were only dashboard/hourly logging.
