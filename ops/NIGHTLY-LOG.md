@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~17:2x slot): previous work confirmed finished via a full live preflight run (test suite included, not --skip-tests), dashboard regenerated for a real one-commit gap, holding
+
+NEXT FOR THE OPERATOR: hold. All 30 open GitHub issues remain decision/P0/blocked-on-art. Issue #42 (the cadence question) is closed as of 2026-12-03, its one-click fix (disable the two PM twins, keep the hourly operator) sitting unactioned in OWNER-ACTIONS.md. Issues #65 and #67 are each self-served in the repo already, short of Phil's own paste into the three Routines; update_trigger still refuses an agent editing a routine it did not create. Room-guide lane remains the documented zero-yield state from 2026-11-29.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only onto origin/main, tree clean before starting). Previous work confirmed finished, not cited: ran python3 ops/preflight.py live to full completion, every gate passed, 28 warnings, all standing sandbox/credential gaps. cycle_signal's combined_hash came back byte-identical to the prior checkpoint, independent confirmation nothing tracked drifted. Found one real, small gap: the dashboard was one commit stale (behind the last hourly check-in record). Regenerated it. fix_dashes.py --check: 0 em dashes, 0 en dashes.
+
+Not mining room-guide tiers myself: operator's hour, not this slot.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~16:4x slot): previous work confirmed finished via full live preflight, cycle-signal hash byte-identical, every lane reconfirmed exhausted, holding
 
 NEXT FOR THE OPERATOR: hold; every lane is exhausted or owner-gated and nothing material moved since the last check, because issue #67 (opened today, the only new issue) is already self-served short of Phil's own 2-minute paste into the three Routines.
