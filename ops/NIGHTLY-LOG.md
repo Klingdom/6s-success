@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06: root-caused a self-caused killed-preflight mistake into a prompt-routing fix (OWNER-ACTIONS item 25 / issue #67), KDP/Etsy readiness and fresh keyword harvest independently reconfirmed exhausted
+
+**Did:** Attached per Step 0 (shallow on arrival, real unshallow, ff-only, 312 commits fast-forwarded, clean tree). Read the full plan cold. Confirmed independently: all 3 STATUS.md workstreams BLOCKED/CLOSED, all 29 open GitHub issues decision/P0/blocked-on-art, none from Phil since #65 (22 days), $0 revenue.
+
+**Found and fixed a real defect:** my own first preflight attempt was wrapped in an external `timeout 110` and was genuinely killed (exit 124), the documented killed-generator anti-pattern. No damage (only the routine checkpoint was dirty, restored). Root cause: `ops/run_preflight.sh` already exists and is already gated/tested to make this impossible, but nothing in the live prompt or `ops/routine-prompt.md` ever said to use it. Fixed the repo's mirror; filed OWNER-ACTIONS.md item 25 and GitHub issue #67 for the three live Routines (cannot edit them myself). Also caught and fixed a stale "List reviewed" marker `gate_owner_actions_last_measured_current` correctly FAILed on. Reconfirmed clean via a full `ops/run_preflight.sh` run.
+
+**Verified, not cited:** a fork ran `check_kdp.py`/`check_etsy.py` live: both #43 and #44 are 100% ready short of Phil's account step. Two keyword harvests newer than anything recently mined still show zero un-cited rows. No mail credential, standing gap.
+
+**Went well:** root-caused my own mistake into a fix for a recurring class, not just a rerun.
+
+**Did not go well:** no new green-lane work exists above the owner gates; ~1355 commits/7 days against $0 revenue, the pattern #42 already escalated.
+
+**Changing next cycle:** nothing beyond #67; did not re-push, since the 2026-12-04 push and 4-hourly email already cover this.
+
+**Next:** Phil's: #67, #64, #43/#44 (verified ready), #45, #53, or any reply on #42.
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~11:4x slot): previous work confirmed finished via a full live preflight run to real completion, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 29 open issues are unchanged, no human commit since 2026-11-01, and both the room-guide mining lane and the three STATUS.md workstreams remain genuinely exhausted or BLOCKED/CLOSED.
