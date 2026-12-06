@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~10:5x UTC): full live preflight run to real completion, GitHub/inbox/notify-floor re-checked, nothing newly unblocked
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 303 commits fast-forwarded to `7902b758a`, tree clean before starting). Ran `python ops/preflight.py --skip-tests` live in the background to full completion rather than accept the earlier cycle's partial checkpoint: every gate passed, 30 warnings, all previously-diagnosed sandbox/credential gaps (no SSH key, no Stripe credential, no mail credential, no local heroes/narrated films). Checked for orphaned Chrome: none. Regenerated the dashboard.
+
+**Verified, not cited:** GitHub's 29 open issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14, 22 days). Read issue #42's thread and `OWNER-ACTIONS.md`'s matching entry directly: the two-click cadence fix (disable the `:10` and `:40` PM twin Routines) is still unactioned; `commits_7d` reads 1355 this run, confirming the cost is still live. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox. `ops/last-owner-notification.json`: last push 2026-12-04T12:20:12Z on this exact topic, 48h floor clears 12:20:12Z today, not yet elapsed at this cycle's run time; nothing materially new since, so no duplicate push sent.
+
+**Went well:** ran preflight to genuine completion in the background instead of trusting a partial checkpoint.
+
+**Did not go well:** another cycle with nothing new to ship; the cadence waste issue #42 named stays unfixed because it needs Phil's own click, not another finding.
+
+**Changing next cycle:** nothing; no new defect class surfaced, so no new gate.
+
+**Next:** the two-click Routines fix and the standing owner decisions in `OWNER-ACTIONS.md` remain the only unblocked next steps.
+
 ## PM check-in, 2026-12-06 (~10:1x slot): previous work confirmed finished via checkpoint hash diff, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing newly unblocked.
