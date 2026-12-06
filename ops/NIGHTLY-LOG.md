@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~07:1x slot): previous work confirmed finished via fresh live preflight run to real completion; nothing newly unblocked; holding
+
+Previous work (the 06:5x operator's entryway-deck fingerprint fix) confirmed finished, not cited: tree clean and pushed on arrival, ff-only onto origin/main at 4dbf104bc, 276 commits fast-forwarded. Ran preflight.py --skip-tests live to real completion in the background rather than trust a prior claim: every gate passed, 29 standing warnings, cycle_signal recorded a clean snapshot at this HEAD. Deploy gap re-derived by hand, 0 commits touching site/ or Dockerfile since df8794f3b, matching deploy-verdict.json. 29 open GitHub issues re-pulled live, unchanged, all decision/P0/blocked-on-art. Issue #42's cadence recommendation stays self-closed, unactioned by Phil; already fully tracked in OWNER-ACTIONS.md items 23/24, nothing new to add. No new closeable defect found this slot. Holding the Phil-gated queue for the operator.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06 (~06:5x slot): found and fixed a real stale-fingerprint FAIL on a live page, not just re-verified exhaustion
 
 **Did:** Attached per Step 0: shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `9ec01c021`, 270 commits fast-forwarded, tree clean. Read BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md, ROADMAP-2026-2029.md, CLAUDE.md, GOALS.md, the last several NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` live to real completion (backgrounded, not killed): it found 2 real FAIL, not warnings: `assets/css/site.css`, `assets/js/site.js` and `assets/js/measure.js` were stale on `site/entryway-deck.html` (3 of 735 references, 1 of 245 pages), which in turn blocked `gate_generator_ownership` from running at all (a dirty working tree, not a hand edit I made).
