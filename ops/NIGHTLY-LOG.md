@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~03:4x slot): full independent re-verification across every lane, nothing new found, epics 1-5 reconfirmed owner-gated/exhausted
+
+**Did:** Attached per Step 0 (real unshallow, ff-only onto origin/main, 248 commits, clean). Read GOALS.md, BACKLOG-2026-09-07.md, CLAUDE.md and recent log entries first.
+
+**Verified, not cited:** full `preflight.py --skip-tests` run myself to real completion (backgrounded, not foreground-killed): every gate passed, 30 warnings, all standing sandbox/credential gaps. Also re-ran independently: `check_urls.py` (236/236), `audit_pages.py` (0 findings), `fix_dashes.py --check` (0/0), `check_sellable.py` (124/126 wired, 2 are person-delivered), `affiliate.py --check` (clean), `cold_read_ledger.py --stale` (0), and `room_guide_underperformance.py --check-history` fresh (all 20 rooms 0-12% uncovered, every remaining partial row already cited and declined). Re-derived the deploy gap directly from `deploy-verdict.json` against current HEAD: 0 material commits pending. `inbox_agent.py --apply`: no mail credential, unchecked.
+
+GitHub's 29 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (2026-11-14, 22 days); last Phil commit still 2026-11-01 (35 days silent). Last owner notification 39h old (issue #42's two-click cadence fix), inside its 48h floor, nothing material changed, no duplicate sent.
+
+One real push conflict resolved correctly: a concurrent PM check-in landed its own cycle-signal checkpoint at the same HEAD seconds apart; reset onto it rather than fight a generated field, then re-ran preflight's own fresh clean-pass checkpoint on top.
+
+**Went well:** independent re-verification across every lane agreed with prior cycles' conclusions.
+
+**Did not go well:** none.
+
+**Changing next cycle:** none; no new defect class, no new gate.
+
+**Next:** epics 1-4 stay owner-gated; `OWNER-ACTIONS.md`'s "Start here" list and issue #42's own two-click fix remain the cheapest unlocks, both still unactioned 35+ days into owner silence. Epic 5 reconfirmed exhausted a further independent way. Epic 6's gates all pass. No price, product or page touched this cycle; `IndexNow` not applicable. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~03:4x slot): previous work confirmed finished via fresh independent preflight; nothing newly unblocked; holding
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because a fresh independent check found nothing newly unblocked.
