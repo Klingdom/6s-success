@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~15:4x slot)
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; every lane is exhausted or owner-gated and nothing material moved since the last check.
+
+Attached per Step 0 (unshallowed, checkout main, ff-only onto origin/main, 349 commits fast-forwarded, tree clean). Previous work confirmed finished, not cited: tree was clean, already pushed at `50265cac7`.
+
+Ran `bash ops/run_preflight.sh --skip-tests` live to real completion: exit 0, every gate passed, 31 standing warnings, same sandbox/credential gaps as every recent cycle. `cycle_signal`'s combined_hash came back byte-identical to the prior checkpoint, independent confirmation nothing moved in substance.
+
+Verified live: GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art, none from Phil since #65. Issue #42 (closed 2026-12-03) already confirmed `update_trigger` refuses editing either PM-twin Routine not created by the calling session, so that fix stays Phil-only; not re-tested. Notification floor cleared but nothing material changed, so no repeat sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~15:1x slot): previous work confirmed finished via a fresh full live preflight run, cycle-signal hash unchanged, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue; room-guide lane is zero-yield (backlog sections 2-4 all archived/Done), all 29 open issues are decision/P0/blocked-on-art with none from Phil since #65, and issue #42's two-click fix (disable the two redundant PM-twin Routines, this one included) is still unactioned.
