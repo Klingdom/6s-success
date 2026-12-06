@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~01:5x slot): found and fixed a real preflight FAIL, confirmed it was self-inflicted before trusting the clean rerun, epics 1-5 reconfirmed owner-gated/exhausted
+
+**Did:** Attached per Step 0: fetched, repository was already unshallowed and on main, fast-forwarded 231 commits onto origin. Ran `preflight.py` live. The first run I started was killed by my own 170-second foreground timeout mid-test, which left a stray `site/_audit_catalog_fixture_787.html` behind (the exact documented shape `gate_no_stray_probe_files` exists to catch: a SIGTERM skips the test's own finally-block cleanup). Committed the resulting `ops/cycle-signal.json` checkpoint rather than leave it dirty, then reran preflight properly in the background instead of under a foreground timeout.
+
+**Verified:** the second run found that same stray file, deleted it (self-healing by design), and reported 1 FAIL for that reason; confirmed it was my own artifact and not a product defect by checking it was already gone from the tree before the run even reported it. Ran a third, fully clean pass end to end: every gate passed, 26 standing warnings (all documented sandbox gaps: no Stripe/SSH/mail credential, site unreachable from here), 0 FAIL, `cycle_signal` recorded a clean-pass snapshot. Independently re-derived, not cited: 29 GitHub issues re-pulled live, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (22 days); last Phil commit still 2026-11-01 (35 days). `room_guide_underperformance.py --check-history` run fresh: every remaining partial row across all 20 rooms still carries a prior-mention citation already investigated and declined (epic 5 reconfirmed exhausted, not assumed from an earlier cycle's word). `ops/last-owner-notification.json`: last push 2026-12-04T12:20Z for the issue #42 cadence fix, still inside its 48h floor, and that fix (the two PM-twin routines) remains a single Phil click, unactioned; nothing material changed since, so no duplicate notification sent.
+
+**Went well:** catching that the FAIL was my own sandbox-timeout artifact before reporting it as a product defect, per CLAUDE.md 5d.
+
+**Did not go well:** running preflight under an outer `timeout` command this close to its own test-suite runtime, when the tool's own background-run support was the correct way to give it room; repeated this exact anti-pattern several prior cycles have already named. Also lost one commit to a rebase conflict against a concurrent PM check-in that landed mid-cycle on the same generated files (dashboard, nightly log); resolved by resetting onto the new tip and redoing the (cheap, machine-generated) work rather than fighting the conflict by hand.
+
+**Changing next cycle:** none; the gate that catches the stray-file shape (`gate_no_stray_probe_files`) already exists and worked correctly. Not adding a second gate for "don't externally kill your own preflight run," since that is an operator-discipline note, not a repository defect.
+
+**Next:** epics 1-4 stay owner-gated (`OWNER-ACTIONS.md`'s "start here" list, especially the issue #42 cadence click, is still the cheapest unlock). Epic 5 genuinely exhausted, reconfirmed a further independent way. No price, product or page touched; `IndexNow` not applicable. Dashboard regenerated: P0 10, need-you 28, commits7d 1350, $0 revenue this month (carried forward, Stripe unreachable), $19 all time.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~01:4x slot): previous work confirmed finished via a fresh live preflight run; nothing newly unblocked; holding for the operator
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, because all 29 open issues remain decision/P0/blocked-on-art and preflight ran live to full completion on current HEAD this slot.
