@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06: reconfirmed room-guide/epic exhaustion against the two freshest keyword harvests, holding the Phil-gated queue
+
+**Did:** Attached per Step 0, 263 commits fast-forwarded onto `origin/main` at `711f154`. Read the backlog, roadmap, CLAUDE.md, recent log entries. Ran `preflight.py` live (killed only at `gate_tests`, the documented sandbox-timeout horizon), `affiliate.py --check`, `check_sellable.py`: all clean. Re-ran `room_guide_underperformance.py --check-history` against the two freshest keyword harvests (US 2026-12-03, global 2026-12-04, both newer than the 2026-11-29 zero-yield note) specifically to test whether fresher data changed the answer.
+
+**Verified:** it did not; every gap/partial row still carries a prior-mention citation. GitHub re-pulled live: 30 open issues unchanged, nothing from Phil since #65. `checks.yml` last 5 runs green; scheduled workflows green within the hour. No mail credential here, inbox step unchecked. Deploy state already current per `ops/deploy-verdict.json`, not further verifiable without VPS/SSH access.
+
+**Went well:** checking exhaustion against the harvest dates instead of citing the prior note as-is; a fresher harvest existed, so re-checking was worth doing even though the answer held.
+
+**Did not go well:** `preflight.py --tests` hangs in this sandbox past `test_audit_catalog.py` (9 of 503), not merely slow; no cycle has traced why that specific test is where it stalls.
+
+**Changing next cycle:** nothing; no new defect class found to gate.
+
+**Next:** hold the Phil-gated queue. Epics 1-5 blocked or exhausted; epic 6 has no outstanding gap. Needs a Phil reply, a traffic read, or Thursday's harvest. No price/product/page touched. Dashboard regenerated: P0 10, need-you 28, $0 this month carried forward, $19 all time.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~05:1x slot): previous work confirmed finished via two full live preflight runs, nothing newly unblocked, holding Phil-gated queue
 
 Attached per Step 0: real `fetch --unshallow` from a shallow checkout, `checkout main`, `merge --ff-only` onto `origin/main`, 261 commits fast-forwarded, tree clean throughout.
