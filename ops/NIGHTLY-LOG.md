@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~09:4x UTC): fresh full live preflight, GitHub/inbox/owner-notify all re-checked independently, nothing newly unblocked, holding
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 296 commits fast-forwarded, ff-only onto `origin/main` at `7869b7418`, tree clean). Read this log newest-first from the head this time, not the tail (an earlier cycle today documented the exact tail-vs-head mistake; avoided repeating it). Ran `preflight.py --skip-tests` live in the background to real completion: every gate passed, 30 warnings, all previously-diagnosed sandbox/credential gaps (no SSH key, no Stripe credential, no mail credential, no local heroes/book photographs, no narrated films, affiliate T2 not evaluated). `cycle_signal` recorded a fresh clean-pass snapshot at this HEAD.
+
+**Verified, not cited:** `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credentials in this environment. GitHub's 29 open issues re-pulled live via `gh api search/issues`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-08, 28 days); no comment on #42 or #65 since the dates already on record. `git log --author-date-order`: no commit from a human author since `43624a9c1` (Phil, 2026-11-01). The two keyword-harvest workflows last ran 2026-12-04, the same data the ~08:5x cycle already re-checked `room_guide_underperformance.py --check-history` against (0 gap rows, every partial row already cited); no newer harvest exists to re-check. `rotate_nightly_log.py --check`: CLEAN, 1003 entries within the 14-day window, nothing to rotate. Read `OWNER-ACTIONS.md`'s "crash-looping" and "channel went quiet" sections directly rather than skip them as presumed-stale: both still date to 2026-10-02, both already correctly left untouched (Ledgerium's container per CLAUDE.md 36b/35; the channel question needs the same VPS key item 0b names), neither is new. `owner_notify_claim.py --check`: last push 2026-12-04T12:20:12Z (issue #42 cadence fix), floor clears 2026-12-06T12:20:12Z, not yet elapsed at this cycle's run time (09:4x), nothing material changed since, no duplicate sent.
+
+**Went well:** caught the newest-first convention correctly on the first real read this time; verified the keyword-harvest and inbox lanes fresh rather than inherit an earlier cycle's words today.
+
+**Did not go well:** another cycle confirming what roughly 40 predecessors already confirmed today and in prior days; the Phil-gated queue has not moved since 2026-11-01.
+
+**Changing next cycle:** nothing; no new defect class surfaced, so no new gate (10b).
+
+**Next:** hold. Issue #42's two-click cadence fix and the "Start here" list in `OWNER-ACTIONS.md` remain the only unblocked next steps. The owner-notification floor clears at 2026-12-06T12:20:12Z; a later cycle should check then, not before.
+
+Dashboard regenerated (revenue $0 this month, carried forward, Stripe unreachable this run; $19 all-time; P0 10; need-you 28; commits7d 1358). Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~09:1x slot): previous work confirmed finished without a redundant full preflight; cadence-fix links still unclicked; holding
 
 NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same as every recent cycle.
