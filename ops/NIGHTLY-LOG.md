@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~22:4x UTC): full live preflight and independent re-verification, same exhausted/Phil-gated state, no padding beyond that
+
+**Did:** Attached per Step 0 (arrived shallow and detached, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, tree clean before starting; merged two sibling pushes mid-cycle rather than overwrite). Ran `python ops/preflight.py --skip-tests` live with no external timeout wrapper, backgrounded past a concurrent sibling cycle's own run holding the lock (confirmed that wait message was the gate's own self-test simulating a live holder, not a stuck process, before trusting it): exit 0, every gate passed, 32 standing warnings, all previously diagnosed (no SSH deploy key, no Stripe credential, no local heroes/narrated films here). `inbox_agent.py --apply`: no mail credential.
+
+**Verified, not cited:** `git log --all --author=phil -1` still `43624a9c1`, 2026-11-01 (35 days). 30 open GitHub issues re-pulled live, unchanged roster, every one `decision`/`P0`/`blocked-on-art`; only #67 touched today (filed 11:55 UTC, no new comment since). Read comments on #65/#67 directly: both authored by the `Klingdom` token an agent session pushes through, not a genuine reply from Phil. 0 open PRs. `room_guide_underperformance.py --check-history` fresh: every remaining partial row (bookshelf by color, bags of spices, detergent tray) already carries a prior-mention citation in `ops/NIGHTLY-LOG.md`/`-ARCHIVE.md`. `cold_read_ledger.py --next`: 317/317 ledgered, 0 stale. `rotate_nightly_log.py --check`: CLEAN, 1041 entries inside the 14-day window. `STATUS.md` section 14 reread directly: Workstream 1/2 BLOCKED on Phil, Workstream 3 CLOSED with no replacement. `ops/owner_notify_claim.py --check`: a sibling PM cycle claimed the slot and pushed a real notification at 21:47:11Z on this exact topic (issue #42's unactioned Routine-disable fix, with growing saturation evidence); floor not elapsed, so no repeat sent here.
+
+**Went well:** did not mistake the lock gate's own self-test output for a hung process; merged two concurrent sibling pushes cleanly instead of forcing a rewrite.
+
+**Did not go well:** this is one more cycle in a multi-week run where every non-Phil-gated lane is genuinely out of runway; `gate_nightly_log_cycle_saturation` already names the class.
+
+**Changing next cycle:** nothing new; no new defect class, so no new gate (10b).
+
+**Next:** Phil's own click remains the only unblocked lever: issue #42 (disable the two redundant PM-twin Routines), #67/#65 (Routine-prompt fixes), #64 (traffic read), #43/#44 (KDP/Etsy), or any other open `decision`/P0 issue.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~22:4x slot): previous work confirmed finished, kept light on purpose given 67 prior entries today, holding
 
 NEXT FOR THE OPERATOR: hold; same exhausted/Phil-gated state as every recent cycle, because every open item needs Phil and the next genuinely new thing is a traffic read or an issue reply, not autonomous work.
