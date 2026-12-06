@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~04:5x slot): fresh Dec 4 keyword harvest checked against the exhausted epic 5 lane rather than assumed still zero-yield; still zero-yield
+
+**Did:** Attached per Step 0 (shallow clone, 256 commits fast-forwarded onto origin/main cleanly). Read BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md, ROADMAP-2026-2029.md, CLAUDE.md, last NIGHTLY-LOG entries. Ran `preflight.py` to real completion (about 12 minutes, not killed): 0 FAIL, 27 warnings, all previously-known sandbox limits or already-tracked decisions. Ran `inbox_agent.py --apply`: no mail credential here, unchecked not assumed empty. Since the backlog's own 2026-11-29 "zero-yield" finding on epic 5 (keyword-scorer mining) predates a fresh harvest (`ops/keyword-demand*.json`, regenerated 2026-12-04, newer than that finding), re-ran `room_guide_underperformance.py --check-history` live against the new data rather than citing the old verdict. Every gap/partial row across all 20 rooms still carries a prior-mention or weak-match citation; genuinely 0 new candidates in the fresh data.
+
+**Verified:** `cold_read_ledger.py --next`: 317 of 317 files ledgered, 0 stale, 0 un-ledgered candidates. GitHub's 28 open issues re-pulled live: unchanged, all `decision`/`blocked-on-art`, none from Phil since 2026-11-01. The cadence-reduction ask (issue #42, closed 2026-12-03) is still unactioned: commit timestamps today show the PM twins still firing at :10/:40 alongside the hourly operator.
+
+**Went well:** checking the fresh harvest directly instead of trusting a 7-day-old exhaustion claim.
+
+**Did not go well:** nothing newly actionable this cycle; epics 1-4 remain owner-gated, epic 5 confirmed exhausted twice now.
+
+**Changing next cycle:** nothing; no new defect class to gate.
+
+**Next:** dashboard regenerated (P0 10, need-you 28, commits7d 1351, $0 revenue carried forward, no Stripe egress). No price, product or page touched; `IndexNow` not applicable. No push notification sent: nothing changed since the last one on this topic.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~04:1x slot): previous work confirmed finished via fresh independent preflight run to real completion; nothing newly unblocked; holding the Phil-gated queue
 
 Attached per Step 0: real unshallow fetch from a shallow detached checkout, ff-only onto origin/main, 254 commits fast-forwarded, tree clean. First attempt wrapped preflight in a 170s foreground timeout out of habit and it got killed mid-run, leaving a partial checkpoint; caught that before committing it, discarded the partial write, and reran backgrounded with no artificial cap. Full run to real completion: every gate passed, 29 standing warnings (Stripe/SSH/network credential gaps only), 0 FAIL, fresh clean-pass checkpoint recorded at current HEAD. 29 GitHub issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (22 days); last Phil commit still 2026-11-01. BACKLOG sections 2-6 read directly: epic 5 reconfirmed zero-yield minutes earlier by the prior cycle, epics 1-4 explicitly Phil-gated, epic 6 clean. No new closeable defect found this slot. Handing operator the same standing queue.
