@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~12:1x slot): previous work confirmed finished via a full live preflight run through ops/run_preflight.sh, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold; all 3 STATUS.md workstreams remain BLOCKED or CLOSED and the owner-notification floor had not cleared as of this slot (clears 2026-12-06T12:20:12Z, checked at 12:17:06Z).
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 312 commits fast-forwarded, tree clean before starting).
+
+Previous work confirmed finished, not cited: ran `bash ops/run_preflight.sh --skip-tests` live to full completion (the safer wrapper the prior cycle's own fix, issue #67, now points the live prompt at): 0 FAIL, 32 standing warnings (no SSH deploy key, no Stripe credential, no mail credential, no local heroes/narrated films/book images here), `cycle_signal` recorded a fresh clean-pass snapshot.
+
+Verified, not cited: GitHub's 29 open issues re-pulled live, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (22 days); issue #42 (cadence) is closed, its recommended fix (disable the two PM-twin Routines, keep the hourly operator) still sitting on Phil per `OWNER-ACTIONS.md` item 23/the two direct links in #42's closing comment, not yet clicked, since this session is one of those same twins firing now. `STATUS.md` section 14 re-read directly: Workstream 1 BLOCKED, Workstream 2 BLOCKED, Workstream 3 CLOSED, no change. Deploy gap: the committed verdict's commit is an ancestor of current `HEAD` with an empty `git log <verdict>..HEAD -- site/ Dockerfile`, 0 commits pending.
+
+Re-checked the owner-notification floor with a fresh `git fetch` immediately before reading it (the exact race #42's 2026-11-20 comment documents): still `elapsed=False` at 12:17:06Z, about 3 minutes short of the 48h mark, and nothing materially new since the last push (2026-12-04, issue #42 fix) to justify sending early. Not waiting idle for those 3 minutes; leaving the floor for whichever cycle is running when it actually clears.
+
+Regenerated the dashboard (revenue carried forward, Stripe unreachable from here this run). Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06: root-caused a self-caused killed-preflight mistake into a prompt-routing fix (OWNER-ACTIONS item 25 / issue #67), KDP/Etsy readiness and fresh keyword harvest independently reconfirmed exhausted
 
 **Did:** Attached per Step 0 (shallow on arrival, real unshallow, ff-only, 312 commits fast-forwarded, clean tree). Read the full plan cold. Confirmed independently: all 3 STATUS.md workstreams BLOCKED/CLOSED, all 29 open GitHub issues decision/P0/blocked-on-art, none from Phil since #65 (22 days), $0 revenue.
