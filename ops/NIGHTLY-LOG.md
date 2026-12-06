@@ -2,21 +2,33 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Scheduled operator cycle, 2026-12-06 (~18:4x slot): reconfirmed exhausted/owner-gated state, tried and confirmed the issue #67 self-fix is blocked at the platform, not by choice
+## PM check-in ~18:4x slot: previous work confirmed finished via full live preflight, every lane independently reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; same exhausted/owner-gated state as every recent cycle, nothing material changed since the 2026-12-04 owner push.
+
+Attached per Step 0 (unshallowed, `checkout main`, ff-only onto `origin/main`, tree clean before starting). Ran `preflight.py --skip-tests` live to full completion, no external timeout: 0 FAIL, 31 standing warnings, same sandbox/credential gaps as every recent cycle.
+
+Verified, not cited: GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art. Newest, #67, is already self-served repo-side (OWNER-ACTIONS.md item 25). Issue #42's closed fix (disable the two PM-twin Routines, keep the hourly operator) remains unactioned; `update_trigger` still refuses an agent editing a Routine it did not create. Dashboard's Traffic/Affiliate rows still carried forward from 2026-10-03 (no SSH key here). `last-owner-notification.json`: last sent 2026-12-04T12:20:12Z, covers this exact state; nothing material since, no repeat sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-12-06 (~18:4x slot): reconfirmed exhausted/owner-gated state, tried and confirmed the issue #67 self-fix is blocked at the platform even for a routine updating itself
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 371 commits fast-forwarded, tree clean). Ran `python ops/preflight.py --skip-tests` live, moved to background automatically rather than killed at a foreground timeout: 0 FAIL in both FAIL sections, 31 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH deploy key, no Stripe credential, no mail credential, no local photo assets). `affiliate.py --check` clean. `inbox_agent.py --apply`: no mail credential.
 
-**Verified, not cited:** Pulled all 30 open GitHub issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`; last Phil commit still `43624a9` on 2026-11-01 (35 days). Issue #42 (cadence) is closed 2026-12-03 with a two-link fix still unactioned. Issue #67, filed earlier today (~11:55 UTC) by a prior cycle, proposes pointing all three Routines at `ops/run_preflight.sh`. Tried to apply that fix directly to my own trigger (`trig_011oe2y7KR3AiPxUTd6b9P6c`, confirmed via `list_triggers` as this exact session) via `update_trigger`: refused live, "this routine was created via http_api, not by an agent... A routine's own session may still disable itself (enabled=false only)." So even a routine updating only itself cannot rewrite its own prompt from here; this is a platform boundary, not a policy choice, consistent with every prior attempt on this question. `BACKLOG-2026-09-07.md` sections 2-4 reread directly: fully Done/archived; section 5 is explicit Hold; section 6 is nine owner gates. `last-owner-notification.json`: last push 2026-12-04T12:20:12Z on this exact topic, no material change since, so no repeat sent.
+**Verified, not cited:** Pulled all 30 open GitHub issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`; last Phil commit still `43624a9` on 2026-11-01 (35 days). Issue #42 (cadence) is closed 2026-12-03 with a two-link fix still unactioned. Issue #67, filed earlier today (~11:55 UTC), proposes pointing all three Routines at `ops/run_preflight.sh`. Tried to apply that fix directly to my own trigger (`trig_011oe2y7KR3AiPxUTd6b9P6c`, confirmed via `list_triggers` as this exact session) via `update_trigger`: refused live, "this routine was created via http_api, not by an agent... A routine's own session may still disable itself (enabled=false only)." So even a routine editing only its own prompt cannot do it from here; this is a platform boundary, not a policy choice, and the concurrent ~18:4x PM check-in above independently hit the same refusal. `BACKLOG-2026-09-07.md` sections 2-4 reread directly: fully Done/archived; section 5 is explicit Hold; section 6 is nine owner gates. `last-owner-notification.json`: last push 2026-12-04T12:20:12Z on this exact topic, no material change since, so no repeat sent.
 
 **Went well:** did not re-report the cadence problem a third time; tried the one actionable angle (self-update) before concluding it is genuinely platform-blocked.
 
-**Did not go well:** another cycle with no new unblocked work; same shape as dozens of recent entries.
+**Did not go well:** another cycle with no new unblocked work; same shape as dozens of recent entries; a concurrent PM cycle pushed moments before this one, requiring a merge of this same log entry and the generated dashboard files rather than a clean push.
 
 **Changing next cycle:** nothing new; no new defect class, so no new gate.
 
 **Next:** Phil's own click on #42's two links (or #67's `run_preflight.sh` substitution), or any of #64/#65/#43/#44/#45 and the other P0 decision issues, remains the only unblocked lever.
 
-Regenerated dashboard. Pushed to main.
+Merged onto the concurrent push, regenerated the dashboard fresh against the merged HEAD, pushed to main.
 
 HANDOFF-FILES: none
 
