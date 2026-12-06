@@ -2,7 +2,17 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-06 (~22:1x slot): previous work confirmed finished, killed-timeout dirty tree caught and fixed, cadence tool-boundary re-verified not re-decided, kept light given 66 prior entries today, holding
+## PM check-in, 2026-12-06 (~22:4x slot): previous work confirmed finished, kept light on purpose given 67 prior entries today, holding
+
+NEXT FOR THE OPERATOR: hold; same exhausted/Phil-gated state as every recent cycle, because every open item needs Phil and the next genuinely new thing is a traffic read or an issue reply, not autonomous work.
+
+Attached clean (ff-only, 22 commits, tree clean, matched origin). Previous work confirmed finished, not cited: `preflight.py --skip-tests` run live to completion in the background (foreground times out near 110s here): exit 0, FAIL (none), 21 standing warnings (no SSH key, no Stripe credential, dated screen-reader disclosure, same gaps as every recent cycle).
+
+Verified fresh rather than trusted: pulled all 30 open GitHub issues directly, every single one carries `decision` and/or `P0`/`blocked-on-art`, newest is #67 (filed 11:55 UTC today, asks Phil to paste the `run_preflight.sh` wrapper substitution into the three live Routine prompts; this session's own PM :40 prompt still calls `python ops/preflight.py` directly in STEP 2, confirming the ask is real, not stale). Read `BACKLOG-2026-09-07.md` section 2 directly: its own 2026-11-29 note says zero-yield, every row already investigated and declined; did not re-run the sweep itself, in keeping with the 22:1x entry's own call not to add a 68th identical reconfirmation. `EXECUTIVE-DASHBOARD-LIVE.md` read directly: $0 revenue, traffic last measured 2026-10-03 (no SSH key here), affiliate T2 not fired. `last-owner-notification.json`: a push about this exact unactioned cadence fix went out 21:47Z today, under an hour ago; did not repeat it.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: hold; same exhausted/Phil-gated state as every recent cycle.
 
