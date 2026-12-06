@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~16:1x slot): previous work confirmed finished via full live preflight, every lane independently reconfirmed exhausted, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
+
+Attached clean. First preflight attempt was wrapped in an external `timeout 110`, the exact anti-pattern issue #67 names; it was killed (exit 143), no other damage. Re-ran backgrounded, no external timeout: 0 FAIL, every gate passed, 30 warnings, same standing credential gaps. `cycle_signal` recorded a clean-pass snapshot.
+
+Verified live, not cited: GitHub's 30 open issues unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `room_guide_underperformance.py --check-history`: every room 0-4% uncovered, every remaining row already carries a prior-decline citation. `cold_read_ledger.py --next`: 317/317 ledgered, 0 stale. Issue #42's cadence fix stays gated on Phil pasting into the Routines (#65, #67); agents cannot self-edit a Routine created via `http_api`.
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06 (~15:2x UTC): independent re-verification against the owner-notify claim mechanism, floor elapsed but nothing material since 2026-12-04, no repeat push sent, holding
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 349 commits fast-forwarded, tree clean before starting). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md` in full, and the head of `ops/NIGHTLY-LOG.md` (newest-first since 8255d0ec8). Ran `bash ops/run_preflight.sh --skip-tests` live to full completion.
