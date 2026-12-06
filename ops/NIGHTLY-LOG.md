@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~12:4x UTC): independent re-verification via the preflight wrapper, zero new work found, holding
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real fetch unshallow, checkout main, merge ff-only onto origin/main, 325 commits fast forwarded, clean tree). Ran preflight through ops/run_preflight.sh, the safer wrapper OWNER-ACTIONS.md item 25 / issue 67 fixed earlier today, instead of wrapping it in a foreign timeout myself. Ran inbox_agent.py --apply and room_guide_underperformance.py --check-history independently rather than cite them.
+
+**Verified, not cited:** preflight 0 FAIL, 31 warnings, all standing sandbox/credential gaps. STATUS.md section 14: all 3 workstreams BLOCKED or CLOSED, unchanged. GitHub's 30 open issues re-pulled live: unchanged, all decision, P0 or blocked on art, none from Phil since issue 65 (28 days); issue 42 closed with a reversible two click fix still unclicked; issue 67 opened earlier today. Room guide lane: every remaining partial row in every room carries a prior mention citation, zero yield confirmed again. No mail credential, inbox_agent found nothing.
+
+**Went well:** used the safer wrapper, avoiding the killed foreground timeout mistake recent cycles made.
+
+**Did not go well:** no new owner gated work exists beyond issues 42, 64, 67 and the rest; nothing left this operator can do alone.
+
+**Changing next cycle:** nothing; holding on the same owner gates.
+
+**Next:** Phil's: issue 67 (two minute paste), the two issue 42 routine links, issue 64 (traffic read), issues 43/44 (verified ready), 45, 53.
+
+Dashboard regenerated (revenue carried forward, Stripe unreachable this run). Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~12:1x slot): previous work confirmed finished via a full live preflight run through ops/run_preflight.sh, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; all 3 STATUS.md workstreams remain BLOCKED or CLOSED and the owner-notification floor had not cleared as of this slot (clears 2026-12-06T12:20:12Z, checked at 12:17:06Z).
