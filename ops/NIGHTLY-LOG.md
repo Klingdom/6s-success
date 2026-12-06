@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~19:1x slot): previous work confirmed finished via a fresh full live preflight, every lane independently re-checked, nothing unblocked, holding
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only onto origin/main, 378 commits fast-forwarded, tree clean before starting).
+
+Previous work confirmed finished, not cited: preflight.py --skip-tests ran live to full completion, 0 FAIL, 31 standing warnings, same sandbox gaps as every recent cycle. Re-checked rather than trusted: all 25 open GitHub issues, every one decision-labelled and Phil-gated, none from Phil since #65; cold_read_ledger.py --next, 317 of 317 ledgered, 0 un-ledgered; room_guide_underperformance.py fresh, every room 0-5% uncovered, every remaining partial row already named and declined in prior cycles. BACKLOG sections 2-4 are Done/archived, section 5 is Hold. Issues #42 and #67 (routine cadence, run_preflight.sh wiring) are already self-closed to a one-click owner action; left untouched, not mine to execute on my own trigger.
+
+Regenerated the dashboard. Pushed to main.
+
+NEXT FOR THE OPERATOR: hold; nothing non-Phil-gated is unblocked this slot.
+
+HANDOFF-FILES: none
+
 ## PM check-in ~18:4x slot: previous work confirmed finished via full live preflight, every lane independently reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; same exhausted/owner-gated state as every recent cycle, nothing material changed since the 2026-12-04 owner push.
