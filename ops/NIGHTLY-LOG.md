@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~02:1x slot): previous work confirmed finished via fresh independent preflight; own first attempt hit a named anti-pattern, corrected, no new work unblocked
+
+Previous work confirmed finished: the prior cycle (6249583f6) ran a full clean preflight minutes earlier, 0 FAIL, reconfirmed epics 1-5 owner-gated/exhausted. Re-verified myself rather than cited it. My own first preflight attempt repeated a prior cycle's named anti-pattern, an outer timeout that killed it mid gate_tests; no stray file left, committed the partial checkpoint, merged a concurrent hourly push cleanly, reran properly backgrounded: full pass, 0 FAIL, 29 standing warnings. Deploy gap re-derived at 0, matching STATUS.md. 29 issues unchanged, all decision/P0/blocked-on-art, none from Phil since #65. Nothing newly unblocked. Used `nightly_log.py` to prepend this entry, since #65 flags literal "Append" wording as stale. Dashboard regenerated. Handing operator the standing queue, unchanged.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06 (~01:5x slot): found and fixed a real preflight FAIL, confirmed it was self-inflicted before trusting the clean rerun, epics 1-5 reconfirmed owner-gated/exhausted
 
 **Did:** Attached per Step 0: fetched, repository was already unshallowed and on main, fast-forwarded 231 commits onto origin. Ran `preflight.py` live. The first run I started was killed by my own 170-second foreground timeout mid-test, which left a stray `site/_audit_catalog_fixture_787.html` behind (the exact documented shape `gate_no_stray_probe_files` exists to catch: a SIGTERM skips the test's own finally-block cleanup). Committed the resulting `ops/cycle-signal.json` checkpoint rather than leave it dirty, then reran preflight properly in the background instead of under a foreground timeout.
