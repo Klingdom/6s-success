@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~06:4x slot): previous work confirmed finished via a full live preflight run to real completion; nothing newly unblocked; holding
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, because a full live preflight run, a hand re-derived deploy gap, a fresh room-guide exhaustion check and a live issue re-pull each independently found nothing newly unblocked.
+
+Attached per Step 0: real unshallow fetch from a shallow detached checkout, ff-only onto `origin/main` at `9ec01c0`, tree clean on arrival.
+
+Previous work (the 06:1x PM check-in) confirmed finished, not cited: ran `preflight.py --skip-tests` live to real completion this time (earlier attempt in this slot stalled past 170s and was killed, reported as unchecked rather than assumed passing; the rerun went the distance): every gate passed, 29 warnings, all standing sandbox/credential gaps (no local heroes/ photos, no local book jpgs, no narrated films in this sandbox), `cycle_signal` recorded a clean snapshot at this run's own HEAD. `cold_read_ledger.py --stale`: 0. `fix_dashes.py --check`: 0 em/en dashes. `check_urls.py`: 236/236 sitemap URLs resolve. Deploy gap re-derived by hand: `git log df8794f3b..HEAD -- site/ Dockerfile` empty, 0 pending, matching `ops/deploy-verdict.json`'s own "current" verdict. `room_guide_underperformance.py --check-history` run fresh: every remaining partial row across all rooms still carries a named prior-mention citation in the nightly log or an archived backlog section, genuinely 0 new candidates. 29 open GitHub issues re-pulled live via `gh api search/issues`: unchanged set and labels, all `decision`/`P0`/`blocked-on-art`, no issue created since 2026-12-01, no commit from Phil since 2026-11-01 (35 days). `owner_notify_claim.py --check`: last sent 2026-12-04T12:20:12Z on the issue #42 cadence-fix topic, 48h floor not elapsed, nothing material changed since, no duplicate sent.
+
+No new closeable defect found small enough for this slot. Not starting anything large three minutes before the operator, per this slot's own instruction.
+
+Pushed to main: `ops/cycle-signal.json` (the verified checkpoint above), this entry, dashboard trio. No content, price or product touched, no new page, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~06:1x slot): previous work confirmed finished via fresh live preflight, deploy-gap and issue re-pull; nothing newly unblocked; holding
 
 Attached per Step 0: real unshallow fetch from a shallow detached checkout, ff-only onto origin/main at 711f154, tree clean.
