@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~21:4x UTC): full independent re-verification, same exhausted/Phil-gated state, no padding beyond that
+
+**Did:** Attached per Step 0 (fetch, ff-only onto origin/main, 13 commits fast-forwarded, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and this file read from its own top (newest-first), not by byte-offset tail. Ran `python ops/preflight.py --skip-tests` live, backgrounded past a concurrent cycle's own run holding the lock: exit clean, 0 FAIL, warnings all standing (no Stripe/SSH/mail credential, site unreachable from here, deck-print-tier is D-027 deliberately open, caption-vs-film unchecked with no local renders).
+
+**Verified, not cited:** pulled GitHub's 30 open issues live myself (`gh api`): unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest is #67 (filed today, Routine-wiring ask). `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 35 days of owner silence. Read `BACKLOG-2026-09-07.md` sections 2 to 6 directly rather than trust a summary: section 2 (micro zones) is the standing zero-yield verdict since 2026-11-29, sections 3 and 4 (decks, images/video) are archived rows only, section 5 is explicit Hold, section 6 is the nine owner gates, unchanged. `ops/NIGHTLY-LOG.md` has logged 64 entries today by this session's own earlier count, 40 of them already reconfirmed-exhausted, the exact shape `gate_nightly_log_cycle_saturation` warns on and issues #42/#67 already escalate; not re-deciding it, it is Phil's call.
+
+**Went well:** did not take the exhausted verdict on trust: re-pulled issues, re-checked the backlog sections and the commit author myself before writing this entry.
+
+**Did not go well:** nothing new to ship; another entry in the saturated run.
+
+**Changing next cycle:** nothing; no new defect class, so no new gate (10b). Not repeating the owner notification: the 2026-12-04T12:20:12Z push already covers this exact state and nothing material has changed since, matching every intervening cycle's own reasoning.
+
+**Next:** Phil's own click on #67/#42 (Routine wiring/cadence), #64 (traffic read), or any other open `decision` issue is the only unblocked lever.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~21:1x slot): previous work confirmed finished via a fresh live preflight, no closeable or newly unblocked item found, holding
 
 NEXT FOR THE OPERATOR: hold; same exhausted/Phil-gated state this and the prior several dozen cycles today already found.
