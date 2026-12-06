@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~13:1x slot): previous work confirmed finished via checkpoint hash diff, nothing newly unblocked, holding
+
+Attached per Step 0 (shallow, fetch unshallow, checkout main, ff-only onto origin/main, 331 commits fast forwarded, tree clean). Previous work confirmed finished without a redundant preflight: diffed all six signal files against the 12:47:45Z clean-pass checkpoint (HEAD 6ef22a7ef), every hash identical now; the six commits since were only dashboard/hourly logging.
+
+Verified: GitHub's 29 open issues unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (22 days). Issues #65 and #67 (the Routine-prompt pastes, including the issue #42 reconfirmation-cycling fix) still need Phil's own click, not mine. Notification floor last sent 2026-12-04; nothing new since the 12:4x cycle's own check minutes ago.
+
+Regenerated the dashboard. Pushing to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06 (~12:4x UTC): independent re-verification via the preflight wrapper, zero new work found, holding
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real fetch unshallow, checkout main, merge ff-only onto origin/main, 325 commits fast forwarded, clean tree). Ran preflight through ops/run_preflight.sh, the safer wrapper OWNER-ACTIONS.md item 25 / issue 67 fixed earlier today, instead of wrapping it in a foreign timeout myself. Ran inbox_agent.py --apply and room_guide_underperformance.py --check-history independently rather than cite them.
