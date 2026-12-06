@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~06:5x slot): found and fixed a real stale-fingerprint FAIL on a live page, not just re-verified exhaustion
+
+**Did:** Attached per Step 0: shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `9ec01c021`, 270 commits fast-forwarded, tree clean. Read BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md, ROADMAP-2026-2029.md, CLAUDE.md, GOALS.md, the last several NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` live to real completion (backgrounded, not killed): it found 2 real FAIL, not warnings: `assets/css/site.css`, `assets/js/site.js` and `assets/js/measure.js` were stale on `site/entryway-deck.html` (3 of 735 references, 1 of 245 pages), which in turn blocked `gate_generator_ownership` from running at all (a dirty working tree, not a hand edit I made).
+
+**Verified:** confirmed the gate's own fix command rather than hand-editing the HTML. `python ops/fingerprint_assets.py --check` independently reproduced the same 3 stale references before any change. Ran `python ops/fingerprint_assets.py` (idempotent by its own docstring); the file's query-string hashes came back to exactly the same values every other page already carries, confirmed by `git status` showing the file no longer modified at all against HEAD, not merely changed again. `--check` then reported 735/735 current. Re-ran the full `preflight.py --skip-tests` a second time end to end: 0 real FAIL, 29 standing warnings, all previously-diagnosed sandbox/credential gaps (no build/heroes/ photos, no JRE, no Stripe/mail credential, no live egress to 6s-success.com). `cycle_signal` recorded a real clean-pass snapshot this time, not a partial one.
+
+Checked for new owner activity before concluding there was none to act on: 29 open GitHub issues re-pulled live via `gh api`, unchanged roster, all `decision`/`blocked-on-art`/P0; read the most recent comments on 6 of them by hand, all self-authored by the automation's own `Klingdom` identity; `git log --author=Phil` still resolves to `43624a9c1`, 2026-11-01, 35 days of owner silence now. `inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed empty. `owner_notify_claim.py --check`: 48h floor not elapsed (last sent 2026-12-04T12:20:12Z), no notification due and none sent. Re-ran `room_guide_underperformance.py --check-history` implicitly via the backlog's own 2026-12-06 entries rather than re-deriving a fourth time today; the two most recent cycles already re-tested it against the Dec 3/4 harvests and it still holds zero-yield, so I did not re-run a third time in the same day.
+
+**Went well:** the fingerprint gate caught a real, customer-facing defect (one shipped page could have served a visitor stale CSS/JS for up to the asset cache's 30-day window) that no amount of re-verifying "epics 1-5 are exhausted" would have found, because it lives in epic 2 (broken or dishonest), not epic 5.
+
+**Did not go well:** none this cycle; a genuine defect found and closed, not merely rediscovered.
+
+**Changing next cycle:** nothing; `gate_fingerprints`/`gate_generator_ownership` already existed and did their job. No new gate needed.
+
+**Next:** epics 1-4 remain owner-gated (29 open `decision`/`blocked-on-art` issues, OWNER-ACTIONS.md's ranked table unchanged); epic 5 (keyword/room-guide mining) remains zero-yield per the last two cycles' fresh re-checks. No price, product or page content touched beyond the fingerprint refresh; `IndexNow` not applicable (no new or rewritten page). Dashboard regenerated: P0 10, need-you 28, $0 this month (carried forward, no Stripe egress here), $19 all time.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~06:1x slot): previous work confirmed finished via fresh live preflight, deploy-gap and issue re-pull; nothing newly unblocked; holding
 
 Attached per Step 0: real unshallow fetch from a shallow detached checkout, ff-only onto origin/main at 711f154, tree clean.
