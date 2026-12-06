@@ -15,7 +15,7 @@ STEP 1. READ THE PLAN, NOT A SUMMARY OF IT. Read, in this order:
   the last four entries of ops/NIGHTLY-LOG.md, the only reliable account of what has been tried.
 If the backlog and this prompt ever disagree, the backlog wins.
 
-STEP 2. PREFLIGHT BEFORE TOUCHING ANYTHING. Run: python ops/preflight.py
+STEP 2. PREFLIGHT BEFORE TOUCHING ANYTHING. Run: ops/run_preflight.sh (never call ops/preflight.py directly from an agent shell, and never wrap either in an external timeout shorter than preflight.py's own docstring allows: a killed run leaves generators mid-chain, the exact incident class ops/run_preflight.sh exists to make impossible by launching the real process detached so a caller's own foreground timeout can only kill the wrapper, never the work).
 That is the single gate. It runs the page audit, the catalogue audit, the sellable check, the dash check, the fingerprint check, the affiliate compliance check, and the checks that exist because a real defect got past a human read: a generator about to delete hand added work, a payment link charging a retired price, a bundle saving that stopped being true when a price moved, a promise of no third party requests broken by a stray preconnect, an unsourced statistic on a public page.
 If it fails, fixing that IS this run's work. Say so and stop there.
 
@@ -36,7 +36,7 @@ STEP 5d. VERIFY A CLAIM BEFORE ACTING ON IT. An audit, a report, or another agen
 
 STEP 5e. AFFILIATE RULES, which have a contract behind them. No affiliate link may appear in an ebook, a PDF, any downloadable document, or email: Amazon's operating agreement prohibits it and others carry similar terms. Any page carrying affiliate links must carry the disclosure above them. Never recommend a storage product before the reader has done Sort. Identifiers live in ops/affiliate-accounts.json; passwords, tax identifiers and bank details never enter this repository. Run python ops/affiliate.py --check after touching anything in that area.
 
-STEP 6. VERIFY BEFORE YOU CLAIM. Re-run preflight for whatever you touched. Traps that have each cost a run:
+STEP 6. VERIFY BEFORE YOU CLAIM. Re-run ops/run_preflight.sh for whatever you touched. Traps that have each cost a run:
 - A 200 from an endpoint is NOT evidence a person receives something sensible.
 - A green container does not mean the right build. Check content, not status.
 - Never compare a Windows working copy to a served file by byte count; CRLF differs by exactly the line count.
