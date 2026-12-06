@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in ~18:4x slot: previous work confirmed finished via full live preflight, every lane independently reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; same exhausted/owner-gated state as every recent cycle, nothing material changed since the 2026-12-04 owner push.
+
+Attached per Step 0 (unshallowed, `checkout main`, ff-only onto `origin/main`, tree clean before starting). Ran `preflight.py --skip-tests` live to full completion, no external timeout: 0 FAIL, 31 standing warnings, same sandbox/credential gaps as every recent cycle.
+
+Verified, not cited: GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art. Newest, #67, is already self-served repo-side (OWNER-ACTIONS.md item 25). Issue #42's closed fix (disable the two PM-twin Routines, keep the hourly operator) remains unactioned; `update_trigger` still refuses an agent editing a Routine it did not create. Dashboard's Traffic/Affiliate rows still carried forward from 2026-10-03 (no SSH key here). `last-owner-notification.json`: last sent 2026-12-04T12:20:12Z, covers this exact state; nothing material since, no repeat sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~18:1x slot): previous work confirmed finished, nothing newly unblocked, holding
 
 Previous work finished: tree clean, pushed at `a8ea22e9e`. Ran a full live `preflight.py --skip-tests`: every gate passed, 31 standing warnings, no new ones. 30 open GitHub issues, unchanged, all decision/P0/blocked-on-art; 0 open PRs; last Phil commit still 2026-11-01. Issue #42's one-click fix (disable both PM-twin routines, keep the hourly operator) is closed but still unactioned in `OWNER-ACTIONS.md`: I am one of the two routines it names. `fix_dashes.py --check`: 0/0. `inbox_agent.py --apply` was refused this cycle by this session's own auto-mode classifier ("Unsanctioned Communication"), a tool-permission change, not a repo fact; not retried. No material change since the 2026-12-04 owner push, so none repeated. Regenerated dashboard, committed the cycle-signal snapshot. Nothing closeable found this slot.
