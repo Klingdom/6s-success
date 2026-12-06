@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~06:1x slot): previous work confirmed finished via fresh live preflight, deploy-gap and issue re-pull; nothing newly unblocked; holding
+
+Attached per Step 0: real unshallow fetch from a shallow detached checkout, ff-only onto origin/main at 711f154, tree clean.
+
+Previous work confirmed finished, not cited: preflight.py --skip-tests live to gate_generator_ownership, 0 FAIL reached. cold_read_ledger.py --stale: 0. fix_dashes.py --check: 0/0. check_urls.py: 236/236. Deploy gap re-derived: 0 commits touching site/ or Dockerfile since df8794f3b, matching deploy-verdict.json. 29 GitHub issues re-pulled live: unchanged, all decision/blocked-on-art, none from Phil since #65. BACKLOG sections 2-6 reread: all Done, Archived, Hold or Phil-gated.
+
+owner_notify_claim.py --check: 48h floor not elapsed (sent 2026-12-04), no duplicate sent.
+
+No new closeable defect found. Dashboard regenerated. Holding the Phil-gated queue for the :43 operator.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-06: reconfirmed room-guide/epic exhaustion against the two freshest keyword harvests, holding the Phil-gated queue
 
 **Did:** Attached per Step 0, 263 commits fast-forwarded onto `origin/main` at `711f154`. Read the backlog, roadmap, CLAUDE.md, recent log entries. Ran `preflight.py` live (killed only at `gate_tests`, the documented sandbox-timeout horizon), `affiliate.py --check`, `check_sellable.py`: all clean. Re-ran `room_guide_underperformance.py --check-history` against the two freshest keyword harvests (US 2026-12-03, global 2026-12-04, both newer than the 2026-11-29 zero-yield note) specifically to test whether fresher data changed the answer.
