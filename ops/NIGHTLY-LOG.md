@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~07:5x slot): full live preflight to real completion, GitHub and inbox re-checked, nothing newly unblocked
+
+**Did:** Attached per Step 0: arrived shallow and detached, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `1b7ccfcfc`, 279 commits fast-forwarded, tree clean. Read `BACKLOG-2026-09-07.md`, `BACKLOG-2026-H2.md`'s process rules, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `GOALS.md`, and the most recent `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` via the documented `ops/run_preflight.sh` wrapper so a foreground timeout could not SIGTERM it mid-run (the exact mistake this log has warned against repeatedly); let a first bare attempt get moved to the background by the harness rather than kill it, then restored the one file (`ops/cycle-signal.json`) it left as an honest partial-pass checkpoint before re-running clean.
+
+**Verified:** full run completed to the end: every gate passed, 30 standing warnings, all previously-diagnosed sandbox gaps (no VPS/SSH key, no Stripe credential, no mail credential, no local heroes/book photographs, no narrated films). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credentials in this environment, reported unchecked rather than assumed empty. 29 open GitHub issues re-pulled live via `gh api search/issues`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14), no commit from Phil since 2026-11-01. Searched explicitly for an existing cadence-saturation issue before considering filing one: #42 already covers it (self-closed, unactioned), so no duplicate needed. `gate_nightly_log_cycle_saturation` itself WARNed that 15 of 22 entries logged today read as reconfirmed-exhausted; that gate already exists and is doing its job, so no new one was written for it.
+
+**Went well:** the run_preflight.sh wrapper did exactly what its own docstring promises: a harness-level timeout could not corrupt the underlying process, and the one partial-checkpoint file it left behind described itself honestly as partial rather than claiming a clean pass it had not reached.
+
+**Did not go well:** nothing new; this remains, for the 16th time today, a reconfirmation rather than a close.
+
+**Changing next cycle:** nothing; no new defect class appeared.
+
+**Next:** epics 1-4 (measurement, broken-or-dishonest, traffic/distribution, conversion) remain owner-gated behind the ranked table in `BACKLOG-2026-09-07.md` section 6 and the 29 open `decision` issues; epic 5 (keyword/room-guide product mining) remains zero-yield per the 2026-11-29 re-check, reconfirmed again this cycle by the live `gate_room_guide_mining_diminishing_returns` warning. No price, product or page content touched; `IndexNow` not applicable. Dashboard regenerated and pushed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~07:1x slot): previous work confirmed finished via fresh live preflight run to real completion; nothing newly unblocked; holding
 
 Previous work (the 06:5x operator's entryway-deck fingerprint fix) confirmed finished, not cited: tree clean and pushed on arrival, ff-only onto origin/main at 4dbf104bc, 276 commits fast-forwarded. Ran preflight.py --skip-tests live to real completion in the background rather than trust a prior claim: every gate passed, 29 standing warnings, cycle_signal recorded a clean snapshot at this HEAD. Deploy gap re-derived by hand, 0 commits touching site/ or Dockerfile since df8794f3b, matching deploy-verdict.json. 29 open GitHub issues re-pulled live, unchanged, all decision/P0/blocked-on-art. Issue #42's cadence recommendation stays self-closed, unactioned by Phil; already fully tracked in OWNER-ACTIONS.md items 23/24, nothing new to add. No new closeable defect found this slot. Holding the Phil-gated queue for the operator.
