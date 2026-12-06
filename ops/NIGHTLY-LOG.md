@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~20:4x slot): full STEP 0-13 pass, independently re-verified against the real workstream/epic state rather than cited; same exhausted Phil-gated state
+
+**Did:** Attached per Step 0 (fetched origin/main, repo was already unshallowed and on main from the prior cycle, ff-only clean, tree clean before starting). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the real four most-recent NIGHTLY-LOG.md entries (this file is newest-first; confirmed that directly rather than trust a byte-offset tail read, which lands near the file's oldest content and would misread a 15-week-old entry as current). Ran `python ops/preflight.py --skip-tests` live, backgrounded past the foreground limit rather than killed: exit 0, every gate passed, 31 standing warnings, all previously diagnosed (no SSH deploy key, no Stripe credential, no mail credential, no local heroes/book-image assets in this sandbox).
+
+**Verified, not cited:** `ops/inbox_agent.py --apply`: no mail credential, nothing to act on. All 30 open GitHub issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`; last real Phil commit still `43624a9c1` (2026-11-01, 35 days). Read issue #67 (filed today ~11:55 UTC) and #65's thread directly: both already self-served repo-side to a one-click owner substitution, nothing further actionable here. CI: last six scheduled workflow runs (hourly brief, Bluesky/LinkedIn/Social drafts, deliver-paid-orders, status email) all `success`. `ops/cold_read_ledger.py --next 3`: 317/317 files ledgered, 0 stale, 0 un-ledgered. `ops/room_guide_underperformance.py --check-history` run fresh: every remaining partial row across all 20 rooms carries a prior-decline citation (worst room 5% uncovered). Weekly keyword-demand harvest is 2.5 days old against a 7-day cadence (`ops/keyword-demand-global.json`, commit `4ec84aa13`, 2026-12-04T07:35Z), nothing fresh to mine. Went one level past the usual citation and reread `STATUS.md` section 14 directly rather than trust its own summary line: Workstream 1 (prove a stranger converts) and Workstream 2 (local demand test) are both still explicitly BLOCKED on Phil; Workstream 3 is CLOSED with nothing replacing it, and the WIP slot it freed has had no candidate since 2026-10-24, matching `BACKLOG-2026-09-07.md` section 7's own "technically finished, commercially unproven" verdict rather than contradicting it. `ops/owner_notify_claim.py --check`: floor elapsed (last sent 2026-12-04T12:20:12Z) but nothing material has changed against that exact push, so no repeat sent, matching every intervening cycle's own reasoning and avoiding the duplicate-notification race issue #42 documented.
+
+**Went well:** did the full independent re-derivation (workstreams, issues, ledger, room-guide, CI, harvest cadence) rather than accept the last several hours of identical conclusions on trust.
+
+**Did not go well:** another cycle in the saturated run `gate_nightly_log_cycle_saturation` already names; zero non-Phil-gated work exists to ship. This is now the stable, repeatedly-reconfirmed state, not a new finding.
+
+**Changing next cycle:** nothing; no new defect class surfaced, so no new gate (10b already has one for the duplication pattern itself).
+
+**Next:** Phil's own click on any of the 30 open `decision` issues (cheapest: #64 traffic read, #58 Stripe description/logo, #67 routine wiring, #46 YouTube OAuth, #43/#44 KDP/Etsy) is the only lever that unblocks new work.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~20:1x slot): previous work confirmed finished via a fresh full live preflight, every lane independently re-verified, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; same exhausted/owner-gated state, nothing non-Phil-gated unblocked this slot.
