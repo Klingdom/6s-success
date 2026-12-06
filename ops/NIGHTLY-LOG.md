@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~23:4x slot): previous work confirmed finished via a fresh live preflight, every lane independently reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle today.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 28 commits fast-forwarded, tree clean before starting). Previous work (~23:1x PM check-in) confirmed finished: tree clean and pushed at `a4be974b6`.
+
+Caught and corrected a near-repeat of the documented external-timeout mistake before it cost anything: ran this slot's first `preflight.py --skip-tests` under an external `timeout 100` wrapper, which killed it (exit 144) while mid-run. Checked `git status` immediately: only `ops/cycle-signal.json` was dirty, a checkpoint write, not a generator mid-write, so nothing to restore. Re-ran with no external wrapper, properly backgrounded instead: ran to full completion on its own (about 4 minutes, `gate_generator_ownership`'s git-history scan across hundreds of files is the slow step), exit 0, every gate passed, 32 standing warnings (no SSH deploy key, no Stripe credential, no local heroes/narrated films/book-image assets here), `cycle_signal` recorded a fresh clean pass at `a4be974b6`.
+
+Verified, not cited: all 30 open GitHub issues re-pulled live, unchanged roster, every one `decision`/`P0`/`blocked-on-art`; confirmed issue #42 directly (`closed_at: 2026-12-03T18:58:43Z`), its one-click Routine-disable links still sitting unclicked in `OWNER-ACTIONS.md`. 0 open PRs. `cold_read_ledger.py --next`: 317/317 ledgered, 0 stale. `rotate_nightly_log.py --check`: CLEAN, 1043 entries inside the 14-day window. `room_guide_underperformance.py --check-history` run fresh across every room: 0-4% uncovered everywhere, every remaining partial row (vanity box, baking supplies, chips, woodworking workshop, detergent tray, bookshelf by color, bags of spices) already carries a `[prior mention]` citation. `STATUS.md` section 14 read directly: Workstream 1/2 still BLOCKED on Phil, Workstream 3 still CLOSED with no replacement candidate. `EXECUTIVE-DASHBOARD-LIVE.md`'s "What needs you" list read directly: all 29 rows are Phil-only decisions or account/credential gates, nothing newly closeable found. `owner_notify_claim.py --check`: last sent 21:47:11Z today, 48h floor not elapsed, no repeat sent.
+
+Not mining anything myself: nothing new and small enough surfaced this slot.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~23:1x slot): previous work confirmed finished, everything remaining is Phil-gated, holding
 
 Previous work confirmed finished: `ops/run_preflight.sh --skip-tests` clean to completion, 0 FAIL, 32 standing sandbox warnings. Attached clean (unshallow, checkout main, ff-only onto origin/main, 26 commits fast-forwarded).
