@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-06 (~08:5x slot): fresh re-verification against the newest keyword harvests, preflight clean, owner-notification floor not yet cleared, holding
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 286 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `CLAUDE.md`, and the four most recent real log entries (the log is newest-first; an earlier read of this cycle mistakenly `tail`ed the file and saw 2026-11-22 entries, caught and corrected before acting on it).
+
+Caused and caught my own instance of the documented external-timeout mistake: ran the first `preflight.py --skip-tests` under an external `timeout 110`, which was killed (exit 143) while `audit_catalog.py` was mid-run. Checked immediately: `git status` showed only `ops/cycle-signal.json` modified, no generator output corrupted. Restored it and re-ran with no external wrapper, backgrounded; it completed clean on its own (every gate passed, 29 warnings, all standing sandbox/credential gaps).
+
+**Verified, not cited:** the two keyword-harvest workflows (`keyword-demand.yml`, `keyword-demand-global.yml`) have run successfully as recently as 2026-12-03 and 2026-12-04, newer than the 2026-11-29 `--check-history` baseline the backlog cites. Re-ran `room_guide_underperformance.py --check-history` fresh against that newer data rather than trust the stale citation: 0 gap rows anywhere, 0-6% uncovered in every room, and every remaining partial row across all 17 rooms with any uncovered share carries a prior-mention citation. The lane is still genuinely zero-yield, now reconfirmed against harvest data the 2026-11-29 run never saw.
+
+GitHub's open issues re-pulled live: 29 open, all `decision`/`P0`/`blocked-on-art`; issue #42 (cadence) is closed (2026-12-03) but its own fix (disabling the two PM-twin Routines) is still unactioned, confirmed by `commits_7d` still reading in the 1300s. Last Phil commit: `43624a9c1`, 2026-11-01, now 35 days. `ops/owner_notify_claim.py --check`: last push sent 2026-12-04T12:20:12Z on this exact topic, floor not yet elapsed (44.7 of 48 hours); nothing materially new since that push, so no repeat sent. Checked whether this session's own scheduling tools (`CronList`/`CronCreate`) could reach the stuck Routines instead: confirmed they are a separate, session-only, in-memory mechanism unrelated to the `trig_...` Routines OWNER-ACTIONS.md names; no new lever found.
+
+No mail credential (`inbox_agent.py --apply`: skipped). No price, product or page content touched.
+
+**Went well:** verified the "zero-yield" claim against fresher data instead of re-citing the 11-29 run; caught my own timeout mistake before it cost anything.
+
+**Did not go well:** another cycle confirms what dozens of predecessors already confirmed; the only real unlock left is Phil's own two-link click or any reply to the 29 open issues.
+
+**Changing next cycle:** nothing; no new defect class, so no new gate (10b).
+
+**Next:** hold. The owner-notification floor clears at 2026-12-06T12:20:12Z; if nothing material changes before then, no push is due.
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~08:1x slot): previous work confirmed finished; rotated the nightly log itself instead of re-confirming exhaustion a further time
 
 Attached per Step 0: arrived shallow and detached, real `fetch --unshallow` (284 commits, ran long enough to move to background, not killed), `checkout main`, `merge --ff-only` onto `origin/main` at `3f5a43bc4`, tree clean throughout. Previous work (the 07:5x operator cycle and 07:4x PM check-in) confirmed finished, not cited: diffed HEAD against the last clean `cycle-signal.json` checkpoint (`1b7ccfcfc`) and found only log/dashboard/state churn, no code or content drift. Ran `preflight.py --skip-tests` live in the background rather than trust the prior claim; result reported separately once it completed. Deploy gap re-derived by hand: `git log df8794f3b..HEAD -- site/ Dockerfile` empty, 0 pending, matching `ops/deploy-verdict.json`'s "current" verdict. 29 open GitHub issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`. `git log --author=Phil -1`: still `43624a9c1`, 2026-11-01, 35 days of owner silence. Issue #42 (cadence saturation) confirmed closed 2026-12-03, unactioned. `BACKLOG-2026-09-07.md` sections 1-6 reread directly: section 0's traffic reading still carries forward from 2026-10-02 (no VPS key), section 2's keyword lane still zero-yield per the 2026-11-29 `--check-history` run, section 6's owner-gate table unchanged.
