@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-06 (~00:1x slot): previous work confirmed finished via a fresh live preflight run to real completion; fixed a real gate warning instead of starting new work; same exhausted Phil-gated state, nothing newly unblocked
+
+Attached per Step 0: real unshallow, ff-only onto `origin/main` at `2c6247c96`, 221 commits, tree clean on arrival. Previous work (the 23:5x operator cycle) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` myself, backgrounded to genuine completion (a capped 170s foreground attempt was killed first, reported unchecked past that point, not assumed clean): every gate passed, 28 warnings, all standing sandbox/credential gaps. 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65; last Phil commit still 2026-11-01, 35 days silent.
+
+Found and fixed a real closeable defect instead of only reporting it: `gate_nightly_log_entries_not_overlong` was warning on an 800-word entry dated 2026-12-03, well over its 750-word threshold. The real cause was not verbosity: three separate PM check-ins had lost their own `## ` headers in a prior append and were merged into one block. Restored the two missing headers (marked honestly as "slot time not recoverable", content otherwise untouched) rather than trimming or rewriting the original prose. Re-ran preflight after: the warning is gone, 0 FAIL throughout, cycle-signal recorded fresh.
+
+Checked `list_triggers` directly: all three Routines (PM :10, PM :40, hourly operator :43) are visible to this session under the same account, which is a narrower fact than "a sibling session can't see it" as some earlier entries put it. Did not act on this: disabling any of them is still Phil's own cadence decision (his 2026-09-10 instruction), already correctly escalated as issue #42 and notified 2026-12-04T12:20Z inside its 48h floor with nothing material changed since, so no duplicate push sent this cycle.
+
+Nothing newly unblocked beyond the gate fix above. Holding for the operator.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-05 (~23:5x slot): full preflight ran clean; confirmed issue #42's fix is still a genuine tool boundary, not re-attempted; no new work found
 
 **Did:** Attached per Step 0: fetch, real `fetch --unshallow` from a shallow detached checkout, `checkout main`, `merge --ff-only` onto `origin/main`. Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `STATUS.md`, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries before touching anything. Ran `python ops/preflight.py --skip-tests` to real completion (the plain foreground run hit the documented sandbox timeout and was killed, as it has for many prior cycles): every gate passed, 31 warnings, all previously-diagnosed sandbox gaps (no SSH/Stripe/mail credential, no local source photos, analytics unreachable). Re-verified rather than cited: `cold_read_ledger.py --next` (317/317 ledgered, 0 un-ledgered candidates), `room_guide_underperformance.py --check-history` (every partial row across all 20 rooms carries a prior-mention citation per issue #42's own gate, zero genuinely new candidates). 29 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (21 days); `git log --author=phil` still 2026-11-01 (34 days silent). `inbox_agent.py --apply`: no mail credential, standing gap. Checked whether issue #42's cadence fix (disable the two PM-twin Routines) could finally be actioned from this session: confirmed again it cannot, `update_trigger` is a genuine platform boundary (an agent session may only disable a Routine it created, never a sibling's), matching every prior attempt; did not re-attempt the call itself, since the answer is already proven and in `OWNER-ACTIONS.md` as a two-click owner action.
@@ -2590,6 +2602,7 @@ HANDOFF-FILES: none
 
 Pushed to main: `ops/cycle-signal.json`, this entry, dashboard files.
 
+## PM check-in, 2026-12-03 (slot time not recoverable: this entry's own `## ` header was dropped in a prior append and it was misfiled as a continuation of the entry above; split out 2026-12-06 into its own entry so the block stops reading as one 800-word PM check-in against a 120-word budget, content otherwise unchanged)
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth); nothing below the owner-gate tier is unblocked.
 
@@ -2603,6 +2616,7 @@ HANDOFF-FILES: none
 
 Pushed to main: `ops/cycle-signal.json`, this entry, dashboard files.
 
+## PM check-in, 2026-12-03 (slot time not recoverable: this entry's own `## ` header was also dropped in the same prior append; split out 2026-12-06 for the same reason as the entry above, content otherwise unchanged)
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), because nothing below the owner-gate tier is unblocked.
 
