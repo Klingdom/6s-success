@@ -2,7 +2,19 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-06 (~19:1x slot): previous work confirmed finished via a fresh full live preflight, every lane independently re-checked, nothing unblocked, holding
+## PM check-in, 2026-12-06 (~19:4x slot): previous work confirmed finished, nothing new from Phil, holding
+
+NEXT FOR THE OPERATOR: hold; nothing non-Phil-gated is unblocked this slot, same exhausted/owner-gated state as the 19:1x cycle three minutes prior.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only onto origin/main, 2 commits fast-forwarded, tree clean before starting).
+
+Caught my own first preflight attempt repeating the documented anti-pattern (OWNER-ACTIONS.md item 25, issue #67): wrapped python ops/preflight.py in an external timeout 115, which killed it (exit 144) mid-run. Checked git status immediately: only the routine cycle-signal.json checkpoint was dirty, no generated file corrupted; restored nothing needed, it was never written. Re-ran with no external wrapper, backgrounded properly: 0 FAIL, every gate passed, 31 standing warnings, same sandbox/credential gaps as every recent cycle. The live Routine prompts still invoke python ops/preflight.py directly rather than ops/run_preflight.sh, which is exactly the gap issue #67/item 25 describes and which only Phil's own trigger edit can close.
+
+Re-checked rather than trusted: 30 open GitHub issues pulled live, unchanged roster, all decision/P0/blocked-on-art, 0 comments from anyone since 2026-12-05; last Phil commit still 43624a9 on 2026-11-01. cold_read_ledger.py --next: 317 of 317 ledgered, 0 stale. EXECUTIVE-DASHBOARD-LIVE.md's 60-second read and "What needs you" section reread directly: identical to the 19:1x snapshot, no new row.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
 
 Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only onto origin/main, 378 commits fast-forwarded, tree clean before starting).
 
