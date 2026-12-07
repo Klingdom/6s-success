@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~05:4x slot): previous work confirmed finished via full live preflight, closed one stale cold-read-ledger entry, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, matching the last 20+ cycles.
+
+Attached per Step 0 (85 commits fast-forwarded, ff-only, tree clean). Caught my own foreground-timeout kill of the first `preflight.py` attempt (110s external wrapper, the documented anti-pattern): checked for orphaned Chrome (none), restored the one file it touched mid-write (`ops/cycle-signal.json`, via `git checkout --`, not a hand edit), reran clean with no wrapper. Previous work (the 05:2x PM check-in) confirmed finished, not cited: 0 FAIL, 29 standing warnings.
+
+Found one closeable item while reading the warning list rather than skimming it: `gate_cold_read_ledger_entries_not_stale` flagged `ops/preflight.py` ledgered 2026-12-05 but touched again 2026-12-07 (commit `39ce90b54`, two new warning-only rotation gates, `gate_owner_actions_item22_not_oversized`/`item7`). Read that diff directly rather than trust the commit message: both gates mirror the existing item15/item4 pattern, degrade to a warn (not a crash) if their anchor text goes stale, and each has a fail-then-pass test (5/5). Re-ledgered with a fresh note via `ops/cold_read_ledger.py --add`. Verified, not assumed: reran preflight via `ops/run_preflight.sh --skip-tests` (the timeout-safe wrapper issue #67 names, used here for the first time instead of calling `preflight.py` directly), 0 FAIL, warnings dropped 29 to 28, the stale-ledger line gone.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live, unchanged, all `decision`/`P0`/`blocked-on-art`, every one authored by the repository owner's own token (none distinguishable as fresh human input since #65, 2026-11-08). Issue #42 (cadence) already closed 2026-12-03; its ask (disable the two PM-twin Routines) is still unactioned by Phil. `ops/last-owner-notification.json`: last push about that exact gap sent 2026-12-06T21:47:11Z, inside its 48h floor, no repeat sent this slot.
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~05:2x slot): previous work confirmed finished via a full live preflight run, room-guide lane reconfirmed exhausted, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
