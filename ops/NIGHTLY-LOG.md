@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~20:4x slot): fresh checkout, full independent re-verification, nothing new, no repeat owner push (floor not elapsed)
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 213 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries. Ran `ops/run_preflight.sh --skip-tests` backgrounded, waited on the real PID instead of an external timeout: every gate passed, 29 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no mail credential, no local heroes).
+
+**Verified, not cited:** GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, every one authored by Klingdom, none from Phil since #65 (2026-11-14); last real Phil commit still `43624a9c1`, 2026-11-01 (36 days). `room_guide_underperformance.py --check-history` run fresh: every remaining partial row across every room already carries a `[prior mention...]` citation, zero-yield confirmed again. `cold_read_ledger.py --next`: 319/319 ledgered, 0 stale. `inbox_agent.py`: no mail credential, standing gap. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z (issue #42/#67 cadence-fix, two clicks Phil alone can make), 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly withheld a repeat push on this topic; nothing new surfaced to justify a different one.
+
+**Went well:** used `ops/run_preflight.sh` directly rather than a bare timeout-wrapped call, so no orphaned process this cycle.
+
+**Did not go well:** another cycle reaching the identical exhausted/Phil-gated conclusion; the real unlock (two clicks on issue #42/#67) is still unactioned 4+ days after Phil closed that issue.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate.
+
+**Next:** hold until Phil acts on an open decision issue, a traffic read arrives, or a fresh keyword harvest lands.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~20:1x slot): previous work confirmed finished via a fresh full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) is still the most recent unactioned decision issue, and every other lane is independently reconfirmed exhausted or Phil-gated again this slot.
