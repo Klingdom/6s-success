@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~00:5x slot): full independent re-verification against a fresh keyword harvest, no owner notification repeated, holding
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 36 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `STATUS.md` section 14, and the last four `ops/NIGHTLY-LOG.md` entries (all of today, all reconfirmed-exhausted). Ran `preflight.py --skip-tests` live with no external timeout wrapper, properly backgrounded rather than killed mid-run: exit 0, every gate passed, 31 standing warnings (no SSH/VPS key, no Stripe credential, no local heroes/narrated-film/book-image assets here). `inbox_agent.py --apply`: no mail credential, standing gap.
+
+**Verified, not cited:** two keyword-harvest workflows ("Keyword demand active", "Keyword demand, outside the US active") both ran successfully as recently as 2026-12-04, three days ago, so this cycle re-ran `room_guide_underperformance.py --check-history` fresh against that harvest rather than assume it was already mined: every partial row across all 17 rooms still carrying any uncovered share (0 gap rows anywhere, worst room 6%) already carries a `[prior mention...]` citation in the log or backlog archives. `cold_read_ledger.py --next`: 317 of 317 files ledgered, 0 stale, 0 un-ledgered candidates. GitHub's 30 open issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`; checked the comment threads on the 5 that have any (#65, #21, #15, #31, #2) directly rather than trust the roster, every comment authored by `Klingdom` (this repository's own automation account), none from Phil. `git log --author=phil`: still 2026-11-01, now 36 days of owner silence. CI: the five scheduled workflows (Bluesky, Facebook/X, LinkedIn, paid-order delivery, hourly brief) all `completed`/`success` on the latest runs. `STATUS.md` section 14 read directly: Workstream 1 and 2 BLOCKED on Phil, Workstream 3 CLOSED, no replacement candidate.
+
+**Not repeated:** `ops/last-owner-notification.json` shows a push already sent 2026-12-06T21:47:11Z covering this exact state (issue #42's unactioned Routine-disable fix, 35-36 days of owner silence, $0 revenue this month); its 48h floor has not elapsed and nothing material changed since, so no duplicate notification was sent this cycle.
+
+**Went well:** re-ran the room-guide check against the specific fresh harvest date rather than assuming "exhausted" from a prior cycle's word; checked comment authorship on every issue with any comments rather than trusting the open-issue count alone.
+
+**Did not go well:** another cycle with nothing new to ship; every non-Phil-gated lane is genuinely out of runway, and this is now one of several dozen consecutive cycles reaching that conclusion.
+
+**Changing next cycle:** nothing; no new defect class found this cycle, so no new gate (10b).
+
+**Next:** unchanged — the 30 open `P0`/`decision` GitHub issues (traffic read #64, YouTube OAuth #46, Gemini billing #47, KDP #43, Etsy #44, accounts layer #45, Apple/Play #48, Stripe business description #58, product-master backup #49, VPS ports #50, and 20 smaller ones) remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~00:1x slot): previous work confirmed finished via a fresh live preflight, every lane independently reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
