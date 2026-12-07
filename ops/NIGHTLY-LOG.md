@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~14:1x slot): previous work confirmed finished via a full live preflight run to real completion, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only onto origin/main, 161 commits fast-forwarded, tree clean before starting). Previous work (the ~13:5x operator cycle) confirmed finished: tree clean, pushed, matching origin exactly.
+
+Ran preflight.py via run_preflight.sh in the background, waited on the real process rather than an external timeout wrapper (avoiding issue #67's named anti-pattern): 0 FAIL, 32 standing warnings, cycle_signal recorded a genuine clean pass. Verified, not cited: 30 open GitHub issues and 0 PRs unchanged, none from Phil since #65; last Phil commit still 36 days old. BACKLOG-2026-09-07.md sections 1-7 reread directly: every row archived, Done, or an owner gate. Dashboard's Traffic/Affiliate rows still carry forward from 2026-10-03, unmeasured (no SSH key). Owner-notification inside its 48h floor (clears 2026-12-08T21:47Z), no repeat sent.
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~13:5x UTC): fresh keyword harvest (landed 2026-12-06) mined against the room-guide lane, every row already on record, confirmed exhausted rather than cited; nothing new to ship
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 152 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `CLAUDE.md`, `OWNER-ACTIONS.md`, and this file's own head. Ran `preflight.py --skip-tests` backgrounded with no external timeout (issue #67's own anti-pattern, avoided from the start): completed to real exit, every gate passed, 29 standing warnings, `cycle_signal` recorded clean at HEAD `129a90767`.
