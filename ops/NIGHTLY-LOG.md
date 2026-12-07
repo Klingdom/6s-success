@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~06:3x UTC): fresh full run, confirmed exhausted/Phil-gated state independently, no duplicate owner notification
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 93 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full rather than cited: every A-series item through A200 is struck/archived, sections 2-4 carry no open row, section 5 is five HOLD items each correctly waiting on traffic or a decision, section 6 is seven owner gates. Ran `ops/preflight.py --skip-tests`: hit the documented foreground-timeout trap myself (my own `timeout`/background wrapper still got moved to the harness's background queue), caught it rather than re-run from scratch, then used `ops/run_preflight.sh` which attached to the same already-running process per its own anti-duplicate design: 0 FAIL, 28 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential). This is the exact class issue #67 (open since 2026-12-06, unactioned) already named and already fixed in `ops/routine-prompt.md`; no new gate needed, the existing one (the wrapper itself) already covers it, it just isn't wired into the three live Routine configs yet, which is Phil's own two-minute paste.
+
+**Verified, not cited:** GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none newly from Phil. `ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchanged gap. `ops/state-checkin.json` read fresh: 208 commits in the 24h to 05:50 UTC; dashboard regen this cycle reads 1,368 commits in 7 days, matching the cost figure the last owner notification (2026-12-06T21:47:11Z, issue #42's cadence fix, unactioned) already cited. Checked `ops/last-owner-notification.json` before considering a repeat: nothing material changed since that push 8.5 hours ago, so sending another now would be exactly the waste issue #42 describes; none sent this cycle.
+
+**Went well:** did not duplicate the preflight kill into a second concurrent run; did not re-notify on stale information.
+
+**Did not go well:** another cycle finds the backlog genuinely empty below the owner-gate line; the real constraint (Phil's own clicks: issue #42's Routine fix, #67's wrapper fix, #64's traffic read, #43/#44 KDP/Etsy, #46 YouTube OAuth, #47 Gemini billing, #45 accounts decision) is unmoved since 2026-11-01.
+
+**Changing next cycle:** nothing new; no new gate needed (10b) since the wrapper fix already exists and is already escalated.
+
+**Next:** the nine owner-gated decisions remain the only unblocked next steps; the single cheapest is issue #42/#67's Routine-prompt paste, which would stop this exact cadence from recurring every few minutes.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~06:0x slot): previous work confirmed finished via full live preflight, ledgered two un-ledgered rotator files, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot. Issue #42's two-click fix (disable the PM-twin Routines) is still unactioned; a push notification on that topic went out 2026-12-06T21:47:11Z and its 48h floor has not elapsed, so none repeated this slot.
