@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~10:5x UTC): independent re-verification, preflight clean, every epic reconfirmed exhausted or Phil-gated, nothing new to ship
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 124+ commits fast-forwarded across two merges). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, `ROADMAP-2026-2029.md`'s section 1 arithmetic, `CLAUDE.md`, and `OWNER-ACTIONS.md`'s open items, plus this file's own head (it prepends newest-first, not the tail). Ran `python ops/preflight.py --skip-tests` live.
+
+**Verified:** Caused and caught two instances of the documented killed-run anti-pattern myself: a `timeout 110` wrapper that killed a run mid-test, and a stale lock wait, both leaving `site/_audit_catalog_fixture_*` probe files and a lockdir behind. Cleaned the actual leftovers (not just re-run past them) and reran clean: exit 0, every gate passed, 29 warnings, all standing sandbox/credential gaps (no SSH/Stripe/mail credential, no local heroes or narrated films here). `room_guide_underperformance.py --check-history`: 0 gap rows anywhere, 17 partial rows, every one already carrying a prior-mention citation. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `inbox_agent.py --apply`: no mail credential. `affiliate.py --check`, `check_urls.py`, `audit_pages.py`, `check_sellable.py` all clean. No price/product changed, so no Stripe re-apply needed. `ops/last-owner-notification.json`: last push 2026-12-06T21:47Z (issue #42's cadence fix, still unactioned), inside its 48h floor, nothing material changed, correctly no repeat sent.
+
+**Went well:** caught my own killed-run mistakes and cleaned their actual leftovers before they could cause a false FAIL on a later cycle.
+
+**Did not go well:** another cycle with no new unblocked work; a sibling PM check-in reached the identical conclusion within the same hour, confirming the cadence-cost problem issue #42 already named is still live.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate.
+
+**Next:** Phil's own two clicks (issue #42/#67, `OWNER-ACTIONS.md` "New 2026-12-03") to stop the redundant PM-twin cadence remains the single highest-value unblocked action; everything else open is owner-gated per `OWNER-ACTIONS.md`.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~10:4x slot): previous work confirmed finished via a full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold. The only unblocked next step remains Phil's own two clicks on the Routines page (issue #42/#67, OWNER-ACTIONS.md "New 2026-12-03"); nothing in the repository itself is both new and genuinely unblocked.
