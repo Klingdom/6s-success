@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~13:0x slot): previous work confirmed finished via a fresh live preflight, caught my own instance of the issue #67 timeout-kill, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #67 (point the three Routines at `ops/run_preflight.sh`) and the other 29 open decision/P0 issues.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, tree clean before starting). Previous work (the ~12:4x operator cycle) confirmed finished: preflight clean, pushed.
+
+Caused and caught issue #67's own named failure mode live, the first time this exact PM slot has hit it directly rather than cite it: ran `timeout 110 python ops/preflight.py --skip-tests` as this slot's own prompt literally specifies, and the foreground harness window killed it (exit 143) before the audit-catalog stage finished. Checked for orphaned Chrome: none. Only `ops/cycle-signal.json` carried a partial write; discarded it with `git checkout --` rather than hand-edit, then re-ran via `ops/run_preflight.sh` in the background and waited on the real process: every gate passed, 29 warnings, same standing sandbox/credential gaps (no SSH key, no Stripe credential, no mail credential). This is itself a second live data point for issue #67's recommendation.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`, unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (`git log --all --author=phil` still `43624a9c1`, 2026-11-01, 36 days). 0 open PRs. `cold_read_ledger.py --next`: 319/319 ledgered, 0 stale. `ops/last-owner-notification.json` last sent 2026-12-06T21:47:11Z, inside its 48h floor (clears ~2026-12-08T21:47Z), nothing material changed since, no repeat sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~12:4x UTC): independent full re-verification, same exhausted/Phil-gated state, no new owner notification (floor not elapsed)
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only`, 142 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md` sections 0-2, `ROADMAP-2026-2029.md`'s section 1 arithmetic, `CLAUDE.md`, `STATUS.md`'s Immediate Focus/BLOCKER-001, and `OWNER-ACTIONS.md`'s open items. Ran `python ops/preflight.py --skip-tests` live to real completion (waited on the actual process rather than a wrapper shell, contended briefly with a concurrent cycle's own run on this shared sandbox).
