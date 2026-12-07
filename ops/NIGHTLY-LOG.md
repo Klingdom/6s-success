@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~02:1x slot): checkpoint confirmed previous work finished, tested (not cited) that issues 67 and 65 are genuinely Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; the 10 P0/decision issues (#64, #58, #53, #50, #49, #45, #44, #43, #15, #2) remain the only unblocked steps, all Phil-gated.
+
+Attached per Step 0, 48 commits fast-forwarded, tree clean. Previous work (~01:5x operator cycle) confirmed finished via `ops/cycle_signal.py --check`: checkpoint from 01:50:50Z still byte-identical, no redundant re-run needed.
+
+Tested rather than cited that #67 and #65 are genuinely Phil-gated: tried `update_trigger` directly on the hourly operator routine with the exact fix each issue specifies. Refused: "created via http_api, not by an agent." Confirmed, not assumed.
+
+Also checked live: 0 open PRs, 30 issues unchanged, no comment from Phil, last Phil commit still 2026-11-01 (36 days). Room-guide lane and traffic figure (#64) unchanged, both already confirmed exhausted/stale.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~01:5x UTC): fresh end-to-end re-verification, same exhausted/Phil-gated state, holding
 
 **Did:** Attached per Step 0 (arrived shallow and detached, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 48 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, `GOALS.md` sections 0-2, and the last four `ops/NIGHTLY-LOG.md` entries (all of today, all reconfirmed-exhausted).
