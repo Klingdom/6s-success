@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~12:1x slot): previous work confirmed finished, closed a real size-tripwire warning, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on the three live Routines (issue #67, two minutes) and the other 29 open decision/P0 issues; nothing in the repository itself is both new and genuinely unblocked.
+
+Attached per Step 0 (ff-only onto origin/main, 138 commits fast-forwarded, tree clean). Previous work (11:4x PM check-in) confirmed finished live: ran `ops/run_preflight.sh --skip-tests` myself rather than cite the last cycle's claim; every gate passed, 31 warnings.
+
+Found one real, small, closeable item that preflight's own warning named rather than another "exhausted" re-confirmation: `gate_living_docs_total_size_tripwire` flagged `CHECKIN-LOG.md` at 110,053 bytes, over its 110,000-byte ceiling. `ops/rotate_checkin_log.py --check` confirmed 48 of 252 entries were due; ran `--apply`, moving them verbatim to `CHECKIN-LOG-ARCHIVE.md` (live log now 89,125 bytes). Re-ran `run_preflight.sh` to verify rather than assume the fix worked: every gate passed, 29 warnings, the tripwire warning gone.
+
+Re-checked the 30 open GitHub issues and the backlog directly: unchanged, all decision/P0/blocked-on-art, none newly unblocked, none mine to pick.
+
+Dashboard regenerated. Pushed to main (`3b08ae4e1`).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~11:4x slot): previous work confirmed finished via a full live preflight run after catching my own external-timeout mistake, holding
 
 NEXT FOR THE OPERATOR: hold; every lane reconfirmed exhausted or Phil-gated this slot.
