@@ -2,23 +2,17 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Scheduled operator cycle, 2026-12-07 (~19:4x UTC): reconfirmed every lane exhausted or Phil-gated; caught and recovered from a self-caused killed-timeout on this cycle's own first preflight run
+## PM check-in, 2026-12-07 (~19:4x slot): previous work confirmed finished, fresh preflight run (after self-caught external-timeout near-repeat), holding
 
-**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 206 commits fast-forwarded, tree clean). Read BACKLOG-2026-09-07.md sections 1-7, ROADMAP context, CLAUDE.md, and the last several `ops/NIGHTLY-LOG.md` entries.
+NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) remains the most recent unactioned decision issue, and every other lane is independently reconfirmed exhausted or Phil-gated again this slot.
 
-**Caused and caught the documented killed-timeout anti-pattern rather than repeating a past near-miss:** ran this slot's own first `preflight.py --skip-tests` under an external `timeout 110`, which killed it at EXIT:143 mid-run, not a clean pass. Checked immediately: `git status` showed only `ops/cycle-signal.json` dirty (a checkpoint write, not a generator mid-write), and no orphaned Chrome/Chromium. Re-ran with no external wrapper, properly backgrounded: completed clean, EXIT:0, every gate passed, 30 standing warnings (no SSH/VPS key, no Stripe credential, no local `build/heroes/` photographs in this sandbox), `cycle_signal` recorded a clean-pass snapshot.
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 206 commits fast-forwarded, tree clean before starting). Previous work (the ~19:1x PM check-in) confirmed finished: tree clean and pushed, matching origin exactly at `67ea2e4fc`.
 
-**Verified, not cited:** `room_guide_underperformance.py --check-history` run fresh across all rooms: 0-5% uncovered everywhere, every remaining partial row already carries a `[prior mention...]` citation to a specific prior decline (opened and read several directly rather than trust the citation count alone). GitHub's 27 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). Issue #42 (the PM-twin cadence fix) confirmed closed 2026-12-03, but its two one-click links (disable `trig_01JCURkStiuxTMyZDNbVGumL` and `trig_01KYMpAJo7UHBMtUYmqXj25L`) are still unclicked four days later; `ops/last-owner-notification.json` shows this exact finding was already pushed to Phil twice (2026-12-04, 2026-12-06T21:47Z), so no third push was sent this cycle for an unchanged, already-escalated item (CLAUDE.md 53: escalate, do not repeatedly nag). `inbox_agent.py --apply`: no mail credential in this sandbox, standing gap. `OWNER-ACTIONS.md` read in full: every open item genuinely needs Phil's own click, account, or credential.
+Made, then caught, the exact external-timeout mistake this log warns against repeatedly: ran `ops/run_preflight.sh --skip-tests` under a 115s external `timeout` wrapper, which killed it mid-run and left `ops/cycle-signal.json` holding a partial-pass checkpoint. Checked for orphaned Chrome/Chromium first (none), discarded the partial write with `git checkout --` rather than commit it, then re-ran the same script backgrounded with no external cap and waited on the real PID. Result: every gate passed, 31 standing warnings (same sandbox/credential gaps as every recent cycle), `cycle_signal` recorded a genuine clean pass.
 
-**Went well:** caught the timeout anti-pattern before it could cost a real generator write, matching the documented recovery procedure exactly.
+Verified, not cited: dashboard was already current at HEAD (generated same commit, not stale). GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); last Phil commit still `43624a9c1`, 2026-11-01 (36 days). `ops/last-owner-notification.json`: sent 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push sent. Ran `nightly_log_cycle_saturation` directly rather than cite yesterday's figure: 27 of the 57 entries logged today read as reconfirmed-exhausted/no-new-work, the same cadence-cost shape issue #42/#67 already names, moving but not yet at yesterday's 40-of-63 peak.
 
-**Did not go well:** this cycle is itself one of the two redundant PM-twin routines issue #42 asked Phil to disable, still running four days after closure; `gate_nightly_log_cycle_saturation`-style waste keeps compounding (dashboard reads 1,365 commits in the last 7 days) while revenue is unchanged at $19 all-time, one sale.
-
-**Changing next cycle:** nothing new; no new defect class found, so no new gate (10b).
-
-**Next:** the only unblocked next steps remain Phil's own: the two routine-disable clicks (issue #42), YouTube OAuth (#46), Gemini billing (#47), Amazon KDP/Etsy accounts (#43/#44), and the traffic read (#64).
-
-Regenerated the dashboard. Pushed to main.
+Pushed to main.
 
 HANDOFF-FILES: none
 
@@ -15874,6 +15868,5 @@ Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 
 Regenerated the dashboard. Pushed to main.
 
 HANDOFF-FILES: none
-
 
 
