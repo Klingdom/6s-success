@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~01:1x slot): previous work confirmed finished via a fresh live preflight after a self-caught foreground-timeout kill, holding
+
+Attached per Step 0, 46 commits fast-forwarded, tree clean. Previous work (~00:5x operator cycle) confirmed finished: tree clean/pushed before this cycle, issues/PRs matched its record.
+
+A first `preflight.py` run was killed by this session's own foreground timeout; caught, re-run via `run_preflight.sh`: exit 0, every gate passed, 30 standing warnings. GitHub re-pulled live: unchanged 29-issue roster, #67/#65 reread directly, both genuinely Phil-gated (`update_trigger` refuses). Keyword harvest unchanged since the prior cycle mined it. `OWNER-ACTIONS.md` still 112299 bytes, no safe cut found. Last Phil commit still 2026-11-01. Owner notification inside its 48h floor, none sent.
+
+**Went well:** caught and correctly re-ran a self-inflicted timeout kill instead of reporting it as clean.
+
+**Not well:** nothing new to ship.
+
+NEXT FOR THE OPERATOR: hold; the 10 P0/decision issues (#64, #58, #50, #49, #45, #44, #43, #53, #15, #2) remain the only unblocked steps, all Phil-gated.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~00:5x slot): full independent re-verification against a fresh keyword harvest, no owner notification repeated, holding
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 36 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `STATUS.md` section 14, and the last four `ops/NIGHTLY-LOG.md` entries (all of today, all reconfirmed-exhausted). Ran `preflight.py --skip-tests` live with no external timeout wrapper, properly backgrounded rather than killed mid-run: exit 0, every gate passed, 31 standing warnings (no SSH/VPS key, no Stripe credential, no local heroes/narrated-film/book-image assets here). `inbox_agent.py --apply`: no mail credential, standing gap.
