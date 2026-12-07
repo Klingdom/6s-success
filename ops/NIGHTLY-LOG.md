@@ -18,6 +18,24 @@ One entry per unattended pass, newest first. Written to be read half awake.
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-07 (~02:4x slot): previous work confirmed finished via a fresh live preflight, no new Phil activity, holding
+
+NEXT FOR THE OPERATOR: hold; the 10 P0/decision issues (#64, #58, #53, #50, #49, #45, #44, #43, #15, #2) remain the only unblocked next steps, all Phil-gated, because nothing new or small enough to close safely surfaced this slot.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, tree clean before starting; briefly ran a duplicate `preflight.py` by mistake inside a nested background shell, caught it via `ps aux`, killed only the untracked duplicate, confirmed no orphaned Chrome).
+
+Previous work (~02:1x PM check-in, then the automated hourly check-in) confirmed finished, not cited: ran `preflight.py --skip-tests` live to full completion: 0 FAIL, every gate passed, 30 standing warnings (no SSH/VPS key, no Stripe credential, no local heroes/narrated-film/book-image assets here). Tree clean and pushed before this cycle started.
+
+Verified, not cited: pulled every issue-comment timestamped after the last owner notification (2026-12-06T21:47:11Z) via `gh api .../issues/comments`: none. 0 open PRs. Last Phil commit still `43624a9c1`, 2026-11-01, now 36 days of owner silence. 30 open GitHub issues unchanged, all `decision`/`P0`/`blocked-on-art`.
+
+Owner notification correctly withheld: last sent 2026-12-06T21:47:11Z on this exact topic (issue #42's unactioned Routine-disable fix); 48h floor has not elapsed and nothing material changed since, so no repeat push sent.
+
+Not mining anything myself: nothing new and small enough surfaced; the operator's hour is for row-by-row work, not this 30-minute window.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~02:1x slot): checkpoint confirmed previous work finished, tested (not cited) that issues 67 and 65 are genuinely Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; the 10 P0/decision issues (#64, #58, #53, #50, #49, #45, #44, #43, #15, #2) remain the only unblocked steps, all Phil-gated.
