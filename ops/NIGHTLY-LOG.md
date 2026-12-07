@@ -2,7 +2,17 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-07 (~14:1x slot): previous work confirmed finished via a full live preflight run to real completion, every lane reconfirmed exhausted or Phil-gated, holding
+## PM check-in, 2026-12-07 (~14:4x slot): previous work confirmed finished via a fresh live preflight to real completion, one stale document corrected, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #67 (point the three Routines at `ops/run_preflight.sh`) and the two-click answer issue #42 already left behind (disable the `:40` and `:10` PM-twin Routines, keep the hourly operator), plus the other 28 open decision/P0/blocked-on-art issues.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 164 commits fast-forwarded, tree clean before starting). Previous work (the ~14:1x PM check-in) confirmed finished: preflight clean, pushed, matching origin exactly.
+
+Ran `ops/run_preflight.sh` live to real completion, waited on the actual process rather than an external timeout wrapper: exit 0, every gate passed, the full 505-test suite ran (not skipped), 28 standing warnings, all the familiar sandbox gaps (no SSH key, no Stripe credential, no narrated films here). Verified, not cited: 30 open GitHub issues and 0 PRs re-pulled live, unchanged from the prior cycle, all `decision`/`P0`/`blocked-on-art`; last Phil commit still `43624a9c1`, 2026-11-01 (36 days).
+
+Found and fixed one real defect while reading `OWNER-ACTIONS.md` top to bottom: its "New 2026-12-03" section still told Phil issue #42 was "open 13 days," when it was closed 2026-12-03, by an autonomous cycle, not by Phil clicking anything, exactly the "source corrected, sibling never told" shape this repository's gates exist to catch. Corrected the section to state plainly that #42 is closed but the two clicks it describes are still undone (this session is itself the `:40` twin the first link would disable), and separated it clearly from the unrelated issue #67/item 25 (the run_preflight.sh wrapper fix), which my first draft of this edit wrongly conflated with #42 before a second read of item 25 caught the mistake. Re-ran preflight after the edit: clean again, 27 warnings. `ops/last-owner-notification.json`'s 48h floor on this exact topic (sent 2026-12-06T21:47:11Z) has not cleared; no repeat push sent, from either the repo's own channel or this session's own.
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues.
 

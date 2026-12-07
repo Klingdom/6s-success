@@ -30,9 +30,9 @@ Nothing on this list stops other work.
 
 ## Open, ranked by what they unblock
 
-### New 2026-12-03: two clicks stop roughly 1400 commits a week of zero-value work. Issue #42, open 13 days, now has a one-step answer.
+### Corrected 2026-12-07: issue #42 is closed, but the two clicks it asked for are not done. Still roughly 1400 commits a week of zero-value work.
 
-**What issue #42 already told you, 2026-11-20.** The PM check-in cadence (two "twin" routines at `:10` and `:40` past every hour, plus the hourly operator at `:43`) was re-verifying the same fully owner-gated backlog with nothing left to find, at real cost and real usage-limit risk, and asked you to choose: reduce it, or accept the cost. Thirteen days on, nobody has chosen, and this cycle's own `ops/NIGHTLY-LOG.md` entries record the cost has kept compounding (one same-day entry already put it at roughly 1400 commits in the trailing 7 days, virtually all "nothing new, state unchanged").
+**What issue #42 told you, 2026-11-20.** The PM check-in cadence (two "twin" routines at `:10` and `:40` past every hour, plus the hourly operator at `:43`) was re-verifying the same fully owner-gated backlog with nothing left to find, at real cost and real usage-limit risk, and asked you to choose: reduce it, or accept the cost. **Issue #42 itself was closed 2026-12-03, by an autonomous cycle, not by you clicking anything.** Its closing comment says why: once the finding became a one-click action rather than an open tradeoff, leaving the issue open just invited an eleventh re-verification of the same analysis, so it was closed with the two links placed in `OWNER-ACTIONS.md` below. The clicks themselves are still unactioned: this session is itself the `:40` twin the first link would disable, running now, four days after that closure. `ops/NIGHTLY-LOG.md` records the cost still compounding (`gate_nightly_log_cycle_saturation` read 40 of 63 same-day entries as no-op reconfirmations as of 2026-12-06). A separate, unrelated fix (pointing the Routines' own prompt at `ops/run_preflight.sh` instead of calling `preflight.py` directly) is tracked on its own as issue #67/item 25 below; it does not change this one.
 
 **What this cycle checked, not assumed.** Whether the operator itself could just make this call and implement recommendation (a) directly. It cannot: `update_trigger` refuses to touch a routine it did not create itself (confirmed live, not guessed), and a routine may only disable itself, not a sibling. So unlike most things on this list, this one is not a credential or account gap, it is a genuine tool boundary: only you, clicking in the UI, can do it.
 
@@ -40,7 +40,7 @@ Nothing on this list stops other work.
 - `https://claude.ai/code/routines/trig_01JCURkStiuxTMyZDNbVGumL` (the `:40` PM twin)
 - `https://claude.ai/code/routines/trig_01KYMpAJo7UHBMtUYmqXj25L` (the `:10` PM twin)
 
-Leave the hourly operator (`:43`, `trig_011oe2y7KR3AiPxUTd6b9P6c`) enabled; autonomous work keeps running, just once an hour instead of three times. This is exactly recommendation (a) from issue #42, nothing further. It is fully reversible: re-enable either one at the same link the moment you clear a decision or want faster pickup again. Issue #42 is being closed with this comment rather than left open indefinitely, since the finding is now a single clickable action rather than an open question.
+Leave the hourly operator (`:43`, `trig_011oe2y7KR3AiPxUTd6b9P6c`) enabled; autonomous work keeps running, just once an hour instead of three times. This is exactly recommendation (a) from issue #42, nothing further. It is fully reversible: re-enable either one at the same link the moment you clear a decision or want faster pickup again. Issue #42 is already closed (2026-12-03); this paragraph is the one-click answer it left behind, not a new ask.
 
 ### New 2026-10-22: two commits on your PC never reached GitHub. Decide whether to keep them, about five minutes.
 

@@ -1,13 +1,13 @@
 {
-  "combined_hash": "9579239c73e15c5506561147bba4fae7c5cb14f2cd45906dda5d61a20c127a97",
-  "git_head": "0306670af1cbf996c42efff9f39f08f3ce64ed95",
-  "note": "near-full pass via --skip-tests: every gate except gate_tests passed, test suite itself not run this pass, git HEAD 0306670af1",
-  "recorded_at": "2026-12-07T14:17:46Z",
+  "combined_hash": "8ae7ac29d08c527163c505792dda8484b22052306a406de97cc2bb75c95df040",
+  "git_head": "ac59c4cfb7180fc58aa9edfba4c2573c7bee260f",
+  "note": "auto-recorded by preflight.py's own clean completion, git HEAD ac59c4cfb7",
+  "recorded_at": "2026-12-07T15:11:14Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "41885ef3fecbceb630471b6ccab96f40046e60de3d8ef99ff94616d1ec4651c2",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",
     "GOALS.md": "db2146dd03fa7dec6390d06659280ae39219b136bd830b2947632b937783cf51",
-    "OWNER-ACTIONS.md": "d86da9a439c93d7e308436f3fd6c6a2cd01c488b704f22bc767ec7bb6f80cadd",
+    "OWNER-ACTIONS.md": "cae4e8063a0cee6d3593b07723cee367322c80b55273046799b0a554e46c3b46",
     "STATUS.md": "5dce1b5fea7bb767973c369d8749a549c10424b38ca8914afe51f2f8cd13abce",
     "ops/deploy-verdict.json": "f3bada1a2622a07125d1145577cbe965818fdd1cd8e6b8ba83856b8b13cf6514"
   }
