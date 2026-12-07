@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~12:4x UTC): independent full re-verification, same exhausted/Phil-gated state, no new owner notification (floor not elapsed)
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only`, 142 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md` sections 0-2, `ROADMAP-2026-2029.md`'s section 1 arithmetic, `CLAUDE.md`, `STATUS.md`'s Immediate Focus/BLOCKER-001, and `OWNER-ACTIONS.md`'s open items. Ran `python ops/preflight.py --skip-tests` live to real completion (waited on the actual process rather than a wrapper shell, contended briefly with a concurrent cycle's own run on this shared sandbox).
+
+**Verified, not cited:** preflight exit 0, every gate passed, 30 warnings, all standing sandbox/credential gaps (no SSH key, no Stripe credential, no local heroes/narrated films here). `room_guide_underperformance.py --check-history` run fresh: every room 0-4% uncovered, every remaining partial row across Entryway, Guest Bathroom, Pantry, Workshop, Laundry Room, Home Office and Kitchen carries a `[prior mention...]` citation, spot-checked by reading the cited lines rather than trusted blind. GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); 0 open PRs. `inbox_agent.py --apply`: no mail credential. Last Phil commit still `43624a9c1`, 2026-11-01 (36 days). `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z about issue #67/the redundant PM-twin routines, inside its 48h floor (clears ~2026-12-08T21:47Z), so correctly no repeat notification sent, from either the repo's own channel or this session's own.
+
+**Went well:** did not duplicate an owner notification the repo's own claim-before-notify guard (`ops/owner_notify_claim.py`) already governs; cross-checked its floor directly rather than assume it had cleared.
+
+**Did not go well:** another cycle with nothing new and genuinely unblocked; dashboard regen shows 1,360 commits in the trailing 7 days, almost all re-confirmations of the same exhausted state, the exact cost issue #42/#67 already named to Phil.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate (10b).
+
+**Next:** Phil's own two clicks (issue #67, `OWNER-ACTIONS.md` "New 2026-12-03") to stop the redundant PM-twin cadence, plus the other 29 open decision/P0 issues, remain the only unblocked next steps.
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~12:1x slot): previous work confirmed finished, closed a real size-tripwire warning, holding
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on the three live Routines (issue #67, two minutes) and the other 29 open decision/P0 issues; nothing in the repository itself is both new and genuinely unblocked.
