@@ -24280,6 +24280,98 @@ def gate_owner_actions_item23_not_oversized() -> None:
              "--apply`." % (total, len(archived_blocks)))
 
 
+def gate_owner_actions_item22_not_oversized() -> None:
+    """OWNER-ACTIONS.md's item 22 ("Turn on the photos API...") must not
+    be carrying its closed "frontend now exists, 2026-10-15" paragraph
+    once it has been rotated to a short pointer at PHOTOS-API.md, which
+    already carries the same facts.
+
+    Found 2026-12-07, scheduled operator cycle: gate_living_docs_total_
+    size_tripwire warned OWNER-ACTIONS.md at 112299 bytes against its
+    110000-byte ceiling, and every existing owner-actions rotation gate
+    read CLEAN, so none of their rotations touches item 22. ops/rotate_
+    owner_actions_item22_photos.py now archives that paragraph; this
+    gate is what stops it regrowing unnoticed, the same role its
+    siblings above already play for their own spans.
+
+    A WARNING, not a FAIL: closed narrative wastes a later cycle's
+    reading time, it does not ship anything broken to a customer.
+
+    Proof this can fail: ops/tests/test_gate_owner_actions_item22_not_
+    oversized.py builds a synthetic OWNER-ACTIONS.md with the span
+    unrotated and asserts this gate warns, then confirms a freshly
+    rotated copy, and the real committed file, both stay silent.
+    """
+    path = os.path.join(ROOT, "OWNER-ACTIONS.md")
+    if not os.path.exists(path):
+        return
+    import rotate_owner_actions_item22_photos as roa22
+    text = io.open(path, encoding="utf-8").read()
+    try:
+        _, archived_blocks = roa22.plan_rotation(text)
+    except ValueError as e:
+        warn("owner-actions-item22-not-oversized",
+             "could not check OWNER-ACTIONS.md's item 22 for closed "
+             "narrative: %s. Unchecked is not passing (CLAUDE.md 0.4): "
+             "this means an anchor rotate_owner_actions_item22_"
+             "photos.py searches for has gone stale, most likely "
+             "because another edit changed the text it is tied to." % e)
+        return
+    if archived_blocks:
+        total = sum(len(c.encode("utf-8")) for _, c in archived_blocks)
+        warn("owner-actions-item22-not-oversized",
+             "OWNER-ACTIONS.md's item 22 has %d bytes across %d "
+             "block(s) of closed narrative still sitting live. Run "
+             "`python ops/rotate_owner_actions_item22_photos.py "
+             "--apply`." % (total, len(archived_blocks)))
+
+
+def gate_owner_actions_item7_not_oversized() -> None:
+    """OWNER-ACTIONS.md's item 7 ("Listmonk cannot send...") must not be
+    carrying its closed "THIRD FINDING, 2026-10-04" pre-ticked-consent
+    incident paragraph once it has been rotated to a short pointer at
+    LEARNINGS.md, which already carries the same incident.
+
+    Found 2026-12-07, scheduled operator cycle: gate_living_docs_total_
+    size_tripwire warned OWNER-ACTIONS.md at 112299 bytes against its
+    110000-byte ceiling, and every existing owner-actions rotation gate
+    read CLEAN, so none of their rotations touches item 7. ops/rotate_
+    owner_actions_item7_listmonk.py now archives that paragraph; this
+    gate is what stops it regrowing unnoticed, the same role its
+    siblings above already play for their own spans.
+
+    A WARNING, not a FAIL: closed narrative wastes a later cycle's
+    reading time, it does not ship anything broken to a customer.
+
+    Proof this can fail: ops/tests/test_gate_owner_actions_item7_not_
+    oversized.py builds a synthetic OWNER-ACTIONS.md with the span
+    unrotated and asserts this gate warns, then confirms a freshly
+    rotated copy, and the real committed file, both stay silent.
+    """
+    path = os.path.join(ROOT, "OWNER-ACTIONS.md")
+    if not os.path.exists(path):
+        return
+    import rotate_owner_actions_item7_listmonk as roa7
+    text = io.open(path, encoding="utf-8").read()
+    try:
+        _, archived_blocks = roa7.plan_rotation(text)
+    except ValueError as e:
+        warn("owner-actions-item7-not-oversized",
+             "could not check OWNER-ACTIONS.md's item 7 for closed "
+             "narrative: %s. Unchecked is not passing (CLAUDE.md 0.4): "
+             "this means an anchor rotate_owner_actions_item7_"
+             "listmonk.py searches for has gone stale, most likely "
+             "because another edit changed the text it is tied to." % e)
+        return
+    if archived_blocks:
+        total = sum(len(c.encode("utf-8")) for _, c in archived_blocks)
+        warn("owner-actions-item7-not-oversized",
+             "OWNER-ACTIONS.md's item 7 has %d bytes across %d "
+             "block(s) of closed narrative still sitting live. Run "
+             "`python ops/rotate_owner_actions_item7_listmonk.py "
+             "--apply`." % (total, len(archived_blocks)))
+
+
 def gate_backlog_done_table_not_oversized() -> None:
     """BACKLOG-2026-09-07.md's "Done this week, for the record" table
     must not be carrying more than a generous buffer past ops/rotate_
@@ -34260,6 +34352,8 @@ def main() -> int:
     run_gate(gate_owner_actions_item4_not_oversized)
     run_gate(gate_owner_actions_item1_not_oversized)
     run_gate(gate_owner_actions_item23_not_oversized)
+    run_gate(gate_owner_actions_item22_not_oversized)
+    run_gate(gate_owner_actions_item7_not_oversized)
     run_gate(gate_backlog_done_table_not_oversized)
     run_gate(gate_status_blocker001_not_oversized)
     run_gate(gate_status_metadata_not_oversized)

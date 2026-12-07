@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~05:0x UTC): closed OWNER-ACTIONS.md's size-tripwire overage with two new per-item rotators, caught and fixed a self-caused gate FAIL before shipping
+
+Did: Attached per Step 0 (shallow on arrival, real fetch --unshallow, checkout main, ff-only, 77 commits fast-forwarded, tree clean). Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the last four NIGHTLY-LOG entries. Ran preflight.py --skip-tests live: 0 FAIL, confirming the prior check-in's handoff (OWNER-ACTIONS.md 112299 bytes over its 110000-byte tripwire, no existing rotator covering the growth: all seven rotate_owner_actions*.py scripts CLEAN). Hand-read item 7 (Listmonk) and item 22 (photos API), the two largest ungated items, and found two safely archivable closed spans: item 7's 2026-10-04 pre-ticked-consent incident (fixed, test-guarded, duplicated in LEARNINGS.md) and item 22's 2026-10-15 frontend-built note (duplicated in PHOTOS-API.md). Built two new rotate_owner_actions_item{7,22}_*.py scripts on the established pattern, wired matching preflight gates, applied both: OWNER-ACTIONS.md 112299 to 109375 bytes.
+
+Verified: wrote matching tests, each proving fail-then-pass directly, 5/5. A full preflight-with-tests run then caught a real FAIL my own edit introduced: "List reviewed" said 2026-12-06 while the body now carried 2026-12-07 from the rotation's own timestamp. Fixed by bumping the marker; the two previously-failing tests now pass. GitHub's 30 open issues unchanged, none from Phil. No mail credential. affiliate.py --check clean.
+
+Went well: caught and fixed a self-caused gate FAIL before shipping it.
+
+Did not go well: another cycle where every content/distribution lane stayed Phil-gated; this was documentation hygiene, not revenue work.
+
+Changing next cycle: none; this is the gate (10b) for this defect class.
+
+Next: whichever of the 30 Phil-gated issues clears first reopens real work.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~04:1x slot): previous work confirmed finished after catching my own foreground-timeout kill of preflight, one living-doc overage handed to the operator
 
 NEXT FOR THE OPERATOR: hold. OWNER-ACTIONS.md is over its 110000-byte tripwire; existing `rotate_owner_actions.py` checks report CLEAN, so this is a new prunable chain no script covers yet. Hour-scale work, not a 30-minute slot's.

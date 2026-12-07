@@ -9,7 +9,7 @@ Nothing on this list stops other work.
 **Last measured:** 2026-10-02 UTC, traffic re-measured by a direct database read:
 49 visitors/121 visits/30 days. Earlier corrections accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`; each numbered item's own current status lives in its own entry below, not in this paragraph.
 
-**List reviewed:** 2026-12-06, every item below has been read as of this date. A separate marker, "Last measured" above (issue #38), is the exact sentence the dashboard parses for the real traffic-measurement date; bumping this marker must never imply a fresh database read. Earlier review history accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`.
+**List reviewed:** 2026-12-07, every item below has been read as of this date. A separate marker, "Last measured" above (issue #38), is the exact sentence the dashboard parses for the real traffic-measurement date; bumping this marker must never imply a fresh database read. Earlier review history accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`.
 
 **Deploy-gap and per-item history, 2026-09-04 through 2026-09-25, archived 2026-10-23 by `ops/rotate_owner_actions.py`:** none of it is a standing owner action any more. Current deploy status lives in `STATUS.md`'s `BLOCKER-001`; the one still-open ask this chain ever raised is item 0 below (`VPS_DEPLOY_KEY`). Moved verbatim to `OWNER-ACTIONS-ARCHIVE.md`.
 
@@ -699,25 +699,7 @@ as a shared code rather than a social graph.
 item's own section never carried the cross-reference until now, the same gap
 items 1/1b/5/6 above had.
 
-**THIRD FINDING, 2026-10-04, and it reverses part of the paragraph below: the route DID exist, and what it served was worse than nothing.** The 2026-09-04 note below says there is no route to Listmonk from the site at all. That stopped being true at some point after it was written: `site/nginx/default.conf` carried a `location = /subscribe` proxying `172.17.0.1:8081/subscription/form`, and `https://6s-success.com/subscribe` returned 200 with Listmonk's own public form.
-
-That page was fetched and READ rather than assumed from its status code. It rendered three list checkboxes, **every one of them pre-ticked**:
-
-```
-[x] Compassion Benchmark Weekly Digest
-[x] Compassion Benchmark Product & Research Updates
-[x] 6S Success Readers
-```
-
-So a visitor to 6s-success.com who submitted it subscribed himself, by default, to two mailing lists belonging to a company he had never heard of. `CLAUDE.md` section 8 rules out a pre-ticked consent by name and section 47 says sharing must be intentional. The site's own footer form says in so many words that nothing here pre-ticks a consent, which was true of our form and false of the page our domain served.
-
-**Nobody was harmed, and that was checked rather than hoped.** Of 549 requests to `/subscribe` in the whole retained access log, 547 are this repository's own `ops/check_integrations.py` probe and 2 are `curl`. No crawler, no visitor, and zero POSTs, ever. The list still has 0 subscribers. Nothing on the site links to it, it is in no sitemap and no robots rule.
-
-**Also worth stating because it is the more embarrassing half: `ops/check_integrations.py` had been reporting this page as a HEALTHY integration for weeks.** It passed if the body contained the word subscribe and an `<html>` tag, so it asserted the defect was present and called it green. It now checks the opposite: our domain must not serve another business's consent checkboxes, and a 404 is the correct answer.
-
-**Fixed by removing the route**, which is reversible and costs nothing measurable at 0 inbound links and 0 subscribers. Listmonk's public form cannot be scoped to one list by URL (it renders every public list on the instance), and making the other two non-public is a change to another live business's configuration, which is not ours to make. So the prerequisite for email capture is unchanged and is still what this item has always said: a 6S-only subscription surface. `ops/tests/test_no_foreign_consent_on_our_domain.py` now fails if any route reaches that instance again, at any path.
-
-**What this does NOT change:** the ordering argument below still stands. Email capture compounds only once people arrive, and arrivals are still the constraint. This was not work done to advance O2; it was a live consent defect removed on the way past.
+**A real privacy incident was found and fixed here, 2026-10-04: our domain briefly served another business's pre-ticked mailing-list checkboxes.** Fixed the same day by removing the route; now guarded by `ops/tests/test_no_foreign_consent_on_our_domain.py`. Full account in `LEARNINGS.md`; incident prose archived 2026-12-07 by `ops/rotate_owner_actions_item7_listmonk.py`.
 
 **Second defect found 2026-09-04, which changes the size of this job.** The
 nginx proxy host for 6s-success.com (`proxy_host/4.conf`) contains exactly one
@@ -1438,18 +1420,7 @@ against the two patches applied the same day, not a live penetration test
 against a deployed instance, so the usual post-deploy diligence (watch logs
 and spend for the first real days of traffic) still applies once you deploy.
 
-**The frontend this item's own note asked for now exists, 2026-10-15,
-scheduled operator cycle.** `site/photo-check.html` renders every model
-field with `textContent`, never `innerHTML`, closing the one risk the review
-above named as open because no frontend existed yet to check against. Built
-and verified directly against a locally run `photos/server.py` (session
-create, upload, analyze, delete all exercised with curl first, so the client
-code matches what the service actually returns, not only what `PHOTOS-API.md`
-says it returns). Deliberately not linked anywhere and excluded from the
-sitemap (`noindex`), so it changes nothing about decision 1 above: deploying
-`photos/` is still the one step that turns both halves on, at which point
-linking the page in (and dropping the noindex line) is the only remaining
-work. Full account in `PHOTOS-API.md`.
+**The frontend this item asked for was built 2026-10-15** (`site/photo-check.html`, renders every model field with `textContent`, never `innerHTML`; deliberately unlinked and noindexed until decision 1 above is taken). Full account in `PHOTOS-API.md`; closed-finding prose archived 2026-12-07 by `ops/rotate_owner_actions_item22_photos.py`.
 
 ### 23. Reduce the autonomous cadence, or clear a decision, so it stops burning usage on an unchanged state. About two minutes.
 
