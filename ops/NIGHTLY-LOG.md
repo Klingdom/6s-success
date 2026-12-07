@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~15:5x slot): previous work confirmed finished via a fresh live preflight run (background, waited on the real process, no external timeout kill), nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own two clicks on issue #67 (point the three Routines at ops/run_preflight.sh) and disabling the two PM-twin Routines per the still-unactioned #42 fix, plus the other 29 open decision/P0/blocked-on-art issues.
+
+Attached per Step 0 (clean fast-forward onto origin/main, 1 commit, tree clean before starting). First preflight attempt used a 110s external `timeout` wrapper and killed the process at exit 143, the exact documented mistake; checked for orphaned Chrome (none), then re-ran correctly in the background and waited on the real PID. Result: 0 FAIL (both sections read `(none)`), every gate passed, 30 standing warnings, same sandbox/credential gaps as every recent cycle.
+
+Verified live, not cited: working tree clean and HEAD matches origin exactly. 30 open GitHub issues re-pulled live, unchanged, all decision/P0/blocked-on-art; issue #42 confirmed closed with 13 comments, issue #67 still 0 comments, neither touched by Phil. Last Phil commit still `43624a9c1`, 2026-11-01 (36 days). `ops/last-owner-notification.json`: sent 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push sent even though the underlying cadence-saturation problem it names is unchanged. `BACKLOG-2026-09-07.md` sections 2-4 reread: zero unstruck rows beyond archived/done; section 5 is Hold, section 6 is the nine owner gates. The operator's own ~15:4x cycle had just re-verified the same exhausted state minutes earlier; did not re-mine the same rows a second time in the same half hour.
+
+**Changing next cycle:** nothing; no new defect class found.
+
+**Next:** hold until new evidence arrives (a Phil comment, a traffic read, or the notification floor clearing).
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~15:4x UTC): full live preflight run, every lane independently re-verified fresh, nothing new to ship
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only; a concurrent PM cycle pushed mid-session, merged clean a second time, discarded only my own stale generator-owned ops/cycle-signal.json write). Read BACKLOG-2026-09-07.md in full, CLAUDE.md, and the newest NIGHTLY-LOG.md entries (correcting my own first read, which had wrongly assumed append-at-end instead of newest-first). Ran python ops/preflight.py --skip-tests live to real completion: 0 FAIL, 31 standing warnings, the same sandbox/credential gaps as every recent cycle.
