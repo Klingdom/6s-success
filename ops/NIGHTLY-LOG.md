@@ -6,15 +6,23 @@ One entry per unattended pass, newest first. Written to be read half awake.
 
 **Did:** Attached per Step 0 (shallow, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 189 commits fast-forwarded, tree clean). Ran `ops/run_preflight.sh --skip-tests` (the safe wrapper, no external timeout): exit 0, every gate passed, 30 standing warnings (no SSH/VPS/Stripe credential, no local hero/book-image assets, no narrated films here, 11/20 room pages leading on a diagram, 7/88 card heroes rejected). `inbox_agent.py --apply`: no mail credential, standing gap.
 
-**Verified, not cited:** Read `GOALS.md`, `STATUS.md`, `OWNER-ACTIONS.md`, and `BACKLOG-2026-09-07.md` sections 2-7 directly rather than trust the log's own prior "exhausted" verdict. Confirmed: section 2's mining lane is zero-yield (every partial row already carries a prior-mention citation per `--check-history`); sections 3/4 are done; section 5 is correctly on hold pending traffic; section 6 lists 8 owner gates, none closeable here. Pulled GitHub's 30 open issues live: unchanged, all `decision`/`P0`/`blocked-on-art`. Checked issue #65's 2 comments and #67 directly rather than assume: both self-authored, none from Phil (last real Phil commit 2026-11-01, confirmed via `git log --author`, 36 days). Checked `ops/last-owner-notification.json` directly: last push 2026-12-06T21:47Z (the #42 two-click routine-disable ask), 48h floor clears 2026-12-08T21:47Z, not yet elapsed, nothing new to report, correctly withheld a repeat push.
+**Verified, not cited:** Read `GOALS.md`, `STATUS.md`, `OWNER-ACTIONS.md`, and `BACKLOG-2026-09-07.md` sections 2-7 directly rather than trust the log's own prior "exhausted" verdict. Confirmed: section 2's mining lane is zero-yield (every partial row already carries a prior-mention citation per `--check-history`); sections 3/4 are done; section 5 is correctly on hold pending traffic; section 6 lists 8 owner gates, none closeable here. Pulled GitHub's 30 open issues live: unchanged, all `decision`/`P0`/`blocked-on-art`. Checked issue #65's 2 comments and #67 directly rather than assume: both self-authored, none from Phil (last real Phil commit 2026-11-01, confirmed via `git log --author`, 36 days). Checked `ops/last-owner-notification.json` directly: last push 2026-12-06T21:47Z (the #42 two-click routine-disable ask), 48h floor clears 2026-12-08T21:47Z, not yet elapsed, nothing new to report, correctly withheld a repeat push. A concurrent cycle (the `~17:4x` PM check-in below) reached the identical verdict minutes apart, the exact redundant-firing cost issue #42/#67 already names.
 
 **Went well:** did not commit `ops/cycle-signal.json` while preflight was still mid-run (caught its "partial pass... not reached this run" wording before a stop-hook nudge could turn a checkpoint write into a false clean-pass claim).
 
-**Did not go well:** another cycle reaching the same exhausted/Phil-gated conclusion; the real unlock (OWNER-ACTIONS.md's two-click routine fix) is still unclicked 4+ days after issue #42 closed.
+**Did not go well:** another cycle reaching the same exhausted/Phil-gated conclusion, duplicated by a concurrent twin minutes later; the real unlock (OWNER-ACTIONS.md's two-click routine fix) is still unclicked 4+ days after issue #42 closed.
 
 **Changing next cycle:** nothing new; no new defect class found, so no new gate.
 
 **Next:** hold until Phil acts on an open decision issue, a traffic read arrives, or a fresh keyword harvest lands.
+
+## PM check-in, 2026-12-07 (~17:4x slot): previous work confirmed finished via a fresh live preflight run, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold, because every open lane is genuinely exhausted (room-guide 55/55 rows already cited-and-declined, backlog sections 5 and 6 are gated on traffic/significance/Phil, all 30 open GitHub issues are decision/P0/blocked-on-art) or waits on Phil's own two clicks on issue #42/#67.
+
+Attached per Step 0 (189 commits fast-forwarded cleanly onto `origin/main`, tree clean). Ran `ops/run_preflight.sh --skip-tests` backgrounded, waited on the real PID: both FAIL sections read `(none)`, 30 standing warnings, same sandbox/credential gaps as every recent cycle. Reverted the run's own `ops/cycle-signal.json` write, nothing else to commit.
+
+Verified live, not cited: GitHub's 30 open issues re-pulled, unchanged since #67 (2026-12-06, 0 comments); checked #65/#31/#21/#15 comment threads directly, every comment is the Klingdom account, none from Phil since #65 (2026-11-14). Last Phil commit still 2026-11-01. `ops/last-owner-notification.json`: sent 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly held.
 
 Pushed to main.
 
