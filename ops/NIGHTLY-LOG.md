@@ -20,6 +20,18 @@ Dashboard regenerated. Pushed to main.
 
 HANDOFF-FILES: none
 
+## PM check-in (~12:4x slot): previous work confirmed finished via full live preflight (one self-caught external-timeout near-repeat), room-guide lane re-verified exhausted, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only onto origin/main, 142 commits fast-forwarded, tree clean before starting). Near-repeated the documented external-timeout mistake issue #67 already names: ran preflight.py --skip-tests under an external 115s timeout and it was killed (exit 143). Checked for orphaned Chrome: none. Only ops/cycle-signal.json was left behind, carrying an honest "partial pass, not reached" note, not a corrupted generator file, so nothing to restore. Re-ran detached with no external wrapper: every gate passed, 29 standing warnings, cycle_signal recorded a clean pass. Will use ops/run_preflight.sh going forward.
+
+Verified fresh, not cited: room_guide_underperformance.py --check-history run live across every room; every remaining partial row already carries a prior-mention citation tied to issue #42. 30 open GitHub issues unchanged, all decision/P0/blocked-on-art, none from Phil since #65; last Phil commit still 2026-11-01 (36 days). The one genuinely unblocked high-value action, disabling the redundant :10/:40 PM twin cadence (issue #42, closed 2026-12-03 with a one-click answer in OWNER-ACTIONS.md), remains Phil-only: update_trigger refuses a sibling routine live. A push about it already went out 2026-12-06T21:47Z, inside its 48h floor, so no repeat sent this slot.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~12:1x slot): previous work confirmed finished, closed a real size-tripwire warning, holding
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on the three live Routines (issue #67, two minutes) and the other 29 open decision/P0 issues; nothing in the repository itself is both new and genuinely unblocked.
