@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~19:4x slot): previous work confirmed finished, fresh preflight run (after self-caught external-timeout near-repeat), holding
+
+NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) remains the most recent unactioned decision issue, and every other lane is independently reconfirmed exhausted or Phil-gated again this slot.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 206 commits fast-forwarded, tree clean before starting). Previous work (the ~19:1x PM check-in) confirmed finished: tree clean and pushed, matching origin exactly at `67ea2e4fc`.
+
+Made, then caught, the exact external-timeout mistake this log warns against repeatedly: ran `ops/run_preflight.sh --skip-tests` under a 115s external `timeout` wrapper, which killed it mid-run and left `ops/cycle-signal.json` holding a partial-pass checkpoint. Checked for orphaned Chrome/Chromium first (none), discarded the partial write with `git checkout --` rather than commit it, then re-ran the same script backgrounded with no external cap and waited on the real PID. Result: every gate passed, 31 standing warnings (same sandbox/credential gaps as every recent cycle), `cycle_signal` recorded a genuine clean pass.
+
+Verified, not cited: dashboard was already current at HEAD (generated same commit, not stale). GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); last Phil commit still `43624a9c1`, 2026-11-01 (36 days). `ops/last-owner-notification.json`: sent 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push sent. Ran `nightly_log_cycle_saturation` directly rather than cite yesterday's figure: 27 of the 57 entries logged today read as reconfirmed-exhausted/no-new-work, the same cadence-cost shape issue #42/#67 already names, moving but not yet at yesterday's 40-of-63 peak.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~19:1x slot): previous work confirmed finished via a fresh full live preflight, caught my own near-repeat of the mid-run checkpoint-commit mistake, dashboard regenerated, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle today (this is the 54th entry logged today, matching the cadence cost issue #42/#67 already names).
