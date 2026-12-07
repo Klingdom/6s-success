@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~06:0x slot): previous work confirmed finished via full live preflight, ledgered two un-ledgered rotator files, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot. Issue #42's two-click fix (disable the PM-twin Routines) is still unactioned; a push notification on that topic went out 2026-12-06T21:47:11Z and its 48h floor has not elapsed, so none repeated this slot.
+
+Attached per Step 0 (85 commits fast-forwarded, ff-only, tree clean). Previous work (the 05:4x PM check-in) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live to completion in the background: 0 FAIL, 30 standing warnings (two more than the 05:4x slot's 28, matching the two new warn-only rotation gates that slot's own commit added).
+
+Found one closeable item: `ops/cold_read_ledger.py --next` showed `ops/rotate_owner_actions_item22_photos.py` and `ops/rotate_owner_actions_item7_listmonk.py` (new 05:0x-cycle files) un-ledgered. Read both directly rather than trust the commit message: same anchor-delimited, idempotent, atomic-write pattern as their item15/item4 siblings; confirmed `--check` on both prints CLEAN (already applied). Ledgered both clean. GitHub's 30 issues and open PRs re-pulled live: unchanged, none from Phil since #65, 0 open PRs. `room_guide_underperformance.py` fresh: same partial set as every recent cycle, all already declined.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~05:4x slot): previous work confirmed finished via full live preflight, closed one stale cold-read-ledger entry, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, matching the last 20+ cycles.
