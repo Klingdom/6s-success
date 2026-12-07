@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~05:2x slot): previous work confirmed finished via a full live preflight run, room-guide lane reconfirmed exhausted, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
+
+Attached per Step 0 (unshallowed, ff-only, 82 commits, tree clean). Previous work (05:0x operator cycle, closed OWNER-ACTIONS.md's size-tripwire overage) confirmed finished: ran a full live preflight.py, not --skip-tests, backgrounded past a concurrent run's lock: 0 FAIL, 28 standing warnings, matching the commit's own claim rather than citing it.
+
+Verified, not cited: room_guide_underperformance.py --check-history fresh, every partial row already has a prior mention. GitHub's 30 issues unchanged, all decision/P0/blocked-on-art, none from Phil since #65. Issue #42 confirmed closed. A concurrent hourly cycle pushed mid-run; ff-merged cleanly.
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~05:0x UTC): closed OWNER-ACTIONS.md's size-tripwire overage with two new per-item rotators, caught and fixed a self-caused gate FAIL before shipping
 
 Did: Attached per Step 0 (shallow on arrival, real fetch --unshallow, checkout main, ff-only, 77 commits fast-forwarded, tree clean). Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the last four NIGHTLY-LOG entries. Ran preflight.py --skip-tests live: 0 FAIL, confirming the prior check-in's handoff (OWNER-ACTIONS.md 112299 bytes over its 110000-byte tripwire, no existing rotator covering the growth: all seven rotate_owner_actions*.py scripts CLEAN). Hand-read item 7 (Listmonk) and item 22 (photos API), the two largest ungated items, and found two safely archivable closed spans: item 7's 2026-10-04 pre-ticked-consent incident (fixed, test-guarded, duplicated in LEARNINGS.md) and item 22's 2026-10-15 frontend-built note (duplicated in PHOTOS-API.md). Built two new rotate_owner_actions_item{7,22}_*.py scripts on the established pattern, wired matching preflight gates, applied both: OWNER-ACTIONS.md 112299 to 109375 bytes.
