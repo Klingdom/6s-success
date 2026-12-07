@@ -18,6 +18,20 @@ One entry per unattended pass, newest first. Written to be read half awake.
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-07 (~20:4x slot): previous work confirmed finished, caught and discarded my own mid-run partial-checkpoint mistake, holding
+
+NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) remains the most recent unactioned decision issue, and every other lane is independently reconfirmed exhausted or Phil-gated again this slot.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 213 commits fast-forwarded, tree clean before starting). Previous work (the ~20:1x PM check-in) confirmed finished: tree clean and pushed, matching origin exactly at `7ce29f5da3`.
+
+Made, then caught, the exact mistake issue #67 itself names: ran `python ops/preflight.py --skip-tests` under a 100s foreground `timeout` (this scheduled task's own stored STEP 2 text still says "python ops/preflight.py", not the wrapper), which killed it mid-run and left `ops/cycle-signal.json` holding a partial-pass checkpoint twice over two attempts. Discarded both with `git checkout --` rather than commit either, then ran the real `ops/run_preflight.sh --skip-tests` backgrounded with no external cap and waited on the real PID. Result: every gate passed, 29 standing warnings (no SSH key, no Stripe credential, no local photo/narration assets here, same as every recent cycle), genuine clean-pass checkpoint recorded.
+
+Verified, not cited: GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65; issue #67 reread directly, still open and unactioned. Last Phil commit still `43624a9c1`, 2026-11-01 (36 days). `BACKLOG-2026-09-07.md` sections 2, 5 and 6 reread directly: the room-guide lane is archived through A200 with its own live re-check already on record (55/55 rows carry a prior-mention citation), section 5's rows are each either done-anyway or genuinely waiting on traffic/a buyer, section 6 is nine owner gates, all already filed as issues. `ops/last-owner-notification.json`: sent 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~20:1x slot): previous work confirmed finished via a fresh full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) is still the most recent unactioned decision issue, and every other lane is independently reconfirmed exhausted or Phil-gated again this slot.
