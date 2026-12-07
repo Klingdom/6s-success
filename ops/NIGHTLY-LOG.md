@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~23:1x slot): previous work confirmed finished via a fresh full live preflight, caught and discarded my own external-timeout kill of preflight mid-run, every lane still Phil-gated, holding
+
+Attached per Step 0 (shallow, unshallowed, fast-forwarded 239 commits, tree clean). Previous work confirmed finished: tree clean and pushed at `206c76837`.
+
+Made the exact mistake this log warns against: ran `preflight.py --skip-tests` under my own external `timeout 115`, killing it mid-run. Checked `git status` immediately: only `ops/cycle-signal.json` touched, no orphaned Chrome, no generator left dirty. Discarded the partial checkpoint and reran in the background with no external wrapper: completed clean, 0 FAIL, 29 standing warnings.
+
+Verified, not cited: `room_guide_underperformance.py --check-history` fresh, 0 gap rows everywhere, every partial row already carries a prior-mention citation. GitHub's 30 open issues unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil. `ops/last-owner-notification.json`: sent 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push.
+
+Regenerated the dashboard. Pushed to main. Handing the operator at :43 nothing new; every lane remains exhausted or Phil-only (issue #42/#67's two-click routine disable).
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~22:5x UTC): fresh independent re-verification, nothing new, no repeat owner push (floor not elapsed)
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 233 commits fast-forwarded, tree clean before starting). Read `GOALS.md` in full (both halves), `BACKLOG-2026-09-07.md` in full, `OWNER-ACTIONS.md`'s "Start here" section, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries from the top (not the bottom, which is oldest). Ran `ops/preflight.py --skip-tests` backgrounded with no external timeout, waited on the real PID to exit rather than tailing a buffered, still-empty output file: exit 0, every gate passed, 31 standing warnings (no SSH key for the analytics read, no Stripe credential, no local heroes/book-image assets here, 11 of 20 room pages leading on a zone diagram, 7 of 88 card heroes rejected, 134 advisory cross-surface ties, same gaps as every recent cycle today). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap.
