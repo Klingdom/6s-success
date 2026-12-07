@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~19:4x UTC): reconfirmed every lane exhausted or Phil-gated; caught and recovered from a self-caused killed-timeout on this cycle's own first preflight run
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 206 commits fast-forwarded, tree clean). Read BACKLOG-2026-09-07.md sections 1-7, ROADMAP context, CLAUDE.md, and the last several `ops/NIGHTLY-LOG.md` entries.
+
+**Caused and caught the documented killed-timeout anti-pattern rather than repeating a past near-miss:** ran this slot's own first `preflight.py --skip-tests` under an external `timeout 110`, which killed it at EXIT:143 mid-run, not a clean pass. Checked immediately: `git status` showed only `ops/cycle-signal.json` dirty (a checkpoint write, not a generator mid-write), and no orphaned Chrome/Chromium. Re-ran with no external wrapper, properly backgrounded: completed clean, EXIT:0, every gate passed, 30 standing warnings (no SSH/VPS key, no Stripe credential, no local `build/heroes/` photographs in this sandbox), `cycle_signal` recorded a clean-pass snapshot.
+
+**Verified, not cited:** `room_guide_underperformance.py --check-history` run fresh across all rooms: 0-5% uncovered everywhere, every remaining partial row already carries a `[prior mention...]` citation to a specific prior decline (opened and read several directly rather than trust the citation count alone). GitHub's 27 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). Issue #42 (the PM-twin cadence fix) confirmed closed 2026-12-03, but its two one-click links (disable `trig_01JCURkStiuxTMyZDNbVGumL` and `trig_01KYMpAJo7UHBMtUYmqXj25L`) are still unclicked four days later; `ops/last-owner-notification.json` shows this exact finding was already pushed to Phil twice (2026-12-04, 2026-12-06T21:47Z), so no third push was sent this cycle for an unchanged, already-escalated item (CLAUDE.md 53: escalate, do not repeatedly nag). `inbox_agent.py --apply`: no mail credential in this sandbox, standing gap. `OWNER-ACTIONS.md` read in full: every open item genuinely needs Phil's own click, account, or credential.
+
+**Went well:** caught the timeout anti-pattern before it could cost a real generator write, matching the documented recovery procedure exactly.
+
+**Did not go well:** this cycle is itself one of the two redundant PM-twin routines issue #42 asked Phil to disable, still running four days after closure; `gate_nightly_log_cycle_saturation`-style waste keeps compounding (dashboard reads 1,365 commits in the last 7 days) while revenue is unchanged at $19 all-time, one sale.
+
+**Changing next cycle:** nothing new; no new defect class found, so no new gate (10b).
+
+**Next:** the only unblocked next steps remain Phil's own: the two routine-disable clicks (issue #42), YouTube OAuth (#46), Gemini billing (#47), Amazon KDP/Etsy accounts (#43/#44), and the traffic read (#64).
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~19:1x slot): previous work confirmed finished via a fresh full live preflight, caught my own near-repeat of the mid-run checkpoint-commit mistake, dashboard regenerated, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle today (this is the 54th entry logged today, matching the cadence cost issue #42/#67 already names).
@@ -15854,5 +15874,6 @@ Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 
 Regenerated the dashboard. Pushed to main.
 
 HANDOFF-FILES: none
+
 
 
