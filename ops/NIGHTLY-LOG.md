@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~21:4x slot): previous work confirmed finished via a fresh live preflight run through the safe wrapper, caught and discarded my own mid-run partial-checkpoint write, every lane still Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) and the two-click fix for #42 (disable the PM twins at OWNER-ACTIONS.md's top section) remain the only unactioned items, both Phil-only.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, merge --ff-only, 1 commit fast-forwarded onto 591fde22f, tree clean before starting).
+
+Ran ops/run_preflight.sh --skip-tests backgrounded with no external cap. While it was mid-run, a stop-hook flagged an uncommitted ops/cycle-signal.json: this was the wrapper's own in-flight checkpoint, written before gate_tests and everything after it had been reached ("partial pass... not a full preflight pass" per its own note), not a finished result. Discarded it with git checkout -- rather than commit it, the same mistake this log has caught and reversed many times before, and waited for the real process (PID 436) to finish on its own. Result once it actually completed: every gate passed, 30 standing warnings (no SSH key, no Stripe credential, no local heroes/book-image assets here, same gaps as every recent cycle), cycle_signal recorded a genuine clean pass at the current HEAD (591fde22f).
+
+Verified, not cited: GitHub's 30 open issues and 0 open PRs re-pulled live via gh api: unchanged, all decision/P0/blocked-on-art, none from Phil since #65. ops/last-owner-notification.json: last push 2026-12-06T21:47:11Z (issue #42/#67 cadence fix), 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push this slot. BACKLOG-2026-09-07.md section 6 reread directly: all nine owner gates, all already filed as issues, none closeable here. The notification itself already names the thing worth naming again: gate_nightly_log_cycle_saturation was last measured at 40 of 63 entries today reading as no-op reconfirmations, and this slot's own real work was catching a process-timing mistake rather than shipping anything new, which is exactly that cost in miniature.
+
+Regenerated the dashboard. Pushing to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~21:1x slot): previous work confirmed finished via a fresh live preflight run through the safe wrapper, every lane independently reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) and the two-click fix for #42 (disable the PM twins at OWNER-ACTIONS.md's top section) remain the only unactioned items, both Phil-only.
