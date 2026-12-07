@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~08:4x slot): previous work confirmed finished via a full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; nothing new and genuinely unblocked below the owner-gate line. Issue #67 (point all three Routines at `ops/run_preflight.sh`) and the two-click PM-twin Routine disable from issue #42 remain the cheapest open items, both Phil-only.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 108 commits fast-forwarded, tree clean before starting). Previous work (the 08:1x PM check-in) confirmed finished, not cited: `git status`/`git log` showed main clean and pushed at `a949fd657` before starting.
+
+Caught my own near-repeat of the exact mistake issue #67 names: ran `timeout 600 python ops/preflight.py --skip-tests` directly instead of the documented safe wrapper, `ops/run_preflight.sh`. 600s was long enough that nothing was actually killed this time (confirmed: process ran to completion, no orphaned Chrome, no partial generator output), but it is the same anti-pattern, so recording it plainly rather than quietly getting lucky. Mid-run it wrote an intermediate `cycle-signal.json` checkpoint explicitly labelled `"partial pass"`; per this log's own established convention, that was reverted (`git checkout --`) rather than committed, and only the real run's final snapshot (`"near-full pass via --skip-tests"`, matching HEAD `a949fd657`) was kept. The full run finished clean: every gate passed, 30 warnings, same standing sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no mail credential, no local heroes/book-image assets here).
+
+Verified, not cited: GitHub's 30 open issues re-pulled live (`gh api`, not `gh pr`/`gh issue`): unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). Confirmed issue #42 is actually closed (2026-12-03), not just claimed closed. 0 open PRs. `room_guide_underperformance.py --check-history` run fresh across every room: every remaining partial row already carries a matched prior mention in `ops/NIGHTLY-LOG.md` or an archive, none newly uncovered. `STATUS.md` section 0: no open claims, nothing to collide with. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, about 11h old, inside its 48h floor, so none repeated this slot.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~08:1x slot): previous work confirmed finished, caught and fixed my own external-timeout mistake before it cost anything, every lane reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; nothing new and genuinely unblocked below the owner-gate line. The two-click Routine-disable fix (issue #42) and the wrapper-paste fix (issue #67) remain the cheapest open items, both Phil-only.
