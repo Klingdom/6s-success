@@ -1246,6 +1246,11 @@
       "date": "2026-11-13",
       "note": "One-shot rotation script, sibling pattern to rotate_owner_actions_item15_etsy.py and the other item-specific rotators. Both anchor regions use the same region_between()/plan_rotation() shape already proven safe by those siblings: exact-count anchor checks (missing or duplicated both raise), idempotent re-run (CLEAN once rotated), archive-prepend preserves existing content verbatim. Both spans checked for citations elsewhere before writing (grep across *.py/*.md); already applied to OWNER-ACTIONS.md this cycle. Test file ops/tests/test_gate_owner_actions_item1_not_oversized.py covers the gate side, run and confirmed PASS 5/5. No defect found."
     },
+    "rotate_owner_actions_item22_photos.py": {
+      "status": "clean",
+      "date": "2026-12-07",
+      "note": "Reviewed 2026-12-07, PM check-in. Mirrors the existing item15/item4 rotation pattern: anchor-delimited region_between with unique-match checks, pure plan_rotation returns new_text+archived_blocks, idempotent (prints CLEAN on second run, as confirmed live), atomic write via tmp+os.replace. Archive-prepend logic correctly refuses to guess if OWNER-ACTIONS-ARCHIVE.md's header/divider shape changes. No defect found."
+    },
     "rotate_owner_actions_item23_cadence.py": {
       "status": "clean",
       "date": "2026-11-21",
@@ -1255,6 +1260,11 @@
       "status": "clean",
       "date": "2026-12-03",
       "note": "Read in full (194 lines) this PM check-in: region_between()/plan_rotation()/apply_archive() match the sibling item15/gemini_billing rotation scripts' shape exactly; --check confirms CLEAN (already rotated by the authoring cycle), and the gate it wires into (gate_owner_actions_item4_not_oversized) is present in preflight.py. No defect."
+    },
+    "rotate_owner_actions_item7_listmonk.py": {
+      "status": "clean",
+      "date": "2026-12-07",
+      "note": "Reviewed 2026-12-07, PM check-in. Same anchor-delimited, idempotent, atomic-write pattern as item22's sibling rotator; confirmed CLEAN on a live --check run. Correctly leaves the still-open ordering decision (item 7's 'Second defect'/'So the order is' paragraphs) untouched, archiving only the closed 2026-10-04 incident span, which LEARNINGS.md and a regression test already carry independently. No defect found."
     },
     "rotate_owner_actions_item_1h_pymupdf.py": {
       "status": "clean",
