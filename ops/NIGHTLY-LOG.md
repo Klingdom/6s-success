@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~10:4x slot): previous work confirmed finished via a full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold. The only unblocked next step remains Phil's own two clicks on the Routines page (issue #42/#67, OWNER-ACTIONS.md "New 2026-12-03"); nothing in the repository itself is both new and genuinely unblocked.
+
+Attached per Step 0 (unshallowed, checkout main, ff-only, 124 commits fast-forwarded, tree clean). Previous work (10:1x PM check-in) confirmed finished at HEAD `ded9e1b68`.
+
+Ran `ops/run_preflight.sh --skip-tests` backgrounded with no external timeout, waited for the real exit: every gate passed, 30 standing warnings, `cycle_signal` recorded a clean pass matching current HEAD. A mid-run checkpoint write to `ops/cycle-signal.json` appeared mid-run; left alone rather than committed partial, confirmed after real exit it matches HEAD.
+
+Verified, not cited: GitHub's 30 open issues unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. 0 open PRs. Last Phil commit still `43624a9c1`, 2026-11-01 (36 days). `cold_read_ledger.py --next`: 319/319 ledgered, 0 stale. Owner-notification floor not cleared (last push 2026-12-06T21:47Z), no repeat sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~10:1x slot): previous work confirmed finished via a full live preflight, caught and corrected my own external-timeout mistake before shipping, every lane reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold. The only unblocked next step remains Phil's own two clicks on the Routines page (issue #42, OWNER-ACTIONS.md "New 2026-12-03"); nothing in the repository itself is both new and genuinely unblocked.
