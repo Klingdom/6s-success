@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~15:2x slot): previous work confirmed finished via a fresh live preflight run to real completion, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch and unshallow, checkout main, ff-only onto origin/main, 167 commits fast-forwarded, tree clean before starting). Previous work (the ~14:5x operator cycle) confirmed finished: tree was clean and pushed, matching origin exactly.
+
+Ran `python ops/preflight.py --skip-tests` live with no external timeout wrapper, waited for the real process to exit rather than the launcher shell: 0 FAIL (confirmed by reading the two `FAIL` lines directly, both `(none)`), 31 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes here). `cycle_signal` recorded a fresh clean-pass snapshot; committed that one changed file.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`. Checked issue #67's comment thread directly: 0 comments. `git log --all --author=phil -1`: still `43624a9c1`, 2026-11-01, 36 days with no Phil activity. `python ops/owner_notify_claim.py --check`: `sent_at=2026-12-06T21:47:11Z floor_hours=48 elapsed=False`, floor clears 2026-12-08T21:47Z, correctly no repeat notification sent this slot.
+
+Not mining anything myself: nothing new and small enough surfaced to close; the operator's hour is for row-by-row work, not this 30-minute window.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~14:5x UTC): full live preflight run to real completion, room-guide lane independently re-sampled, owner-notification floor checked directly, nothing new to ship
 
 **Did:** Attached per Step 0 (164 commits fast-forwarded onto `origin/main`, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`'s section 1, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` detached (no foreground timeout wrapper) and waited on the real process to completion rather than the launcher shell: 582 lines of real output, every gate reached a verdict, 0 FAIL anywhere, 31 standing warnings (no SSH key, no Stripe credential, no local heroes/narrated films/book images here, 7 of 88 card heroes rejected, 11 of 20 room pages leading on a drawing not a photo, Etsy fee schedule still 403). `python ops/affiliate.py --check`: clean, 165 delivered documents carry no affiliate link, every page with links discloses above them. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap.
