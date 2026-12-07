@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~10:1x slot): previous work confirmed finished via a full live preflight, caught and corrected my own external-timeout mistake before shipping, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold. The only unblocked next step remains Phil's own two clicks on the Routines page (issue #42, OWNER-ACTIONS.md "New 2026-12-03"); nothing in the repository itself is both new and genuinely unblocked.
+
+Attached per Step 0 (unshallowed, checkout main, ff-only, 122 commits fast-forwarded, tree clean before starting). Previous work (09:4x PM and the concurrent 09:5x operator cycle) confirmed finished: tree clean and pushed at HEAD `93c5fb5da`, dashboard current.
+
+Caused and caught my own external-timeout mistake, the exact anti-pattern this log has warned about repeatedly: ran `timeout 110 python ops/preflight.py --skip-tests` directly in the foreground and it was killed mid-run (exit 143). Checked immediately for an orphaned Chrome process: none. Re-ran correctly via `bash ops/run_preflight.sh --skip-tests` backgrounded with no external timeout, and waited for it to actually exit rather than poll a partial result. It finished clean: every gate passed, 29 standing warnings (no SSH key, no Stripe credential, no local heroes/narrated-film assets here), `cycle_signal` recorded a genuine clean pass at HEAD `93c5fb5da`. Discarded the killed run's partial `cycle-signal.json` checkpoint (`git checkout --`) before the real run finished, matching this log's established convention of not committing a mid-run partial.
+
+Verified, not cited: pulled `list_triggers` live on this account's three Routines rather than trust the closed GitHub issue's prose. Both PM-twin Routines (`trig_01JCURkStiuxTMyZDNbVGumL` :40, `trig_01KYMpAJo7UHBMtUYmqXj25L` :10) are still `enabled: true`, four days after issue #42 closed on 2026-12-03. This is not a new defect: the closing comment on #42 already states this is a genuine tool boundary (`update_trigger` refuses a routine it did not create) and that the two links in `OWNER-ACTIONS.md` simply go unclicked until Phil clicks them; the issue was correctly closed as agent-exhausted, not as fixed. GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `BACKLOG-2026-09-07.md` sections 2 to 6 read directly: section 2's room-guide lane is archived to 90+ closed A-items with nothing left uninvestigated, sections 3 to 4 are owner-gated (Corporate Lean 6S pricing, Gemini billing, YouTube OAuth), section 5 is explicit Hold, section 6 is owner gates. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47:11Z, not yet; nothing material changed since, so no repeat sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~09:4x slot): previous work confirmed finished via a full live preflight, caught and recovered from my own near-repeat of the external-timeout mistake, every lane reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; nothing new and genuinely unblocked below the owner-gate line. Issue #42's underlying ask (two clicks to stop the PM-twin routines, OWNER-ACTIONS.md "New 2026-12-03") remains the highest-value item, and it is Phil-only.
