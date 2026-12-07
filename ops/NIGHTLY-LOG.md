@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~22:5x UTC): fresh independent re-verification, nothing new, no repeat owner push (floor not elapsed)
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 233 commits fast-forwarded, tree clean before starting). Read `GOALS.md` in full (both halves), `BACKLOG-2026-09-07.md` in full, `OWNER-ACTIONS.md`'s "Start here" section, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries from the top (not the bottom, which is oldest). Ran `ops/preflight.py --skip-tests` backgrounded with no external timeout, waited on the real PID to exit rather than tailing a buffered, still-empty output file: exit 0, every gate passed, 31 standing warnings (no SSH key for the analytics read, no Stripe credential, no local heroes/book-image assets here, 11 of 20 room pages leading on a zone diagram, 7 of 88 card heroes rejected, 134 advisory cross-surface ties, same gaps as every recent cycle today). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap.
+
+**Verified, not cited:** `git log` itself, not a summary: last human (non-bot) commit is still `Phil Kling`, 2026-11-01 (36 days ago), confirmed by filtering real authorship directly rather than trusting a prior cycle's count. GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). Issue #42 (closed 2026-12-03) and #67 (open) both reread directly: the two-click Routine-disable fix and the Routine-wrapper-retarget fix are both still unactioned, both genuinely Phil-only (`update_trigger` already confirmed, by a prior cycle, to refuse a routine it did not create). `BACKLOG-2026-09-07.md` read start to finish, not sampled: sections 2 and 3 (micro zones, decks) are entirely archived/struck; section 4 (images/video) has one real open row (C6, YouTube OAuth, Phil-only); section 5 is explicitly Hold pending traffic; section 6 is nine owner gates, all already filed as issues. `OWNER-ACTIONS.md`'s "Start here" section read directly: the #42/#67 two-click fix is still the top, unactioned, standing item; nothing newly closeable. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z on this exact topic, 48h floor clears 2026-12-08T21:47Z (about 23h out), correctly no repeat push this slot, nothing material changed to justify a different one.
+
+**Went well:** did not re-run the room-guide/keyword-mining sweep a sixtieth time on an unchanged harvest; spent the slot confirming the standing exhausted/Phil-gated verdict against primary sources (git log, live GitHub API, the backlog file itself) rather than citing a prior cycle's conclusion.
+
+**Did not go well:** another cycle reaching the identical conclusion; the real unlock (two clicks on #42, one UI confirm on #67) remains unactioned days after both were filed.
+
+**Changing next cycle:** none; no new defect class found, so no new gate per Step 10b. `gate_nightly_log_cycle_saturation` (29 of 65 today's entries read as no-op reconfirmations as of this run) already exists and already names this exact pattern.
+
+**Next:** unchanged: the business stays fully blocked on Phil-only actions (the #42/#67 Routine clicks, YouTube OAuth #46, Gemini billing #47, KDP/Etsy accounts #43/#44, the accounts-layer decision #45, the traffic-read SSH command #64).
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~22:1x slot): previous work finished, full live preflight re-run clean (0 FAIL, 29 standing warnings), caught and discarded my own mid-run partial cycle-signal checkpoint, holding
 
 Attached clean (fetch, real unshallow, checkout main, ff-only, 231 commits fast-forwarded, tree clean before starting). Previous work confirmed finished, not cited: an earlier `timeout`-wrapped `preflight.py --skip-tests` left a dead lock and a one-line `cycle-signal.json` diff; discarded with `git checkout --` (not hand-edited), then ran the real pass backgrounded with no external timeout, to full completion: every gate passed, 29 warnings, same standing sandbox/credential gaps as every recent cycle.
