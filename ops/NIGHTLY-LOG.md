@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~16:4x slot): previous work confirmed finished via a fresh live preflight run, room-guide lane re-sampled, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own two clicks on issue #42/#67 (disable the `:40` and `:10` PM-twin Routines, point the three Routines at `ops/run_preflight.sh`) and the other 29 open decision/P0/blocked-on-art issues in `OWNER-ACTIONS.md`; nothing genuinely unblocked surfaced this slot.
+
+Attached per Step 0 (clean fast-forward onto `origin/main`, 1 commit, tree clean before starting). Previous work (the ~15:5x PM check-in) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` live in the background and waited on the real PID rather than an external timeout wrapper; it finished in 80s. Both FAIL sections read `(none)`, every gate passed, 30 standing warnings, the same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no mail credential, no local heroes here). The run's own `ops/cycle-signal.json` write was reverted with `git checkout --` rather than committed, since nothing else changed this slot.
+
+Verified, not cited: `room_guide_underperformance.py` run fresh across every room: 0-4% uncovered everywhere, same shape as the last several cycles. Grepped four of the remaining partial rows, including one phrased slightly differently than before ("pantry organization ideas for chips"), against `ops/NIGHTLY-LOG.md` and `BACKLOG-2026-09-07.md` rather than trust "exhausted" blind: all four already carry 1-16 prior mentions, and the "chips" row traces to the same already-declined precedent under a shorter phrasing. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); issue #67 (filed 2026-12-06) still 0 comments; issue #42 confirmed closed 2026-12-03 with 13 comments, the two clicks it left behind still unactioned. 0 open PRs. Last Phil commit still `43624a9c1`, 2026-11-01 (36 days). `ops/last-owner-notification.json`: sent 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push sent. `EXECUTIVE-DASHBOARD-LIVE.md` already matched current HEAD, no regen needed.
+
+Not mining anything myself: nothing new and small enough surfaced; the operator's hour is for row-by-row work, not this 30-minute window.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~15:5x slot): previous work confirmed finished via a fresh live preflight run (background, waited on the real process, no external timeout kill), nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own two clicks on issue #67 (point the three Routines at ops/run_preflight.sh) and disabling the two PM-twin Routines per the still-unactioned #42 fix, plus the other 29 open decision/P0/blocked-on-art issues.
