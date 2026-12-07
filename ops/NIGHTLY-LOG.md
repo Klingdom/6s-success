@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~20:1x slot): previous work confirmed finished via a fresh full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) is still the most recent unactioned decision issue, and every other lane is independently reconfirmed exhausted or Phil-gated again this slot.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 211 commits fast-forwarded, tree clean before starting). Previous work (the ~19:4x PM check-in) confirmed finished: tree clean and pushed, matching origin exactly at `fd4041aca`.
+
+Ran `ops/run_preflight.sh --skip-tests` through the wrapper, not a foreground timeout: every gate passed, 31 warnings, same standing sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local photo assets here).
+
+Verified, not cited: GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`. Read issue #42's full thread directly rather than trust the one-line summary: it is closed (state_reason `completed`, Phil 2026-12-03), and its own last comment confirms this is a genuine tool boundary, not a withheld decision: `update_trigger` refuses outright for a routine this session did not create, so no autonomous session can disable the redundant PM twin or retarget the Routines at `ops/run_preflight.sh` (issue #67's ask); only Phil can, on the Routines page. `ops/last-owner-notification.json` still inside its 48h floor (sent 2026-12-06T21:47:11Z, clears 2026-12-08T21:47Z), so correctly no repeat push sent on this topic. `room_guide_underperformance.py --check-history` run fresh: every remaining partial row across all 20 rooms already carries a `[prior mention...]` citation, zero-yield confirmed again. `cold_read_ledger.py --next`: fully ledgered, 0 stale.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~19:4x slot): previous work confirmed finished, fresh preflight run (after self-caught external-timeout near-repeat), holding
 
 NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) remains the most recent unactioned decision issue, and every other lane is independently reconfirmed exhausted or Phil-gated again this slot.
