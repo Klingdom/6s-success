@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~09:4x slot): previous work confirmed finished via a full live preflight, caught and recovered from my own near-repeat of the external-timeout mistake, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; nothing new and genuinely unblocked below the owner-gate line. Issue #42's underlying ask (two clicks to stop the PM-twin routines, OWNER-ACTIONS.md "New 2026-12-03") remains the highest-value item, and it is Phil-only.
+
+Attached per Step 0 (unshallowed, checkout main, ff-only, 116 commits fast-forwarded, tree clean before starting). Previous work (09:1x PM check-in) confirmed finished: tree clean and pushed, matching HEAD `61855ce5b`.
+
+Caused and caught my own near-repeat of the documented external-timeout anti-pattern: ran `ops/run_preflight.sh` wrapped in my own `timeout 100`, which killed the wrapper shell before the real run (rendering an Etsy print-instructions PDF via headless Chrome) finished. Checked immediately: the detached `preflight.py` itself survived (the wrapper's own `setsid`/`disown` design is built exactly for this), Chrome was mid-render, not orphaned. Re-attached with no external timeout, this time using the harness's own backgrounding instead of a second external wrapper, and let it run to real completion: every gate passed, 30 standing warnings (no SSH key, no Stripe credential, no local heroes/book-image assets here), `cycle_signal` recorded a clean pass matching current HEAD. Discarded the killed run's intermediate `cycle-signal.json` checkpoint (explicitly labelled "partial pass, not a full preflight pass") via `git checkout --` rather than commit it, per this log's established convention.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api` (not `gh issue`): unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. 0 open PRs. Last commit actually authored by Phil remains 2026-11-01 (`git log --author`); the last 30 commits are all `Claude` or `github-actions`. `EXECUTIVE-DASHBOARD-LIVE.md` and `OWNER-ACTIONS.md` read directly: $0 revenue this month, traffic/affiliate both carried forward from 2026-10-03 (no SSH key here to read the database fresh), and every open "what needs you" row is an account, OAuth, or decision only Phil can make. `ops/last-owner-notification.json`: last real push sent 2026-12-06T21:47:11Z (channel: push, topic issue-42-cadence-fix-unactioned), about 12 hours old, inside its 48h floor; nothing material changed since, so no repeat sent this slot.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07: full live preflight clean, fresh room-guide re-check finds every row already cited, every lane reconfirmed exhausted or Phil-gated
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 116 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, `ROADMAP-2026-2029.md` section 1's arithmetic, `CLAUDE.md`, and the most recent `ops/NIGHTLY-LOG.md` entries (confirmed this file prepends newest-first, so read the head, not the tail). Ran `ops/preflight.py` via the safe `ops/run_preflight.sh` wrapper (never a raw foreground timeout) to full completion in the background: 0 FAIL, every gate passed, 30 standing warnings (no local `build/heroes/` photos, no narrated films, no network path to `6s-success.com`, same sandbox gaps as every recent cycle).
