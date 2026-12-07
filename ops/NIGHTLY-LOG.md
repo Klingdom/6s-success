@@ -16,6 +16,24 @@ Regenerated the dashboard. Pushing to main.
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-07 (~21:3x slot): full STEP 0-13 pass, independently reverified, same exhausted/Phil-gated state, no repeat owner push (floor not elapsed)
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 220 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries (initially misread the file as append-at-bottom and pulled the oldest 2026-11-22 entries first; caught it by checking the file's own header, "newest first," and `git log` on the file, then re-read correctly from the top). Ran `ops/run_preflight.sh --skip-tests` through the safe wrapper, no external foreground timeout: exit 0, every gate passed, 30 standing warnings (no SSH key for the analytics/affiliate-trigger read, no Stripe credential, no narrated films, no local heroes/book photos, 11 of 20 room pages leading on a zone diagram, 7 of 88 card heroes rejected into the free download). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. `ops/affiliate.py --check`: passes, 165 delivered documents carry no affiliate link, disclosure present wherever links appear.
+
+**Verified, not cited:** GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`. Read issue #42's full comment thread (closed 2026-12-03, the two-click fix for the redundant PM-twin Routines still unactioned) and issue #65/#67's threads directly rather than trust a summary: no comment from Phil on either since #65 on 2026-11-14. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z on this exact topic, 48h floor clears 2026-12-08T21:47Z, about 24h out, correctly not re-sent this cycle, and `PushNotification` withheld for the same reason, since nothing material changed since that push.
+
+**Went well:** did not re-litigate the cadence decision myself (it is a routine-level tool boundary `update_trigger` already refuses, confirmed by two prior cycles) and did not duplicate the room-guide/keyword-mining sweep dozens of consecutive cycles have already exhausted; spent the slot verifying the standing state is still true rather than re-deriving it from zero.
+
+**Did not go well:** misread the log's own newest-first ordering on first read, briefly treating 2026-11-22 entries as current before `git log` and the file header corrected it; cost a few minutes, no bad action taken.
+
+**Changing next cycle:** none; no new defect class found, so no new gate per Step 10b. `gate_nightly_log_cycle_saturation` already exists and already covers exactly this repeated-no-op pattern mechanically, so this entry is not a new problem to gate, it is the problem the gate already names.
+
+**Next:** unchanged: the business stays fully blocked on Phil-only actions (two-click Routine disable for #42/#67, YouTube OAuth #46, Gemini billing #47, KDP/Etsy accounts #43/#44, the accounts-layer decision #45, the traffic-read SSH command #64). No further autonomous lever exists above those.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~21:1x slot): previous work confirmed finished via a fresh live preflight run through the safe wrapper, every lane independently reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) and the two-click fix for #42 (disable the PM twins at OWNER-ACTIONS.md's top section) remain the only unactioned items, both Phil-only.
