@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~06:4x slot): previous work confirmed finished via full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot. Issue #42's two-click fix (disable the PM-twin Routines) is still unactioned; the push notification about it went out 2026-12-06T21:47:11Z and its 48h floor has not elapsed, so none repeated this slot.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, tree clean before starting). Previous work (the 06:0x PM check-in) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live to completion in the background: 0 FAIL, 29 standing warnings, all the same sandbox/credential gaps as the last several cycles (no Stripe credential, no SSH key, no mail credential, no local heroes/book-image assets here). `cycle_signal.py --check` confirmed SAME at the current git HEAD before and a fresh clean-pass snapshot after.
+
+Verified, not cited: `room_guide_underperformance.py` run fresh across every room, 0-4% uncovered everywhere; cross-checked each remaining partial row by exact-phrase grep against `ops/NIGHTLY-LOG.md` rather than trust "exhausted" blind, including the "chips" row phrased slightly differently this run ("pantry organization ideas for chips"); all already carry 5+ prior mentions under the shorter phrasing. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, every one on the repository owner's own token, none newly from Phil since #65's 2026-11-14 comment; issue #67 (filed 2026-12-06) still has 0 comments. 0 open PRs. `inbox_agent.py --apply`: no mail credential, reported unchecked, not assumed clean.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~06:0x slot): previous work confirmed finished via full live preflight, ledgered two un-ledgered rotator files, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot. Issue #42's two-click fix (disable the PM-twin Routines) is still unactioned; a push notification on that topic went out 2026-12-06T21:47:11Z and its 48h floor has not elapsed, so none repeated this slot.
