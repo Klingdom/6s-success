@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle: full preflight and independent re-verification, OWNER-ACTIONS.md size cut declined without a safe anchor, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 28 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `GOALS.md`, `STATUS.md`, `OWNER-ACTIONS.md`, and the last four `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live, twice, both to real completion: 0 FAIL, 31-32 warnings, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site unreachable from here, deck-print-tier is D-027 deliberately open).
+
+**Verified, not cited:** `ops/room_guide_underperformance.py --check-history` fresh: 53 partial rows across every room, every single one carries a prior-mention or weak-match citation, 0 genuine new gap. `ops/cold_read_ledger.py --next`: 317 of 317 files ledgered, 0 stale, 0 un-ledgered candidates. GitHub's 30 open issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`; checked comments on 11 of them directly rather than trust the roster alone, none from Phil. `inbox_agent.py --apply`: no mail credential, same standing gap. Looked for a safe cut to `OWNER-ACTIONS.md` (112299 of 110000 bytes, `gate_living_docs_total_size_tripwire`): every existing per-item rotation script (`gemini_billing`, `item1`, `item4`, `item15`, `item23`, `item_1h`, `item_history`, `closed_items`) reports CLEAN, and hand-reading items 7/9/20/22/24/25, the next-largest uncovered sections, found no span that is genuinely closed rather than still-live reasoning or still-open decision text; declined to force a cut into a file Phil reads for decisions on a guess. `last-owner-notification.json` sent 2026-12-06T21:47Z, inside its 48h floor, no new material fact, no duplicate push sent.
+
+**Went well:** did not rebuild conclusions from scratch; spent the cycle re-deriving the exhausted state against live tools rather than citing a prior entry's word for it.
+
+**Went not well:** `OWNER-ACTIONS.md`'s size tripwire is still open; no item was small and clearly settled enough to rotate safely this cycle.
+
+**Changing next cycle:** nothing new; no new gate needed (10b), this cycle found no defect a check could have caught.
+
+**Next:** the 10 `P0`/`decision` GitHub issues (traffic read, YouTube OAuth, Gemini billing, KDP, Etsy, accounts layer, Apple/Play, Stripe business description, product-master backup, VPS ports) remain the only unblocked next steps, all Phil-gated. `OWNER-ACTIONS.md`'s size tripwire needs a cycle with room to write a new rotation script properly, not a rushed cut.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-06 (~23:4x slot): previous work confirmed finished via a fresh live preflight, every lane independently reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle today.
