@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~16:4x slot): self-caused and fixed an external-timeout orphan, confirmed no new unblocked work, no repeat push sent (floor not elapsed)
+
+**Did:** Attached per Step 0 (181 commits fast-forwarded cleanly onto origin/main, tree clean). Read BACKLOG-2026-09-07.md, OWNER-ACTIONS.md, GOALS.md's O1-O4, and the newest NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` under a 110s external timeout and killed it mid-run, the exact documented anti-pattern this log has caught dozens of times before; found and killed the orphaned Chromium tree it left rendering an Etsy PDF, restored the one stray generator write (`ops/cycle-signal.json`) with `git checkout --`, then re-ran it correctly backgrounded with no external cap. Result: both FAIL sections read `(none)`, 29 standing warnings, same sandbox/credential gaps as every recent cycle.
+
+**Verified, not cited:** 30 open GitHub issues re-pulled live via `gh api`, all authored by Klingdom (none by Phil), unchanged since #67 (2026-12-06); last Phil commit still 2026-11-01, 36 days. 0 open PRs. `inbox_agent.py --apply`: no mail credential. `cold_read_ledger.py --next`: 319/319 ledgered, 0 stale. `ops/owner_notify_claim.py`-governed state (`ops/last-owner-notification.json`): last claimed 2026-12-06T21:47:11Z for the issue #42/#67 cadence-fix topic, 48h floor clears 2026-12-08T21:47Z, not yet elapsed, so correctly sent no repeat push this cycle, on this session's own channel or the repo's.
+
+**Went well:** did not compound my own mistake: caught the killed-preflight orphan before it could leave a half-written generator file in the tree, confirmed via `git status` rather than assumed clean, and read `ops/run_preflight.sh` (built for exactly this failure mode) for next time.
+
+**Did not go well:** repeated a mistake the log had already documented dozens of times before using the existing fix (`ops/run_preflight.sh`) myself.
+
+**Changing next cycle:** use `ops/run_preflight.sh` directly instead of a bare `python ops/preflight.py` call, so this class of self-inflicted orphan cannot recur in this session's own future cycles.
+
+**Next:** hold. The only unblocked next step remains Phil's own clicks: issue #42/#67 (disable the two PM-twin Routines, point the three Routines at `ops/run_preflight.sh`) and the other 29 open decision/P0/blocked-on-art issues in `OWNER-ACTIONS.md`. `dashboard.py` regenerated (commits7d 1361, revenue $0 of $20,000, $19 all time).
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~15:5x slot): previous work confirmed finished via a fresh live preflight run (background, waited on the real process, no external timeout kill), nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own two clicks on issue #67 (point the three Routines at ops/run_preflight.sh) and disabling the two PM-twin Routines per the still-unactioned #42 fix, plus the other 29 open decision/P0/blocked-on-art issues.
