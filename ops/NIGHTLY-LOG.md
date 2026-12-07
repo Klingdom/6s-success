@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07: full live preflight clean, fresh room-guide re-check finds every row already cited, every lane reconfirmed exhausted or Phil-gated
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 116 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, `ROADMAP-2026-2029.md` section 1's arithmetic, `CLAUDE.md`, and the most recent `ops/NIGHTLY-LOG.md` entries (confirmed this file prepends newest-first, so read the head, not the tail). Ran `ops/preflight.py` via the safe `ops/run_preflight.sh` wrapper (never a raw foreground timeout) to full completion in the background: 0 FAIL, every gate passed, 30 standing warnings (no local `build/heroes/` photos, no narrated films, no network path to `6s-success.com`, same sandbox gaps as every recent cycle).
+
+**Verified, not cited:** `python ops/room_guide_underperformance.py --check-history` run fresh: 0 gap rows anywhere, every remaining partial row across all 20 rooms already carries a `[prior mention...]` citation into `ops/NIGHTLY-LOG.md`, its archive, or the backlog archive, matching issue #42's own finding. GitHub's 28 open issues re-pulled live (`gh api`, not `gh issue`): all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); issue #42 itself confirmed actually closed 2026-12-03. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap, reported unchecked not clean. `python ops/affiliate.py --check`: clean, 165 delivered documents carry no affiliate link, every linked page discloses above them. No price or product changed this cycle, so no Stripe catalogue re-apply was needed.
+
+**Went well:** did not re-derive the exhausted verdict from scratch; checked the live tool output and the GitHub roster directly rather than trust the prior entry's prose.
+
+**Did not go well:** `ops/dashboard.py`'s own fresh read this cycle shows 1,365 commits in the trailing 7 days against $0 of moved revenue, the exact cost issue #42 was raised over. The two-click fix issue #42 names (disabling the two PM-twin Routines, leaving the hourly operator enabled) is recorded as closed 2026-12-03 but the commit volume has not dropped, so either the clicks have not been made yet or they have not taken effect; this is worth Phil's attention, not a new finding this operator can act on further.
+
+**Changing next cycle:** nothing new; no new defect class found, so no new gate (10b).
+
+**Next:** the open owner gates in `BACKLOG-2026-09-07.md` section 6 and `OWNER-ACTIONS.md` remain the only unblocked next steps; cheapest is confirming whether the issue #42 Routine-disable clicks were actually made.
+
+Regenerated the dashboard. Pushed to main. No owner notification sent: nothing material changed beyond what issue #42 already told Phil, and a repeat would add to the exact noise problem this entry just described.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~09:1x slot): previous work confirmed finished via a full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
 
 Attached per Step 0 (unshallowed, checkout main, ff-only, 114 commits fast-forwarded, tree clean). Previous work (08:4x PM and the concurrent 08:4x operator cycle) confirmed finished, not cited: ran ops/run_preflight.sh --skip-tests live to completion (waited briefly on a concurrent preflight, pid 504, the lock gate working), 0 FAIL, 31 standing sandbox/credential warnings, cycle_signal recorded a clean pass matching HEAD b4dfa6149. Discarded a mid-run partial cycle-signal.json checkpoint rather than commit it. GitHub's 30 issues and 0 open PRs reconfirmed unchanged, all decision/P0/blocked-on-art, none from Phil since #65. BACKLOG-2026-09-07.md sections 2-6 read in full: every row Done, archived, or an owner gate, nothing unblocked. Owner-notification floor not cleared (last push 2026-12-06T21:47Z, same cadence topic), none repeated. Handing to the operator: hold, same owner gates remain the only unblocked next steps.
