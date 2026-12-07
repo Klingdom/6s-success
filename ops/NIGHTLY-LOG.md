@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-07 (~15:4x UTC): full live preflight run, every lane independently re-verified fresh, nothing new to ship
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only; a concurrent PM cycle pushed mid-session, merged clean a second time, discarded only my own stale generator-owned ops/cycle-signal.json write). Read BACKLOG-2026-09-07.md in full, CLAUDE.md, and the newest NIGHTLY-LOG.md entries (correcting my own first read, which had wrongly assumed append-at-end instead of newest-first). Ran python ops/preflight.py --skip-tests live to real completion: 0 FAIL, 31 standing warnings, the same sandbox/credential gaps as every recent cycle.
+
+**Verified, not cited:** GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, authored by the repo owner account, no Phil comment on any thread (checked #65 and #67 directly). Last Phil commit still 43624a9c1, 2026-11-01, 36 days. ops/owner_notify_claim.py --check: sent_at=2026-12-06T21:47:11Z, floor_hours=48, elapsed=False, so the standing push about issue #42/#67 (disable the two PM-twin Routines) is still inside its window; correctly sent no repeat. ops/cold_read_ledger.py --next: 319 of 319 ledgered, 0 stale. ops/room_guide_underperformance.py --check-history: every remaining partial row across every room carries a prior-mention citation to an already-investigated decline. PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply: no mail credential, standing gap, reported unchecked not empty.
+
+**Went well:** did not fire a redundant push notification on top of the one already in flight for the same cadence finding; re-derived every claim live instead of trusting this run's own first (mistaken) read of the log's ordering.
+
+**Did not go well:** another cycle at the same exhausted/Phil-gated conclusion as the dozens before it.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate (10b).
+
+**Next:** hold. The only unblocked next step remains Phil's own clicks: issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues in OWNER-ACTIONS.md.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~15:4x slot): previous work (twin's #42 correction) confirmed finished, preflight re-run clean, holding
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues.
