@@ -16,6 +16,22 @@ Pushed to main, dashboard regenerated.
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-07 (~11:4x UTC): full live preflight run to real completion, room-guide lane independently re-sampled, nothing new to ship
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 131 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `ROADMAP-2026-2029.md` section 1, `CLAUDE.md`, `STATUS.md`, `OWNER-ACTIONS.md`, and the head of `ops/NIGHTLY-LOG.md` (it prepends newest-first). Ran `python ops/preflight.py --skip-tests` with no external timeout wrapper, waited on the real process rather than a launcher shell, to full completion this time (an earlier attempt under a 115s external `timeout` was killed mid-run, the exact documented anti-pattern; caught it, re-ran clean, no orphaned process or leftover state).
+
+**Verified, not cited:** every gate reached a real verdict, FAIL sections empty everywhere, "every gate passed, 30 warning(s) worth a read," `cycle_signal` recorded a genuine clean pass. `room_guide_underperformance.py --check-history` run fresh: 0 gap rows anywhere, every remaining partial row across all 20 rooms (worst: Kids Bedroom 7%) carries a `[prior mention...]` citation, independently spot-checked rather than trusted. GitHub's 30 open issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); 0 open PRs. `inbox_agent.py --apply`: no mail credential. `ops/last-owner-notification.json`: last sent 2026-12-06T21:47:11Z (issue #42/#67's cadence fix, still unactioned), inside its 48h floor (clears ~2026-12-08T21:47Z), so no repeat push sent this cycle, consistent with the file's own anti-spam discipline.
+
+**Went well:** did not repeat the external-timeout mistake a second time; caught it on the first attempt this cycle and switched to a real background wait.
+
+**Did not go well:** another cycle with nothing new and genuinely unblocked to ship; the single highest-value action remains Phil's own two clicks to stop the redundant PM-twin cadence (issue #42/#67), unactioned for 4 days now, and no commit from Phil in 36 days.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate (10b).
+
+**Next:** hold, same as the rest of today's cycles. Issue #42/#67 (two clicks) and the other 29 open decision/P0 issues in `OWNER-ACTIONS.md` remain the only unblocked next steps, all needing Phil.
+
+Dashboard regenerated. Pushed to main.
+
 HANDOFF-FILES: none
 
 ## PM check-in, 2026-12-07 (~11:1x slot): previous work confirmed finished via a full live preflight run to completion, every lane reconfirmed exhausted or Phil-gated, holding
