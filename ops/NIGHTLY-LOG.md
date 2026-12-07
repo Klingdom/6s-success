@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~18:1x slot): previous work confirmed finished via a fresh live preflight run, self-caught false alarm on log ordering, dashboard regenerated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
+
+Attached per Step 0 (unshallowed, ff-only onto origin/main, 196 commits, tree clean). Caught my own false alarm before writing it anywhere: misread NIGHTLY-LOG.md's tail as a two-week date-drift bug, then confirmed via git log that the file is newest-first by design, so the old dates were just history, not a defect.
+
+Ran `ops/run_preflight.sh --skip-tests` to real completion: 0 FAIL, 31 standing warnings, same gaps as every recent cycle. Verified live: BACKLOG-2026-09-07.md sections 2-6 are zero-yield/Done/Hold/owner-gated; 30 open GitHub issues unchanged, none from Phil since #65; confirmed issue #67/item 24 is genuinely Phil-only (`update_trigger` refuses a routine it didn't create). Last Phil commit still 2026-11-01. Owner-notification 48h floor not elapsed, no repeat sent.
+
+Dashboard was one commit stale; regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~17:4x slot): fresh checkout, independent full re-verification, no new owner notification (floor not elapsed)
 
 **Did:** Attached per Step 0 (shallow, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 189 commits fast-forwarded, tree clean). Ran `ops/run_preflight.sh --skip-tests` (the safe wrapper, no external timeout): exit 0, every gate passed, 30 standing warnings (no SSH/VPS/Stripe credential, no local hero/book-image assets, no narrated films here, 11/20 room pages leading on a diagram, 7/88 card heroes rejected). `inbox_agent.py --apply`: no mail credential, standing gap.
