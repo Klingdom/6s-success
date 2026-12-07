@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~15:2x slot): previous work confirmed finished via a fresh live preflight run to real completion, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch and unshallow, checkout main, ff-only onto origin/main, 167 commits fast-forwarded, tree clean before starting). Previous work (the ~14:5x operator cycle) confirmed finished: tree was clean and pushed, matching origin exactly.
+
+Ran `python ops/preflight.py --skip-tests` live with no external timeout wrapper, waited for the real process to exit rather than the launcher shell: 0 FAIL (confirmed by reading the two `FAIL` lines directly, both `(none)`), 31 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes here). `cycle_signal` recorded a fresh clean-pass snapshot; committed that one changed file.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`. Checked issue #67's comment thread directly: 0 comments. `git log --all --author=phil -1`: still `43624a9c1`, 2026-11-01, 36 days with no Phil activity. `python ops/owner_notify_claim.py --check`: `sent_at=2026-12-06T21:47:11Z floor_hours=48 elapsed=False`, floor clears 2026-12-08T21:47Z, correctly no repeat notification sent this slot.
+
+Not mining anything myself: nothing new and small enough surfaced to close; the operator's hour is for row-by-row work, not this 30-minute window.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~14:4x slot): previous work confirmed finished via a fresh live preflight to real completion, one stale document corrected, holding
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #67 (point the three Routines at `ops/run_preflight.sh`) and the two-click answer issue #42 already left behind (disable the `:40` and `:10` PM-twin Routines, keep the hourly operator), plus the other 28 open decision/P0/blocked-on-art issues.
@@ -10,7 +26,9 @@ Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 
 
 Ran `ops/run_preflight.sh` live to real completion, waited on the actual process rather than an external timeout wrapper: exit 0, every gate passed, the full 505-test suite ran (not skipped), 28 standing warnings, all the familiar sandbox gaps (no SSH key, no Stripe credential, no narrated films here). Verified, not cited: 30 open GitHub issues and 0 PRs re-pulled live, unchanged from the prior cycle, all `decision`/`P0`/`blocked-on-art`; last Phil commit still `43624a9c1`, 2026-11-01 (36 days).
 
-Found and fixed one real defect while reading `OWNER-ACTIONS.md` top to bottom: its "New 2026-12-03" section still told Phil issue #42 was "open 13 days," when it was closed 2026-12-03, by an autonomous cycle, not by Phil clicking anything, exactly the "source corrected, sibling never told" shape this repository's gates exist to catch. Corrected the section to state plainly that #42 is closed but the two clicks it describes are still undone (this session is itself the `:40` twin the first link would disable), and separated it clearly from the unrelated issue #67/item 25 (the run_preflight.sh wrapper fix), which my first draft of this edit wrongly conflated with #42 before a second read of item 25 caught the mistake. Re-ran preflight after the edit: clean again, 27 warnings. `ops/last-owner-notification.json`'s 48h floor on this exact topic (sent 2026-12-06T21:47:11Z) has not cleared; no repeat push sent, from either the repo's own channel or this session's own.
+Found and fixed one real defect while reading `OWNER-ACTIONS.md` top to bottom: its "New 2026-12-03" section still told Phil issue #42 was "open 13 days," when it was closed 2026-12-03, by an autonomous cycle, not by Phil clicking anything, exactly the "source corrected, sibling never told" shape this repository's gates exist to catch. Corrected the section to state plainly that #42 is closed but the two clicks it describes are still undone (this session is itself the `:40` twin the first link would disable), and separated it clearly from the unrelated issue #67/item 25 (the run_preflight.sh wrapper fix), which my first draft of this edit wrongly conflated with #42 before a second read of item 25 caught the mistake. Re-ran preflight after the edit: clean again, 27 warnings.
+
+A real `gate_checks_yml_real_gap` FAIL turned up next, pushing concurrently with the :10 twin and the hourly operator: a non-bot commit already on `origin/main` from over an hour earlier (`0f9e74064`, touching `ops/corpus-rotation.json`, a non-excluded path) had landed with no `checks.yml` run since (last completed run `2026-12-07T12:20:11Z`, commit `3b08ae4e10`), confirmed live via `gh api` against the workflow's own run history, not assumed from the gate text alone. This is the documented "push and confirm a new run starts" shape, not a new defect, so pushed through it rather than holding. The push itself collided twice with concurrent cycles (the :10 twin at `~15:2x` and the hourly operator), both merged non-destructively (generated files taken from `origin/main`, `ops/NIGHTLY-LOG.md` hand-merged keeping every entry, ordered by actual commit time rather than guessed). `ops/last-owner-notification.json`'s 48h floor on the PM-twin-cadence topic (sent 2026-12-06T21:47:11Z) has not cleared; no repeat push sent, from either the repo's own channel or this session's own.
 
 HANDOFF-FILES: none
 
