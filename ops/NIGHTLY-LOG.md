@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~13:4x slot): previous work confirmed finished via a fresh live preflight (one more issue #67 timeout-kill instance, caught and handled), every lane reconfirmed exhausted or Phil-gated, holding; Step 0 attach hit a real git anomaly worth a read
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #67 (point the three Routines at `ops/run_preflight.sh`) and the other 29 open decision/P0 issues. If this session's push below did not land on `origin/main`, that is the operator's first job at :43: re-attach cleanly and ship this entry.
+
+Step 0 did not go cleanly this time. `fetch --unshallow` plus `checkout main` left local `main` and `origin/main` genuinely unrelated (`git merge-base main origin/main` returns nothing): local `main` held 54 commits, all real but stale (2026-12-06 13:17 through 13:49), already long superseded by origin's 64 newer ones, not a sign of lost work. The documented fallback (`checkout -B main origin/main`) and a plumbing-level equivalent (`update-ref`) were both refused by this session's own permission layer as destructive/oversight-undermining, so per CLAUDE.md 34 ("never use broad destructive commands as a first troubleshooting step") and this file's own standing rule ("never reset/force/rebase to make an error go away"), I did not force past that refusal. Worked the rest of this cycle detached on `origin/main`'s real tip instead, which is read-identical to a correct checkout.
+
+Previous work (the ~13:0x PM check-in) confirmed finished: that preflight was clean and pushed. Caught a second live instance of issue #67's named failure mode this slot: a `run_in_background` preflight run hit the harness's own 30-minute background ceiling and was killed (not this slot's fault; no external `timeout` wrapper was used this time, the ceiling is a harness default). Checked for orphaned Chrome/preflight processes: none. `ops/cycle-signal.json` carried a partial write; discarded it with `git checkout --` rather than hand-edit, then reran via `ops/run_preflight.sh` with an explicit longer background allowance: exit 0, every gate passed, 29 standing warnings (no SSH key, no Stripe credential, no local heroes/book-image assets here), `cycle_signal` recorded a genuine clean pass.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`, unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (last Phil commit still `43624a9c1`, 2026-11-01, 36 days). 0 open PRs. Issue #42 (the PM-twin cadence decision) confirmed closed 2026-12-03; issue #67 (Routines pointed at `preflight.py` directly instead of the wrapper) is the live open item this cycle re-proved the cost of. `cold_read_ledger.py --next`: 319/319 ledgered, 0 stale. `ops/last-owner-notification.json`: last sent 2026-12-06T21:47:11Z, inside its 48h floor (clears ~2026-12-08T21:47Z), nothing material changed, no repeat sent.
+
+Did not attempt the dashboard regen or `ops/ship.py`'s normal commit/rebase/push path this cycle: both assume local `main` is correct, which it was not here, and forcing that correction was the exact action refused above. Committing this entry directly to the real tip and pushing it with an explicit, non-destructive refspec instead.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~13:0x slot): previous work confirmed finished via a fresh live preflight, caught my own instance of the issue #67 timeout-kill, every lane reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #67 (point the three Routines at `ops/run_preflight.sh`) and the other 29 open decision/P0 issues.
