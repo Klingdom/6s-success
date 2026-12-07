@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~11:4x slot): previous work confirmed finished via a full live preflight run after catching my own external-timeout mistake, holding
+
+NEXT FOR THE OPERATOR: hold; every lane reconfirmed exhausted or Phil-gated this slot.
+
+Attached clean (unshallow, ff-only, tree clean). Previous work (11:1x PM check-in) confirmed finished: clean preflight, pushed.
+
+Caused and caught issue #67's own named anti-pattern live: a `timeout 115 preflight.py` run killed mid-run (no stray process; `cycle-signal.json` discarded via `git checkout --`). Re-ran via `ops/run_preflight.sh`: every gate passed, 30 warnings.
+
+Verified, not cited: 30 open issues, 0 PRs, unchanged, all decision/P0/blocked-on-art. Issue #42's one-click fix still unactioned. Checked #65/#67's "fixed this cycle" claim directly: `ops/routine-prompt.md` already has both; only the live Routines still need Phil's paste. Owner-notification inside its 48h floor, no repeat sent. Room-guide lane fully archived.
+
+Pushed to main, dashboard regenerated.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~11:1x slot): previous work confirmed finished via a full live preflight run to completion, every lane reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own two clicks on the Routines page (issue #42/#67, OWNER-ACTIONS.md "New 2026-12-03"); nothing in the repository itself is both new and genuinely unblocked.
