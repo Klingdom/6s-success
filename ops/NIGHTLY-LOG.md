@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~04:1x slot): previous work confirmed finished after catching my own foreground-timeout kill of preflight, one living-doc overage handed to the operator
+
+NEXT FOR THE OPERATOR: hold. OWNER-ACTIONS.md is over its 110000-byte tripwire; existing `rotate_owner_actions.py` checks report CLEAN, so this is a new prunable chain no script covers yet. Hour-scale work, not a 30-minute slot's.
+
+Attached, ff-only, tree clean. Previous work confirmed finished: caught my own foreground-timeout kill of `preflight.py`; checked for orphaned Chrome (one found, an Etsy print-PDF matching committed output, left to exit); reran backgrounded: every gate passed, 29 standing warnings, clean cycle_signal.
+
+Verified, not cited: 29 open issues, all decision/P0/blocked-on-art, none from Phil since #65. 0 open PRs. Cold-read ledger 317/317, 0 stale. Room-guide lane still zero-yield. Owner-notification 48h floor not elapsed, no repeat sent.
+
+Used `ops/nightly_log.py` to prepend; my own prompt still says "Append" (issue #65).
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~03:5x UTC): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state, decided against sending a duplicate owner notification
 
 **Did:** Attached per Step 0 (shallow, unshallowed, ff-only, 69 commits, tree clean). Read BACKLOG-2026-09-07.md, GOALS.md, STATUS.md section 14, OWNER-ACTIONS.md and the last log entries directly rather than trusting a summary. Ran `python ops/preflight.py` live to full completion (it ran long on `gate_generator_ownership`'s git-history scan, backgrounded rather than foreground-killed, per the documented anti-pattern): exit 0, every gate passed, 27 warnings, all the standing sandbox/credential/art gaps (no ssh key, no Stripe credential here, no local narrated films, known art rejects). `ops/affiliate.py --check` clean. `ops/inbox_agent.py --apply`: no mail credential, as every prior cycle has found.
