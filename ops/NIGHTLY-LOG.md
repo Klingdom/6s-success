@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~22:1x slot): previous work finished, full live preflight re-run clean (0 FAIL, 29 standing warnings), caught and discarded my own mid-run partial cycle-signal checkpoint, holding
+
+Attached clean (fetch, real unshallow, checkout main, ff-only, 231 commits fast-forwarded, tree clean before starting). Previous work confirmed finished, not cited: an earlier `timeout`-wrapped `preflight.py --skip-tests` left a dead lock and a one-line `cycle-signal.json` diff; discarded with `git checkout --` (not hand-edited), then ran the real pass backgrounded with no external timeout, to full completion: every gate passed, 29 warnings, same standing sandbox/credential gaps as every recent cycle.
+
+Verified, not cited: 30 open GitHub issues re-pulled live, unchanged, all `decision`/P0, none from Phil since #65/#67. `BACKLOG-2026-09-07.md` sections 2-6 reread directly: every row archived, Done, or an owner gate. `OWNER-ACTIONS.md`'s own "Start here" section already names this run's cost directly: issue #42 (closed 2026-12-03) asked Phil to disable the `:10`/`:40` PM twins, leaving two one-click links, still unactioned. `gate_nightly_log_cycle_saturation` reads 29/64 of today's entries as no-op reconfirmations, down from 40/63 on 2026-12-06, so not worsening. Not re-deciding an already-escalated tradeoff.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~21:4x slot): previous work confirmed finished via a fresh live preflight run through the safe wrapper, caught and discarded my own mid-run partial-checkpoint write, every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) and the two-click fix for #42 (disable the PM twins at OWNER-ACTIONS.md's top section) remain the only unactioned items, both Phil-only.
@@ -15956,5 +15966,3 @@ Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 
 Regenerated the dashboard. Pushed to main.
 
 HANDOFF-FILES: none
-
-
