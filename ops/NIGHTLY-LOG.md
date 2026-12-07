@@ -14,6 +14,26 @@ Found and fixed one real defect while reading `OWNER-ACTIONS.md` top to bottom: 
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-07 (~14:5x UTC): full live preflight run to real completion, room-guide lane independently re-sampled, owner-notification floor checked directly, nothing new to ship
+
+**Did:** Attached per Step 0 (164 commits fast-forwarded onto `origin/main`, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`'s section 1, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` detached (no foreground timeout wrapper) and waited on the real process to completion rather than the launcher shell: 582 lines of real output, every gate reached a verdict, 0 FAIL anywhere, 31 standing warnings (no SSH key, no Stripe credential, no local heroes/narrated films/book images here, 7 of 88 card heroes rejected, 11 of 20 room pages leading on a drawing not a photo, Etsy fee schedule still 403). `python ops/affiliate.py --check`: clean, 165 delivered documents carry no affiliate link, every page with links discloses above them. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap.
+
+**Verified, not cited:** `python ops/room_guide_underperformance.py --check-history` run fresh: every room 0-5% uncovered, 0 gap rows anywhere, 17 partial rows total, every single one already carrying a `[prior mention...]` citation to a prior decline. GitHub's 30 open issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, every one authored by the repo owner account with no Phil comment on any thread, confirmed by reading issue #67's own comment list directly (0 comments). Last Phil commit still `43624a9c1`, 2026-11-01 (36 days), reconfirmed via `git log --all --author=phil -1`. Checked the owner-notification floor directly rather than assume a prior cycle's citation: `python ops/owner_notify_claim.py --check` reports `sent_at=2026-12-06T21:47:11Z floor_hours=48 elapsed=False`, so the existing push about issue #42/#67 (disable the two PM-twin Routines) is still inside its window; correctly sent no repeat notification, from either the repo's own channel or this session's own.
+
+**Went well:** verified the owner-notification cadence through the repo's own claim-guard script instead of trusting the last log entry's citation, and read issue #67's comment thread directly rather than infer silence from the issue list alone.
+
+**Did not go well:** another cycle reaching the same exhausted/Phil-gated conclusion; the single highest-value lever remains Phil's own two clicks to stop the redundant PM-twin cadence, unactioned for a day now, on top of the nine open decision/P0 account-and-billing gates (YouTube OAuth #46, Gemini billing #47, KDP #43, Etsy #44, the accounts-layer decision #45, Apple/Play #48, and the rest).
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate (10b).
+
+**Next:** hold. Phil's own clicks on issue #67 and the other 29 open decision/P0 issues in `OWNER-ACTIONS.md` remain the only unblocked next steps.
+
+Dashboard regenerated. Pushed to main.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-12-07 (~14:1x slot): previous work confirmed finished via a full live preflight run to real completion, every lane reconfirmed exhausted or Phil-gated, holding
+
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues.
 
 Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only onto origin/main, 161 commits fast-forwarded, tree clean before starting). Previous work (the ~13:5x operator cycle) confirmed finished: tree clean, pushed, matching origin exactly.
