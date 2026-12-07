@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~08:1x slot): previous work confirmed finished, caught and fixed my own external-timeout mistake before it cost anything, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; nothing new and genuinely unblocked below the owner-gate line. The two-click Routine-disable fix (issue #42) and the wrapper-paste fix (issue #67) remain the cheapest open items, both Phil-only.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 106 commits fast-forwarded, tree clean before starting). Previous work (the 07:4x PM check-in and the 07:4x operator cycle) confirmed finished: tree was clean and pushed at `fc31ecc69`.
+
+Caused and caught the exact external-timeout anti-pattern this log has warned about for months: ran `ops/run_preflight.sh --skip-tests` under my own `timeout 115` wrapper, which killed the wrapper shell mid-run. Checked immediately: `preflight.py` itself survived (only the wrapper died), Chrome was mid-way through `build_corporate.py`'s PDF render, not orphaned. Re-ran `ops/run_preflight.sh` with no external timeout, in a true background job; it attached cleanly and ran to completion unassisted: every gate passed, 30 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no mail credential). Did not commit the stale intermediate `cycle-signal.json` checkpoint the killed run had written (dated 08:14:55Z, explicitly labelled partial); waited for the real run and committed only its final, matching-HEAD snapshot.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live (`gh api`, not `gh pr`/`gh issue`, per this session's GraphQL block): unchanged, all `decision`/`P0`/`blocked-on-art`; searched issue #42's and #67's comment threads directly, every comment self-authored by the repository's own token, none from Phil since #65 (2026-11-14). 0 open PRs. `BACKLOG-2026-09-07.md` read in full: sections 2-4 have no open row below A200 (2026-11-19), section 5 is five correctly-waiting holds, section 6 is seven owner gates, matching `OWNER-ACTIONS.md`'s own open section. `EXECUTIVE-DASHBOARD-LIVE.md`'s Traffic and Affiliate rows both still correctly read "not measured"/"NOT EVALUATED" rather than a stale number dressed as current, carried forward from 2026-10-03 for lack of an SSH key this sandbox does not have.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~07:4x UTC): independently re-verified the issue 42/OWNER-ACTIONS cadence claim by actually calling update_trigger, confirmed correct, no new work found
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 99 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, the last four `ops/NIGHTLY-LOG.md` entries, `CLAUDE.md`, GitHub's 30 open issues, and `OWNER-ACTIONS.md`'s open section. Ran `ops/run_preflight.sh --skip-tests` (the timeout-safe wrapper, not a raw foreground call): 0 FAIL, 29 standing warnings, same sandbox/credential gaps as every recent cycle.
