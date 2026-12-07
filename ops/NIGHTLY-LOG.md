@@ -2,7 +2,19 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-07 (~15:2x slot): previous work confirmed finished via a fresh live preflight run to real completion, holding
+## PM check-in, 2026-12-07 (~15:4x slot): previous work (twin's #42 correction) confirmed finished, preflight re-run clean, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, ff-only, 2 commits fast-forwarded, tree clean before starting). Previous work (the ~15:2x twin's PM check-in and its OWNER-ACTIONS.md #42 correction) confirmed finished: tree was clean and pushed, matching origin.
+
+Ran `python ops/preflight.py --skip-tests` live, waited on the real process: 0 FAIL (read directly, both `(none)`), 31 standing warnings, same sandbox/credential gaps as every recent cycle. A concurrent cycle pushed 5 commits mid-run; discarded my own stale `ops/cycle-signal.json` write (generator-owned) rather than hand-resolve, ff-merged clean.
+
+Verified, not cited: GitHub's 30 open issues and 0 PRs re-pulled live, unchanged, none from Phil since #65; issue #67 still 0 comments. Last Phil commit still `43624a9c1`, 36 days. Owner-notification floor (`owner_notify_claim.py --check`): not elapsed, no repeat sent. `BACKLOG-2026-09-07.md` sections 2-6 reread: zero unstruck rows beyond owner gates.
+
+Pushed to main.
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own clicks on issue #42/#67 (disable the two PM-twin Routines, point the three Routines at ops/run_preflight.sh) and the other 29 open decision/P0 issues.
 
