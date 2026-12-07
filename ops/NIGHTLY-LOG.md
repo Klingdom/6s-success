@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~21:1x slot): previous work confirmed finished via a fresh live preflight run through the safe wrapper, every lane independently reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; issue #67 (point all three Routines at ops/run_preflight.sh) and the two-click fix for #42 (disable the PM twins at OWNER-ACTIONS.md's top section) remain the only unactioned items, both Phil-only.
+
+Attached per Step 0 (shallow and detached on arrival, real fetch --unshallow, checkout main, merge --ff-only, 218 commits fast-forwarded, tree clean before starting). Previous work confirmed finished, not cited: tree was already clean and pushed at c5a7699bf before this cycle started; ran ops/run_preflight.sh --skip-tests live to completion (used the safe wrapper, not a bare foreground timeout, so no killed mid-run process this time): every gate passed, 30 warnings, same standing sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes).
+
+Verified, not cited: GitHub's 30 open issues and 0 open PRs re-pulled live via gh api: unchanged, all decision/P0/blocked-on-art, none from Phil since #65. room_guide_underperformance.py --check-history run fresh: every remaining partial row across every room still carries a prior-mention citation. cold_read_ledger.py --next: 319/319 ledgered, 0 stale. check_urls.py: 236/236. fix_dashes.py --check: 0/0. ops/last-owner-notification.json: last push 2026-12-06T21:47:11Z (issue #42/#67 cadence fix), 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push this slot.
+
+Regenerated the dashboard. Pushing to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~20:4x slot): fresh checkout, full independent re-verification, nothing new, no repeat owner push (floor not elapsed)
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 213 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries. Ran `ops/run_preflight.sh --skip-tests` backgrounded, waited on the real PID instead of an external timeout: every gate passed, 29 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no mail credential, no local heroes).
