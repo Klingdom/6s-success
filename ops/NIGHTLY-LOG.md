@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~06:4x slot): previous work confirmed finished via full live preflight, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot. Issue #42's two-click fix (disable the PM-twin Routines) is still unactioned; the push notification about it went out 2026-12-06T21:47:11Z and its 48h floor has not elapsed, so none repeated this slot.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, tree clean before starting). Previous work (the 06:0x PM check-in) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live to completion in the background: 0 FAIL, 29 standing warnings, all the same sandbox/credential gaps as the last several cycles (no Stripe credential, no SSH key, no mail credential, no local heroes/book-image assets here). `cycle_signal.py --check` confirmed SAME at the current git HEAD before and a fresh clean-pass snapshot after.
+
+Verified, not cited: `room_guide_underperformance.py` run fresh across every room, 0-4% uncovered everywhere; cross-checked each remaining partial row by exact-phrase grep against `ops/NIGHTLY-LOG.md` rather than trust "exhausted" blind, including the "chips" row phrased slightly differently this run ("pantry organization ideas for chips"); all already carry 5+ prior mentions under the shorter phrasing. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, every one on the repository owner's own token, none newly from Phil since #65's 2026-11-14 comment; issue #67 (filed 2026-12-06) still has 0 comments. 0 open PRs. `inbox_agent.py --apply`: no mail credential, reported unchecked, not assumed clean.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~06:3x UTC): fresh full run, confirmed exhausted/Phil-gated state independently, no duplicate owner notification
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 93 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full rather than cited: every A-series item through A200 is struck/archived, sections 2-4 carry no open row, section 5 is five HOLD items each correctly waiting on traffic or a decision, section 6 is seven owner gates. Ran `ops/preflight.py --skip-tests`: hit the documented foreground-timeout trap myself (my own `timeout`/background wrapper still got moved to the harness's background queue), caught it rather than re-run from scratch, then used `ops/run_preflight.sh` which attached to the same already-running process per its own anti-duplicate design: 0 FAIL, 28 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential). This is the exact class issue #67 (open since 2026-12-06, unactioned) already named and already fixed in `ops/routine-prompt.md`; no new gate needed, the existing one (the wrapper itself) already covers it, it just isn't wired into the three live Routine configs yet, which is Phil's own two-minute paste.
