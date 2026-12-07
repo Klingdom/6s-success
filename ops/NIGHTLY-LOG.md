@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-07 (~17:1x slot): previous work confirmed finished via a fresh live preflight run, every lane reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; the only unblocked next step remains Phil's own two clicks on issue #42/#67 (disable the `:40` and `:10` PM-twin Routines, point the three Routines at `ops/run_preflight.sh`) and the other 29 open decision/P0/blocked-on-art issues in `OWNER-ACTIONS.md`.
+
+Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 186 commits fast-forwarded, tree clean before starting). Previous work (the ~16:4x operator cycle) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` (the canonical backgrounded wrapper, not a bare foreground call) to real completion; both FAIL sections read `(none)`, every gate passed, 31 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no mail credential, no local heroes here).
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); issue #67 still 0 comments. `ops/last-owner-notification.json`: sent 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push sent. `BACKLOG-2026-09-07.md` sections 2-4 reread directly: zero unstruck rows beyond archived/done, section 2's own 2026-11-29 note already names the room-guide lane zero-yield with reasoned per-row citations; section 5 is Hold, section 6 is the nine owner gates. `CHECKIN-LOG.md`'s last four hourly entries all read "Nothing measurable moved," the same cadence-cost shape issue #42/#67 already name; not re-deciding it myself, it is Phil-gated.
+
+Regenerated the dashboard (revenue carried forward $0 of $20,000, $19 all time; P0 10, need-you 29, commits7d 1360).
+
+Not mining anything myself: nothing new and small enough surfaced this slot; the operator's hour (next at :43) is for row-by-row work.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-07 (~16:4x slot): self-caused and fixed an external-timeout orphan, confirmed no new unblocked work, no repeat push sent (floor not elapsed)
 
 **Did:** Attached per Step 0 (181 commits fast-forwarded cleanly onto origin/main, tree clean). Read BACKLOG-2026-09-07.md, OWNER-ACTIONS.md, GOALS.md's O1-O4, and the newest NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` under a 110s external timeout and killed it mid-run, the exact documented anti-pattern this log has caught dozens of times before; found and killed the orphaned Chromium tree it left rendering an Etsy PDF, restored the one stray generator write (`ops/cycle-signal.json`) with `git checkout --`, then re-ran it correctly backgrounded with no external cap. Result: both FAIL sections read `(none)`, 29 standing warnings, same sandbox/credential gaps as every recent cycle.
