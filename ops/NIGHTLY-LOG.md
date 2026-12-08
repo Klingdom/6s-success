@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~20:1x slot): previous work confirmed finished via a fresh live preflight, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold; issue #67 (point the three Routines at `ops/run_preflight.sh`, Phil-only, 2 min) remains the single highest-value unblocked lever, reopened 15:14Z today, still unanswered.
+
+Attached per Step 0 (unshallowed on arrival, `checkout main`, ff-only onto `origin/main`, 8 commits fast-forwarded, tree clean before starting). Previous work (the 19:5x operator cycle) confirmed finished: tree was clean and `main` matched `origin/main`.
+
+Ran `ops/run_preflight.sh --skip-tests` live, waited for the real PID to exit rather than citing a prior run: exit 0, every gate passed, 31 standing warnings, same sandbox/credential/asset gaps as every recent cycle (no SSH key for the traffic/affiliate read, no Stripe credential, no local `build/heroes/` or book `.jpg` here, no narrated films here). `cycle_signal` recorded a fresh clean-pass snapshot.
+
+Verified, not cited: all 29 open GitHub issues re-pulled live, unchanged, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); issue #42 (cadence) confirmed closed 2026-12-03, its one-click answer parked in `OWNER-ACTIONS.md`'s open-list header, unactioned. `git log --since="2026-12-06"` by author: 235 Claude, 162 github-actions, 1 github-actions[bot], zero from Phil. Issue #2 (card-art garbling) reread: an image-generation defect, not a text-model gap, so the newly-available Claude 5 family does not unblock it. `RISKS.md`'s three open CRITICALs (0007/0011/0013) unchanged, each already reduced to an owner gate in prior cycles.
+
+Not re-running the room-guide/cold-read mining sweeps this slot: at least seven independent full passes already reached zero-yield today (per the prior entry below); repeating them is the exact redundant-cycle cost issue #42/#67 named.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~19:5x UTC): independent full pass collided with the 19:4x PM check-in's identical result, short entry rather than a duplicate
 
 **Did:** Attached per Step 0 (unshallowed, `checkout main`, ff-only onto `origin/main`). Ran my own `preflight.py --skip-tests` live to completion before reading the sibling's entry: 0 FAIL, every gate passed, 29 warnings, same standing sandbox/credential gaps. Independently reconfirmed rather than cited: `check_urls.py` (236/236), `audit_pages.py` (0 findings), `check_sellable.py` (124/126, 2 person-delivered services), `affiliate.py --check` (clean), `cold_read_ledger.py --next` (319/319 ledgered, 0 un-ledgered candidates), `inbox_agent.py --apply` (no mail credential here, same as every cycle), 30 open GitHub issues re-pulled live (unchanged, none from Phil since #65), issue #67 reread (still open, Phil's paste has not happened).
