@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~02:4x slot): previous work confirmed finished, caught and fixed my own near-repeat of the killed-timeout mistake, every lane still Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; the two-click Routine fix (issue #67/#42, disabling the two PM-twin Routines and keeping the hourly operator) and the 29 open decision-labelled GitHub issues remain the only unblocked next steps, all Phil-only.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 263 commits fast-forwarded, tree clean before starting). Previous work (the ~02:1x PM check-in) confirmed finished: tree clean, pushed at `54ddd9c48`.
+
+Near-repeated the documented killed-timeout anti-pattern myself: ran `preflight.py --skip-tests` under an external `timeout 115` wrapper, which killed it mid-run (exit 143), leaving only `ops/cycle-signal.json` touched (a non-generator checkpoint, honestly marked partial). Checked for orphaned Chrome: none. Reverted via `git checkout --` (not a hand edit), reran in the background with no external wrapper to full completion: every gate passed, 28 standing warnings, clean `cycle_signal` snapshot.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). Issue #67 re-read directly: zero new comments, the repo-side half (`ops/routine-prompt.md` pointing at `ops/run_preflight.sh`) already done, only Phil's own paste into the three live Routines remains. `OWNER-ACTIONS.md`'s top section re-read: this session is literally the `:40` PM twin issue #42 asked Phil to disable, still unactioned. `python ops/owner_notify_claim.py --check`: `sent_at=2026-12-06T21:47:11Z floor_hours=48 elapsed=False` (clears ~21:47Z tonight, about 19h out), so no repeat owner notification sent this slot.
+
+Went well: caught the killed-timeout mistake via `git status` before it could ship, not assumed clean.
+
+Did not go well: another cycle with nothing new to ship; every non-Phil-gated lane remains genuinely exhausted.
+
+Changing next cycle: nothing; no new defect class found, so no new gate.
+
+Next: unchanged, the cadence fix and the 29 open decision issues are the only unblocked next steps, all needing Phil's own hand.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~02:1x slot): previous work confirmed finished via a fresh full live preflight, room-guide lane reconfirmed exhausted, every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same conclusion as the ~01:5x cycle 20 minutes ago.
