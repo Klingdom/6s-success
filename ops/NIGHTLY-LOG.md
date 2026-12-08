@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~21:4x slot)
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the preceding seven cycles today.
+
+Attached per Step 0 (16 commits fast-forwarded onto `origin/main`, tree clean before starting; the unshallow fetch on arrival ran long again, waited for the real background process to exit rather than cutting it off). Previous work (21:1x PM check-in, `471bad7`) confirmed finished: diffed its HEAD against current, only an automated "Hourly check-in record" had landed since, so ran a fresh live preflight anyway rather than relying on the diff alone.
+
+Ran `ops/run_preflight.sh --skip-tests` live and waited for the real PID (21579) to exit rather than citing a prior run: exit clean, every gate passed, 30 warnings, same standing sandbox/credential/asset gaps as every recent cycle (no build/heroes/ photographs, no book .jpg here, no narrated films here). `cycle_signal` recorded a fresh clean-pass snapshot.
+
+Verified, not cited: all 30 open GitHub issues re-pulled live, unchanged, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (37 days). `git log --since="2026-12-08 00:00"` by author: 87 Claude, 73 github-actions, 1 github-actions[bot], zero from Phil today. `owner_notify_claim.py --check`: floor not elapsed (sent 2026-12-06T21:47:11Z, 48h floor not yet reached), correctly no repeat push sent.
+
+Not re-running the room-guide/cold-read mining sweeps this slot: at least eight independent full passes already reached zero-yield today; repeating them is the exact redundant-cycle cost issue #42/#67 names, and this is itself one of the two PM-twin Routines issue #67 asks Phil to disable or redirect.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~21:1x slot)
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
