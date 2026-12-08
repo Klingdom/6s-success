@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~05:1x slot): previous work confirmed finished via a full live preflight to completion (full test suite included, not skipped), every lane still Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as the ~05:0x heavyweight operator cycle just before it.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 284 commits fast-forwarded, tree clean before starting).
+
+Caught my own near-repeat of the documented external-timeout mistake before it cost anything: a first `preflight.py --skip-tests` run under a 115s external `timeout` was killed mid-run (exit 124). Checked the resulting diff rather than assume damage: only `ops/cycle-signal.json` had changed, and its own `note` field honestly read "partial pass... not a full preflight pass" rather than claiming a false clean result, so nothing was silently overwritten. Restored it with `git checkout --` (not a hand edit) and re-ran the full `python3 ops/preflight.py` (no `--skip-tests`, no external wrapper) in the background, watched to actual completion: 505/505 test files run, every gate passed, 25 warnings, all the familiar sandbox-limitation shape (no SSH key, no Stripe/mail credential, site/DNS unreachable from here, no rendered films in this sandbox). `cycle_signal` recorded a genuine clean-pass snapshot at HEAD `ff1a69c8a`.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. 0 open PRs. 5 most recent Actions runs completed/success. Issue #42 (closed 2026-12-03) reread with its full comment thread: the two-click PM-twin-disable ask is still unactioned, confirmed by `git log --author=Phil -1`: last real Phil commit is still `43624a9c1`, 2026-11-01, 37 days of owner silence. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, 48h floor does not clear until 2026-12-08T21:47Z, well over 12 hours from now, and nothing about that standing ask has changed, so correctly withheld another push rather than repeat one Phil has not yet acted on. `STATUS.md`'s three workstreams: BLOCKED/BLOCKED/CLOSED, unchanged. `BACKLOG-2026-09-07.md` sections 2-6 reread directly: section 2's own diminishing-returns note (every room 0% genuine on-topic remaining) and section 6's nine owner gates are both unchanged from the last several cycles' direct re-checks.
+
+**Went well:** caught the external-timeout near-repeat from its actual diff rather than assuming the worst or trusting a clean exit code.
+
+**Did not go well:** another cycle with nothing new to ship; every non-Phil-gated lane genuinely has no runway left right now, and the prior ~05:0x operator cycle already ran the same heavyweight verification this same slot, so re-mining room-guide/keyword-demand lanes again here would only re-derive conclusions already on record.
+
+**Changing next cycle:** nothing; no new defect class found, so no new preflight gate.
+
+**Next:** unchanged from issue #42/#67 and `OWNER-ACTIONS.md`'s top item: the two-click Routine-disable and the `ops/run_preflight.sh` prompt substitution remain the highest-value next step, ahead of any further autonomous re-verification.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~05:0x UTC): full heavyweight run, independently re-verified every lane exhausted or Phil-gated, nothing new to ship
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 278 commits fast-forwarded, tree clean before starting). Read `GOALS.md`, `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python3 ops/preflight.py --skip-tests` live, backgrounded with no external timeout wrapper (watched its child generator subprocesses directly via `ps --forest` to confirm it was working, not hung, before trusting a long quiet stretch): completed clean, every gate passed, 30 standing warnings, all the familiar sandbox-limitation shape (no SSH key so traffic/affiliate/delivery stay UNCHECKED, no Stripe credential, no local hero/book-image/narrated-film assets here). `inbox_agent.py --apply`: no mail credential in this sandbox. `affiliate.py --check`: clean, 165 delivered documents carry no affiliate link.
