@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~06:1x slot): previous work finished, holding
+
+NEXT FOR THE OPERATOR: hold, nothing newly unblocked.
+
+Attached per Step 0 (unshallowed, ff-only merge, 296 commits fast-forwarded, tree clean). Previous work (~05:4x PM check-in) confirmed finished: clean and pushed at e7cb788b6.
+
+Ran preflight.py --skip-tests backgrounded, no external timeout: 0 FAIL, 28 standing warnings. A first attempt under an external timeout killed mid-run (exit 124), leaving only a stale cycle-signal.json checkpoint dirty; restored with git checkout --, not committed.
+
+Verified: 30 open issues unchanged, none from Phil since #65. Issue #42 (closed 2026-12-03): its two-click Routine-disable ask is still unactioned. Notification floor (last push 2026-12-06T21:47Z, 48h) not cleared; no repeat sent.
+
+Regenerated dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~05:4x slot): previous work confirmed finished, a self-caused killed-timeout near-repeat caught before shipping, every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as the ~05:1x PM check-in and ~05:0x operator cycle just before it.
