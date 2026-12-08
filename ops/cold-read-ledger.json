@@ -1047,9 +1047,9 @@
       "note": "cold-read 2026-10-14 16:1x-17:0x slot: read in full, 8/8 own tests pass, fallback logic verified correct, no defect found"
     },
     "preflight.py": {
-      "status": "clean",
-      "date": "2026-12-07",
-      "note": "Re-ledgered 2026-12-07, PM check-in: the 2026-12-05 ledger date missed one later touch, commit 39ce90b54 (2026-12-07 05:0x), which added gate_owner_actions_item22_not_oversized and gate_owner_actions_item7_not_oversized, two warning-only rotation gates mirroring the existing item15/item4 pattern. Read both additions in full rather than cite the commit message: each correctly warns (not fails) when its own OWNER-ACTIONS.md span is unrotated, degrades to a CLAUDE.md-0.4-compliant warn (not a crash) if its anchor text goes stale, and ops/tests/test_gate_owner_actions_item22_not_oversized.py and _item7_... each prove fail-then-pass (5/5). Ran preflight.py --skip-tests live to full completion this cycle, not killed at a foreground timeout: every gate passed, 29 warnings, all previously known."
+      "status": "fixed",
+      "date": "2026-12-08",
+      "note": "Cold-read 2026-12-08 (PM check-in): new gate_no_invalid_escape_sequences only scanned ops/*.py (non-recursive), the exact LANES blind spot found 3x before. Broadened to every git-tracked *.py file via cold_read_ledger.git_tracked_py_js(); confirmed 809 tracked .py files currently clean. New test case proves the gate catches a planted file outside ops/."
     },
     "prerender_shop.py": {
       "status": "clean",
@@ -1282,9 +1282,9 @@
       "note": "Cold-read d4e88d8ad's assert_blocker1_chain_order() addition: refuses rather than guesses when the BLOCKER-001 chain's embedded timestamps contradict the assumed oldest-first order. Fail-then-pass proved by test_rotate_status_history.py cases 28-29 (confirmed failing against the unfixed function via git stash, passing against the fix). All four --check/--apply modes CLEAN on current HEAD."
     },
     "rotate_status_metadata.py": {
-      "status": "fixed",
-      "date": "2026-11-24",
-      "note": "8015dc8cc: cold-read directly before re-ledgering, not cited from the commit message alone. Added 'Prior entry, ' as its own ENTRY_START_RE alternative, the fourth instance of this recognition-gap shape (file's own history already names three). Fail-then-pass proven: test_prior_entry_bold_label_is_recognised fails against the unpatched regex, passes after. Full suite 12/12. Applied: STATUS.md 111471 to 91051 bytes, 9 entries moved losslessly to STATUS-ARCHIVE.md."
+      "status": "clean",
+      "date": "2026-12-08",
+      "note": "Cold-read 2026-12-08 (PM check-in): docstring-only escape-sequence fix, no behaviour change. 12/12 existing tests still pass. No defect found."
     },
     "rotate_status_workstreams.py": {
       "status": "clean",
@@ -1313,8 +1313,8 @@
     },
     "ship.py": {
       "status": "clean",
-      "date": "2026-10-13",
-      "note": "Cold-read 2026-10-13 scheduled operator cycle: re-read after the 23:0x dashboard-regen fold-in (commit 132fe4359/eed323558). Traced the full stage->commit->rebase->push->verify->deploy path including the conflict-resolution branch (checkout origin's generated files, regenerate, re-add, diff-check before skip/continue, markered() defense-in-depth). No new defect found; all three ops/tests/test_ship_*.py files pass (conflict_safety 3/3, help_flag 2/2, new_file_committed 2/2)."
+      "date": "2026-12-08",
+      "note": "Cold-read 2026-12-08 (PM check-in): the commit-body closing-keyword guard added this slot. Correct and already fail-then-pass tested (5 cases). No defect found."
     },
     "shoot_mobile.py": {
       "status": "clean",

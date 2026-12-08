@@ -34285,17 +34285,36 @@ def check_invalid_escape_sequence(src: str, filename: str = "<module>") -> str |
 
 
 def gate_no_invalid_escape_sequences() -> None:
-    """Scans every ops/*.py file for an invalid escape sequence that
-    compiles today with a SyntaxWarning and a future Python version turns
-    into a SyntaxError. See check_invalid_escape_sequence()'s own docstring
-    for the real instance this was found from.
+    """Scans every git-tracked *.py file, not just ops/*.py, for an invalid
+    escape sequence that compiles today with a SyntaxWarning and a future
+    Python version turns into a SyntaxError. See
+    check_invalid_escape_sequence()'s own docstring for the real instance
+    this was found from.
+
+    Found 2026-12-08, same slot as the fix itself: the first version of
+    this gate only globbed ops/*.py (non-recursive), the exact blind spot
+    ops/cold_read_ledger.py's own LANES history already names three times
+    over (photos/, ops/cardtext/, build/listings/ were each found
+    un-ledgered this same way before a gate closed it). Rather than wait
+    for a fourth rediscovery, this scans every file `git ls-files '*.py'`
+    reports, the same repo-wide sweep gate_cold_read_lanes_complete already
+    uses, so a future hand-authored Python file anywhere in the repo is
+    covered on day one.
     """
+    import cold_read_ledger as crl
+    tracked = [p for p in crl.git_tracked_py_js() if p.endswith(".py")]
+    if not tracked:
+        return
     bad = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "ops", "*.py"))):
-        src = io.open(p, encoding="utf-8", errors="replace").read()
+    for rel in sorted(tracked):
+        p = os.path.join(ROOT, rel)
+        try:
+            src = io.open(p, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
         problem = check_invalid_escape_sequence(src, p)
         if problem:
-            bad.append("%s: %s" % (os.path.basename(p), problem))
+            bad.append("%s: %s" % (rel, problem))
     if bad:
         fail("no-invalid-escape-sequences",
              "%d file(s) carry an invalid escape sequence, a SyntaxWarning "

@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "ops"))
 
 import preflight as P                                             # noqa: E402
+import cold_read_ledger as crl                                    # noqa: E402
 
 FAILS = []
 
@@ -84,17 +85,75 @@ def test_does_not_flag_valid_escapes():
 def test_real_repository_is_currently_clean():
     """The real fix: ops/rotate_status_metadata.py had this shape (twice)
     and is now fixed. Proves the gate reads live files, not a cached
-    belief that they are fine.
+    belief that they are fine. Repo-wide (every git-tracked *.py file),
+    not just ops/*.py: the gate itself was broadened the same slot this
+    test file was last touched, to close the non-recursive-glob blind
+    spot ops/cold_read_ledger.py's LANES history already names three
+    times over.
     """
-    import glob
     import io as _io
     bad = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "ops", "*.py"))):
+    for rel in sorted(crl.git_tracked_py_js()):
+        if not rel.endswith(".py"):
+            continue
+        p = os.path.join(ROOT, rel)
         src = _io.open(p, encoding="utf-8", errors="replace").read()
         problem = P.check_invalid_escape_sequence(src, p)
         if problem:
-            bad.append("%s: %s" % (os.path.basename(p), problem))
+            bad.append("%s: %s" % (rel, problem))
     check("real-repo-clean", not bad, bad)
+
+
+def test_gate_itself_scans_outside_ops():
+    """Proves gate_no_invalid_escape_sequences() does not stop at ops/*.py:
+    plants a bad-escape file under photos/ (a real tracked lane per
+    ops/cold_read_ledger.py's LANES, but outside the ops/ directory the
+    gate's first version globbed), confirms the gate FAILs and names it,
+    then confirms removing it passes again. Exercises the real gate
+    function end to end, not just the pure check_invalid_escape_sequence()
+    helper the other cases use.
+    """
+    import subprocess
+    plant_rel = os.path.join("photos", "_test_gate_outside_ops_plant.py")
+    plant_abs = os.path.join(ROOT, plant_rel)
+    if os.path.exists(plant_abs):
+        check("gate-outside-ops-no-stale-plant", False, "stale fixture present")
+        return
+    try:
+        with open(plant_abs, "w", encoding="utf-8") as f:
+            f.write(BUGGY)
+        tracked = subprocess.run(
+            ["git", "ls-files", plant_rel], cwd=ROOT,
+            capture_output=True, text=True, timeout=15).stdout.strip()
+        if not tracked:
+            subprocess.run(["git", "add", "-N", plant_rel], cwd=ROOT,
+                           capture_output=True, timeout=15)
+        failures = []
+        orig_fail = P.fail
+        P.fail = lambda name, detail: failures.append((name, detail))
+        try:
+            P.gate_no_invalid_escape_sequences()
+        finally:
+            P.fail = orig_fail
+        caught = any(plant_rel in detail or
+                    os.path.basename(plant_rel) in detail
+                    for _, detail in failures)
+        check("gate-outside-ops-catches-plant", caught, failures)
+    finally:
+        subprocess.run(["git", "rm", "-f", "--quiet", "--ignore-unmatch",
+                        plant_rel], cwd=ROOT, capture_output=True, timeout=15)
+        if os.path.exists(plant_abs):
+            os.remove(plant_abs)
+
+    failures_after = []
+    orig_fail = P.fail
+    P.fail = lambda name, detail: failures_after.append((name, detail))
+    try:
+        P.gate_no_invalid_escape_sequences()
+    finally:
+        P.fail = orig_fail
+    check("gate-outside-ops-clean-after-removal", not failures_after,
+          failures_after)
 
 
 if __name__ == "__main__":
@@ -104,9 +163,10 @@ if __name__ == "__main__":
     test_silent_on_files_with_no_escapes()
     test_does_not_flag_valid_escapes()
     test_real_repository_is_currently_clean()
+    test_gate_itself_scans_outside_ops()
     if FAILS:
         print("FAIL")
         for f in FAILS:
             print("  " + f)
         sys.exit(1)
-    print("PASS  6 of 6 cases")
+    print("PASS  7 of 7 cases")
