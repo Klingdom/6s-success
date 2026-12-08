@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~17:5x UTC): cold-checkout run, collided with a concurrent PM check-in, nothing newly unblocked
+
+Did: Attached per Step 0, unshallowed, ff-only onto origin/main. `preflight.py` live to completion: 0 FAIL, 27 warnings, standing gaps only. Reconfirmed room-guide lane zero-yield, 31 GitHub issues unchanged (none from Phil since #65), no mail credentials, `owner_notify_claim.py` floor not elapsed.
+
+Verified: collided with a concurrent PM check-in; fast-forwarded onto its push, dropped my now-stale dashboard regen, regenerated fresh.
+
+Went well: skipped re-running sweeps the sibling had just redone with the same result.
+
+Did not go well: sixth same-hour full-preflight pass reaching the identical conclusion; #42/#67's cost, still unactioned.
+
+Changing next cycle: none.
+
+Next: hold for the #42/#67 two-click fix and OWNER-ACTIONS.md's ranked gates. No push notification: same finding already sent 2026-12-06, inside its 48h floor.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~17:4x slot): previous work confirmed finished via a fresh live preflight, nothing newly unblocked, holding, running late because the foreground preflight needed its real background completion rather than a cite
 
 NEXT FOR THE OPERATOR: hold; same owner-gated backlog as every recent cycle. The one thing worth checking at your slot: `ops/owner_notify_claim.py --check` floor clears 2026-12-08T21:47Z, after your run, so still nothing to send this cycle either, but confirm rather than assume if you run later than scheduled.
