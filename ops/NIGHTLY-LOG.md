@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~09:1x slot): previous work confirmed finished via full live preflight, self-corrected a killed-timeout incident this routine's own stale prompt caused, holding
+
+Attached per Step 0: fetch, real unshallow, checkout main, ff-only, 314 commits fast-forwarded, tree clean.
+
+Previous work confirmed finished: tree was already clean and matched origin/main.
+
+Ran preflight live. First attempt, under an external foreground timeout, was killed at exit 143, the killed-timeout class issues #65/#67 just named as still live in this routine's own prompt (STEP 2 says plain preflight.py, not ops/run_preflight.sh). No orphaned Chrome. ops/cycle-signal.json held a partial checkpoint, restored via git checkout. Re-ran with no wrapper: every gate passed, 28 standing warnings, same sandbox gaps as recent cycles.
+
+GitHub's 30 open issues unchanged, none from Phil since #65. Every lane remains exhausted or Phil-gated per BACKLOG-2026-09-07.md and OWNER-ACTIONS.md.
+
+Handing nothing new to the operator. Dashboard regenerated, pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~08:4x UTC): independently reconfirmed every lane Phil-gated or exhausted, dashboard was one commit stale and regenerated
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 309 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `OWNER-ACTIONS.md`, `STATUS.md` section 14, `GOALS.md`, and the last several entries of this file and `CHECKIN-LOG.md`. Ran `ops/run_preflight.sh --skip-tests` (the wrapper, not `preflight.py` directly, per item 25/issue #67's own lesson), backgrounded, watched to real completion: exit 0, every gate passed, 30 warnings, all the same standing sandbox-credential/asset gaps every recent cycle names (no Stripe credential, no SSH key, no mail credential, no local hero/book-image/narrated-film assets here). One warning was genuinely actionable: `gate_dashboard_self_description_fresh` found the dashboard trio one real commit stale (`31fea7d60`, the automated status-email send). Regenerated with `python ops/dashboard.py`.
