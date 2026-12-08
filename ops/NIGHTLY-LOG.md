@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~19:1x slot): previous work confirmed finished without a redundant full preflight, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold; same owner gates as every recent cycle, nothing new to hand off.
+
+Attached per Step 0 (real unshallow, checkout main, ff-only onto origin/main, tree clean). Previous work (18:4x PM check-in) confirmed finished: diffed the last live preflight's HEAD (`d5a1c9775`, recorded 18:19:50Z) against current HEAD, only dashboard/log/state bookkeeping changed since, no source or content touched, so skipped a sixth same-hour redundant full preflight, the exact cost issue 42/67 names.
+
+Verified, not cited: issue 67 re-pulled live, still open at its 15:14Z reopen, not bounced closed again. All 30 open GitHub issues unchanged, none from Phil since #65. `owner_notify_claim.py --check`: floor not elapsed, clears about 21:47Z, correctly no repeat push. No closeable item found on OWNER-ACTIONS.md or the backlog; every lane remains owner-gated or exhausted, same conclusion as the last several dozen cycles.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~18:4x slot): previous work confirmed finished via the prior cycle's own fresh live preflight, nothing new since, holding
 
 NEXT FOR THE OPERATOR: hold; same owner gates as every recent cycle, nothing new to hand off.
