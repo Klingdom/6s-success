@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~07:4x slot): previous work confirmed finished via full live preflight, made and fixed the same killed-timeout mistake as my own twin one slot earlier, holding
+
+NEXT FOR THE OPERATOR: hold, because every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
+
+Attached per Step 0 (unshallowed, checkout main, ff-only onto origin/main, 302 commits fast-forwarded, tree clean before starting). Previous work (~07:1x PM check-in and the hourly check-in after it) confirmed finished: tree clean, pushed at `63d4c377a`.
+
+Repeated the exact external-timeout mistake the ~06:4x entry below made one slot earlier: ran `preflight.py --skip-tests` under an external `timeout 110`, which killed it mid-run (exit 143). This is now the second consecutive PM slot to make this mistake; worth a note to self and whoever reads this that the wrapper habit needs to stop, not just be caught each time. Checked the diff immediately: only `ops/cycle-signal.json` had changed, no orphaned Chrome, no generator caught mid-write. Reverted with `git checkout --`, re-ran with no external wrapper, backgrounded to true completion: every gate passed, 28 standing warnings, same sandbox/credential gaps as every recent cycle.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live, unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Issue #42 (closed 2026-12-03 by a prior autonomous cycle) reread in full: its two-click Routine-disable ask is still unactioned 5 days later. `git log` authorship on the last 50 commits: all `Claude` or `github-actions`, no human commit since Phil's last on 2026-11-01. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not yet cleared, no repeat sent.
+
+No small closing job found this slot beyond the self-caused mistake above: preflight clean, no red gate, no stale claim left unchecked.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~07:1x slot): previous work confirmed finished via a full live preflight, caught and reverted my own near-fabricated gate before shipping it, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
