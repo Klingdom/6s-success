@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~21:5x UTC): independent re-verification (full live preflight, room-guide check-history, inbox), confirmed exhausted/owner-gated state
+
+**Did:** Attached per Step 0 (clean ff-only). Read the backlog, GOALS.md, STATUS.md, NIGHTLY-LOG tail cold. Ran a full live `ops/preflight.py` via `ops/run_preflight.sh` (detached, no foreground timeout) for independent verification rather than citing a sibling's recent pass (CLAUDE.md 5d): every gate passed, all 507 tests ran, 28 standing sandbox/credential warnings. Ran `room_guide_underperformance.py --check-history` live: 0 gap rows, every partial carries a prior-investigation citation, genuinely exhausted. `inbox_agent.py --apply`: no mail credentials here. GitHub: 30 open issues, all decision/P0/blocked-on-art, none from Phil since #65; last Phil commit still 2026-11-01.
+
+**Verified:** A concurrent session pushed mid-cycle (a full-pass PM check-in); rebased cleanly, dropped my own now-stale partial cycle-signal commit for its more complete one. No new defect found. The dominant real-cost item (duplicate PM-twin routines, ~1400 commits/week) is already filed (#42, one-click fix in OWNER-ACTIONS.md) and already pushed to Phil within its own 48h notification floor (last 2026-12-06), so no new escalation was created.
+
+**Went well:** Independent verification, not citation; avoided duplicating sibling work after the rebase conflict.
+
+**Did not go well:** Nothing new to fix; every lane checked is exhausted or owner-gated, itself more evidence for #42.
+
+**Changing next cycle:** Nothing; holding until Phil acts or a new keyword harvest lands.
+
+**Next:** The cadence fix (OWNER-ACTIONS.md top item) or a fresh keyword harvest, whichever unblocks first.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~21:4x slot)
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the preceding seven cycles today.
