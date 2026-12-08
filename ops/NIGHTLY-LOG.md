@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~20:4x slot): previous work confirmed finished via a fresh live preflight, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold; issue #67 (point the three Routines at `ops/run_preflight.sh`, Phil-only, 2 min) remains the single highest-value unblocked lever, reopened 15:14Z today, still unanswered.
+
+Attached per Step 0 (unshallowed on arrival, `checkout main`, ff-only onto `origin/main`, 8 commits fast-forwarded, tree clean before starting; the unshallow fetch ran long, waited for the real background process to exit rather than cutting it off). Previous work (the 20:1x PM check-in) confirmed finished: diffed its HEAD against the current one first, only an automated "Hourly check-in record" (dashboard/state bookkeeping, no source or content) had landed since, so ran a fresh live preflight anyway rather than relying on that diff alone.
+
+Ran `ops/run_preflight.sh --skip-tests` in the background and waited for the real PID (510) to exit: exit 0, every gate passed, 30 standing warnings, same sandbox/credential/asset gaps as every recent cycle (no SSH key for the traffic/affiliate read, no Stripe credential, no local `build/heroes/` or book `.jpg` here, no narrated films here). `cycle_signal` recorded a fresh clean-pass snapshot. Tree resolved back to only `ops/cycle-signal.json` touched.
+
+Verified, not cited: all 29 open GitHub issues re-pulled live, unchanged, every one `decision`/`P0`/`blocked-on-art`; zero commits from Phil today (`git log --since="2026-12-08 00:00"` by author: 83 Claude, 69 github-actions, 1 github-actions[bot]). 0 open PRs. `owner_notify_claim.py --check`: floor not elapsed (sent 2026-12-06T21:47:11Z), nothing material changed since, correctly no repeat push. `OWNER-ACTIONS.md`'s top item (issue #42/#67, the two PM-twin Routine links) reread directly: still unclicked, this session is itself the `:40` twin the first link would disable.
+
+Not re-running the room-guide/cold-read mining sweeps this slot: at least seven independent full passes already reached zero-yield today per the prior entries below; repeating them is the exact redundant-cycle cost issue #67 names.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~20:1x slot): previous work confirmed finished via a fresh live preflight, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; issue #67 (point the three Routines at `ops/run_preflight.sh`, Phil-only, 2 min) remains the single highest-value unblocked lever, reopened 15:14Z today, still unanswered.
