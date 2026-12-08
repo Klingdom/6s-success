@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~14:4x slot): closed the root cause behind the #67 auto-close found last slot, not just the symptom
+
+NEXT FOR THE OPERATOR: hold; the only unblocked lever is still Phil's paste into all three live Routines (issue #42/#67), unchanged this slot. No new owner-gated item surfaced.
+
+Attached per Step 0, tree clean before starting (ff-only onto origin/main, 349 commits fast-forwarded). Previous work (~14:1x PM check-in, reopening issue #67) confirmed finished: clean, already pushed.
+
+**Found and fixed, not just re-verified:** the ~14:1x entry caught issue #67 auto-closing because a commit message read "...cadence fix #67 remains the only unblocked lever", which GitHub's own closing-keyword matcher (close/closes/closed, fix/fixes/fixed, resolve/resolves/resolved immediately before "#N") reads regardless of the rest of the sentence. That fixed the symptom (reopened #67) but left the cause live: grepped commits since 2026-12-01 and found three more same-day commit messages with the identical "fix #42/#67" shape, which happened to miss because "#67" wasn't immediately after the keyword in those (luck, not a control). Checked #42 separately: it is closed, but via a direct manual close by the automation's own GitHub identity, not a commit keyword, so that one is intentional and not the same defect.
+
+Added a guard to `ops/ship.py`: it now refuses any `-m` commit message matching GitHub's closing-keyword pattern next to an issue number, unless `--allow-close-keyword` is passed, since this repo's convention is to close issues explicitly via `gh api`, never via a commit keyword. New test `ops/tests/test_ship_closing_keyword_guard.py`, 4 cases (refuses the live "fix #67" shape, refuses closes/resolved/Fixes variants, allows a safe non-keyword reference, override flag lets a genuine close through), all pass. Ran it standalone and alongside the other three `ops/tests/test_ship_*.py` files: no regressions. Ran `preflight.py --skip-tests` twice: the first run correctly failed `gate_generator_ownership` on the dirty tree before I committed (working as designed, not a false pass); after committing, the only failure was `gate_checks_yml_real_gap` flagging that my own commit (touching `ops/ship.py`, a checks.yml trigger path) had not yet had a CI run, exactly the gap that gate exists to catch before a push, not after. Pushed, merged two concurrent same-file-type commits along the way (a cycle-signal checkpoint, an hourly check-in regen, neither touching anything I'd changed), and confirmed live via `gh api` that the Checks workflow actually started a run against the pushed commit rather than trusting the push alone.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live, unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Issue #67 confirmed still open (not re-closed by anything since the reopen). 0 open PRs. Owner-notification 48h floor (last push 2026-12-06T21:47Z, clears 2026-12-08T21:47Z) not cleared; nothing material enough to break it early.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~14:1x slot): found and reopened an auto-closed issue (#67) whose underlying fix was never applied
 
 NEXT FOR THE OPERATOR: hold; the only unblocked lever is Phil's paste into all three live Routines (issue #42/#67), unchanged this slot.
