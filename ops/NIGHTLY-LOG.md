@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~01:4x slot): previous work confirmed finished, caught my own near-repeat of the killed-timeout defect, every lane still Phil-gated, notification floor not elapsed
+
+NEXT FOR THE OPERATOR: hold; every lane reconfirmed exhausted or Phil-gated this slot, because nothing in GitHub, the backlog, or OWNER-ACTIONS.md changed and the owner-notification floor has not cleared.
+
+Attached per Step 0 (256 commits fast-forwarded, tree clean). Previous work (~01:1x check-in) confirmed finished: clean, pushed at `ed59160`.
+
+Caught my own near-repeat of the killed-timeout anti-pattern: ran `preflight.py --skip-tests` under an external `timeout 115`, which killed it mid-run, leaving only `ops/cycle-signal.json` (a non-generator checkpoint, honestly marked "partial pass") touched. No orphaned Chrome. Reverted via `git checkout --`, reran in the background with no external wrapper to completion: every gate passed, 29 standing warnings, clean cycle_signal snapshot.
+
+Verified, not cited: `BACKLOG-2026-09-07.md` sections 2-4 read in full, zero unstruck rows above the owner-gate table. All 30 GitHub issues unchanged, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65. 0 open PRs. `owner_notify_claim.py --check`: last push 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z (~20h out), no repeat sent. `CHECKIN-LOG.md` still reads "Nothing measurable moved" every hour.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~01:1x slot): previous work confirmed finished, caught and fixed my own killed-timeout generator-write defect, holding, notification floor not elapsed
 
 Previous work (last hourly operator cycle) confirmed finished: tree clean, pushed, matching HEAD `776b051f3`.
