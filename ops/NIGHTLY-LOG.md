@@ -20,6 +20,20 @@ Regenerated the dashboard. Pushed to main.
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-08 (~08:4x slot): previous work confirmed finished via a fresh full live preflight, caught myself about to repeat the killed-timeout mistake before it cost anything, every lane still Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout -B main origin/main`, ff-only, 309 commits fast-forwarded, tree clean before starting). Previous work (~08:1x PM check-in) confirmed finished, not cited: tree was clean and already pushed.
+
+Started to wrap `preflight.py --skip-tests` in an external `timeout 110` out of habit, the documented killed-generator anti-pattern; caught it before the deadline hit, killed that attempt myself, confirmed `git status` showed no mid-write damage, then re-ran it backgrounded with no external wrapper to true completion: every gate passed, 30 standing warnings, `cycle_signal` recorded a genuine clean pass.
+
+Verified, not cited: all 30 open GitHub issues re-pulled live via `gh api`, unchanged, all `decision`/`P0`/`blocked-on-art`; 0 issue comments from anyone since 2026-12-06. Last Phil commit still `43624a9c1`, 2026-11-01 (37 days), confirmed via `git log --author`. `OWNER-ACTIONS.md`'s top item (issue #42/#67, the two-click Routine-disable fix) reread directly: still genuinely Phil-only, `update_trigger` refuses a routine this session did not create. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not elapsed, correctly no repeat push. Ran this slot late (preflight took longer than usual to reach true completion), so did not attempt a fresh room-guide/cold-read mining sweep on top of the several already run fresh today with zero yield.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~08:1x slot): previous work confirmed finished via a fresh full live preflight, every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
