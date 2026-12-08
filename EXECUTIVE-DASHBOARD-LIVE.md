@@ -1,6 +1,6 @@
 # 6S Success: Live Executive Dashboard
 
-> Generated 2026-12-08 14:53 by `ops/dashboard.py`. Every figure is measured, not typed.
+> Generated 2026-12-08 14:54 by `ops/dashboard.py`. Every figure is measured, not typed.
 > Do not hand-edit. Re-run the script instead.
 
 ## The 60-second read
@@ -26,11 +26,11 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 |---|---|
 | Traffic | 1048 pageviews from 97 visitors across 247 visits, 2026-08-20 to 2026-10-03. **441 of those pageviews came from 2 automated session(s)**, leaving 607 from 95 visitors. The remainder is not the same as strangers: it still includes Phil and any check run from a real browser. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: **not measured** (no ssh key at /home/runner/.ssh/6s_deploy, so the database was not reached). No number here means nobody looked, not that nobody came.) |
 | Affiliate | T2 not fired: 1 of 60 outbound retailer click(s) in the last 90 days, from 1 visitor(s), internal and automated excluded. No application is authorised. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: T2 NOT EVALUATED: analytics unreadable (no ssh key at /home/runner/.ssh/6s_deploy, so the database was not reached). This is not a reading of zero.) |
-| Open issues | 30 (10 P0, 1 blocked on art, 29 need your call) |
-| Closed to date | 37 |
-| Commits (7 days) | 1373 of 17769 total |
-| Working tree | uncommitted or unpushed work |
-| Last commit | `e24d367dd` Cycle-signal checkpoint: partial pass recorded before full p |
+| Open issues | 29 (10 P0, 1 blocked on art, 28 need your call) |
+| Closed to date | 38 |
+| Commits (7 days) | 1375 of 17773 total |
+| Working tree | clean, in sync |
+| Last commit | `00b11e1` Merge remote-tracking branch 'origin/main' |
 
 ## Product readiness
 
@@ -63,7 +63,6 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 - **Authorise YouTube uploads** (5 min). **Still open: authorisation itself has not happened.** CLEARED 2026-09-26 was the desync that once cast doubt on this row, fixed and re-verified, not the authorisation itself.
 - **Paste the business description into Stripe** (2 min). The live account still has no product description; it is the first thing a buyer reads about us at checkout, and the account-level gap is visible today.
 - **Add one line to the cloud environment's setup script** (2 min). **Two standing costs, same single fix, same refusal every time an unattended cycle tries it ("needs a person's live approval").** (1) Cold containers spend 20+ minutes installing `pymupdf` each time (confirmed 2026-10-15, 2026-10-20, 2026-11-09: a real, slow-but-working download, not a broken proxy).
-- **#67** Decide/confirm: point all three Routines at ops/run_preflight.sh instead of calling preflight.py directly (OWNER-ACTIONS.md item 25, about 2 min, once)
 - **#65** Decide/confirm: fix the stale "Append" logging line in all three Routines (OWNER-ACTIONS.md item 24, about 2 min, never tracked as an issue)
 - **#64** Decide/do: run the traffic read yourself and paste the output back (OWNER-ACTIONS.md item 0b, 2 min, never tracked as an issue)
 - **#63** Decide/confirm: print the free Kitchen deck on a real printer and confirm it's legible (OWNER-ACTIONS.md item 19, about 5 min, never tracked as an issue)
@@ -97,7 +96,6 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 
 | # | Title | Labels |
 |---|---|---|
-| 67 | Decide/confirm: point all three Routines at ops/run_preflight.sh instead of calling preflight.py directly (OWNER-ACTIONS.md item 25, about 2 min, once) | decision |
 | 65 | Decide/confirm: fix the stale "Append" logging line in all three Routines (OWNER-ACTIONS.md item 24, about 2 min, never tracked as an issue) | decision |
 | 64 | Decide/do: run the traffic read yourself and paste the output back (OWNER-ACTIONS.md item 0b, 2 min, never tracked as an issue) | P0, decision |
 | 63 | Decide/confirm: print the free Kitchen deck on a real printer and confirm it's legible (OWNER-ACTIONS.md item 19, about 5 min, never tracked as an issue) | decision |
