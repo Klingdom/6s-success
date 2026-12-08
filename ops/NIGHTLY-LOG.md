@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~03:4x UTC): fresh independent re-verification across every lane, nothing new, held the notification floor
+
+**Did.** Fresh checkout (shallow/detached on arrival; unshallowed, attached to main, ff-only fast-forward of 269 commits, clean). Read `BACKLOG-2026-09-07.md` sections 2-6, `OWNER-ACTIONS.md` in full, and recent `ops/NIGHTLY-LOG.md` entries. Ran `ops/preflight.py --skip-tests` through the safe backgrounded wrapper (`ops/run_preflight.sh`), never foreground, so a killed shell cannot leave a generator mid-chain. Ran `ops/room_guide_underperformance.py --check-history` and `ops/inbox_agent.py --apply` directly.
+
+**Verified, not cited.** Preflight: every gate passed, 30 warnings, all sandbox-limitation shape (no SSH key, no Stripe credential, no local renders), not defects. Room-guide lane: every remaining partial row across all 7 rooms with any uncovered share already carries a `[prior mention...]` citation; zero new candidates. Inbox: no mail credentials here, so unchecked, not clean. GitHub: no issue activity from Phil since #65. 1377 commits in 7 days, same saturation issue #42 named.
+
+**Went well.** Used the safe wrapper from the first call, skipping the foreground-timeout mistake this log records dozens of times.
+
+**Did not go well.** Nothing new; this run is itself more evidence that issue #42's cadence fix is still unactioned.
+
+**Changing next cycle.** Nothing; the standing ask (disable the two PM-twin Routines) is already filed and the 48h push floor has not elapsed since 2026-12-06T21:47Z, so no duplicate owner push sent.
+
+**Next.** Entirely Phil-gated: OWNER-ACTIONS.md items 0b, 1, 1b, 1d, 5, 6, and the nine P0 decision issues.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~03:1x slot): previous work confirmed finished via a full live preflight, every lane still Phil gated, holding
 
 NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as every recent cycle.
