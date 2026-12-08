@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~03:1x slot): previous work confirmed finished via a full live preflight, every lane still Phil gated, holding
+
+NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as every recent cycle.
+
+Attached per Step 0 (forced ref update on fetch, fast forwarded 266 commits onto origin/main, tree clean before starting). Previous work (the ~02:4x PM check-in) confirmed finished: ran `preflight.py --skip-tests` live in the background, no external timeout wrapper, to full completion: 0 FAIL, 29 standing warnings, same sandbox/credential gaps as every recent cycle. `cycle_signal` recorded a fresh clean pass.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live, unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Issue #42 (closed 2026-12-03) still waits on Phil clicking either twin link in `OWNER-ACTIONS.md`; this session is itself one of those twins. `ops/owner_notify_claim.py --check`: floor not elapsed (last sent 2026-12-06T21:47:11Z), no repeat sent. 0 open PRs, no concurrent push since attach.
+
+Caught my own ordering mistake before shipping: first appended this entry to the end of the file instead of the top, which `gate_nightly_log_ordering` correctly failed. Moved it here.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~02:4x slot): previous work confirmed finished, caught and fixed my own near-repeat of the killed-timeout mistake, every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; the two-click Routine fix (issue #67/#42, disabling the two PM-twin Routines and keeping the hourly operator) and the 29 open decision-labelled GitHub issues remain the only unblocked next steps, all Phil-only.
