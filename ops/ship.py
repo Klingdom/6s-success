@@ -103,6 +103,28 @@ def main() -> int:
         msg = sys.argv[sys.argv.index("-m") + 1]
     check_only = "--check" in sys.argv
 
+    # Refuse a commit message GitHub itself would read as closing an issue.
+    # Found live 2026-12-08: issue #67 auto-closed on push because a commit
+    # message read "...cadence fix #67 remains the only unblocked lever", and
+    # GitHub's own closing-keyword matcher (close/closes/closed, fix/fixes/
+    # fixed, resolve/resolves/resolved immediately before "#N") does not read
+    # the rest of the sentence. The issue was not resolved; nobody caught it
+    # until a later cycle noticed the live Routines had never actually been
+    # edited. This repo's convention is to close issues explicitly via `gh
+    # api`, never via a commit keyword, so any match here is a mistake to fix
+    # in the message, not an intentional close to allow through.
+    if msg and "--allow-close-keyword" not in sys.argv:
+        hit = re.search(
+            r"\b(close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#\d+", msg, re.I)
+        if hit:
+            print("  REFUSING: commit message contains %r, which GitHub "
+                  "reads as a closing keyword and will auto-close that "
+                  "issue on push even if it is only being referenced, not "
+                  "resolved. Rephrase (e.g. \"issue #N\" or \"re #N\") or "
+                  "pass --allow-close-keyword if the issue is genuinely "
+                  "being closed by this commit." % hit.group(0))
+            return 1
+
     # Regenerate the command deck here, unconditionally, before anything is
     # staged. STEP 11b in CLAUDE.md already says to run ops/dashboard.py on
     # every cycle, but that was a step a caller had to remember to do before
