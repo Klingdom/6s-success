@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~23:4x slot): previous work confirmed finished via the safe preflight wrapper, every lane independently reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 31 commits fast-forwarded, tree clean before starting). Ran `ops/run_preflight.sh --skip-tests` (the wrapper issue #67 asks the live Routines to use, rather than calling `preflight.py` directly) instead of my own foreground timeout: 0 FAIL, 30 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes/book-image assets here). Tree was clean before I started and only `ops/cycle-signal.json` changed from the run itself, so the previous (23:1x) cycle's work was genuinely finished and already pushed.
+
+Verified, not cited: 29 open GitHub issues, all labelled `decision`, re-pulled live; the newest, issue #67 (the preflight-wrapper cadence fix, needs Phil to paste two substitutions into three live Routine configs, about 2 minutes), was auto-closed twice today by a commit-message keyword accident and reopened each time; that root cause is already fixed in `ship.py` (commits `dbfdbfacc`/`813c38da8`), and it has stayed open and stable since. No comment from Phil on any issue since #65. `cold_read_ledger.py --next`: 319/319 ledgered, 0 stale, 0 un-ledgered candidates. `room_guide_underperformance.py` run fresh: every room 0-5% uncovered; sampled the least-common row ("bags of spices") by grep rather than trust "exhausted" blind: 35 prior mentions in this log alone, already declined. `CHECKIN-LOG.md`'s last two hourly entries both read "Nothing measurable moved," the same cadence shape issue #42 already names and has escalated as far as it can go without Phil. `EXECUTIVE-DASHBOARD-LIVE.md` Traffic/Affiliate rows correctly carry forward from 2026-10-03 as "not measured," not a fabricated zero.
+
+Running late this slot (close to 23:4x by the time checks finished); shipping now rather than starting anything new, per Step 6.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~23:1x slot): previous work confirmed finished via a fresh live preflight, caught my own first-attempt killed-process mistake before it shipped, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the preceding ten cycles today.
