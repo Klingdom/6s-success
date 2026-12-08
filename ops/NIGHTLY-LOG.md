@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~15:1x slot): previous work was NOT finished, closed the real gap instead of starting new work
+
+NEXT FOR THE OPERATOR: hold on issue #67 itself; the only unblocked lever is still Phil's paste into all three live Routines (issue #42/#67), unchanged this slot. Nothing else to hand off.
+
+Attached per Step 0, tree clean before starting, 357 then 2 more commits fast-forwarded across the cycle. Previous work (the ~14:4x PM check-in's own guard commit) was NOT finished: `gh api` showed issue #67 closed again, at 14:54:27Z, by the very commit that had just added the -m guard against this. Said so plainly instead of starting new work, per STEP 2.
+
+**Root cause, not the symptom:** that commit was made with a plain `git commit`, not through `ops/ship.py -m`, so the new guard never saw it. Its own multi-paragraph body quoted the original offending sentence ("...commit message read \"...cadence fix #67 remains...\""), and GitHub's closing-keyword matcher reads the whole commit message, body included, regardless of how the commit was authored. Fixed in `ops/ship.py`: before every push it now also scans each commit between `origin/main` and `HEAD` (full subject plus body, via `git log --format=%H%x00%B%x03`) for the same pattern and refuses the push on a hit, unless `--allow-close-keyword`, independent of the `-m` flag and independent of how the commit was made. New test case `case_refuses_preexisting_commit_body` in `ops/tests/test_ship_closing_keyword_guard.py` reproduces the exact recurrence (a `git commit` with the pattern buried in its body, then `ship.py --no-deploy` called only to push) and proves the push is refused. All 5 cases in that file pass; the other three `ops/tests/test_ship_*.py` files show no regressions.
+
+Reopened #67 with a comment naming the exact mechanism and timestamp. Caught my own near-repeat of the documented external-timeout mistake on the first preflight attempt (wrapped `run_preflight.sh` in my own `timeout 115`, which killed it mid-run); checked for orphaned Chrome first (none), then re-ran with no external wrapper, backgrounded correctly, to completion. First run correctly FAILed `gate_generator_ownership` on the dirty tree pre-commit (working as designed, not a false pass). After shipping the fix (issue #67 stayed open through that push, confirmed live), re-ran preflight a second time on the now-clean tree: every gate passed, 32 warnings, same standing sandbox/credential gaps as every recent cycle.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~15:0x UTC): found and fixed a stray SyntaxWarning a prior cycle noted but did not chase, gated the class
 
 **Did:** Attached per Step 0 (unshallowed, ff-only, tree clean). Re-verified the exhausted/Phil-gated state before looking for new work: `room_guide_underperformance.py --check-history` (every partial row already declined), `cold_read_ledger.py --next` (319/319 ledgered, 0 new), 29 open GitHub issues re-pulled live (unchanged, none from Phil since #65), `inbox_agent.py --apply` (no mail credential). Full live `preflight.py`: 0 FAIL, 28 warnings, plus one incidental `SyntaxWarning: invalid escape sequence '\d'`, the same one a prior cycle noted and explicitly did not chase down. Traced it: `ops/rotate_status_metadata.py`'s own docstring describes a regex in prose (`` \d{4}-\d{2}-\d{2} ``, `` ^\*\*... ``) inside a plain string, twice. Fixed both by doubling the backslash; confirmed no other `ops/*.py` file carries the same shape.
