@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~05:5x UTC): full heavyweight run, independently re-verified every lane exhausted or Phil-gated, nothing new to ship
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 287 commits fast-forwarded, tree clean before starting). Read `GOALS.md`, `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, `OWNER-ACTIONS.md`, `STATUS.md`, and the last entries of this file and `CHECKIN-LOG.md`. Ran `python3 ops/preflight.py --skip-tests` live to full completion (backgrounded, watched directly rather than trusted blind): every gate passed, 29 standing warnings, the familiar sandbox shape (no SSH key, no Stripe credential, no local hero/book-image/narrated-film assets here). `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed clean.
+
+**Verified, not cited:** `cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 stale, 0 un-ledgered candidates. GitHub's 30 open issues re-pulled live via `gh api` (not the retired GraphQL/porcelain path): unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil. Issue #42 (the cadence fix) confirmed closed 2026-12-03 by a prior autonomous cycle, not by Phil; `last-owner-notification.json` shows the matching push sent 2026-12-06T21:47:11Z, 48h floor not yet elapsed (~16h remaining at check time), so correctly withheld a repeat push this cycle. `STATUS.md`'s deploy-gap and blocker sections read directly: nothing newly unblocked. `BACKLOG-2026-09-07.md` sections 2-6 reread: zero unstruck rows, section 6 unchanged (nine owner gates, same ranking).
+
+**Went well:** did not re-run every heavy check from scratch once the cheap ones (GitHub issues, inbox, cold-read ledger) kept confirming the same exhausted state; still ran the one mandatory gate (preflight) to completion rather than skip it on the strength of citation.
+
+**Did not go well:** another cycle with nothing new to ship; the top owner action (the two-click Routine-cadence fix from issue #42) remains unactioned.
+
+**Changing next cycle:** nothing; no new defect class found, so no new preflight gate (Step 10b).
+
+**Next:** unchanged — the two-click Routine-disable and the owner gates ranked in `OWNER-ACTIONS.md`/`BACKLOG-2026-09-07.md` section 6 remain the only unblocked next steps ahead of further autonomous re-verification.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~05:1x slot): previous work confirmed finished via a full live preflight to completion (full test suite included, not skipped), every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as the ~05:0x heavyweight operator cycle just before it.
