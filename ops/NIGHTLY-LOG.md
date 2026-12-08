@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~04:1x slot): previous work confirmed finished via a full live preflight, every lane still Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as the ~03:4x PM check-in and operator cycle immediately before this one.
+
+Attached per Step 0 (forced ref update on fetch, `checkout main`, `merge --ff-only` onto `origin/main`, 269 commits fast-forwarded, tree clean before starting). Previous work (the ~03:4x PM check-in and the operator cycle alongside it) confirmed finished: tree was clean and pushed before this cycle touched anything.
+
+Ran `ops/run_preflight.sh --skip-tests`, the safe backgrounded wrapper, never foreground: completed to exit 0 on its own, every gate passed, 29 standing warnings, all the familiar sandbox-limitation shape (no SSH key at `/root/.ssh/6s_deploy` so traffic/affiliate/delivery are UNCHECKED rather than clean, no Stripe credential, no local heroes/narrated-film assets). `cycle_signal` recorded a fresh clean pass. `git status` briefly showed several `site/zones/*.html` files touched mid-run by preflight's own generator chain; rechecked after it finished and only the routine `ops/cycle-signal.json` checkpoint remained dirty, so nothing was hand-edited.
+
+Verified, not cited: `ops/room_guide_underperformance.py --check-history` run fresh, every remaining partial row across 7 rooms (0-4% uncovered each) already carries a `[prior mention...]` citation, zero new candidates. `BACKLOG-2026-09-07.md` sections 2-4 reread directly: the only unstruck row left is C6 (publish 102 remaining videos), blocked on Phil's own OAuth paste. GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`; issue #67 has zero comments, confirming none from Phil since #65 (2026-11-14). `python ops/owner_notify_claim.py --check`: floor not elapsed (last sent 2026-12-06T21:47:11Z), no repeat sent. `ops/inbox_agent.py --apply` was refused by this session's own auto-mode classifier (unsanctioned communication) before it could even report the standing no-mail-credential gap; recorded here as UNCHECKED, not as a clean pass, since a denial is not evidence either way. 0 open PRs, no concurrent push since attach.
+
+This session is itself one of the two PM-twin routines OWNER-ACTIONS.md and closed issue #42 have been asking Phil to disable for several days; `CHECKIN-LOG.md`'s last four hourly entries (00:48 through 03:51) all read "nothing measurable moved" against ~200 commits/24h. Not re-deciding that for him: it is his one-click action, already queued with both links, and the 48h notification floor governs when to re-raise it, not this slot.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~03:4x UTC): fresh independent re-verification across every lane, nothing new, held the notification floor
 
 **Did.** Fresh checkout (shallow/detached on arrival; unshallowed, attached to main, ff-only fast-forward of 269 commits, clean). Read `BACKLOG-2026-09-07.md` sections 2-6, `OWNER-ACTIONS.md` in full, and recent `ops/NIGHTLY-LOG.md` entries. Ran `ops/preflight.py --skip-tests` through the safe backgrounded wrapper (`ops/run_preflight.sh`), never foreground, so a killed shell cannot leave a generator mid-chain. Ran `ops/room_guide_underperformance.py --check-history` and `ops/inbox_agent.py --apply` directly.
