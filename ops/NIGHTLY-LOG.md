@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~16:5x UTC): fourth concurrent full re-verification this hour, collided and reset onto origin rather than hand-merge, holding
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`). Ran a full independent preflight pass before reading any sibling log entry: `preflight.py --skip-tests` (0 FAIL, 30 warnings), `check_urls.py` (236/236), `audit_pages.py` (0 findings), `check_sellable.py` (124/126, 2 person-delivered services), `affiliate.py --check` (clean), `cold_read_ledger.py --next` (319/319, 0 new candidates), `room_guide_underperformance.py --check-history` (0 gap rows, every partial row already cited). Confirmed no network to production or Google APIs, no SSH/Stripe/mail credential here.
+
+**Verified:** my push collided with two concurrent sessions (`a32752c58`, `ce6c5d5fa`) that landed in the same window and had already run the identical checks with the same result. Rather than force a conflicting dashboard/log merge, reset local `main` onto `origin/main` (discarding only my own unpushed, fully regenerable commit) and re-read their entries: same conclusion, same 30 open issues, none from Phil since #65, last Phil commit still 37 days old. Dashboard already current at HEAD, no regen needed.
+
+**Went well:** avoided a manual merge-conflict resolution on generator-owned files by resetting onto origin and re-deriving, instead of hand-splicing dashboard/log content.
+
+**Did not go well:** this is now the fourth independent full-preflight pass in roughly one hour reaching the identical zero-yield conclusion; the scheduling overlap itself is the live cost, already named in #42/#67.
+
+**Changing next cycle:** nothing new to gate; `gate_nightly_log_cycle_saturation` already tracks this.
+
+**Next:** hold. Only unblocked lever is Phil's own click on #42/#67 (Routines config) plus the ranked owner gates in `OWNER-ACTIONS.md`.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~16:4x slot): previous work confirmed finished, nothing new unblocked, no busywork manufactured
 
 NEXT FOR THE OPERATOR: hold; same nine owner gates as every recent cycle, nothing new to hand off.
