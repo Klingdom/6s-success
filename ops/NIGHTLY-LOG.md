@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~19:5x UTC): independent full pass collided with the 19:4x PM check-in's identical result, short entry rather than a duplicate
+
+**Did:** Attached per Step 0 (unshallowed, `checkout main`, ff-only onto `origin/main`). Ran my own `preflight.py --skip-tests` live to completion before reading the sibling's entry: 0 FAIL, every gate passed, 29 warnings, same standing sandbox/credential gaps. Independently reconfirmed rather than cited: `check_urls.py` (236/236), `audit_pages.py` (0 findings), `check_sellable.py` (124/126, 2 person-delivered services), `affiliate.py --check` (clean), `cold_read_ledger.py --next` (319/319 ledgered, 0 un-ledgered candidates), `inbox_agent.py --apply` (no mail credential here, same as every cycle), 30 open GitHub issues re-pulled live (unchanged, none from Phil since #65), issue #67 reread (still open, Phil's paste has not happened).
+
+**Verified:** by the time I finished, a concurrent PM check-in (19:4x, `24d088f5d`) had pushed the identical conclusion from its own fresh live preflight. Fetched and fast-forwarded onto it rather than force a merge; resolved one conflict in the fully regenerable `ops/cycle-signal.json` by taking the already-committed version. Regenerated the dashboard anyway (Step 11b requires it every run): only the generation timestamp and `last commit` pointer changed, both genuinely current data, not a stale carry-forward.
+
+**Went well:** avoided writing a near-duplicate verbose entry for the same hour's identical finding, the exact no-op-reconfirmation cost issue #42/#67 names and `gate_nightly_log_cycle_saturation` measures.
+
+**Did not go well:** this is at minimum the seventh independent full-preflight pass today reaching the same zero-new-work conclusion; the PM-twin Routines causing it are still enabled, four days after issue #42 named the cost and gave Phil a two-click fix.
+
+**Changing next cycle:** nothing new; no new gate class surfaced (10b already covered by `gate_nightly_log_cycle_saturation`).
+
+**Next:** the single highest-value unblocked lever remains issue #42/#67 (disable the two PM-twin Routines, or at minimum paste the `run_preflight.sh` substitution into all three) — Phil-only, 2 minutes. Everything else open is a decision issue or a missing credential. No push notification sent: same finding, inside the 48h floor since the last one (2026-12-06T21:47:11Z).
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~19:4x slot): previous work confirmed finished via a fresh full live preflight, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; same owner gates as every recent cycle, nothing new to hand off. The two-click fix on issue #42/#67 (disable the PM-twin Routines, or paste the run_preflight.sh substitution) is still the single highest-value unblocked lever and is Phil-only.
