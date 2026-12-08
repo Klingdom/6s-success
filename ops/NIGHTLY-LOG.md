@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~08:1x slot): previous work confirmed finished via a fresh full live preflight, every lane still Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout -B main origin/main`, ff-only, 306 commits fast-forwarded, tree clean before starting). Previous work (the ~07:5x operator cycle and the hourly check-in after it) confirmed finished: tree clean and pushed, matching HEAD `a28adfc9f`.
+
+Ran `preflight.py --skip-tests` live to real completion, backgrounded with no external timeout: every gate passed, 29 standing warnings (no SSH key, no Stripe credential, no local heroes/narrated films here), `cycle_signal` recorded a genuine clean pass.
+
+Verified, not cited: all 30 open GitHub issues re-pulled live via `gh api`, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). 0 open PRs. `OWNER-ACTIONS.md`'s top item (issue #42/#67, the two-click Routine-disable fix) reread directly: still genuinely Phil-only, `update_trigger` refuses a routine this session did not create. `ops/keyword-demand.json`/`-global.json` unchanged since 2026-12-06, already checked fresh against `room_guide_underperformance.py --check-history` by at least three separate cycles today with zero yield; did not re-run that sweep a fourth time against the same unchanged harvest, since that repetition is the exact cadence cost issue #42/#67 name. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z (about 13.5h out), not elapsed, correctly no repeat push. `CHECKIN-LOG.md`'s last four hourly entries all read "Nothing measurable moved."
+
+No small closing job found this slot: preflight clean, no red gate, no stale claim left unchecked, no GitHub reply to act on.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~07:5x UTC): independently reconfirmed every lane Phil-gated or exhausted, held rather than add a redundant finding
 
 **Did:** Attached per Step 0 (unshallowed, `checkout -B main origin/main`, `merge --ff-only`, 302 commits fast-forwarded, tree clean). Ran `preflight.py --skip-tests` live to real completion, backgrounded with no external timeout after a foreground attempt hit the sandbox's 120s window; watched to actual exit, not a truncated log.
