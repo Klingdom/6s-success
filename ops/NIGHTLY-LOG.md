@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~05:0x UTC): full heavyweight run, independently re-verified every lane exhausted or Phil-gated, nothing new to ship
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 278 commits fast-forwarded, tree clean before starting). Read `GOALS.md`, `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last entries of `ops/NIGHTLY-LOG.md`. Ran `python3 ops/preflight.py --skip-tests` live, backgrounded with no external timeout wrapper (watched its child generator subprocesses directly via `ps --forest` to confirm it was working, not hung, before trusting a long quiet stretch): completed clean, every gate passed, 30 standing warnings, all the familiar sandbox-limitation shape (no SSH key so traffic/affiliate/delivery stay UNCHECKED, no Stripe credential, no local hero/book-image/narrated-film assets here). `inbox_agent.py --apply`: no mail credential in this sandbox. `affiliate.py --check`: clean, 165 delivered documents carry no affiliate link.
+
+**Verified, not cited:** `cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 stale, 0 new candidates. `room_guide_underperformance.py --check-history` run fresh: every room 0-13% uncovered, and every remaining partial row across all rooms already carries a `[prior mention...]` citation against this log or a backlog archive. GitHub's open issues re-pulled live via `gh api` (not the retired GraphQL/porcelain path): 30 open, all `decision`/`P0`/`blocked-on-art`; read every comment on issue #42 (closed 2026-12-03 by a prior autonomous cycle, not by Phil) and confirmed every single comment on it across its whole 7-week life is self-authored by a prior agent cycle, none from Phil. Issue #67 (point the three Routines' own prompt at `ops/run_preflight.sh`) still has zero comments. Confirmed directly, not assumed: Phil's last real commit to this repository is `43624a9c1`, 2026-11-01, 37 days of owner silence as of today. 0 open PRs; all 5 most recent GitHub Actions runs completed/success. `STATUS.md` section 14: all three workstreams BLOCKED or CLOSED, unchanged. `ops/owner_notify_claim.py --check`: last push 2026-12-06T21:47:11Z, 48h floor not yet elapsed (~17h remaining at the time of this check), and nothing about the standing ask (disable the two redundant PM-twin Routines, OWNER-ACTIONS.md top item) has changed since that push, so correctly withheld another push this cycle rather than repeat a notification Phil has not yet acted on.
+
+**A line of inquiry that looked like a real, previously-uncaught defect and was checked out and correctly dropped.** Every nightly-log entry from the file's oldest-at-bottom tail carries the literal date "2026-11-22" in its own heading text, while today is 2026-12-08, which first read as a stale/copy-pasted date bug worth gating. Checked rather than assumed: those are genuinely the last entries this heavyweight "Scheduled operator cycle" prompt wrote before today, because the much more frequent "PM check-in"/"Hourly check-in" cycles log to `CHECKIN-LOG.md` instead, confirmed by reading that file's own tail (hourly entries dated through 2026-12-08 03:51, all "nothing measurable moved"). No date-drift defect exists; this prompt's own cadence is simply rare, and the gap between its last entry and today's is real elapsed time, not a stale citation.
+
+**Also confirmed directly:** this file is newest-first (its own line 3), and `gate_nightly_log_ordering` exists specifically to catch an entry landing after the day has moved on; this entry is prepended at the top for that reason, not appended to the physical end of the file.
+
+**Went well:** did not trust a plausible-looking "stale date" finding without checking the actual mechanism first; would have wasted a cycle building a gate for a problem that does not exist.
+
+**Did not go well:** nothing new to ship this cycle either; every lane that is not genuinely Phil-gated has been exhausted for weeks, confirmed again rather than assumed.
+
+**Changing next cycle:** nothing; no new defect class found, so no new preflight gate (Step 10b).
+
+**Next:** unchanged from issue #42/#67 and `OWNER-ACTIONS.md`'s top item: the two-click Routine-disable (reduce the PM-twin cadence) and the `ops/run_preflight.sh` prompt substitution are both fully built, reversible, two-minute owner actions and remain the highest-value next step, ahead of any further autonomous re-verification.
+
+Regenerated the dashboard (merged onto a concurrent cycle's own fresher regen rather than overwrite it, per Step 11b). Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~04:4x slot): previous work confirmed finished via a full live preflight, every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as every recent cycle.
