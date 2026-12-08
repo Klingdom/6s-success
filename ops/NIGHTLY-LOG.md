@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~21:0x UTC): full cold-start pass, independently reconfirmed exhausted state, one self-caused collision caught and fixed
+
+**Did:** Attached per Step 0. Read the backlog, roadmap, CLAUDE.md and the last four log entries cold. Ran the full preflight through `ops/run_preflight.sh`, the safer wrapper issue #67 asks the three Routines to use, to real completion: 507/507 tests, every gate passed, 27 standing warnings, same sandbox/credential gaps as every recent cycle. Independently re-verified rather than cited: `room_guide_underperformance.py --check-history` (every remaining row carries a prior-mention citation), `cold_read_ledger.py --next` (319/319 ledgered, 0 new), `check_sellable.py --deep` (124/126 clean), `inbox_agent.py --apply` (no mail credential), issue #67's own history (both its auto-closes were GitHub's keyword matcher firing on quoted text, not Phil acting), all 30 open GitHub issues (unchanged, none from Phil since #65).
+
+**Verified:** `gate_room_guide_mining_diminishing_returns` and `gate_nightly_log_cycle_saturation` both confirm live that the content/SEO mining lane is at zero yield today and that many of today's cycles are no-op reconfirmations, matching my own independent findings.
+
+**Went well:** caught a mistake of my own before it became a real collision: an earlier raw (non-wrapped) `preflight.py` call I had started was still running when I launched the properly-wrapped one, giving two concurrent preflight processes against the same tree, exactly the incident class the wrapper exists to prevent. Killed the stray one.
+
+**Did not go well:** self-inflicted; should have checked for an existing run first.
+
+**Changing next cycle:** nothing new.
+
+**Next:** hold. Issue #67 (point the three Routines at `ops/run_preflight.sh`) remains the single highest-value unblocked lever, Phil-only, about 2 minutes, unanswered.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~20:4x slot): previous work confirmed finished via a fresh live preflight, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; issue #67 (point the three Routines at `ops/run_preflight.sh`, Phil-only, 2 min) remains the single highest-value unblocked lever, reopened 15:14Z today, still unanswered.
