@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~19:4x slot): previous work confirmed finished via a fresh full live preflight, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold; same owner gates as every recent cycle, nothing new to hand off. The two-click fix on issue #42/#67 (disable the PM-twin Routines, or paste the run_preflight.sh substitution) is still the single highest-value unblocked lever and is Phil-only.
+
+Attached per Step 0 (real unshallow, checkout main, ff-only onto origin/main, 5 commits fast-forwarded, tree clean before starting). Previous work (19:1x PM check-in) confirmed finished: tree was clean and pushed.
+
+Ran `preflight.py --skip-tests` live with no external timeout wrapper, after nearly wrapping it in one and catching the mistake before launching it (the documented killed-generator anti-pattern this log names dozens of times). It exceeded the foreground window and moved to background; waited for its real completion rather than citing a prior cycle. Mid-run, `git status` briefly showed ~30 `site/zones/*.html` files modified while `gate_generator_ownership` rebuilt and compared them; did not report that mid-run snapshot as a result, waited for the process to actually exit. Finished clean: exit 0, every gate passed, 30 standing warnings (no SSH key, no Stripe credential, no local `build/heroes/` or book `.jpg` here), `cycle_signal` recorded a fresh clean pass, and the tree resolved back to only `ops/cycle-signal.json` touched.
+
+Verified, not cited: issue #67 reread live, still open at its 15:14Z reopen (the live Routines' `updated_at` unchanged since 2026-09-10, Phil's paste has not happened). All 30 open GitHub issues unchanged, none from Phil since #65. 0 open PRs. `owner_notify_claim.py --check`: floor not elapsed (sent 2026-12-06T21:47:11Z), correctly no repeat push. `OWNER-ACTIONS.md`'s top item and `BACKLOG-2026-09-07.md` sections 2-6 reread directly: sections 2-4 archived/Done, section 5 Hold pending traffic, section 6 the same owner gates. No closeable item found.
+
+Not re-running the room-guide/cold-read mining sweeps this slot: multiple independent passes already reached zero-yield today; redoing them adds to the exact redundant-cycle cost issue #42/#67 names.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~19:1x slot): previous work confirmed finished without a redundant full preflight, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; same owner gates as every recent cycle, nothing new to hand off.
