@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~21:1x slot)
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
+
+Attached per Step 0 (16 commits fast-forwarded, tree clean). Previous work confirmed finished, not cited: already clean and pushed at `7a93e70e0`. Ran `ops/run_preflight.sh --skip-tests` via the background wrapper (no foreground timeout risk): every gate passed, 30 standing warnings.
+
+Verified, not cited: 30 open GitHub issues unchanged, none from Phil since #65 (37 days). `room_guide_underperformance.py --check-history` fresh: every room 0-5% uncovered, every remaining partial row already carries a prior-mention citation (spot-checked two by grep). `CHECKIN-LOG.md` still reads "nothing measurable moved" each hour, the cadence-cost issue #42 already named and closed with Phil's one-click answer still untaken. `owner_notify_claim.py --check`: floor not elapsed (~47h of 48h), no repeat push sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~21:0x UTC): full cold-start pass, independently reconfirmed exhausted state, one self-caused collision caught and fixed
 
 **Did:** Attached per Step 0. Read the backlog, roadmap, CLAUDE.md and the last four log entries cold. Ran the full preflight through `ops/run_preflight.sh`, the safer wrapper issue #67 asks the three Routines to use, to real completion: 507/507 tests, every gate passed, 27 standing warnings, same sandbox/credential gaps as every recent cycle. Independently re-verified rather than cited: `room_guide_underperformance.py --check-history` (every remaining row carries a prior-mention citation), `cold_read_ledger.py --next` (319/319 ledgered, 0 new), `check_sellable.py --deep` (124/126 clean), `inbox_agent.py --apply` (no mail credential), issue #67's own history (both its auto-closes were GitHub's keyword matcher firing on quoted text, not Phil acting), all 30 open GitHub issues (unchanged, none from Phil since #65).
