@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~23:1x slot): previous work confirmed finished via a fresh live preflight, caught my own first-attempt killed-process mistake before it shipped, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the preceding ten cycles today.
+
+Attached clean (ff-only, tree clean). Previous work (22:4x cycle, `a47782da8`) confirmed finished: pushed, dashboard regenerated, preflight 0 FAIL.
+
+Caught my own mistake before shipping it: first attempt ran `preflight.py` under a raw `timeout 280` wrapper, exactly the pattern `ops/run_preflight.sh`'s own docstring warns against (killed generator mid-chain risk). Killed that process, reran correctly via `ops/run_preflight.sh` (detached, no foreground cap): every gate passed, 30 warnings, `cycle_signal` clean pass.
+
+Verified fresh, not cited: 30 GitHub issues unchanged, all `decision`/`blocked-on-art`, none from Phil since #65; last Phil commit still 2026-11-01 (37 days). `BACKLOG-2026-09-07.md` sections 1b-5 reread directly: every row archived-done or explicitly Hold/owner-gated. Issue #42's notify floor (22:16:08Z) not yet elapsed, no repeat sent.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~22:4x slot): previous work confirmed finished via an independent live preflight, floor for the issue #67 push not yet re-cleared (last sent 4 min before this slot started), holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the preceding nine cycles today.
