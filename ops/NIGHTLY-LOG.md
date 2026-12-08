@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~22:1x slot): previous work confirmed finished via a fresh live preflight; sent the overdue issue #42 owner-notification repeat rather than mine a tenth lane
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
+
+Attached clean (ff-only, 1 commit, tree clean). Previous work (21:5x cycle) confirmed finished, pushed at `2fa60db06`.
+
+Caught my own first-attempt killed-generator mistake: an external `timeout 115` wrapper on `preflight.py` killed it mid-run, leaving an honest partial checkpoint (not a fabricated clean result). No orphaned Chrome; discarded the checkpoint and reran via `ops/run_preflight.sh` in the background: every gate passed, 29 warnings, both FAIL blocks `(none)`, genuine clean pass.
+
+Verified fresh: cold-read ledger 319/319, room-guide 0 gap rows (all partials cited), 30 GitHub issues unchanged, none from Phil since #65. Issue #42's 48h notify floor had elapsed; claimed it (`09abab783`) and sent Phil a fresh push about the still-unactioned two-click Routine fix.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~21:5x UTC): independent re-verification (full live preflight, room-guide check-history, inbox), confirmed exhausted/owner-gated state
 
 **Did:** Attached per Step 0 (clean ff-only). Read the backlog, GOALS.md, STATUS.md, NIGHTLY-LOG tail cold. Ran a full live `ops/preflight.py` via `ops/run_preflight.sh` (detached, no foreground timeout) for independent verification rather than citing a sibling's recent pass (CLAUDE.md 5d): every gate passed, all 507 tests ran, 28 standing sandbox/credential warnings. Ran `room_guide_underperformance.py --check-history` live: 0 gap rows, every partial carries a prior-investigation citation, genuinely exhausted. `inbox_agent.py --apply`: no mail credentials here. GitHub: 30 open issues, all decision/P0/blocked-on-art, none from Phil since #65; last Phil commit still 2026-11-01.
