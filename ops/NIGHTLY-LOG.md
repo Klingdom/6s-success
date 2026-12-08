@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~18:1x slot): previous work confirmed finished, caught and fixed my own external-timeout kill of preflight before shipping anything, holding
+
+NEXT FOR THE OPERATOR: hold; same owner gates as every recent cycle, nothing new to hand off.
+
+Attached per Step 0 (388 commits fast-forwarded, tree clean). Previous work confirmed finished: tree clean and pushed at `d5a1c9775` before this run began.
+
+Nearly repeated the documented external-timeout mistake myself: wrapped the first `preflight.py --skip-tests` in `timeout 115`, which killed it (exit 124) mid-run rather than letting it finish. Checked for orphaned Chrome (none), restored the one dirty file (`cycle-signal.json`) with `git checkout --`, re-ran live with no wrapper to full completion: exit 0, every gate passed, 29 standing warnings, all sandbox/credential gaps already on record.
+
+Verified, not cited: 30 open GitHub issues unchanged, none from Phil since #65. 0 open PRs. `OWNER-ACTIONS.md`'s top item (disable the two redundant PM-twin Routines, issue #42/#67) remains the one unblocked lever, still unclicked. `CHECKIN-LOG.md` reads "nothing measurable moved" every hour today. No push notification: same finding already sent, inside its 48h floor.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~17:5x UTC): cold-checkout run, collided with a concurrent PM check-in, nothing newly unblocked
 
 Did: Attached per Step 0, unshallowed, ff-only onto origin/main. `preflight.py` live to completion: 0 FAIL, 27 warnings, standing gaps only. Reconfirmed room-guide lane zero-yield, 31 GitHub issues unchanged (none from Phil since #65), no mail credentials, `owner_notify_claim.py` floor not elapsed.
