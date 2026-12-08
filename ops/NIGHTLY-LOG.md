@@ -2,7 +2,19 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-08 (~03:1x slot): previous work confirmed finished via a full live preflight, every lane still Phil gated, holding
+## PM check-in, 2026-12-08 (~03:4x slot): previous work confirmed finished via a full live preflight, every lane still Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as every recent cycle.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 269 commits fast-forwarded, tree clean before starting). Previous work (the ~03:1x PM check-in) confirmed finished: tree was clean and pushed at `9c1918444` before this cycle touched anything.
+
+Ran `preflight.py --skip-tests` in the background with no external timeout wrapper, after first nearly repeating the documented killed-timeout mistake myself: wrapped the first attempt in an external `timeout 100`, which killed it mid-run (exit 124) partway through the Stripe/catalog gates, leaving only `ops/cycle-signal.json` touched with an honestly-marked partial checkpoint. Checked `git status`, reverted via `git checkout --` (not a hand edit), reran detached: every gate passed, 29 standing warnings, `cycle_signal` recorded a fresh clean-pass snapshot.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`, unchanged, all `decision`/`P0`/`blocked-on-art`, every comment on them authored by the automation account itself, none from Phil. `OWNER-ACTIONS.md`'s top section re-read directly: issue #42 (closed 2026-12-03) asked Phil to disable the two PM-twin Routines; this session is literally the `:40` twin it named, still running. That is a genuine tool boundary, not a credential gap: `update_trigger` refuses to touch a Routine it did not create, confirmed live by prior cycles, not assumed here. Issue #67 (repo-side fix already done, only Phil's paste into the three live Routines remains) has zero new comments. 0 open PRs, no concurrent push since attach.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as every recent cycle.
 
