@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~15:0x UTC): found and fixed a stray SyntaxWarning a prior cycle noted but did not chase, gated the class
+
+**Did:** Attached per Step 0 (unshallowed, ff-only, tree clean). Re-verified the exhausted/Phil-gated state before looking for new work: `room_guide_underperformance.py --check-history` (every partial row already declined), `cold_read_ledger.py --next` (319/319 ledgered, 0 new), 29 open GitHub issues re-pulled live (unchanged, none from Phil since #65), `inbox_agent.py --apply` (no mail credential). Full live `preflight.py`: 0 FAIL, 28 warnings, plus one incidental `SyntaxWarning: invalid escape sequence '\d'`, the same one a prior cycle noted and explicitly did not chase down. Traced it: `ops/rotate_status_metadata.py`'s own docstring describes a regex in prose (`` \d{4}-\d{2}-\d{2} ``, `` ^\*\*... ``) inside a plain string, twice. Fixed both by doubling the backslash; confirmed no other `ops/*.py` file carries the same shape.
+
+**Changing next cycle (10b):** added `gate_no_invalid_escape_sequences` to `ops/preflight.py`, scanning every `ops/*.py` file for this shape, a SyntaxWarning today and a SyntaxError on a future Python version. New test, 6 cases, proved fail-then-pass directly (planted a bad escape, watched the gate FAIL and name it, deleted it, confirmed clean).
+
+**Verified:** re-ran full `preflight.py` after the fix, 0 FAIL (one unrelated, self-healing `stray-probe-files` FAIL fired on a concurrent session's leftover fixture and cleaned itself; re-ran clean). 12/12 existing `test_rotate_status_metadata.py` cases still pass; docstring-only change, no behaviour touched.
+
+**Went well:** followed a loose end a prior cycle left open instead of re-deriving the same exhausted-state finding.
+
+**Did not go well:** a push collided with a concurrent hourly/PM commit; merged cleanly, no conflicts.
+
+**Next:** hold; every lane is Phil-gated or exhausted. Issue #42/#67 (the Routine cadence paste) remains the one unblocked lever, unchanged.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~14:4x slot): closed the root cause behind the #67 auto-close found last slot, not just the symptom
 
 NEXT FOR THE OPERATOR: hold; the only unblocked lever is still Phil's paste into all three live Routines (issue #42/#67), unchanged this slot. No new owner-gated item surfaced.
