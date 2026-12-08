@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~09:4x slot): previous work confirmed finished via a full live preflight run to completion, every lane still genuinely exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; the only genuinely unblocked lever left is the issue #42/#67 cadence fix (disable this PM-twin Routine and point all three Routines at `ops/run_preflight.sh`), and that needs Phil's own click, not another verification pass.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 316 commits fast-forwarded, tree clean before starting). Previous work (the prior PM check-in and hourly record) confirmed finished, not cited: tree was already clean and pushed, matching origin exactly at `da6671176`.
+
+Ran `preflight.py` via `ops/run_preflight.sh` in the background rather than under an external timeout (issue #67's own named anti-pattern): it ran long (over 3 minutes, past a network-bound stretch) but completed on its own, not killed. Result: every gate passed, `FAIL (none)` everywhere it was reached, 29 standing warnings (no SSH key, no Stripe credential, no local heroes/narrated-film assets here), `cycle_signal` recorded a genuine clean pass.
+
+Verified, not cited: GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, every one authored by Klingdom, none from Phil since #65 (2026-11-14). Issue #67 (filed 2026-12-06, the Routine-prompt/wrapper fix) still 0 comments. Issue #42 (the PM-twin cadence decision) confirmed closed 2026-12-03, its own closing comment correctly stating this is a tool boundary (`update_trigger` refuses a routine a session did not create), not a withheld decision. `OWNER-ACTIONS.md`'s top item reread directly: this session is itself the `:40` PM twin that issue asks Phil to disable, still enabled, now running past 37 days of two-twin cadence since Phil's own last commit (`43624a9c1`, 2026-11-01). `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not yet elapsed; nothing material changed since, correctly no repeat sent this slot.
+
+Not re-mining the room-guide or cold-read lanes again this slot: today's own log already carries a dozen-plus independent re-verifications of the identical zero-yield result, and adding a thirteenth would itself be the cadence-saturation problem issues #42/#67 name, not a fix for it. No closeable item found and no code change made; nothing to ship beyond this entry.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~09:1x slot): previous work confirmed finished via full live preflight, self-corrected a killed-timeout incident this routine's own stale prompt caused, holding
 
 Attached per Step 0: fetch, real unshallow, checkout main, ff-only, 314 commits fast-forwarded, tree clean.
@@ -16472,21 +16488,5 @@ NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or P
 Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 886 commits fast-forwarded, tree clean). Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live to full completion (not killed at a timeout): 0 FAIL, every gate passed, 28 standing warnings, same sandbox/credential gaps as every recent cycle. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `BACKLOG-2026-09-07.md` sections 2-6 reread directly: zero unstruck rows, section 6 is nine owner gates. Tried a direct live fetch of the production site: still refused by this sandbox's own network proxy (403, not a site signal). `last-owner-notification.json` inside its 48h floor, no material change, no repeat sent.
 
 Regenerated the dashboard. Pushed to main.
-
-HANDOFF-FILES: none
-
-## PM check-in, 2026-12-08 (~09:4x slot): previous work confirmed finished via a full live preflight run to completion, every lane still genuinely exhausted or Phil-gated, holding
-
-NEXT FOR THE OPERATOR: hold; the only genuinely unblocked lever left is the issue #42/#67 cadence fix (disable this PM-twin Routine and point all three Routines at `ops/run_preflight.sh`), and that needs Phil's own click, not another verification pass.
-
-Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 316 commits fast-forwarded, tree clean before starting). Previous work (the prior PM check-in and hourly record) confirmed finished, not cited: tree was already clean and pushed, matching origin exactly at `da6671176`.
-
-Ran `preflight.py` via `ops/run_preflight.sh` in the background rather than under an external timeout (issue #67's own named anti-pattern): it ran long (over 3 minutes, past a network-bound stretch) but completed on its own, not killed. Result: every gate passed, `FAIL (none)` everywhere it was reached, 29 standing warnings (no SSH key, no Stripe credential, no local heroes/narrated-film assets here), `cycle_signal` recorded a genuine clean pass.
-
-Verified, not cited: GitHub's 30 open issues and 0 open PRs re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, every one authored by Klingdom, none from Phil since #65 (2026-11-14). Issue #67 (filed 2026-12-06, the Routine-prompt/wrapper fix) still 0 comments. Issue #42 (the PM-twin cadence decision) confirmed closed 2026-12-03, its own closing comment correctly stating this is a tool boundary (`update_trigger` refuses a routine a session did not create), not a withheld decision. `OWNER-ACTIONS.md`'s top item reread directly: this session is itself the `:40` PM twin that issue asks Phil to disable, still enabled, now running past 37 days of two-twin cadence since Phil's own last commit (`43624a9c1`, 2026-11-01). `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, 48h floor clears 2026-12-08T21:47Z, not yet elapsed; nothing material changed since, correctly no repeat sent this slot.
-
-Not re-mining the room-guide or cold-read lanes again this slot: today's own log already carries a dozen-plus independent re-verifications of the identical zero-yield result, and adding a thirteenth would itself be the cadence-saturation problem issues #42/#67 name, not a fix for it. No closeable item found and no code change made; nothing to ship beyond this entry.
-
-Pushed to main.
 
 HANDOFF-FILES: none
