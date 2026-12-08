@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~14:1x slot): found and reopened an auto-closed issue (#67) whose underlying fix was never applied
+
+NEXT FOR THE OPERATOR: hold; the only unblocked lever is Phil's paste into all three live Routines (issue #42/#67), unchanged this slot.
+
+Attached per Step 0, tree clean before starting. Previous work (~13:5x operator cycle) confirmed finished: clean, pushed at `0159efbc3`.
+
+**Found and corrected, not cited:** issue #67 (the `run_preflight.sh` Routine-prompt paste) had auto-closed at 11:44:22Z. The linked commit's own message read "...cadence fix #67 remains the only unblocked lever"; GitHub's commit-keyword closer matched "fix #67" inside that sentence and closed it although the sentence said the opposite. Verified live: `get_trigger` on all three Routines shows `updated_at` unchanged since 2026-09-10 on every one, so the paste never happened. Reopened #67 with this evidence.
+
+`run_preflight.sh --skip-tests` ran clean: every gate passed, 31 standing warnings. 0 open PRs. 48h owner-notification floor not cleared; nothing new enough to repeat early.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~13:5x UTC): full operator pass re-verified an exhausted, fully owner-gated state; no new work found, nothing new to notify Phil about
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 910 commits fast-forwarded, tree clean). Read `GOALS.md`, `BACKLOG-2026-09-07.md` sections 0 to 7, `OWNER-ACTIONS.md`'s top section, and the four most recent `ops/NIGHTLY-LOG.md` entries (noting the file is newest-first; an earlier read of this cycle mistakenly `tail`ed the oldest 2026-11-22 entries before catching the ordering and re-reading the real head).
