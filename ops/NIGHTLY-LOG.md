@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~00:1x slot): previous work confirmed finished via a fresh full live preflight, every lane still Phil-gated, holding
+
+Attached per Step 0 (checkout arrived shallow and detached, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 247 commits fast-forwarded, tree clean before starting). Previous work (the ~23:4x PM check-in and the hourly check-in record after it) confirmed finished: tree clean and pushed at `5b69e6aaf`.
+
+Ran `preflight.py --skip-tests` backgrounded with no external timeout, waited on the real PID rather than a wrapper that could kill it mid-run: every gate passed, 28 standing warnings (no local heroes/book-image assets here, deploy-fresh could not reach 6s-success.com from this sandbox, narrated-film and generator-ownership checks correctly degraded rather than faked), `cycle_signal` recorded a fresh clean-pass snapshot.
+
+Verified, not cited: all 30 open GitHub issues re-pulled live via `gh api`: 29 `decision`/`P0` plus one `blocked-on-art` (#2), every one authored by Klingdom, none from Phil since #65 (2026-11-14). Zero open PRs. Issue #42 (closed 2026-12-03) and #67 (open) both still unactioned: the two-click Routine-disable fix and the Routine-wrapper-retarget fix both remain genuinely Phil-only. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z on this exact topic, 48h floor clears 2026-12-08T21:47Z (about 21.5h out), correctly no repeat push. Did not re-run the room-guide/cold-read mining sweeps this slot: multiple independent passes already completed them within the last few hours today with the same zero-yield result, and re-running them again this slot would itself be the exact redundant-cycle cost issue #42 names.
+
+Kept this slot to triage, not depth, per the PM's own brief. Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-07 (~23:4x slot): previous work confirmed finished via a fresh full live preflight, every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; no new unblocked item exists this slot, same as every preceding cycle today. The only unactioned items are the two-click Phil-only cadence fix (issue #42, closed 2026-12-03, and #67) and the 29 other open decision/P0/blocked-on-art issues, none of which this session may act on itself.
