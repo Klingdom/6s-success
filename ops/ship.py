@@ -113,9 +113,12 @@ def main() -> int:
     # edited. This repo's convention is to close issues explicitly via `gh
     # api`, never via a commit keyword, so any match here is a mistake to fix
     # in the message, not an intentional close to allow through.
-    if msg and "--allow-close-keyword" not in sys.argv:
-        hit = re.search(
-            r"\b(close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#\d+", msg, re.I)
+    CLOSE_KEYWORD_RE = re.compile(
+        r"\b(close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#\d+", re.I)
+    allow_close_keyword = "--allow-close-keyword" in sys.argv
+
+    if msg and not allow_close_keyword:
+        hit = CLOSE_KEYWORD_RE.search(msg)
         if hit:
             print("  REFUSING: commit message contains %r, which GitHub "
                   "reads as a closing keyword and will auto-close that "
@@ -173,6 +176,35 @@ def main() -> int:
             return 1
     else:
         step("commit", True, "nothing to commit")
+
+    # 1b. Re-check every commit about to be pushed, not just the -m text
+    # just committed. Found live 2026-12-08: the commit that ADDED the
+    # -m guard above still auto-closed issue #67 a second time, because
+    # its own multi-paragraph body quoted the original offending sentence
+    # ("...commit message read \"...cadence fix #67 remains...\"") and that
+    # commit was made with a plain `git commit`, not through this file, so
+    # the -m check above never saw it; ship.py was only called afterward to
+    # push what was already committed. GitHub's matcher reads the whole
+    # commit message (subject and body), so this has to too, on every
+    # commit about to leave this machine, regardless of how it was made.
+    git("fetch", "-q", "origin")
+    ahead = git("log", "--format=%H%x00%B%x03",
+               "origin/main..HEAD").stdout
+    if ahead and not allow_close_keyword:
+        for entry in ahead.split("\x03"):
+            entry = entry.strip("\n")
+            if not entry:
+                continue
+            sha, _, body = entry.partition("\x00")
+            hit = CLOSE_KEYWORD_RE.search(body)
+            if hit:
+                print("  REFUSING: commit %s's message contains %r, which "
+                      "GitHub reads as a closing keyword and will "
+                      "auto-close that issue on push. Reword that commit "
+                      "(amend/rebase) or pass --allow-close-keyword if the "
+                      "issue is genuinely being closed by it." %
+                      (sha[:9], hit.group(0)))
+                return 1
 
     # 2. Push, retrying against the sessions that push every few minutes.
     pushed = False

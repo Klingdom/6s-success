@@ -123,6 +123,36 @@ def case_allows_safe_reference() -> str:
         return ""
 
 
+def case_refuses_preexisting_commit_body() -> str:
+    """The real 2026-12-08 recurrence: a commit made with plain `git commit`
+    (not through ship.py -m) whose multi-line BODY, not its subject, quotes
+    the close-keyword pattern. ship.py is then called only to push it
+    (no -m, since there is nothing left to stage), which must still refuse."""
+    with tempfile.TemporaryDirectory() as base:
+        repo, origin = make_repo(base)
+        before = origin_head(origin)
+        with open(os.path.join(repo, "README.md"), "a") as f:
+            f.write("change\n")
+        git(repo, "add", "-A")
+        git(repo, "commit", "-q", "-m", "Guard against the keyword bug",
+            "-m", "Issue #67 auto-closed because a message read "
+                  "\"...cadence fix #67 remains the only unblocked lever\".")
+
+        r = subprocess.run(
+            [sys.executable, "ops/ship.py", "--no-deploy"],
+            cwd=repo, capture_output=True, text=True, timeout=60)
+
+        after = origin_head(origin)
+        if after != before:
+            return "ship.py pushed a close-keyword commit body to origin: %s -> %s" % (
+                before, after)
+        if r.returncode == 0:
+            return "ship.py should refuse (exit nonzero); got exit 0: %r" % r.stdout
+        if "REFUSING" not in r.stdout:
+            return "refusal should say REFUSING: %r" % r.stdout
+        return ""
+
+
 def case_override_flag_allows_it() -> str:
     """--allow-close-keyword lets a genuine close through."""
     with tempfile.TemporaryDirectory() as base:
@@ -148,6 +178,8 @@ def main() -> int:
         ("refuses a mid-sentence 'fix #N'", case_refuses_fix_keyword),
         ("refuses closes/resolved/Fixes variants", case_refuses_closes_resolved_variants),
         ("allows a safe non-keyword reference", case_allows_safe_reference),
+        ("refuses a pre-existing commit whose body hits the pattern",
+         case_refuses_preexisting_commit_body),
         ("--allow-close-keyword lets a genuine close through", case_override_flag_allows_it),
     ]
     fails = []
