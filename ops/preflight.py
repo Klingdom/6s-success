@@ -84,6 +84,7 @@ import subprocess
 import sys
 import time
 import traceback
+import warnings
 
 import browser as B
 import b9_claims
@@ -34244,6 +34245,64 @@ def gate_batch_main_ignores_failed() -> None:
              % (len(bad), bad))
 
 
+def check_invalid_escape_sequence(src: str, filename: str = "<module>") -> str | None:
+    """Returns a one-line "line N: message" reason, or None, for a bare
+    invalid escape sequence (e.g. a literal `\\d` inside a plain string
+    instead of a raw one), which Python already reports as a SyntaxWarning
+    and a future version turns into a SyntaxError.
+
+    Found 2026-12-08: a routine preflight run printed one stray
+    `SyntaxWarning: invalid escape sequence '\\d'` from an `<unknown>`
+    source mid-run, noted in ops/NIGHTLY-LOG.md and explicitly not chased
+    down that cycle because it was not one of the gates' own reported
+    warnings. Traced this cycle to ops/rotate_status_metadata.py's own
+    docstring, which was describing a regex in prose (`` `\\d{4}-\\d{2}-
+    \\d{2}` ``, `` `^\\*\\*...` ``) rather than running one, so compiling the
+    module raised the warning twice over, once per literal. Fixed by
+    doubling each backslash; checked no other ops/*.py file carries the
+    same shape before concluding this was a single-file slip rather than a
+    pattern worth a broader fix.
+
+    Only reports the first SyntaxWarning `compile()` surfaces for a given
+    source: CPython does not reliably enumerate every instance in one
+    pass (confirmed directly: a synthetic string with two separate bad
+    escapes on different lines only ever yielded one captured warning),
+    so a file with more than one still needs a fix-and-recheck cycle, same
+    as this one did. That is a known limitation, not a false negative this
+    gate is unaware of.
+    """
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        try:
+            compile(src, filename, "exec")
+        except SyntaxError:
+            return None
+        syn = [w for w in caught if issubclass(w.category, SyntaxWarning)]
+    if syn:
+        first = syn[0]
+        return "line %s: %s" % (first.lineno, first.message)
+    return None
+
+
+def gate_no_invalid_escape_sequences() -> None:
+    """Scans every ops/*.py file for an invalid escape sequence that
+    compiles today with a SyntaxWarning and a future Python version turns
+    into a SyntaxError. See check_invalid_escape_sequence()'s own docstring
+    for the real instance this was found from.
+    """
+    bad = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "ops", "*.py"))):
+        src = io.open(p, encoding="utf-8", errors="replace").read()
+        problem = check_invalid_escape_sequence(src, p)
+        if problem:
+            bad.append("%s: %s" % (os.path.basename(p), problem))
+    if bad:
+        fail("no-invalid-escape-sequences",
+             "%d file(s) carry an invalid escape sequence, a SyntaxWarning "
+             "today and a SyntaxError in a future Python version: %s"
+             % (len(bad), bad))
+
+
 ROUTINE_PROMPT_REQUIRED_LINES = [
     "Never write a customer's name, email or address into this repository.",
     "The buyer's identity is in Stripe and must never be written into this "
@@ -34636,6 +34695,7 @@ def main() -> int:
     run_gate(gate_binary_files_protected)
     run_gate(gate_test_rotation_isolated)
     run_gate(gate_batch_main_ignores_failed)
+    run_gate(gate_no_invalid_escape_sequences)
     run_gate(gate_routine_prompt_current)
     run_gate(gate_thanks_page_refund_promises)
     run_gate(gate_page_ownership_registry)

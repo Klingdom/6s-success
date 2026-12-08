@@ -45,7 +45,7 @@ which is the real reason `gate_living_docs_total_size_tripwire` kept
 warning on STATUS.md cycle after cycle with this script reporting CLEAN
 every time: it was checking a file whose own entries it had never
 actually been able to see. Added "Corrected ", "PM check-in" and a bare
-`\d{4}-\d{2}-\d{2}` date to the allow-list; the max-date-keeping policy
+`\\d{4}-\\d{2}-\\d{2}` date to the allow-list; the max-date-keeping policy
 below needed no change, since its whole design (discussed next) already
 handles entries that are not in strict file order, which is exactly what
 unblocking this recognition gap exposes at scale.
@@ -54,7 +54,7 @@ Found again 2026-11-17, the same recognition gap a third time: a cycle
 had started prefacing a retained historical entry with the plain-text
 label "Prior entry, kept because the shape recurs: " before its own
 bold date, so the whole label line starts with that plain text, not
-with "**". ENTRY_START_RE's own anchor (`^\*\*...`) never matches a
+with "**". ENTRY_START_RE's own anchor (`^\\*\\*...`) never matches a
 line that does not open with "**", so every one of these 14 entries
 (32702 bytes, most of section 1's own size) folded invisibly into
 whichever entry above it did carry a recognised label, the identical
