@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~07:1x slot): previous work confirmed finished via a full live preflight, caught and reverted my own near-fabricated gate before shipping it, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
+
+Attached per Step 0 (unshallowed, checkout main, ff-only onto origin/main, 300 commits fast-forwarded, tree clean before starting). Previous work (~06:4x PM check-in) confirmed finished: tree clean, pushed at `b151a5ce8`.
+
+Nearly shipped a real mistake this slot. Read `ops/NIGHTLY-LOG.md` with `tail` to see "the newest entries" and found 128 occurrences of a stale date ("2026-11-22") in the trailing output, concluded every cycle for 16 days had been copying a stale date into its own header, and started writing a new preflight gate plus a test around that "finding." Before shipping it, re-checked with `head` instead: this file is newest-first, so `tail` shows the oldest entries, not the newest, exactly the misreading `gate_nightly_log_ordering`'s own docstring already warns about for a different symptom. The real top-of-file entries are correctly dated 2026-12-08; there is no stale-date defect. Reverted both files (`git checkout --` on `ops/preflight.py` and `ops/check_nightly_log_fast.py`, deleted the new test) before anything was committed, so nothing fabricated reached main. Recording this as the failure it was rather than quietly dropping it (CLAUDE.md 0.4/54): a `tail` read of a newest-first log is the wrong tool and I used it anyway.
+
+Verified, not cited: `preflight.py --skip-tests` run live to completion: exit 0, every gate passed, 30 standing warnings (no SSH key, no Stripe credential, analytics/affiliate unreadable from this sandbox, same gaps every recent cycle names). `check_nightly_log_fast.py` clean. GitHub's 30 open issues re-pulled live: unchanged, every one `decision` or `blocked-on-art` (nine `P0`-tagged among them), none from Phil since #65; the most recently touched, #67 (2026-12-06), is itself a decision ask, not new unblocked work. `BACKLOG-2026-09-07.md` section 2's own 2026-11-29 note re-read: the room-guide lane's 55 gap/partial rows are each already investigated and correctly declined; no new keyword harvest has run since, so re-mining it now would only re-derive the same declines. `STATUS.md` section 0: no open claims. All three workstreams remain BLOCKED/BLOCKED/CLOSED.
+
+No small closing job found this slot once the near-miss above was reverted: preflight is clean, the dashboard was one run stale and has been regenerated, and no backlog row or GitHub issue is both genuinely unblocked and not already covered by a prior cycle's citation.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~06:4x slot): previous work confirmed finished via full live preflight, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold, because every lane independently reconfirmed exhausted or Phil-gated this slot, same conclusion as the last several dozen cycles.
