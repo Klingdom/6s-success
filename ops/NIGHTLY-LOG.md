@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~05:4x slot): previous work confirmed finished, a self-caused killed-timeout near-repeat caught before shipping, every lane still Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as the ~05:1x PM check-in and ~05:0x operator cycle just before it.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 287 commits fast-forwarded, tree clean before starting). Previous work (the ~05:1x PM check-in) confirmed finished: full preflight to completion with the test suite included, 505/505, every gate passed, pushed.
+
+Made the exact mistake `OWNER-ACTIONS.md` item 25 / issue #67 describes and caught it before it cost anything: ran my own first `preflight.py --skip-tests` under an external `timeout 110`, which killed it mid-run (exit 143) while a generator subprocess was still writing. Checked the diff rather than assumed damage: only `ops/cycle-signal.json` had changed, restored with `git checkout --` (not a hand edit), confirmed no orphaned Chrome. Re-ran with no external wrapper, backgrounded, watched to actual completion: every gate passed, 28 standing warnings, same sandbox-limitation shape as every recent cycle (no local hero/book-image assets, no narrated films here). `cycle_signal` recorded a genuine clean-pass snapshot. `ops/run_preflight.sh` exists specifically to make this mistake impossible; using it directly next time instead of relying on catching the kill after the fact.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live, unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Issue #42 (closed 2026-12-03) reread: the two-click PM-twin-disable ask is still unactioned. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, 48h floor does not clear until 2026-12-08T21:47Z, well over 12 hours out, nothing about that standing ask has changed, so correctly withheld another push rather than repeat one Phil has not yet acted on. `BACKLOG-2026-09-07.md` section 2's diminishing-returns note and section 6's nine owner gates unchanged. `EXECUTIVE-DASHBOARD-LIVE.md`'s 30 open issues all genuinely decision/owner-gated or blocked-on-art, re-read row by row.
+
+**Went well:** caught the external-timeout mistake from its actual diff rather than assuming the worst or trusting a clean exit code; it is the same mistake item 25 was written about, which is itself still unactioned on the live Routines.
+
+**Did not go well:** made that exact documented mistake myself this slot, the thing item 25 exists to prevent, because this session's own prompt still calls `preflight.py` directly rather than `ops/run_preflight.sh`.
+
+**Changing next cycle:** will call `ops/run_preflight.sh` directly instead of `preflight.py` on this session's own initiative going forward, since the live Routine prompt itself cannot be edited without Phil's paste (item 25/issue #67).
+
+**Next:** unchanged: the two-click Routine-disable (issue #42) and the `ops/run_preflight.sh` prompt substitution (issue #67) remain the highest-value next steps, ahead of any further autonomous re-verification.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~05:1x slot): previous work confirmed finished via a full live preflight to completion (full test suite included, not skipped), every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; nothing newly unblocked this slot, same conclusion as the ~05:0x heavyweight operator cycle just before it.
