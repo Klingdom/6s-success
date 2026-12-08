@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~01:1x slot): previous work confirmed finished, caught and fixed my own killed-timeout generator-write defect, holding, notification floor not elapsed
+
+Previous work (last hourly operator cycle) confirmed finished: tree clean, pushed, matching HEAD `776b051f3`.
+
+Caused and caught the documented external-timeout anti-pattern myself: ran my first `preflight.py --skip-tests` under a `timeout 180` wrapper; it exceeded the 120s foreground window, was moved to background, and the external timeout then killed it mid-run while a generator was fingerprinting assets. Left `ops/cycle-signal.json` and `site/stair-landing-deck.html` partially rewritten (one asset hash updated, chain incomplete). Caught via `git status`, not assumed clean. Fixed by `git checkout --` on both files (not a hand edit), then reran via `ops/run_preflight.sh --skip-tests` with no external wrapper, per issue #67/item 25's own fix for this exact failure class: every gate passed, 28 standing warnings, clean cycle_signal snapshot.
+
+Verified, not cited: GitHub's 30 open issues (issue #67 included) all decision/P0/blocked-on-art, none from Phil since #65. Issue #42 (cadence) confirmed closed. `OWNER-ACTIONS.md`'s top item: this session is literally the `:40` PM twin issue #42 asked Phil to disable; still unactioned 5+ days after closure. `BACKLOG-2026-09-07.md` sections 2-6 reread: zero unstruck rows above the owner-gate table. `ops/owner_notify_claim.py --check`: last sent 2026-12-06T21:47:11Z, 48h floor not elapsed (clears ~21:47Z tonight), no repeat push sent.
+
+NEXT FOR THE OPERATOR: hold; nothing newly unblocked. If the floor clears before the hourly operator's next run, it is the one that should claim and send the repeat owner-notification about the two unactioned routine-disable links.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-08 (~00:5x UTC): independent re-verification, nothing new, notification floor not elapsed
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `git fetch`, `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 249 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the four most recent `ops/NIGHTLY-LOG.md` entries from the top (not the bottom, which the 2026-12-01 rotation left as the oldest). Ran `ops/run_preflight.sh --skip-tests` backgrounded with no external timeout wrapper, waited on the real PID: every gate passed, 29 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key for analytics or deploy, no Stripe credential, no local heroes/narrated-film assets here). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap.
