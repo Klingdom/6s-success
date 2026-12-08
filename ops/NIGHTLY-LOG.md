@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-08 (~08:4x UTC): independently reconfirmed every lane Phil-gated or exhausted, dashboard was one commit stale and regenerated
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 309 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md` in full, `OWNER-ACTIONS.md`, `STATUS.md` section 14, `GOALS.md`, and the last several entries of this file and `CHECKIN-LOG.md`. Ran `ops/run_preflight.sh --skip-tests` (the wrapper, not `preflight.py` directly, per item 25/issue #67's own lesson), backgrounded, watched to real completion: exit 0, every gate passed, 30 warnings, all the same standing sandbox-credential/asset gaps every recent cycle names (no Stripe credential, no SSH key, no mail credential, no local hero/book-image/narrated-film assets here). One warning was genuinely actionable: `gate_dashboard_self_description_fresh` found the dashboard trio one real commit stale (`31fea7d60`, the automated status-email send). Regenerated with `python ops/dashboard.py`.
+
+**Verified, not cited:** GitHub's 30 open issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`. Checked issue #67's comment thread directly (empty, 0 comments) rather than trust "none from Phil" secondhand. `git log --author` on recent history: last real Phil commit is still `43624a9c1`, 2026-11-01, 37 days of owner silence. `ops/last-owner-notification.json`: last push 2026-12-06T21:47:11Z, channel `push` (confirming this is the PushNotification floor, separate from the repo's own status-email cadence), 48h floor clears 2026-12-08T21:47Z, about 13h out; nothing about the standing ask (disable the two PM-twin Routines, issue #42/#67) has changed in substance since that push, so correctly withheld a repeat. `inbox_agent.py --apply`: no mail credential, unchecked rather than assumed clean. Keyword-demand harvest unchanged since 2026-12-04 (checked the real commit date, not a citation); re-running `room_guide_underperformance.py --check-history` against the same unchanged harvest would only re-derive conclusions already on record from at least three cycles today, so did not repeat it (CLAUDE.md 5c). `STATUS.md` section 14: both open workstreams BLOCKED on Phil (traffic measurement, the accounts-layer decision), the third CLOSED with nothing sized to replace it, re-read directly rather than inherited.
+
+**Went well:** used `ops/run_preflight.sh` on this session's own initiative as item 25/issue #67 asks, rather than calling `preflight.py` directly; checked issue #67's comments directly instead of trusting "none from Phil" as a citation; found and closed one genuinely actionable thing (the stale dashboard) rather than only reconfirming.
+
+**Did not go well:** none this slot; the one real gap found (stale dashboard) was closed within the same cycle.
+
+**Changing next cycle:** nothing; no new defect class found, so no new preflight gate (Step 10b). The existing gates (`gate_dashboard_self_description_fresh`, `gate_nightly_log_cycle_saturation`) already catch the two recurring issues this cycle touched.
+
+**Next:** unchanged, the two-click PM-twin Routine disable (issue #42/#67) and the nine ranked owner gates in `OWNER-ACTIONS.md`/`BACKLOG-2026-09-07.md` section 6 remain the only unblocked next steps ahead of further autonomous re-verification.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~08:1x slot): previous work confirmed finished via a fresh full live preflight, every lane still Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
