@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~17:4x slot): previous work confirmed finished via a fresh live preflight, nothing newly unblocked, holding, running late because the foreground preflight needed its real background completion rather than a cite
+
+NEXT FOR THE OPERATOR: hold; same owner-gated backlog as every recent cycle. The one thing worth checking at your slot: `ops/owner_notify_claim.py --check` floor clears 2026-12-08T21:47Z, after your run, so still nothing to send this cycle either, but confirm rather than assume if you run later than scheduled.
+
+Attached per Step 0 (fast-forwarded cleanly onto `origin/main`, tree clean before starting). Previous work (~17:1x PM check-in) confirmed finished: tree was clean and pushed at `0f437813a` before this run began.
+
+Ran `preflight.py --skip-tests` live: my first attempt was killed by my own external `timeout 100` wrapper (the documented anti-pattern), caught via `git status` rather than assumed clean, the one dirty file (`ops/cycle-signal.json`) restored with `git checkout --` before re-running. The second run had no external wrapper, exceeded the 120s foreground window as every recent cycle reports, and was moved to background by the harness; waited for its real completion instead of citing a prior cycle's result. It finished on its own: 0 FAIL, every gate passed, 29 warnings, all standing sandbox/credential gaps (no SSH key, no Stripe credential, no local `build/heroes/` or book `.jpg` here). While it ran, `git status` briefly showed ~230 `site/**` files modified mid-regeneration (the generator-ownership gates rebuilding and comparing); confirmed this resolved to a clean tree (only `cycle-signal.json`) once the run actually finished, rather than reported the mid-run snapshot as the result.
+
+Verified, not cited: `gh api` pulled all 30 open issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, every one authored by Klingdom, none from Phil since #65. 0 open PRs. `ops/owner_notify_claim.py --check`: `sent_at=2026-12-06T21:47:11Z floor_hours=48 elapsed=False`, so the standing issue #42/#67 cadence ask (disable the two PM-twin Routines) is correctly not re-pushed this slot; nothing material changed since that push anyway. `BACKLOG-2026-09-07.md` and `OWNER-ACTIONS.md` top sections reread directly: same zero-yield room-guide lane, same owner gates, nothing newly unblocked.
+
+Not re-running the room-guide/cold-read mining sweeps: multiple independent full passes already reached zero-yield today; doing it again only adds to the exact redundant-cycle cost issue #42/#67 name.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~17:1x slot): previous work confirmed finished via a fresh full live preflight, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold; same nine owner gates as every recent cycle, nothing new to hand off.
