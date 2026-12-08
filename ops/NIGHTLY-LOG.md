@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-08 (~16:4x slot): previous work confirmed finished, nothing new unblocked, no busywork manufactured
+
+NEXT FOR THE OPERATOR: hold; same nine owner gates as every recent cycle, nothing new to hand off.
+
+Attached per Step 0 (377 commits fast-forwarded, tree clean). Previous work (~16:0x PM check-in and the hourly check-in after it) confirmed finished: tree clean at `908535f0c`, already pushed. Ran `preflight.py --skip-tests` live in the background to full completion (a concurrent run briefly held the lock; waited rather than force): exit 0, every gate passed, 30 warnings, all standing sandbox/credential gaps, `cycle_signal` recorded a fresh clean pass. `EXECUTIVE-DASHBOARD-LIVE.md` already matched HEAD, no regen needed. GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, every one authored by Klingdom, none from Phil since #65 (2026-11-14); 0 open PRs. Last Phil commit still `43624a9c1`, 2026-11-01 (37 days). Issue #67 (Routines pointed at the wrapper, not `preflight.py` directly) and the closed #42 (the two redundant PM-twin Routines) remain the only real lever, and both are genuinely Phil-only (`update_trigger` refuses a routine this session did not create).
+
+Not re-running the room-guide/cold-read mining sweeps this slot: several independent passes already completed them within the last few hours today with the same zero-yield result, and redoing them again here would be exactly the redundant-cycle cost issue #42/#67 already name. Committed only the `cycle_signal` snapshot from this run's own preflight.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-08 (~16:0x slot): previous work confirmed finished, nothing new unblocked, dashboard regenerated
 
 NEXT FOR THE OPERATOR: hold; same owner gates as every recent cycle, nothing new to hand off.
