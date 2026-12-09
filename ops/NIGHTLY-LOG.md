@@ -2,7 +2,21 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-09 (~07:1x slot): previous work confirmed finished via a fresh live preflight, nothing new unblocked, holding
+## PM check-in, 2026-12-09 (~07:4x slot): previous work confirmed finished via a fresh live preflight, nothing new unblocked, holding
+
+NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh, full checks found nothing genuinely unblocked.
+
+Attached per Step 0: real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `45b0f19c5`, 93 commits fast-forwarded, tree clean. Previous work (the 07:1x PM check-in and the 2026-12-09 scheduled operator cycle after it) confirmed finished, not cited: ran `preflight.py --skip-tests` live myself, backgrounded past this sandbox's documented 110s foreground wall on `gate_generator_ownership`, to real completion: every gate passed, 0 FAIL, 28 standing warnings, all previously diagnosed (no deploy SSH key, no Stripe credential, `build/heroes/` absent, no narrated films here). Discarded the foreground attempt's own stale partial checkpoint from `ops/cycle-signal.json` before the clean run overwrote it with a real one, so no half-finished state got committed.
+
+All 24 `rotate_*.py --check` scripts run individually: all CLEAN, nothing due. `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history` fresh: every partial row across every room still carries a prior-mention citation, zero-yield confirmed again (issue #42's own finding stands). Checked the weekly keyword-demand harvests this zero-yield finding depends on rather than assume they are current: both `keyword-demand.yml` (Wednesdays) and `keyword-demand-global.yml` (Thursdays) last ran clean on 2026-12-03 and 2026-12-04; next due 2026-12-10/11, not yet, so there is no unmined fresh harvest sitting unused today.
+
+GitHub's 30 open issues and 0 open PRs re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Read issue #67 in full rather than trust the count: it auto-closed itself twice on 2026-12-08 (GitHub's commit-keyword matcher firing on quoted text inside two different cycles' own commit messages), was correctly reopened both times, and a real second-recurrence fix already landed in `ops/ship.py` (it now scans every commit between `origin/main` and `HEAD`, not just the `-m` text, for the same keyword pattern before pushing). The underlying ask, pasting the `run_preflight.sh` substitution into the three live Routines, is still Phil-only and unchanged; not picked up here. `last-owner-notification.json`: last push 2026-12-08T22:16:08Z, inside its 48h floor, nothing material changed, none sent.
+
+No new workstream opened, no small closing job found: no red gate, no stale rotation, no stale ledger entry, no document drift on inspection.
+
+Pushed to main. Dashboard regenerated. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
 
 Attached per Step 0: real unshallow, ff-only onto `9c16d9691` (91 commits fast-forwarded), tree clean. Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live to full completion (backgrounded, about 4.5 minutes on the documented sandbox-slow `gate_generator_ownership`): both FAIL headers `(none)`, 29 standing warnings, all previously diagnosed. Discarded the run's own transient mid-pass `cycle-signal.json` diff rather than commit a partial result as final. All 24 `rotate_*.py --check` CLEAN. `room_guide_underperformance.py --check-history` fresh: every partial row across every room carries a prior-mention citation, zero-yield confirmed again. GitHub's 30 open issues and 0 open PRs re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65, last Phil commit still 38 days old. `last-owner-notification.json`: last push 2026-12-08T22:16:08Z (issue #42's cadence fix, still unactioned), inside its 48h floor, nothing material changed, none sent. No new workstream opened, no small closing job found or manufactured. Dashboard regenerated. Leaving the same standing owner-gated queue to the operator.
 
