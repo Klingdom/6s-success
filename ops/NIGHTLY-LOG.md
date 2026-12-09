@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~03:5x UTC): full preflight run to real completion, no new unblocked lane found
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout: real unshallow, ff-only onto `origin/main` at `ef5c0bf8b`, 61 commits fast-forwarded, tree clean. Read `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and recent `NIGHTLY-LOG.md` entries directly.
+
+**Verified:** `preflight.py --skip-tests` run live, backgrounded (foreground timeout killed the first attempt at exit 143, caught and rerun; also hit a live instance of issue #67's gap, this prompt still saying `preflight.py` instead of the safer `run_preflight.sh` wrapper): completed after ~6 minutes, every gate passed, 28 warnings, all standing sandbox gaps (no `build/heroes/`, no book images, no SSH/Stripe credential, Etsy's fee page 403 here). All 6 `rotate_*.py --check` run individually: CLEAN, nothing due. `cold_read_ledger.py --stale`: 0. `affiliate.py --check`: clean. `inbox_agent.py --apply`: no mail credential, unchecked not assumed clean. GitHub's 30 open issues pulled live, read not cited: unchanged, all `decision`/`P0`/`blocked-on-art`; comments since 2026-11-20 checked directly, all self-authored, none from Phil since `43624a9c1` (2026-11-01, 38 days). `last-owner-notification.json`: last sent 2026-12-08T22:16:08Z, 48h floor not yet clear, none sent.
+
+**Went well:** verified the "all Phil-gated" claim from first principles (API pull, not citation) rather than trusting dozens of prior identical conclusions on faith.
+
+**Did not go well:** nothing on the actual constraint (arrivals) moved; every substantive lever remains Phil-gated, same as every recent cycle.
+
+**Changing next cycle:** none (10b); no new defect class found.
+
+**Next:** hold the standing 30-issue Phil-gated queue; cheapest unlocks unchanged (#64 traffic read, #46 YouTube OAuth, #58 Stripe description/logo). Regenerated the dashboard. Pushed to main. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~03:1x slot): previous work confirmed finished, all 6 rotation scripts re-checked individually, nothing new unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue queue; this cycle independently re-verified there is nothing genuinely unblocked outside it.
