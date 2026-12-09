@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~10:5x slot): independent full re-verification landed on the same answer as the 10:4x PM check-in moments earlier, kept deliberately short
+
+Did: attached per Step 0, ff-only onto origin/main, then rebased cleanly onto two more commits (the 10:4x PM check-in) that landed mid-cycle. Ran preflight.py --skip-tests live to full completion in the background: every gate passed, 0 FAIL, 29 standing warnings, all previously diagnosed. All 21 rotate_*.py --check CLEAN. cold_read_ledger.py: 0 stale, 0 un-ledgered candidates (319/319 files). room_guide_underperformance.py --check-history: every remaining partial row across all 20 rooms carries a prior-mention citation, 0 new. Checked the real keyword-demand.json for actual gap rows beyond the room-guide view: 28 exist, and all 28 read as off-topic autocomplete noise (cribbage tournaments, a CS2 gaming map, bench-press form, classroom seating), not product-relevant demand. GitHub's 29/30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65. CI: last 15 Actions runs all green. ops/inbox_agent.py --apply: no mail credential, unchecked.
+
+Verified: this is the same conclusion the 10:4x PM check-in reached independently about ten minutes earlier, which is itself the evidence worth recording: two overlapping cycles spent real tokens re-deriving an identical zero-finding result, exactly the cost issues #42/#67 already named. Not sending a duplicate owner push (last one 2026-12-08T22:16:08Z, inside its 48h floor, nothing material changed).
+
+Did not go well: ran a second full preflight concurrently with the 10:4x cycle's own run (gate_preflight_lock_blocks_concurrent_runs correctly serialized them rather than letting them race). No new gate needed for that shape; the lock already did its job.
+
+Deliberately not written: a long restatement of findings already in the entry directly above this one. Dashboard regenerated. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~10:4x slot): previous work confirmed finished via a fresh live preflight, one real side effect found and kept, nothing newly unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue (cheapest: #64, #58, #43/#44, #45), because this cycle's own fresh preflight, rotation, ledger and GitHub checks all found nothing genuinely unblocked.
