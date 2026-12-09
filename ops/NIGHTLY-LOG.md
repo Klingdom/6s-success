@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~12:5x slot): fresh preflight and a full GitHub re-pull both landed on the same answer as every recent cycle; only real new work was a due dashboard regeneration
+
+Did: attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `942b6281c`, 126 commits fast-forwarded, tree clean). Ran `preflight.py --skip-tests` live to completion, backgrounded past the sandbox foreground wall: 0 FAIL, 30 warnings, all previously diagnosed. Re-pulled all 30 open GitHub issues live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (26 days). `ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. Read `BACKLOG-2026-09-07.md` section 2 and the live `gate_room_guide_mining_diminishing_returns`/`gate_cross_surface_ties_tracked` output directly: both confirm the room-guide keyword lane is still zero-yield against the current (2026-12-03/04) harvest, not re-derived from scratch. The one real, non-reconfirmation item found: `gate_dashboard_self_description_fresh` warned a real commit had landed since the dashboard's last regeneration. Ran `ops/dashboard.py`, re-ran preflight clean after (0 FAIL, 29 warnings, that specific warning gone).
+
+Verified: preflight run twice, clean both times, against the dashboard diff actually applied. GitHub issues, inbox, and the room-guide gates checked live, not cited.
+
+Went well: found one genuine small piece of due, non-busywork maintenance (the dashboard regen) instead of only reconfirming.
+
+Did not go well: nothing new unblocked beyond that; the standing 29-issue Phil-gated queue (cheapest: #64, #58, #43/#44, #45) and the saturation-gate fix itself (#42/#67, a two-click Routine change no autonomous session can make) remain exactly where prior cycles left them.
+
+Changing next cycle: none; `ops/last-owner-notification.json` shows a push already sent 2026-12-08T22:16:08Z about #42/#67, inside its 48h floor (clears 2026-12-10T22:16:08Z), nothing material changed, so none sent this cycle.
+
+Next: hold the standing queue until Phil acts on one of the open decision issues or a fresh keyword harvest surfaces a genuinely new candidate.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~12:4x slot): previous work confirmed finished, nothing new unblocked, deliberately skipped a fifth redundant full preflight this hour
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue (cheapest: #64, #58, #43/#44, #45), because nothing has changed since the 12:1x PM check-in's own fresh full preflight 19 minutes ago and re-running it again would only add to the saturation that entry already flagged.
