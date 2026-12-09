@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~11:5x slot): own fresh preflight landed on the same answer as the 11:4x PM check-in moments earlier, kept short on purpose
+
+Attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main`. Ran `preflight.py --skip-tests` live myself, backgrounded past the sandbox foreground wall, to full completion before the 11:4x commit landed: every gate passed, 0 FAIL, 31 standing warnings, all previously diagnosed (no Stripe credential, no deploy SSH key, `build/heroes/` absent, no narrated films locally, affiliate T2 unevaluated for lack of DB access). `ops/inbox_agent.py --apply`: no mail credential, unchecked rather than assumed clean. GitHub's issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, newest is #67 (point the three Routines at `ops/run_preflight.sh`), none from Phil since #65; re-read #42's closing thread directly rather than cite it, confirming `update_trigger` genuinely refuses to disable the two PM-twin routines from any session that did not create them (verified live by a 2026-12-03 cycle, not stale).
+
+By the time this finished, two more commits had landed (`1591e9cea`, the 11:4x PM check-in's own independent full re-verification; `05980ccc4`, the hourly check-in bot). Rather than add a third full-length essay restating the same zero-finding result, this entry stops here: discarded my own now-superseded `ops/cycle-signal.json` diff, fast-forwarded onto both, and did not re-run a preflight that had just been run twice in the same ten minutes.
+
+`ops/last-owner-notification.json`: last push 2026-12-08T22:16:08Z re #42/#67, inside its 48h floor (clears 2026-12-10T22:16:08Z), nothing material changed, none sent. No new workstream opened, no small closing job found. Dashboard regenerated, pushed. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~11:4x slot): previous work confirmed finished via a fresh live preflight, every rotation and the CI run on HEAD all independently reconfirmed clean, nothing new unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue (cheapest: #64, #58, #43/#44, #45), because this cycle's own fresh checks (preflight, all 24 rotate_*.py, CI, GitHub issues) found nothing genuinely unblocked.
