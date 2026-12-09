@@ -2,13 +2,19 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in ~06:4x slot: previous work confirmed finished via a fresh live preflight and every lane, nothing new unblocked, holding
+## Scheduled operator cycle, 2026-12-09 (re-verified every lane fresh, no new defect found)
 
-NEXT FOR THE OPERATOR: hold the standing 30-issue owner-gated queue, because this cycle's fresh checks (preflight, all 24 rotations, cold-read ledger, room-guide history, PRs) found nothing genuinely unblocked.
+Did: attached per Step 0 onto a shallow, detached checkout (real unshallow, checkout main, merge --ff-only onto origin/main at 39d4b3a49, 84 commits fast-forwarded, tree clean). Read BACKLOG-2026-09-07.md, GOALS.md, STATUS.md and recent NIGHTLY-LOG entries in full.
 
-Attached per Step 0 onto a shallow, detached checkout: real unshallow, ff-only onto origin/main at 39d4b3a49, tree clean. Previous work confirmed finished, not cited: preflight.py --skip-tests run live (backgrounded past the 110s wall): 0 FAIL, 28 standing warnings. All 24 rotate_*.py CLEAN. cold_read_ledger --stale: 0. room_guide --check-history: zero-yield again. 0 open PRs. GitHub's 30 issues unchanged, all decision/P0/blocked-on-art; #42 closed 12-03 but unactioned; #67 (preflight wrapper, filed 12-06) also unactioned. Phil's last commit still 2026-11-01 (38 days). Last owner push 12-08T22:16Z, inside its 48h floor, none sent.
+Verified: ran preflight.py --skip-tests live to full completion in the background (my own first foreground attempt hit the documented 110s sandbox timeout, caught and rerun correctly): exit 0, every gate passed, 28 warnings, all previously diagnosed sandbox/credential gaps. All rotate_*.py --check CLEAN. inbox_agent.py: no mail credential. GitHub's 30 open issues unchanged, none from Phil since #65 (25 days); last Phil commit 38 days old. CI green. room_guide_underperformance.py --check-history fresh: every room 0-6% uncovered, every partial row carries a prior-mention citation. Read the US and global keyword-gap rows directly rather than trust the "exhausted" label: every on-topic-looking row (sidewalk chalk, soap making supplies, den office design) has a specific, multiply-reconfirmed prior decline on record. Neither corpus is due for a rescore (4 and 2 site-touching commits, below the 5-commit threshold).
 
-No small closing job found.
+Went well: caught my own foreground-timeout mistake before it became a false FAIL claim.
+
+Did not go well: nothing material.
+
+Changing next cycle: none.
+
+Next: same owner-gated queue (#64, #46, #47, #65/#67). Dashboard regenerated. No price/product/page touched; IndexNow not applicable.
 
 HANDOFF-FILES: none
 
