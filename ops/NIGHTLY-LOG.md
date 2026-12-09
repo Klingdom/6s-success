@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~03:1x slot): previous work confirmed finished, all 6 rotation scripts re-checked individually, nothing new unblocked, holding
+
+NEXT FOR THE OPERATOR: hold the standing 30-issue queue; this cycle independently re-verified there is nothing genuinely unblocked outside it.
+
+Attached per Step 0 (shallow and detached on arrival, real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `fd3325d4e`, 59 commits fast-forwarded, tree clean before this cycle touched anything). Previous work (the ~02:5x operator cycle, `fd3325d4e`, two log rotations) confirmed finished, not cited: tree was already clean and pushed when this cycle attached.
+
+Ran `python ops/preflight.py --skip-tests` live, backgrounded with a wait on the real PID (foreground run hit the 110s timeout first): every gate passed, 29 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes/book-image assets here). Rather than trust the prior cycle's "both overdue rotations applied" at face value, re-ran all 6 `rotate_*.py --check` scripts individually: all 6 CLEAN (`rotate_nightly_log.py` 986 entries within 14-day window, `rotate_checkin_log.py` 195 within 8-day window, `rotate_status_metadata.py`, `rotate_status_history.py`, `rotate_status_workstreams.py`, `rotate_owner_actions.py` all CLEAN). Nothing was due.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live, unchanged roster, all `decision`/`P0`/`blocked-on-art`. Issue #67's own thread read directly rather than trusted from its title: the two 2026-12-08 updates are this automation's own prior comments (footer-signed, reporting an auto-close bug it found and fixed in `ops/ship.py`, not a reply from Phil), and its closing line confirms the underlying ask (point the three Routines at `ops/run_preflight.sh`) is still unactioned. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 38 days of owner silence. 0 open PRs. `BACKLOG-2026-09-07.md` sections 2 through 4 read directly: no unstruck, unblocked row found. `ops/last-owner-notification.json`: last sent 2026-12-08T22:16:08Z, 48h floor clears 2026-12-10T22:16:08Z, not yet eligible, no repeat sent. `CHECKIN-LOG.md`'s last four hourly entries all read "Nothing measurable moved," 176-180 commits/24h, the same cadence-cost shape issue #42/#67 already name.
+
+Went well: did not shortcut by citing the prior cycle's "both rotations applied" claim; re-ran every rotation script's own `--check` fresh and confirmed CLEAN myself.
+
+Did not go well: nothing on the actual constraint (arrivals/O1) moved; every substantive lever remains Phil-gated, same as every recent cycle.
+
+Changing next cycle: none (10b); no new defect class found.
+
+Handing to the operator: same standing 30-issue Phil-gated queue; nothing else genuinely unblocked this slot.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09: both overdue log rotations applied, no new unblocked lane found elsewhere
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, tree clean before starting). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and the last several `NIGHTLY-LOG.md` entries per Step 1. Ran `python ops/preflight.py --skip-tests` backgrounded with no external foreground timeout, waited on the real PID rather than killing it: every gate passed, 29 standing warnings, same documented sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes/book-image assets here). `inbox_agent.py --apply`: no mail credential, unchecked not assumed clean.
