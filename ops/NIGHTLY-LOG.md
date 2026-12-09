@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~13:4x slot): fresh live preflight run to real completion, every lane independently re-verified, nothing new unblocked, holding
+
+NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, 29 decision plus #2 blocked on art), because a fresh preflight, all rotation checks, the ledger, the room guide scan, and a GitHub repull found nothing unblocked.
+
+Attached per Step 0: real fetch, unshallow, ff only onto origin/main at 4f3a03b9f, clean. preflight.py skip tests ran live to completion: 0 FAIL, 29 standing warnings, all previously diagnosed. All 24 rotate scripts clean. cold_read_ledger stale: 0. room_guide_underperformance history: zero yield again, every row carries a prior mention citation. GitHub's 30 open issues repulled: unchanged, none from Phil since #65. 0 open PRs. Last owner push inside its 48 hour floor, none sent.
+
+No new workstream opened. Pushed, dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~13:2x slot): nothing changed since the 13:1x check 14 minutes earlier, kept deliberately short
 
 Attached per Step 0: already on main, up to date with `origin/main` at `5b85002c1` (my own prior commit), tree clean, nothing to fast-forward.
