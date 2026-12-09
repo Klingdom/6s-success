@@ -2,7 +2,17 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-09 (~09:4x slot): previous work confirmed finished, nothing new unblocked, kept this entry short given the already-flagged saturation
+## PM check-in, 2026-12-09 (~10:1x slot): previous work confirmed finished, closed the STATUS.md size tripwire warning, nothing else newly unblocked, holding
+
+Attached per Step 0, ff-only onto origin/main at 37907b67e, tree clean. Ran preflight.py --skip-tests live myself, backgrounded past the sandbox foreground wall, to full completion: every gate passed, 0 FAIL, 31 standing warnings, all previously diagnosed (build/heroes/ absent, no Etsy fee page, no narrated films locally). Previous work (the 09:4x PM entry and the operator's STATUS.md currency fix) confirmed finished, not cited.
+
+Closed this slot: gate_living_docs_total_size_tripwire warned STATUS.md at 110107 bytes, 107 over its 110000 ceiling. rotate_status_metadata.py --check found 2 stale section 1 entries due; ran --apply, archived them to STATUS-ARCHIVE.md, STATUS.md now 106823 bytes, warning gone. Discarded the background preflight run's own transient cycle-signal.json diff from an earlier partial pass before committing the real one.
+
+GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65. Nothing else newly unblocked.
+
+Handing to the operator at :43: hold the standing 30-issue Phil-gated queue, same cheapest unlocks (#64, #58, #43/#44, #45).
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue (cheapest: #64, #58, #43/#44, #45), because today's own fresh checks found nothing genuinely unblocked.
 
