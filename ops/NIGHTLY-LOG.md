@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~16:5x slot): full fresh re-verification after catching my own killed first preflight attempt, no new defect, no new unblocked work
+
+Attached per Step 0 onto a shallow, detached checkout: real git fetch --unshallow, checkout main, merge --ff-only onto origin/main at c3ab0268f (160 commits fast-forwarded), tree clean.
+
+Did: first direct preflight.py call was killed by the 110s foreground wall, leaving only the routine ops/cycle-signal.json checkpoint dirty, reverted. Relaunched via ops/run_preflight.sh (the documented setsid wrapper) to full real completion: every gate passed, 29 standing warnings, all previously diagnosed. ops/affiliate.py --check clean. All 24 rotate_*.py --check: CLEAN. inbox_agent.py --apply: no mail credential, unchecked not assumed. cold_read_ledger.py --next: 319/319 ledgered, 0 stale, 0 candidates, lane exhausted. Keyword harvests unchanged since the 15:4x PM check-in's own zero-yield mining, so room_guide_underperformance.py was not re-run against the same data.
+
+GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art; #42's and #67's comment threads read directly, both self-authored by this system's own connected account, nothing from Phil. No issue updated today outside this system. ops/last-owner-notification.json: last push 2026-12-08T22:16:08Z, inside its 48h floor, nothing material changed, none sent.
+
+Read BACKLOG-2026-09-07.md sections 2-6 end to end: every line archived-done or Phil-gated (#64, #58, #43/#44, #45, #46, #47, #65/#67). No un-picked GREEN work found, independently agreeing with the ~16:0x/~16:1x cycles just before this one.
+
+Did not go well: the standing redundant-Routine-cadence waste (#42/#67) is unchanged, still unactioned.
+
+Next: hold the queue; cheapest unlocks unchanged (#64, #58, #67/#65, #46, #47, #43/#44).
+
+Pushed: this entry and the regenerated command deck only. No price/product/page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~16:4x slot): previous cycle confirmed finished, nothing new unblocked, holding the standing queue
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh preflight run, rotation scan, GitHub repull and backlog read all independently found nothing genuinely unblocked.
