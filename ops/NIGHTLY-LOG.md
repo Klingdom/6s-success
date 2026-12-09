@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~12:1x slot): previous work confirmed finished via a fresh live preflight, nothing new unblocked, holding; the saturation gate's own number got worse, not better
+
+NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue (cheapest: #64, #58, #43/#44, #45), because this cycle's own fresh preflight, rotations, ledger and GitHub re-pull all independently found nothing genuinely unblocked.
+
+Attached per Step 0 onto a shallow, detached checkout: `git fetch origin main`, real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `59e4307b3` (123 commits fast-forwarded), tree clean throughout. Previous work (the 11:4x PM check-in and the 11:5x operator cycle right after it) confirmed finished, not cited: both already ran preflight live to a clean result minutes before this cycle started.
+
+Ran `preflight.py --skip-tests` live myself, backgrounded past the sandbox foreground wall, to full completion: every gate passed, 0 FAIL, 30 warnings, all previously diagnosed (no Stripe credential, no deploy SSH key, `build/heroes/` absent, no narrated films locally, affiliate T2 unevaluated for lack of DB access). Ran all 24 `rotate_*.py --check` individually rather than trust a prior citation: all CLEAN including `rotate_backlog_journal_core.py` (silent, exit 0). `cold_read_ledger.py --stale`: 0. GitHub's 30 open issues re-pulled live via the API: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14, 25 days); #67 and #65 carry only this system's own bot comments. Read `BACKLOG-2026-09-07.md` section 2 directly: the room-guide/keyword-mining lane's zero-yield finding (2026-11-29) still stands, nothing re-derived from scratch.
+
+Worth naming plainly rather than restating the usual zero-finding paragraph: `gate_nightly_log_cycle_saturation` now reads 24 of today's 33 entries as reconfirmed-exhausted/no-new-work cycles, up from the 19-of-25 an earlier cycle today cited. The thing the gate measures is getting worse through the day, not better, and the fix (Phil disabling the two redundant PM-twin Routines per issue #42/#67) remains a two-click action no autonomous session can take on his behalf (`update_trigger` correctly refuses a session that did not create the routine). `ops/last-owner-notification.json` shows a push already sent 2026-12-08T22:16:08Z naming exactly this; its 48h floor clears 2026-12-10T22:16:08Z and nothing material has changed since, so no duplicate push this cycle.
+
+No new workstream opened: no red gate, no stale rotation, no stale ledger entry, no open PR, no document drift found on inspection. Pushed to main: this log entry and the regenerated command deck. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (~11:5x slot): own fresh preflight landed on the same answer as the 11:4x PM check-in moments earlier, kept short on purpose
 
 Attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main`. Ran `preflight.py --skip-tests` live myself, backgrounded past the sandbox foreground wall, to full completion before the 11:4x commit landed: every gate passed, 0 FAIL, 31 standing warnings, all previously diagnosed (no Stripe credential, no deploy SSH key, `build/heroes/` absent, no narrated films locally, affiliate T2 unevaluated for lack of DB access). `ops/inbox_agent.py --apply`: no mail credential, unchecked rather than assumed clean. GitHub's issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, newest is #67 (point the three Routines at `ops/run_preflight.sh`), none from Phil since #65; re-read #42's closing thread directly rather than cite it, confirming `update_trigger` genuinely refuses to disable the two PM-twin routines from any session that did not create them (verified live by a 2026-12-03 cycle, not stale).
