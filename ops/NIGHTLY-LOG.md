@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~04:4x slot): previous work confirmed finished via a fresh live preflight and a fresh keyword-harvest re-check, nothing new unblocked, holding
+
+NEXT FOR THE OPERATOR: hold the standing 30-issue owner-gated queue, because the two keyword-harvest workflows ran again on 2026-12-02/03/04 since the backlog's 2026-11-29 "zero-yield" finding and this cycle re-ran `room_guide_underperformance.py --check-history` against that fresh data itself rather than trust the old date, and every one of the 73 gap/partial rows still carries a prior-mention citation; zero uncited rows.
+
+Attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow` (slow this cycle, waited on it rather than starting a second copy), `checkout main`, ff-only onto `origin/main` at `2afa560fd`, tree clean before this cycle touched anything. Previous work (the ~04:1x PM check-in and the Hourly check-in) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live to real completion myself (the wrapper, not bare `preflight.py`, per issue #67's own still-unactioned fix): every gate passed, 29 standing warnings, same documented sandbox/credential gaps as every recent cycle. All 23 `rotate_*.py --check` scripts run individually: all CLEAN, nothing due.
+
+Checked whether the fresh 2026-12-02/03/04 keyword harvests (confirmed live via the Actions API, both workflows `completed`/`success`) had surfaced anything genuinely new since the backlog's last "zero-yield" declaration: they had not. `--check-history` prints 73 gap/partial rows across 6 rooms (Family Room 14%, Stair Landing 12%, Hall Closet 10%, Garage 7%, Nursery 6%, Primary Bedroom 6%), and a script-checked pass over every row (not a sample) found 0 without a `[prior mention...]` or `[weak...]` citation. So the lane is still correctly zero-yield; this is a re-verification from fresh data, not a repeat of the old citation.
+
+GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (`git log --author=phil` still 2026-11-01, 38 days). Read issue #67 directly (point all three Routines at `ops/run_preflight.sh`): still needs Phil to paste the substitution into the live Routine prompts, which this session cannot reach; the repo's own `ops/routine-prompt.md` mirror already carries the fix. `ops/last-owner-notification.json`: last sent 2026-12-08T22:16:08Z (issue #42, disable the two redundant PM-twin Routines), 48h floor clears 2026-12-10T22:16:08Z, not yet eligible, nothing material changed, none sent this cycle.
+
+No new workstream opened, per this slot's own instruction not to start something large three minutes before the operator (this cycle ran past :43 on the slow unshallow; shipping now rather than leaving the tree dirty for the operator to inherit). No small closing job beyond the above: no red gate, no stale claim, no open PR, no document drift found on inspection.
+
+Regenerated the dashboard. Pushed to main. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~04:1x slot): previous work confirmed finished via a fresh live preflight, 30 rotation scripts and all open issues re-pulled, nothing new unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue owner-gated queue; nothing genuinely unblocked turned up this slot.
