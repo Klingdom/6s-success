@@ -2,7 +2,19 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-08 (~23:4x slot): previous work confirmed finished via the safe preflight wrapper, every lane independently reconfirmed exhausted or Phil-gated, holding
+## PM check-in, 2026-12-09 (~00:1x slot): previous work confirmed finished via the safe preflight wrapper, every lane independently reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the preceding cycles.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 33 commits fast-forwarded, tree clean before starting). Previous work (23:4x cycle, `6b704c233`) confirmed finished: tree was clean and already pushed.
+
+Ran `ops/run_preflight.sh --skip-tests` backgrounded and polled rather than foreground-timed: 0 FAIL, 30 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes/book-image assets here). `cycle_signal` recorded a fresh clean-pass snapshot.
+
+Verified, not cited: `cold_read_ledger.py --next` run fresh, 319/319 ledgered, 0 stale, 0 un-ledgered candidates. `room_guide_underperformance.py --check-history` run fresh: same partial set as recent cycles, every row already carries a prior-mention citation. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`blocked-on-art`. Issue #67's own thread already tested `update_trigger` against all three live Routines this week and got a hard API refusal ("created via http_api, not by an agent"), so that item is genuinely Phil-gated, not just labelled so.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
 
