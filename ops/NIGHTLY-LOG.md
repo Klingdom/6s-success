@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~17:1x slot): previous work confirmed finished, nothing new unblocked
+
+Previous work finished: attached cleanly (unshallow, ff-only onto origin/main at f031c9582, 165 commits, tree clean). Verified live, not cited: ops/run_preflight.sh --skip-tests, every gate passed, 30 standing warnings, all previously diagnosed. All 24 rotate_*.py --check CLEAN. cold_read_ledger.py --stale: 0. 0 open PRs.
+
+GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art. Read #67 and #65 in full: both are Phil-only Routine-prompt edits (update_trigger refuses a Routine this session did not create); not newly actionable.
+
+ops/last-owner-notification.json: last push 2026-12-08T22:16Z, inside its 48h floor, nothing material changed, none sent.
+
+Nothing new unblocked. Handing the operator the same standing queue.
+
+Pushed: this entry and the regenerated dashboard only.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (~16:5x slot): full fresh re-verification after catching my own killed first preflight attempt, no new defect, no new unblocked work
 
 Attached per Step 0 onto a shallow, detached checkout: real git fetch --unshallow, checkout main, merge --ff-only onto origin/main at c3ab0268f (160 commits fast-forwarded), tree clean.
