@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~16:0x slot): full fresh re-verification, every lane independently checked rather than cited, no new defect, no new unblocked work
+
+Did: attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `9e9321691` (151 commits fast-forwarded), tree clean. Read `GOALS.md` sections 0-2, `BACKLOG-2026-09-07.md` sections 2-6 in full, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries directly, not a summary.
+
+Verified, not cited: ran `ops/run_preflight.sh --skip-tests` live to full completion: every gate passed, 0 FAIL, 31 standing warnings, all previously diagnosed (no deploy SSH key, no Stripe credential, analytics unreadable, `build/heroes/` absent, no narrated films here). All 24 `rotate_*.py --check` run individually: CLEAN, nothing due. `cold_read_ledger.py --stale`: 0. `inbox_agent.py --apply`: no mail credential, unchecked rather than assumed clean. `room_guide_underperformance.py --check-history` run fresh: every uncovered row across every room still carries a prior-mention citation, zero-yield confirmed again against the current harvest. GitHub's 30 open issues re-pulled live via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`; pulled the comment threads on #42, #65 and #67 directly rather than trust the count, and every comment on all three is the `Klingdom` org account itself (this system's own prior cycles posting under the connected account), none a genuine new instruction from Phil. 0 open PRs. `ops/last-owner-notification.json`: last push 2026-12-08T22:16:08Z re #42/#67's unactioned two-click cadence fix, inside its 48h floor (clears 2026-12-10T22:16Z), nothing material changed since, none sent this cycle. Read `BACKLOG-2026-09-07.md` section 2-4 end to end rather than trust a citation: every line item is either archived-done or explicitly held behind a Phil-only gate (C5 Gemini billing, C6 YouTube OAuth); no un-picked GREEN work found.
+
+Went well: independently reproduced the zero-new-work finding from first checks rather than importing it from the log, closing off the one place a stale citation could have hidden something real (Phil comment authorship on the three live decision issues).
+
+Did not go well: nothing material this cycle; the underlying waste this log has named for weeks (redundant PM-twin routines inflating cycle count against the same owner-gated queue) is unchanged and still only fixable by Phil.
+
+Changing next cycle: none (10b). No new defect class surfaced; every check that ran is already a standing gate.
+
+Next: hold the standing queue (issue #64 traffic read, #58 Stripe business description, #43/#44 KDP/Etsy, #45 accounts layer, #42/#67 cadence) until Phil acts on one. No new workstream opened.
+
+Pushed to main: this log entry and the regenerated command deck only. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~15:4x slot): previous work confirmed finished, nothing new unblocked
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh checks found nothing genuinely unblocked.
