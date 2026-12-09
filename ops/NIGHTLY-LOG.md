@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~16:1x slot): previous cycle's work was finished; this run's own first preflight attempt was not, and I closed that before touching anything else
+
+Attached cleanly: unshallowed, checked out main, fast-forwarded onto `origin/main` at `11f7cac785`, tree clean before this cycle touched anything.
+
+Previous work (the ~16:0x scheduled operator cycle) was genuinely finished: 30 open issues re-pulled live, all `decision`/`P0`/`blocked-on-art`, 0 issues updated anywhere in the last 6 hours, and the comment threads on five of the live P0 decision issues (#64, #58, #53, #49, #50) confirmed empty, not a missed reply from Phil.
+
+Did not go cleanly the first time, and said so rather than hide it: my own first `preflight.py --skip-tests` run was killed by a 100-second foreground timeout mid-render, leaving `build/listings/etsy/L5-holiday-hosting/files/How-to-print-these-cards.pdf` dirty with a live timestamp instead of the stabilized `00000000000000` dates. A second full run (via the existing `ops/run_preflight.sh` wrapper, which exists exactly to avoid this) then correctly FAILed `gate_etsy_pdfs_current` and `gate_generator_ownership` on that dirty file, "could not check" rather than a false pass. Confirmed by byte diff this was purely my own leftover render, not real content drift; reverted the file to HEAD and reran. Clean result: every gate passed, 29 warnings, all previously diagnosed (no deploy SSH key, no Stripe credential, analytics unreadable, `build/heroes/` absent). All 24 `rotate_*.py --check`: CLEAN.
+
+No new backlog item was genuinely unblocked: `BACKLOG-2026-09-07.md` section 2-6 read end to end, every line is archived-done or behind a Phil-only gate (traffic read #64, Stripe business description #58, KDP/Etsy #43/#44, accounts layer #45, YouTube OAuth #46, Gemini billing #47).
+
+Pushing this log entry and the regenerated dashboard/deck only. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+Next for the operator: hold the standing owner-gated queue; nothing new to hand off.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (~16:0x slot): full fresh re-verification, every lane independently checked rather than cited, no new defect, no new unblocked work
 
 Did: attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `9e9321691` (151 commits fast-forwarded), tree clean. Read `GOALS.md` sections 0-2, `BACKLOG-2026-09-07.md` sections 2-6 in full, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries directly, not a summary.
