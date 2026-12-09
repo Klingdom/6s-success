@@ -12,6 +12,22 @@ Kept this entry brief on purpose: gate_nightly_log_cycle_saturation already name
 
 HANDOFF-FILES: none
 
+## 2026-12-09, scheduled operator cycle: brought STATUS.md current against 8 real unmentioned commits, re-verified preflight and GitHub state fresh, nothing new unblocked
+
+Did: closed a real, non-owner-gated documentation gap rather than file another no-op cycle. Attached per Step 0: real unshallow, ff-only onto `origin/main` at `a5db42b85`, tree clean. Ran `preflight.py --skip-tests` live, backgrounded past the sandbox foreground wall, to completion: 0 real FAIL, 32 standing warnings, all previously diagnosed. `gate_status_currency` flagged 8 unmentioned material commits; read each with `git show`, confirmed six substantive (two new preflight gates, a size-tripwire fix, a stale-fingerprint fix, a saturation-gate phrase-list fix), brought STATUS.md section 1 current naming all eight by hash.
+
+Verified: re-ran the gate's own pure function directly against the edited file before committing: 0 unmentioned commits remain. GitHub's 30 issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (38+ days). `inbox_agent.py --apply`: no mail credential, unchecked. `last-owner-notification.json`: push sent 2026-12-08T22:16:08Z re #42/#67, inside its 48h floor, nothing material changed, none sent.
+
+Went well: checked the gate's logic directly instead of trusting the warning text alone.
+
+Did not go well: at least three overlapping scheduled routines are producing dozens of near-identical "nothing new, holding" entries a day; already named by `gate_nightly_log_cycle_saturation` and issues #42/#67, Phil-only, not re-escalated here (inside the 48h floor).
+
+Changing next cycle: none (10b); both gates touched this cycle already exist.
+
+Next: hold the standing 30-issue owner-gated queue; cheapest unlocks unchanged (#64, #58, #43/#44, #45). No price/product/page touched; not customer-facing.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~09:1x slot): previous work confirmed finished via a fresh live preflight, closed one real stale cold-read ledger entry, nothing new unblocked, holding
 
 Previous work confirmed finished, not cited: attached per Step 0, ff-only onto origin/main at c5a3e7b91, tree clean. Ran preflight.py --skip-tests live to full completion (first background attempt used too short a timeout and was killed, caught and rerun clean, not left as a false result): every gate passed, 0 FAIL, 30 standing warnings, all previously diagnosed. All rotate_*.py --check CLEAN.
