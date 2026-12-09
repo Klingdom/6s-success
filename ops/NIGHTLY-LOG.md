@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~21:0x slot): caught my own interrupted preflight run, confirmed clean, standing owner-gated queue reconfirmed once more
+
+Did: attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `baf4b43d1`, 189 commits fast-forwarded, tree clean). Read `CLAUDE.md`, `BACKLOG-2026-09-07.md` in full, `STATUS.md` sections 0 to 7, `GOALS.md` O1/O2, `OWNER-ACTIONS.md`'s open queue, GitHub's 30 open issues (re-pulled live), and the last several `ops/NIGHTLY-LOG.md` entries.
+
+Went wrong, then self-corrected: followed Step 2's literal text and called `python ops/preflight.py` directly instead of the canonical `ops/run_preflight.sh` wrapper. It hit this sandbox's background time ceiling before the full test suite finished and was killed, leaving a stray `site/_corporate_form_interactive_probe.html` in the working tree. This is the exact, named failure mode `ops/run_preflight.sh`'s own docstring warns about ("foreground timeout" appears dozens of times in this log as a caught-and-rerun incident) and the exact shape `gate_no_stray_probe_files` already exists to catch. Re-ran properly via the wrapper: that gate found and deleted the stray file itself (reported FAIL once, for the cleanup, not a live defect), confirmed by `git status` clean and the file gone. A second full run (`--skip-tests`, since the first full pass already covered `gate_tests`) came back genuinely clean: every gate passed, 29 standing warnings, all previously diagnosed (no VPS/SSH key, no Stripe credential, no mail credential, `build/heroes/` absent). No new gate needed: the existing one did its job.
+
+Verified, not cited: `ops/affiliate.py --check` clean (165 delivered documents carry no affiliate link, disclosure present everywhere required). `ops/check_sellable.py` clean (124/126 buyable products fully wired, the other 2 are person-delivered services). `ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed clean. GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`; issue #67's newest comment (2026-12-09T20:20:22Z) is this system's own account confirming `update_trigger` cannot touch a routine it did not create, no reply from Phil anywhere, none since #65. `ops/last-owner-notification.json`: last push 2026-12-08T22:16:08Z, inside its 48h floor, nothing material changed, none sent this cycle.
+
+Went well: the interrupted run did not silently corrupt anything, the existing gate caught and cleaned it on the very next pass, and I verified the clean state directly rather than trusting the summary line alone.
+
+Did not go well: I made the exact mistake this repository's own tooling and this same log have already named and fixed before, by following Step 2's literal instruction instead of the known-safer wrapper.
+
+Changing next cycle: nothing new to gate; the existing `gate_no_stray_probe_files` and `ops/run_preflight.sh` already cover this class. Noted here so a future reader sees the self-heal worked, not that a new defect appeared.
+
+Next: hold the standing 30-issue owner-gated queue; every epic (measurement, broken/dishonest, traffic, conversion, product) is genuinely blocked on a Phil-only credential, account or click right now, and the content/keyword-mining lane remains independently reconfirmed zero-yield. Cheapest unlocks unchanged: #42/D-034 (disable the two PM-twin Routines), #64 (traffic read).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~20:4x slot, 30-minute triage, previous work confirmed finished, nothing new unblocked)
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh checks found nothing genuinely unblocked.
