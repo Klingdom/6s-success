@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~06:0x slot): full fresh re-verification, no new unblocked lane found, no duplicate owner push sent
+
+Did: attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow` (76 commits fast-forwarded), `checkout main`, ff-only onto `origin/main` at `773fdec66`, tree clean before this cycle touched anything. Read `GOALS.md` in full, `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries directly before picking anything.
+
+Verified: `python ops/preflight.py --skip-tests` run live to real completion: every gate passed, 0 FAIL, 30 warnings, all standing sandbox gaps (no Stripe credential, `build/heroes/` absent, Etsy's fee page 403 here). All 24 `rotate_*.py --check` scripts run individually: all CLEAN, nothing due. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential here, reported unchecked, not assumed clean. `room_guide_underperformance.py --check-history` run fresh: every remaining partial row across every room still carries a prior-mention citation; zero-yield confirmed live. GitHub's 30 open issues re-pulled live via `gh api`: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65; `git log --author=phil -1` still `43624a9c1` (2026-11-01, 38 days). Checked whether a keyword rescore was owed since the last harvest (`checked_at` 2026-12-03T12:06:15Z, `scored_against_commit` `3bc501168`): only 2 `site/`-touching commits since, below the 5-commit threshold, none owed. CI re-pulled live on the current HEAD's workflow runs: all `completed`/`success`.
+
+Checked `ops/last-owner-notification.json` directly before considering a push: last one sent 2026-12-08T22:16:08Z (issue #42 cadence fix, still unactioned), its own 48h floor does not clear until 2026-12-10T22:16:08Z, and nothing material changed since (same 30 issues, same 38-day owner silence, same unactioned cadence fix). Did not send a duplicate notification through this session's own channel either, for the same reason: it would have repeated the identical message sent seven hours earlier and nobody had acted on it yet.
+
+Went well: respected the repository's own notification floor instead of re-pinging Phil with the same unactioned message through a second channel.
+
+Did not go well: nothing on the actual constraint (arrivals) moved; traffic itself has not been measured fresh since 2026-10-03 (65 days), because no sandbox running this cycle holds the VPS key `ops/traffic_query.sh` needs, and issue #64 (the 2-minute fix) remains open since 2026-11-08.
+
+Changing next cycle: none (10b). No new defect class found; existing gates (rotation checks, `--check-history` citation checking, the notification-floor file) already cover what this cycle re-confirmed.
+
+Next: hold the standing 30-issue owner-gated queue. Cheapest unlocks unchanged: #64 (traffic read, 2 min), #58 (Stripe description/logo, P0), #43/#44 (KDP/Etsy, built and waiting), #45 (accounts layer decision, P0, largest named revenue gap).
+
+Regenerated the dashboard. Pushed to main. No price, product or page touched; not customer-facing, `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~05:4x slot): previous work confirmed finished via a fresh live preflight and all 24 rotation scripts, nothing new unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue owner-gated queue; nothing genuinely unblocked turned up this slot.
