@@ -1047,9 +1047,9 @@
       "note": "cold-read 2026-10-14 16:1x-17:0x slot: read in full, 8/8 own tests pass, fallback logic verified correct, no defect found"
     },
     "preflight.py": {
-      "status": "fixed",
-      "date": "2026-12-08",
-      "note": "Cold-read 2026-12-08 (PM check-in): new gate_no_invalid_escape_sequences only scanned ops/*.py (non-recursive), the exact LANES blind spot found 3x before. Broadened to every git-tracked *.py file via cold_read_ledger.git_tracked_py_js(); confirmed 809 tracked .py files currently clean. New test case proves the gate catches a planted file outside ops/."
+      "status": "clean",
+      "date": "2026-12-09",
+      "note": "Re-ledgered 2026-12-09, PM check-in: the only touch since the 2026-12-08 ledger date is commit 82a484766 (gate_nightly_log_cycle_saturation's phrase regex, same 'no-op header' drift shape this gate has now hit three times, 2026-11-27/11-30/12-09). Read the diff and the surrounding docstring directly: added 'nothing new unblocked', 'no new unblocked' and 'no new defect found' to _NIGHTLY_LOG_NO_OP_HEADER_RE, deliberately excluding 'zero unblocked work' because one live header using that phrase did real work (an escalation) and a looser match would have misclassified it. ops/tests/test_gate_nightly_log_cycle_saturation.py re-run directly: 9/9 pass, including the two new cases for this dialect and the negative case for the excluded phrase. No further defect found in this file this pass."
     },
     "prerender_shop.py": {
       "status": "clean",

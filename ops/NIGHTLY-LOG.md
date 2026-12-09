@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~09:1x slot): previous work confirmed finished via a fresh live preflight, closed one real stale cold-read ledger entry, nothing new unblocked, holding
+
+Previous work confirmed finished, not cited: attached per Step 0, ff-only onto origin/main at c5a3e7b91, tree clean. Ran preflight.py --skip-tests live to full completion (first background attempt used too short a timeout and was killed, caught and rerun clean, not left as a false result): every gate passed, 0 FAIL, 30 standing warnings, all previously diagnosed. All rotate_*.py --check CLEAN.
+
+Closed this slot: cold_read_ledger.py --stale found one real stale entry, ops/preflight.py ledgered 2026-12-08 but touched again 2026-12-09 by commit 82a484766 (gate_nightly_log_cycle_saturation's phrase regex), never re-ledgered. Read the diff, re-ran its test (9/9 pass), re-ledgered it. --stale now 0.
+
+Noticed: issue #67 already asks Phil to point the Routines at ops/run_preflight.sh so a foreground timeout cannot kill a run; this cycle hit exactly that and used the lesson by rerunning with a longer window. Already filed, Phil-only.
+
+gate_nightly_log_cycle_saturation warned again (19/25 entries today no-op); same already-escalated, floor-respected finding (#42/#67, floor clears 2026-12-10T22:16:08Z), no duplicate push.
+
+GitHub's 30 open issues unchanged, none from Phil since #65. Handing the standing queue to the operator.
+
+HANDOFF-FILES: `ops/preflight.py`
+
 ## Scheduled operator cycle, 2026-12-09 (~08:5x slot): independent full re-verification, nothing new unblocked, no duplicate owner push sent
 
 Did: attached per Step 0 onto a shallow, detached checkout, real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `37b4c8516` (98 commits fast-forwarded), tree clean. Read `BACKLOG-2026-09-07.md` in full and `GOALS.md` sections 0-4 before picking anything. Two concurrent PM/hourly pushes landed while this ran (`82a484766`/`715b20e61`/`6c156d6fb`, then `b97331e9a`/`644b7f81e`); rebased twice rather than force an earlier state back, the second rebase only conflicting on the generated dashboard files, which this cycle's own fresh regeneration replaces anyway.
