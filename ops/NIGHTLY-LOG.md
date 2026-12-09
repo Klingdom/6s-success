@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~00:4x slot): previous work confirmed finished via a fresh backgrounded live preflight, every lane independently reconfirmed exhausted or Phil-gated, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as every recent cycle.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 37 commits fast-forwarded, tree clean before starting). Previous work (00:1x cycle, `2d82fb0`) confirmed finished: tree was clean and already pushed, matching the prior cycle's own pushed state.
+
+Ran `preflight.py --skip-tests` backgrounded (no external timeout wrapper) and polled rather than foreground-timed: both FAIL blocks `(none)`, every gate passed, 30 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes/book-image assets here).
+
+Chased down what looked like a serious finding and ruled it out before writing it anywhere permanent: `tail`-ing this file showed PM entries dated 2026-11-22 at the very bottom, which looked like an 18-day frozen-date bug against today's real 2026-12-09. Checked before reporting it: this file is prepended, newest-first (per its own header), so the tail is its oldest entries, not its newest, and a line-count cross-check (`grep -c '## PM check-in, 2026-12-0[0-9]'`) confirms every recent header date matches its commit's real date. No defect; a self-caught near-miss, not a finding.
+
+Verified, not cited: GitHub's 30 open issues re-pulled live via `gh api`, unchanged, all `decision`/`blocked-on-art`; zero commits from Phil in the last 24h (95 Claude, 85 github-actions, 0 Phil) and none from Phil on any issue since #65. `ops/last-owner-notification.json`: last sent 2026-12-08T22:16:08Z (issue #42/#67 cadence fix), 48h floor clears 2026-12-10T22:16:08Z, not yet eligible, no repeat sent. `dashboard-self-description-fresh` warned the deck was one commit stale; regenerated it rather than leaving the warning standing.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~00:1x slot): previous work confirmed finished via the safe preflight wrapper, every lane independently reconfirmed exhausted or Phil-gated, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the preceding cycles.
