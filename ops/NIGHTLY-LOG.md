@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~01:1x slot): previous work confirmed finished via a fresh live preflight, independently re-verified every lane rather than citing the prior operator cycle, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the prior cycle.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 43 commits fast-forwarded, tree clean before starting). Previous work (the ~00:5x operator cycle plus its own two follow-up commits, a nightly-log ordering fix and a dashboard regen) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live, backgrounded with no external foreground timeout, and waited for the real PID to exit rather than assume a prior pass still held: every gate passed, 29 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes/book-image assets here, no narrated films here). `cycle_signal` recorded a fresh clean pass.
+
+Verified independently rather than trusted: `deploy_gap_material_commits()` called directly against the live `ops/deploy-verdict.json` commit (`df8794f3b`): 0 material commits pending, matching STATUS.md. 30 open GitHub issues re-pulled live, unchanged, every one `decision`/`P0`/`blocked-on-art`. `BACKLOG-2026-09-07.md` read in full, not sampled: section 2 (micro zones) has zero unstruck/unblocked rows, section 3 (decks) is done, section 4 (images/video) is billing- and OAuth-gated, section 5 is explicitly Hold, section 6 is nine owner gates. `OWNER-ACTIONS.md`'s cadence item (D-034, issue #42 closed 2026-12-03 with its one-click answer still unactioned, issue #67 for the preflight-wrapper fix reopened twice on 2026-12-08 by a commit-keyword accident, root cause already fixed) read directly rather than summarized. `RISKS.md`'s three CRITICAL rows (RISK-0007, RISK-0011, RISK-0013) are each already OPEN and already tracked under their own owner-gated items, nothing new. `ops/last-owner-notification.json`: last sent 2026-12-08T22:16:08Z, 48h floor clears 2026-12-10T22:16:08Z, not yet eligible, no repeat sent. `CHECKIN-LOG.md`'s last two hourly entries both read "Nothing measurable moved," the same cadence-cost shape #42/#67 already name.
+
+Did not re-run the room-guide/cold-read mining sweeps this slot: the ~00:5x cycle's own full backlog re-read already reached zero-yield today, and this is itself one of the two PM-twin routines issue #67/OWNER-ACTIONS' cadence item asks Phil to disable.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (~00:5x UTC): full backlog re-read, zero unblocked work found, escalated the real finding instead of re-verifying it
 
 **Did:** Attached per Step 0 (shallow, unshallowed, ff-only onto origin/main, clean). Read BACKLOG-2026-09-07.md in full, GOALS.md, STATUS.md, OWNER-ACTIONS.md, RISKS.md, DECISIONS.md D-034. Ran preflight live: first attempt wrapped in an external `timeout 300`, killed at exit 143, the documented anti-pattern; caught it, discarded the stray `ops/cycle-signal.json` partial checkpoint, reran clean via `ops/run_preflight.sh`. Result: every gate passed, 27 standing warnings, all sandbox/credential gaps already named elsewhere. Checked inbox: no mail credentials here, unchecked not assumed clean. Regenerated the dashboard.
