@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~20:1x slot, 30-minute triage, previous work confirmed finished, nothing new unblocked)
+
+Attached per Step 0 onto a shallow, detached checkout: fetch, real unshallow, checkout main, merge --ff-only onto origin/main at acafe8687 (186 commits fast-forwarded), tree clean throughout, no reset or force.
+
+Previous work confirmed finished, not cited: ran preflight.py --skip-tests live to full completion (backgrounded past the 110s foreground wall, then polled to finish): every gate passed, 29 warnings, all previously diagnosed (no SSH deploy key, no Stripe credential, build/heroes/ absent). rotate_backlog_journal_core.py --check: clean, silent, exit 0. cold_read_ledger.py --stale: 0. room_guide_underperformance.py --check-history run fresh: every remaining partial row across every room carries a prior-mention citation, confirming the lane really is zero-yield, not merely cited as such. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art.
+
+Tried something no prior cycle had: called update_trigger directly on my own PM :10 routine to apply issue #67's fix. Refused: "Agents can only update routines they created." Confirms #67 is a hard platform limit, not a gap in checking; recorded as a comment there so it is settled for good.
+
+No new workstream opened; nothing to hand the operator beyond the standing owner-gated queue.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (~19:5x slot): full fresh re-verification, caught and corrected my own first preflight attempt, no new defect, no new unblocked work
 
 Did: attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, ff-only onto `origin/main` at `d0021504`, 180 commits fast-forwarded, tree clean). Read `CLAUDE.md`, both backlogs, `ROADMAP-2026-2029.md`, `STATUS.md`, `GOALS.md`, `OWNER-ACTIONS.md`, recent log entries.
@@ -15021,15 +15033,3 @@ Leaving for the operator: nothing new; hold the standing queue, same cheapest un
 
 HANDOFF-FILES: none
 
-
-## PM check-in, 2026-12-09 (~20:1x slot, 30-minute triage, previous work confirmed finished, nothing new unblocked)
-
-Attached per Step 0 onto a shallow, detached checkout: fetch, real unshallow, checkout main, merge --ff-only onto origin/main at acafe8687 (186 commits fast-forwarded), tree clean throughout, no reset or force.
-
-Previous work confirmed finished, not cited: ran preflight.py --skip-tests live to full completion (backgrounded past the 110s foreground wall, then polled to finish): every gate passed, 29 warnings, all previously diagnosed (no SSH deploy key, no Stripe credential, build/heroes/ absent). rotate_backlog_journal_core.py --check: clean, silent, exit 0. cold_read_ledger.py --stale: 0. room_guide_underperformance.py --check-history run fresh: every remaining partial row across every room carries a prior-mention citation, confirming the lane really is zero-yield, not merely cited as such. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art.
-
-Tried something no prior cycle had: called update_trigger directly on my own PM :10 routine to apply issue #67's fix. Refused: "Agents can only update routines they created." Confirms #67 is a hard platform limit, not a gap in checking; recorded as a comment there so it is settled for good.
-
-No new workstream opened; nothing to hand the operator beyond the standing owner-gated queue.
-
-HANDOFF-FILES: none
