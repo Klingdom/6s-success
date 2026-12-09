@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~19:5x slot): full fresh re-verification, caught and corrected my own first preflight attempt, no new defect, no new unblocked work
+
+Did: attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, ff-only onto `origin/main` at `d0021504`, 180 commits fast-forwarded, tree clean). Read `CLAUDE.md`, both backlogs, `ROADMAP-2026-2029.md`, `STATUS.md`, `GOALS.md`, `OWNER-ACTIONS.md`, recent log entries.
+
+Verified: my own first `preflight.py` call, wrapped in a 300s external timeout, got killed (exit 143) before finishing, the exact "foreground timeout kills a detached run" shape issue #67 already names from an earlier slot today. Checked for real damage, found none (no orphaned lockdir, no truncated tracked file, only the transient `cycle-signal.json` checkpoint). Re-ran via `ops/run_preflight.sh` to real completion: every gate passed, 0 FAIL, 27 standing warnings, all previously diagnosed. `room_guide_underperformance.py --check-history` re-run against yesterday's fresh harvest: all 55 rows still carry a prior-mention citation, lane still zero-yield. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`; #67's two comments are this system's own account, not Phil, none from Phil since #65. `inbox_agent.py`: no mail credential, unchecked not assumed clean. Last owner push 2026-12-08T22:16:08Z, inside its 48h floor, none sent.
+
+Went well: caught my own killed run before it could compound.
+
+Did not go well: made the exact mistake issue #67 is already waiting on Phil to fix at the source.
+
+Changing next cycle: nothing; the wrapper and #67 already cover this class.
+
+Next: hold the 30-issue owner-gated queue. Cheapest unlocks unchanged: #42/D-034, #64.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~19:4x slot): previous work confirmed finished, nothing new unblocked, holding the standing queue
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh checks (preflight, rotations, cold-read ledger, GitHub, OWNER-ACTIONS, room-guide lane) all independently found nothing genuinely unblocked.
