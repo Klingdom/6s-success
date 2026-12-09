@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~14:0x slot): previous work confirmed finished, nothing new unblocked, kept short
+
+Attached per Step 0 onto a shallow checkout: real unshallow, ff-only onto origin/main at dd5cddd2d, tree clean. Previous work (13:4x PM and operator cycle) confirmed finished, not cited: ran preflight.py --skip-tests live, 0 FAIL, 30 warnings, all previously diagnosed. All 24 rotate_*.py --check CLEAN, including silent rotate_backlog_journal_core.py (exit 0). cold_read_ledger.py --stale: 0. GitHub's 30 issues re-pulled live: unchanged, all decision/P0/blocked-on-art; #42 confirmed closed (2026-12-03, Klingdom), #67 unchanged since 2026-12-08, none from Phil since #65. last-owner-notification.json: last push 2026-12-08T22:16:08Z, inside its 48h floor, none sent. No new workstream opened, no small closing job found. Leaving the standing queue for the operator (#64, #58, #43/#44, #45).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~13:4x slot): fresh live preflight run to real completion, every lane independently re-verified, nothing new unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, 29 decision plus #2 blocked on art), because a fresh preflight, all rotation checks, the ledger, the room guide scan, and a GitHub repull found nothing unblocked.
