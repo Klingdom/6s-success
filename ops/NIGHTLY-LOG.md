@@ -20,6 +20,18 @@ Pushed to main: this log entry and the regenerated command deck only. No price, 
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-09 (~14:4x slot): previous work confirmed finished, nothing new unblocked, tested and reconfirmed the update_trigger refusal behind #65/#67
+
+NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh checks found nothing genuinely unblocked.
+
+Attached per Step 0 onto a shallow checkout: real unshallow, ff-only onto origin/main at bbfe7d85f, tree clean. Previous work confirmed finished, not cited: ran ops/run_preflight.sh --skip-tests live, 0 FAIL, 30 warnings, all previously diagnosed. cold_read_ledger --stale: 0. GitHub's 30 issues re-pulled live: unchanged, all decision/P0/blocked-on-art, nothing from Phil since #65 (25 days).
+
+Tested rather than cited whether #65/#67 are still genuinely owner-gated: called update_trigger myself against the PM :10 routine. Refused, exact message those issues quote: routine created via http_api, agents can only update routines they created. No ask_owner offered. Confirms both issues correctly labelled decision, nothing for an agent to unlock there.
+
+No new workstream opened. Dashboard regenerated, pushed to main. Not customer-facing.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~14:0x slot): previous work confirmed finished, nothing new unblocked, kept short
 
 Attached per Step 0 onto a shallow checkout: real unshallow, ff-only onto origin/main at dd5cddd2d, tree clean. Previous work (13:4x PM and operator cycle) confirmed finished, not cited: ran preflight.py --skip-tests live, 0 FAIL, 30 warnings, all previously diagnosed. All 24 rotate_*.py --check CLEAN, including silent rotate_backlog_journal_core.py (exit 0). cold_read_ledger.py --stale: 0. GitHub's 30 issues re-pulled live: unchanged, all decision/P0/blocked-on-art; #42 confirmed closed (2026-12-03, Klingdom), #67 unchanged since 2026-12-08, none from Phil since #65. last-owner-notification.json: last push 2026-12-08T22:16:08Z, inside its 48h floor, none sent. No new workstream opened, no small closing job found. Leaving the standing queue for the operator (#64, #58, #43/#44, #45).
