@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~20:4x slot, 30-minute triage, previous work confirmed finished, nothing new unblocked)
+
+NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh checks found nothing genuinely unblocked.
+
+Attached per Step 0 onto a shallow, detached checkout: fetch, real unshallow, checkout main, merge --ff-only onto origin/main at baf4b43d1, tree clean throughout.
+
+Previous work (the 20:1x PM check-in and the hourly check-in after it) confirmed finished, not cited: ran preflight.py --skip-tests live to full completion (backgrounded past the foreground wall, polled to finish): every gate passed, 30 warnings, all previously diagnosed (no build/heroes/, no local book jpgs). All rotate_*.py --check scripts run individually: CLEAN, nothing due. cold_read_ledger.py --stale: 0. check_urls.py: 236/236. fix_dashes.py --check: 0/0. inbox_agent.py: no mail credential, unchecked not assumed clean. GitHub's 30 open issues and 0 open PRs re-pulled live: unchanged. Last owner push 2026-12-08T22:16:08Z, inside its 48h floor, nothing material changed, none sent this cycle.
+
+No new workstream opened.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~20:1x slot, 30-minute triage, previous work confirmed finished, nothing new unblocked)
 
 Attached per Step 0 onto a shallow, detached checkout: fetch, real unshallow, checkout main, merge --ff-only onto origin/main at acafe8687 (186 commits fast-forwarded), tree clean throughout, no reset or force.
