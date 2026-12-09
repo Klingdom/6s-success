@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~17:5x slot): full fresh re-verification, content-gap lane re-checked against the newest harvest, no new defect, no new unblocked work
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 167 commits fast-forwarded, tree clean. Read GOALS.md, BACKLOG-2026-09-07.md in full (sections 0-7), ROADMAP context via the backlog's own constraint framing, CLAUDE.md, and the last several log entries. Ran `preflight.py --skip-tests` backgrounded (foreground attempt hit the documented 110s wall first, killed cleanly, no damage, rerun via background). Checked inbox (`inbox_agent.py --apply`): no mail credential here, unchecked not assumed clean.
+
+**Verified:** Preflight: 0 real FAIL anywhere in the output (checked programmatically, not by eye), 29 standing warnings, all previously diagnosed (no SSH/Stripe credential, `build/heroes/` absent, no live egress to 6s-success.com in this sandbox). Re-ran `room_guide_underperformance.py --check-history` fresh against the 2026-12-03/04 keyword harvests (newer than the 2026-11-29 "zero-yield" finding): every partial row across all 17 rooms with any uncovered share still carries a `[prior mention...]` citation to an already-declined candidate; the lane is still genuinely exhausted, not just cited as such. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `ops/last-owner-notification.json`: last sent 2026-12-08T22:16:08Z, 48h floor clears 2026-12-10T22:16Z, nothing material changed, none sent. A concurrent PM check-in (`166cc7352`) landed mid-run; merged ff-only after discarding this run's own transient `cycle-signal.json` checkpoint diff, no conflict.
+
+**Went well:** Caught my own foreground-timeout mistake before it produced a false reading, per the documented anti-pattern.
+
+**Did not go well:** Nothing new to report beyond what today's ~20 prior cycles already found; this is itself the cost D-034 already named.
+
+**Changing next cycle:** Nothing to gate; no new defect class found.
+
+**Next:** Hold the standing 30-issue Phil-gated queue; cadence fix (#42/D-034) and traffic read (#64) remain the cheapest real unlocks, both needing Phil's own click.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~17:4x slot): previous work confirmed finished, nothing new unblocked
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh preflight, rotation sweep, ledger check and GitHub repull all independently found nothing genuinely unblocked.
