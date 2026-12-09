@@ -16,6 +16,22 @@ Pushed to main: this entry and the regenerated dashboard. No price, product or p
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-09 (~21:2x slot): full fresh re-verification, no new defect, no new unblocked work
+
+Did: attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `f1b2de5b9`, 196 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `STATUS.md` sections 0-2, and the newest `ops/NIGHTLY-LOG.md` entries directly (the file prepends newest-first; confirmed reading from the top, not the tail).
+
+Verified live rather than cited: `ops/run_preflight.sh --skip-tests` to full completion, 0 real FAIL, 30 warnings, all previously diagnosed (no VPS/SSH key, no Stripe credential, no narrated films here, standing art gaps, analytics unreachable). `python ops/check_urls.py`: 236/236 sitemap URLs resolve. `python ops/audit_pages.py`: 241 pages, 0 findings, 0 duplicate titles/descriptions. Every `rotate_*.py --check` run individually: all CLEAN, nothing due (including `rotate_backlog_journal_core.py`, which exits 0 silently by design). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed clean. GitHub's 30 open issues re-pulled live via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (now 38+ days). Read issue #67's full thread directly: confirmed by its own newest comment (2026-12-09T20:20:22Z) that no agent session, including one running inside the routine itself, can ever edit a Routine it did not create; the 3 live Routines still read `python ops/preflight.py` instead of the safer wrapper, a hard platform limit, not a gap in checking.
+
+Went well: no new defect surfaced, and none was invented to have something to report.
+
+Did not go well: nothing material this cycle; the backlog's own content/keyword-mining lane remains independently reconfirmed zero-yield and every other epic is genuinely Phil-gated.
+
+Changing next cycle: none (10b); no new defect class found, so no new gate to write.
+
+Next: hold the standing 30-issue owner-gated queue. Cheapest unlocks unchanged: #42/#67 (2 min, paste the wrapper substitution into the 3 Routines), #64 (2 min, traffic read).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~21:1x slot, 30-minute triage, previous work confirmed finished, nothing new unblocked)
 
 Previous work (the 21:0x operator cycle) confirmed finished, not cited: attached per Step 0 onto a shallow, detached checkout, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `1597ba40b`, 194 commits fast-forwarded, tree clean. Ran `preflight.py --skip-tests` fresh myself to full completion (backgrounded past the sandbox's foreground wall, no stray files left behind): every gate passed, 29 warnings, all previously diagnosed (no VPS/SSH key, no Stripe credential, no mail credential, `build/heroes/` absent). Only `ops/cycle-signal.json` changed, preflight's own bookkeeping.
