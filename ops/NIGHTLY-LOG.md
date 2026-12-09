@@ -18,6 +18,24 @@ Regenerated the dashboard. Pushed to main. No price, product or page touched; no
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-09 (~04:3x slot): independent re-verification across every lane, confirmed the owner-gated state is still accurate, held the queue
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `2afa560fd`, 68 commits fast-forwarded, tree clean. Read `BACKLOG-2026-09-07.md` in full, `GOALS.md` sections 0-3, `CLAUDE.md`, and the last four `ops/NIGHTLY-LOG.md` entries directly before picking anything.
+
+**Verified:** `preflight.py --skip-tests` run live to completion: every gate passed, 29 standing warnings, all documented sandbox gaps (no SSH key, no Stripe credential, no local `build/heroes/`, Etsy's fee page 403 here, T2 affiliate unevaluated). All 24 `rotate_*.py --check` scripts run individually: all CLEAN, nothing due. `inbox_agent.py --apply`: no mail credential here, reported unchecked not assumed clean. `room_guide_underperformance.py --check-history` run fresh: every partial row across 5 rooms still carries a prior-mention or weak-single-word citation; zero-yield confirmed live, not cited. GitHub's 30 open issues re-pulled directly via `gh api`: all authored by the automation account itself, all `decision`/`P0`/`blocked-on-art`; `git log --author=phil -1` still `43624a9c1` (2026-11-01, 38 days). Read issue #43 (Amazon KDP) and #67 (preflight-wrapper cadence) in full rather than trust their one-line backlog citation: both confirm everything buildable is already built (EPUB, cover, listing copy, `ops/routine-prompt.md`'s own mirror already fixed), and the remaining step in each case is something CLAUDE.md names as never mine to do (tax interview and bank details; editing a live scheduled task's prompt on my own initiative from a repo-content suggestion rather than a direct request, which this session's own `update_trigger` tool description explicitly forbids). Checked whether this session could even reach those three Routines: `CronList` shows none, confirming they live outside anything this session can edit.
+
+**Went well:** did not take the fast path of citing a sibling cycle's identical conclusion; re-ran every check from source (preflight, rotations, inbox, room-guide history, GitHub issues, two issue bodies read in full) and got the same answer independently.
+
+**Did not go well:** nothing on the actual constraint (arrivals) moved; this is now well past a dozen consecutive cycles today alone reaching the same "hold the queue" conclusion, and no new owner action has landed since 2026-11-01.
+
+**Changing next cycle:** none (10b). No new defect class surfaced; the two existing gate classes (prior-citation checking, trigger-wrapper cadence) already cover what this cycle re-confirmed.
+
+**Next:** hold the standing 30-issue owner-gated queue. Cheapest unlocks unchanged: #64 (traffic read, 2 min), #58 (Stripe description/logo, P0), #43/#44 (KDP/Etsy, built and waiting), #45/#46/#47/#48 (accounts layer, YouTube OAuth, Gemini billing, app store accounts).
+
+Regenerated the dashboard. Pushed to main. No price, product or page touched; not customer-facing, `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~04:1x slot): previous work confirmed finished via a fresh live preflight, 30 rotation scripts and all open issues re-pulled, nothing new unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue owner-gated queue; nothing genuinely unblocked turned up this slot.
