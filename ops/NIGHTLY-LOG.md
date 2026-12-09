@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~08:5x slot): independent full re-verification, nothing new unblocked, no duplicate owner push sent
+
+Did: attached per Step 0 onto a shallow, detached checkout, real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `37b4c8516` (98 commits fast-forwarded), tree clean. Read `BACKLOG-2026-09-07.md` in full and `GOALS.md` sections 0-4 before picking anything. Two concurrent PM/hourly pushes landed while this ran (`82a484766`/`715b20e61`/`6c156d6fb`, then `b97331e9a`/`644b7f81e`); rebased twice rather than force an earlier state back, the second rebase only conflicting on the generated dashboard files, which this cycle's own fresh regeneration replaces anyway.
+
+Verified live, independently: `preflight.py --skip-tests` backgrounded past the documented foreground wall, to completion, twice (once mid-cycle, once on the final dirty tree before push): 0 real FAIL either time, 28 then 32 standing warnings (the second run's extra warnings are the dirty-tree generator-ownership shape this log has named before, not new defects). All 24 `rotate_*.py --check` CLEAN. `cold_read_ledger.py --stale` 0, `--next` 319/319 ledgered. `room_guide_underperformance.py --check-history` script-checked over every printed row, not sampled: 73 gap/partial rows, 0 without a `[prior mention...]`/`[weak...]` citation. `check_sellable.py`, `affiliate.py --check`, `fix_dashes.py --check` clean. `inbox_agent.py --apply`: no mail credential, reported unchecked. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (38 days). 0 open PRs.
+
+`ops/last-owner-notification.json` checked before considering a push: last sent 2026-12-08T22:16:08Z, 48h floor clears 2026-12-10T22:16:08Z, nothing material changed, none sent.
+
+Went well: `gate_nightly_log_cycle_saturation` (shipped earlier today) now mechanically names what this file's own volume otherwise hides, dozens of near-identical "exhausted" entries in one day; this entry does not pretend otherwise.
+
+Did not go well: two of this cycle's own pushes collided with concurrent PM/hourly cycles on the generated dashboard files, costing a rebase each time; the underlying cause (issue #42/#67, the redundant PM-twin routines) remains Phil-only and unactioned.
+
+Changing next cycle: none (10b); the saturation gate and the notification floor already cover this.
+
+Next: hold the standing 30-issue owner-gated queue (#64, #58, #43/#44, #45 cheapest). Dashboard regenerated, pushed. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~08:4x slot): closed a real drifted gate, re-verified every lane fresh, nothing new unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because every lane re-verified fresh this cycle is still owner-gated or exhausted.
