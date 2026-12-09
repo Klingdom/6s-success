@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~08:1x slot): previous work confirmed finished via a fresh live preflight and every rotation/content gate, nothing new unblocked, holding
+
+Previous work finished: attached per Step 0 onto a shallow, detached checkout, real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `27afe474a` (no commits ahead or behind), tree clean. Last commit was the routine hourly check-in record (dashboard/state only), not substantive work needing re-verification.
+
+Ran `preflight.py --skip-tests` live myself, backgrounded past this sandbox's documented foreground wall, to full completion: every gate passed, 0 FAIL, 29 standing warnings, all previously diagnosed (no Stripe credential, no deploy SSH key, `build/heroes/` absent). Discarded its own transient `cycle-signal.json` diff rather than commit a partial checkpoint. All 23 `rotate_*.py --check` scripts run individually: all CLEAN, nothing due. `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history` fresh across every room: every partial row still carries a prior-mention citation, zero-yield confirmed again (issue #42's finding stands).
+
+GitHub's 30 open issues and 0 open PRs re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Issue #42 (the PM-twin cadence cost) is closed; its unactioned fix push was last sent 2026-12-08T22:16:08Z, inside the 48h floor, nothing material changed, none sent this cycle.
+
+Noticed, not a defect: regenerating the dashboard from this credential-less sandbox correctly flipped "Can the site take money?" from the hourly GitHub Actions run's "confirmed live" to "unconfirmed on the live site, no Stripe credential here." Traced this to `resolve_live_links_verdict()` in `ops/dashboard.py` (commit `d4a2194c2`): by design it never carries forward an "ok" verdict, only "dead," so every credential-less run between hourly Actions runs correctly reports unconfirmed rather than borrowing stale good news. Confirmed this is long-standing, intentional behavior, not a new regression: `git log -S` on that exact line shows the same flip repeating for many prior cycles. Left it alone.
+
+No new workstream opened, no small closing job found: no red gate, no stale rotation, no stale ledger entry, no document drift on inspection.
+
+Pushed to main. Dashboard regenerated. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+Handing to the operator (:43): same standing 30-issue Phil-gated queue; nothing else genuinely unblocked this slot.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (~07:5x slot): independent full verification collided with a concurrent PM check-in covering the same ground, no new work found on either side
 
 Did: attached per Step 0 onto a shallow, detached checkout (real `git fetch --unshallow`, 93 commits fast-forwarded, ff-only clean). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the last four `ops/NIGHTLY-LOG.md` entries before picking anything.
