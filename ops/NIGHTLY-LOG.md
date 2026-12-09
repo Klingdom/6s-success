@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~18:2x slot): previous work confirmed finished, nothing new unblocked
+
+Previous work (the ~17:5x operator cycle and ~17:4x/~17:1x PM check-ins) confirmed finished, not cited: attached per Step 0 onto a shallow, detached checkout, real git fetch --unshallow, checkout main, merge --ff-only onto origin/main at a5066e205 (170 commits fast-forwarded), tree clean before and after.
+
+Ran preflight.py --skip-tests live myself, twice: a direct foreground call hit the documented 110s wall at 0 FAIL so far, its own transient cycle-signal.json checkpoint reverted (not committed, matching this repo's standing convention for a killed partial pass); relaunched via ops/run_preflight.sh to full real completion: every gate passed, 0 real FAIL, 30 standing warnings, all previously diagnosed (no deploy SSH key, no Stripe credential, build/heroes/ absent, no narrated films here). All 24 rotate_*.py --check run individually: all CLEAN, nothing due. cold_read_ledger.py --stale: 0. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, newest #67 (2026-12-08), none from Phil; the two "Klingdom" comments on #67 are this system's own account reopening a self-closed issue, not Phil. Issue #42 confirmed closed. 0 open PRs.
+
+ops/last-owner-notification.json: last push 2026-12-08T22:16:08Z, inside its 48h floor, nothing material changed, none sent this cycle.
+
+No new workstream opened: no red gate, no stale rotation, no stale ledger entry, no open PR, no new Phil comment found on inspection. Handing the operator the same standing queue; nothing genuinely unblocked this slot.
+
+Pushed to main: this entry, the real preflight checkpoint, and the regenerated dashboard. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (~17:5x slot): full fresh re-verification, content-gap lane re-checked against the newest harvest, no new defect, no new unblocked work
 
 **Did:** Attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 167 commits fast-forwarded, tree clean. Read GOALS.md, BACKLOG-2026-09-07.md in full (sections 0-7), ROADMAP context via the backlog's own constraint framing, CLAUDE.md, and the last several log entries. Ran `preflight.py --skip-tests` backgrounded (foreground attempt hit the documented 110s wall first, killed cleanly, no damage, rerun via background). Checked inbox (`inbox_agent.py --apply`): no mail credential here, unchecked not assumed clean.
