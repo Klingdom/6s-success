@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~15:1x slot): previous work confirmed finished, nothing new unblocked
+
+NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh checks found nothing genuinely unblocked.
+
+Attached per Step 0 onto a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `cf7006c75` (148 commits fast-forwarded), tree clean before this cycle touched anything. Previous work (the 14:5x operator cycle and 14:4x PM check-in) confirmed finished, not cited.
+
+Verified live, not cited: ran `preflight.py --skip-tests` myself, backgrounded past the sandbox's foreground wall (same detached pattern `ops/run_preflight.sh` uses), to full completion: every gate passed, 0 FAIL, 29 standing warnings, all previously diagnosed (no deploy SSH key, no Stripe credential, analytics unreadable, `build/heroes/` absent). Discarded the run's own transient partial `cycle-signal.json` checkpoint, committed only the final clean one. All 24 `rotate_*.py --check` run individually: CLEAN. `cold_read_ledger.py --stale`: 0. `fix_dashes.py --check`: 0 em dashes, 0 en dashes. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (26 days). 0 open PRs. Re-fetched `origin/main` after preflight finished: no concurrent push landed.
+
+STATUS.md's `gate_status_currency` carries 36 commits since its last edit, all routine PM/operator re-verification cycles already narrated in this log, no new material fact; left as-is rather than padding the section with a restatement.
+
+`ops/last-owner-notification.json`: last push 2026-12-08T22:16:08Z re issue #42/#67's unactioned two-click cadence fix, inside its 48h floor (clears 2026-12-10T22:16Z), nothing material changed, none sent this cycle.
+
+No new workstream opened, no small closing job found or manufactured. Dashboard regenerated, pushed to main. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (~14:5x slot): full fresh re-verification, every lane independently checked rather than cited, no new defect, no new unblocked work
 
 Did: attached per Step 0 on a shallow, detached checkout: real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `bbfe7d85f` (142 commits fast-forwarded), tree clean. Read `BACKLOG-2026-09-07.md` in full, `GOALS.md` sections 0-2, `STATUS.md`'s current objective, `CLAUDE.md`, `OWNER-ACTIONS.md`'s open section, and the last several `ops/NIGHTLY-LOG.md` entries directly, not a summary.
