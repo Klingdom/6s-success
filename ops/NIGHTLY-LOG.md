@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~22:5x slot): full fresh re-verification, no new defect, no new unblocked work
+
+Did: attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main` at `2173e4f08`, 203 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, the last four `ops/NIGHTLY-LOG.md` entries (the file prepends newest-first), `GOALS.md` section 2, `OWNER-ACTIONS.md`'s open queue, `STATUS.md` sections 1, 14, 19, 21, and `RISKS.md` section 24.
+
+Verified live rather than cited: `ops/run_preflight.sh --skip-tests` to full completion, 0 real FAIL, 31 warnings, all previously diagnosed (no VPS/SSH key, no Stripe credential, `build/heroes/` absent, no local book jpgs, no narrated films here). `python ops/check_urls.py` independently: 236/236 sitemap URLs resolve. `python ops/check_sellable.py` independently: 124/126 buyable products fully wired, the other 2 are person-delivered services. All 23 `rotate_*.py --check` scripts run individually: all CLEAN, nothing due. `ops/cold_read_ledger.py --stale`: 0, and `--next` confirms all 319 tracked files already ledgered. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed clean. GitHub's 30 open issues re-pulled live via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`. Read the newest comment threads on #67 and #65 directly rather than trust the count: every comment on both is the `Klingdom` automation account, none from Phil. 0 open PRs; the five most recent Actions runs (LinkedIn/Bluesky drafts, hourly status email, order fulfilment) all completed successfully. This sandbox has no SSH key and no VPS/Stripe credential, and the agent proxy refuses `6s-success.com` outright (HTTP 403), so the live traffic/analytics read `OWNER-ACTIONS.md` item 0b and `GOALS.md` section 2 are waiting on remains unreachable from here, same as every prior sandboxed cycle.
+
+No new workstream opened: no red gate, no stale rotation, no stale ledger entry, no open PR, no new Phil comment, no document drift found on inspection. `STATUS.md`'s workstream table already shows 1 of 3 WIP slots used and nothing both unblocked and workstream-sized in the current backlog. No small closing job found beyond the checks already run above; none manufactured.
+
+Went well: every independent check (URLs, sellable, rotations, cold-read ledger) agreed with preflight's own summary rather than merely citing it.
+
+Did not go well: nothing material this cycle; every epic (measurement, broken/dishonest, traffic, conversion, product) is genuinely blocked on a Phil-only credential, account or click, and the room-guide/keyword-mining lane remains independently reconfirmed zero-yield.
+
+Changing next cycle: none (10b); no new defect class found, so no new gate to write.
+
+Next: hold the standing 30-issue owner-gated queue. `ops/last-owner-notification.json` shows a push sent 2026-12-08T22:16:08Z about issue #42/#67 (the PM-twin routine cadence), inside its 48h floor and nothing material changed since, so none sent this cycle. Cheapest unlocks unchanged: #42/#67 (2 min, disable the two PM-twin Routines or point them at the wrapper), #64 (2 min, traffic read).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~22:4x slot, 30-minute triage, previous work confirmed finished, nothing new unblocked)
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh checks (preflight, all 23 rotate_*.py --check, cold-read ledger, room-guide history, GitHub issues and their comments) all independently found nothing genuinely unblocked.
