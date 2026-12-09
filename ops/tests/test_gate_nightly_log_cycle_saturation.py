@@ -115,12 +115,57 @@ def main() -> int:
     if problem:
         fails.append("yesterday's no-op entries leaked into today: %r" % problem)
 
+    # 8. Found live 2026-12-09: the dialect drifted again, to "nothing new
+    #    unblocked, holding" and "no new unblocked ... found" and "no new
+    #    defect found". Eight entries in that new dialect must warn too.
+    def dialect_2026_12_09_entry(date: str, slot: str, phrase: str) -> str:
+        return (
+            "## PM check-in, %s (~%s slot): previous work confirmed "
+            "finished via a fresh live preflight, %s\n\n"
+            "HANDOFF-FILES: none\n" % (date, slot, phrase))
+
+    phrases = [
+        "nothing new unblocked, holding",
+        "no new unblocked lane found, no duplicate owner push sent",
+        "re-verified every lane fresh, no new defect found",
+        "nothing new unblocked, holding",
+        "no new unblocked work, no gate needed",
+        "nothing new unblocked, holding",
+        "no new unblocked lane found elsewhere",
+        "nothing new unblocked, holding",
+    ]
+    log = "".join(
+        dialect_2026_12_09_entry(TODAY, "%02dx" % i, phrase)
+        for i, phrase in enumerate(phrases))
+    problem = preflight.nightly_log_cycle_saturation(log, NOW, threshold=8)
+    if not problem or "8 of the 8" not in problem:
+        fails.append(
+            "2026-12-09 dialect (nothing/no new unblocked, no new defect "
+            "found) did not warn: %r" % problem)
+
+    # 9. An entry that found and escalated something real must not be
+    #    swept in just because it also uses the word "unblocked": "zero
+    #    unblocked work found, escalated the real finding instead of
+    #    re-verifying it" is real work (an escalation), not a no-op
+    #    reconfirmation, and must not match.
+    log = (
+        "## Scheduled operator cycle, %s (~00:5x UTC): full backlog "
+        "re-read, zero unblocked work found, escalated the real finding "
+        "instead of re-verifying it\n\n"
+        "HANDOFF-FILES: none\n" % TODAY)
+    log += "".join(no_op_entry(TODAY, "%02dx" % i) for i in range(7))
+    problem = preflight.nightly_log_cycle_saturation(log, NOW, threshold=8)
+    if problem:
+        fails.append(
+            "an escalation entry using 'unblocked' was wrongly counted as "
+            "no-op, pushing a 7-of-8 day over threshold: %r" % problem)
+
     if fails:
         print("FAIL:")
         for f in fails:
             print(" -", f)
         return 1
-    print("OK: 7/7 cases")
+    print("OK: 9/9 cases")
     return 0
 
 

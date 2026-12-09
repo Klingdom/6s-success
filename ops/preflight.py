@@ -19985,7 +19985,8 @@ def gate_nightly_log_notification_claim_verified() -> None:
 
 _NIGHTLY_LOG_NO_OP_HEADER_RE = re.compile(
     r"no new work|no new workstream|reconfirmed (?:fully )?exhausted|"
-    r"nothing new to ship|nothing (?:is )?newly unblocked",
+    r"nothing new to ship|nothing (?:is )?newly unblocked|"
+    r"nothing new unblocked|no new unblocked|no new defect found",
     re.IGNORECASE)
 _NIGHTLY_LOG_HEADER_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -20026,8 +20027,26 @@ def nightly_log_cycle_saturation(
     newly unblocked", and this gate stayed silent through all of them
     because that exact phrase was missing from the list; the first four
     phrases were tuned to 2026-11-27's wording and had already drifted
-    one dialect behind the log's own current convention. This is
-    deliberately a textual signal, not a semantic one: it will undercount
+    one dialect behind the log's own current convention.
+
+    Found live again 2026-12-09, same drift, new dialect: by the ~08:1x
+    slot the day had produced 23 entries and this gate's own direct
+    re-check (not the live file, the pure function against it) still
+    read only 3 of them as no-op, because the convention had moved again,
+    to "nothing new unblocked, holding" and "no new unblocked ... found".
+    Added "nothing new unblocked" and "no new unblocked" (catching both
+    orderings) and "no new defect found" (a third, independently common
+    phrasing the same day). Deliberately did not add "zero unblocked work"
+    even though one of today's 23 headers uses it, because that entry
+    ("zero unblocked work found, escalated the real finding instead of
+    re-verifying it") did real work (an escalation), not a no-op
+    reconfirmation, and a looser match would have misclassified it.
+    Several of today's 23 headers still end only in the bare word
+    "holding" with no "no new X" marker before it (e.g. "...re-verified
+    every lane rather than citing the prior operator cycle, holding");
+    left those uncounted rather than match on "holding" alone, which
+    would also catch entries that found and closed something real. This
+    is deliberately a textual signal, not a semantic one: it will undercount
     a no-op cycle that phrases itself differently, and that is fine,
     because this gate's job is to catch the pattern becoming common, not
     to audit every entry.
