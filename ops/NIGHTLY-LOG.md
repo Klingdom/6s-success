@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~10:4x slot): previous work confirmed finished via a fresh live preflight, one real side effect found and kept, nothing newly unblocked, holding
+
+NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue (cheapest: #64, #58, #43/#44, #45), because this cycle's own fresh preflight, rotation, ledger and GitHub checks all found nothing genuinely unblocked.
+
+Attached per Step 0 onto a shallow, detached checkout: fetch, real unshallow, checkout main, merge --ff-only onto origin/main at 3c909fe42, tree clean. Previous work (the 10:1x PM entry and its STATUS.md size-tripwire fix) confirmed finished, not cited: that commit is on main, preflight was clean at that HEAD per its own commit message.
+
+Ran preflight.py --skip-tests live myself, backgrounded past the sandbox foreground wall (it sat at gate_generator_ownership, the documented slow gate, for about 4 minutes before clearing): every gate passed, 0 FAIL, 30 warnings, all previously diagnosed (build/heroes/ absent, no Stripe credential, no narrated films locally, deploy-fresh unreachable from here). One real, non-destructive side effect this run made and kept: gate_hooks_enabled found core.hooksPath unset (pre-commit/pre-push hooks present but never wiring in) and set it to .githooks itself; confirmed live (git config core.hooksPath now .githooks), left in place rather than reverted since it only turns on checks the repo already ships.
+
+Ran all 24 rotate_*.py --check scripts individually: all CLEAN, nothing due. cold_read_ledger.py --stale: 0. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (2026-11-14, now 25 days); the two most recently touched (#67, #65) carry only this system's own bot comments, nothing from Phil. 0 open PRs.
+
+No new workstream opened, per this slot's own instruction not to start something large three minutes before the operator. Checked issue #67 (the "point the three Routines at ops/run_preflight.sh" ask) for whether it was actually mine to close rather than Phil's: it asks for an edit to the three live scheduled-task prompts themselves, which is the kind of standing infrastructure change this repository's own precedent has consistently left for Phil's hand rather than self-editing mid-run; left owner-gated as prior cycles judged.
+
+Pushed to main: this log entry, the real final cycle-signal.json (the earlier backgrounded attempt's own partial checkpoint was superseded by the finished run's clean one, not committed separately), and the regenerated command deck. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~10:1x slot): previous work confirmed finished, closed the STATUS.md size tripwire warning, nothing else newly unblocked, holding
 
 Attached per Step 0, ff-only onto origin/main at 37907b67e, tree clean. Ran preflight.py --skip-tests live myself, backgrounded past the sandbox foreground wall, to full completion: every gate passed, 0 FAIL, 31 standing warnings, all previously diagnosed (build/heroes/ absent, no Etsy fee page, no narrated films locally). Previous work (the 09:4x PM entry and the operator's STATUS.md currency fix) confirmed finished, not cited.
