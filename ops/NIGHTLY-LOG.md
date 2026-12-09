@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-09 (~07:1x slot): previous work confirmed finished via a fresh live preflight, nothing new unblocked, holding
+
+Attached per Step 0: real unshallow, ff-only onto `9c16d9691` (91 commits fast-forwarded), tree clean. Previous work confirmed finished, not cited: ran `preflight.py --skip-tests` live to full completion (backgrounded, about 4.5 minutes on the documented sandbox-slow `gate_generator_ownership`): both FAIL headers `(none)`, 29 standing warnings, all previously diagnosed. Discarded the run's own transient mid-pass `cycle-signal.json` diff rather than commit a partial result as final. All 24 `rotate_*.py --check` CLEAN. `room_guide_underperformance.py --check-history` fresh: every partial row across every room carries a prior-mention citation, zero-yield confirmed again. GitHub's 30 open issues and 0 open PRs re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65, last Phil commit still 38 days old. `last-owner-notification.json`: last push 2026-12-08T22:16:08Z (issue #42's cadence fix, still unactioned), inside its 48h floor, nothing material changed, none sent. No new workstream opened, no small closing job found or manufactured. Dashboard regenerated. Leaving the same standing owner-gated queue to the operator.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-09 (re-verified every lane fresh, no new defect found)
 
 Did: attached per Step 0 onto a shallow, detached checkout (real unshallow, checkout main, merge --ff-only onto origin/main at 39d4b3a49, 84 commits fast-forwarded, tree clean). Read BACKLOG-2026-09-07.md, GOALS.md, STATUS.md and recent NIGHTLY-LOG entries in full.
