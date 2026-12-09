@@ -20,6 +20,24 @@ Next: hold the standing 30-issue owner-gated queue. Cheapest unlocks unchanged: 
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-09 (~18:4x slot): previous work confirmed finished, nothing new unblocked
+
+NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh preflight run, GitHub repull and notification-throttle check all independently found nothing genuinely unblocked.
+
+Attached per Step 0 onto a shallow, detached checkout: real git fetch (origin reported a forced update against this stale clone, expected and harmless), real git fetch --unshallow, checkout main, merge --ff-only onto origin/main at d389db7a1, 172 commits fast-forwarded, tree clean throughout, no reset or force.
+
+Previous work (the ~18:2x PM check-in and the hourly check-in after it) confirmed finished, not cited: ran ops/run_preflight.sh --skip-tests myself. The first foreground call hit this environment's own ~120s wall before preflight.py finished; per the wrapper's own design, that only killed the polling shell, not the detached preflight.py (verified live: PID 708 still running at 122s elapsed in /tmp/.run_preflight_state). Re-invoked the same wrapper to reattach rather than relaunch, and it ran to real completion: every gate passed, 0 FAIL, 30 standing warnings, all previously diagnosed on inspection (no Stripe/.env.secrets credential, no deploy SSH key, site unreachable from here, build/heroes/ absent, no narrated films, the nightly-log-cycle-saturation warning itself, cron-cadence throttling already explained by push triggers). One side effect noted, not a defect: preflight's hooks-enabled check found core.hooksPath unset on this fresh checkout and enabled it, as designed.
+
+GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, newest #67 (2026-12-08, now reopened twice by the repo's own auto-close-on-commit-message behavior, not by Phil; still open and not at risk this cycle). 0 open PRs. No comment or commit from Phil since #65 (2026-11-14, 25 days); last real Phil commit still 37 days old per the standing count.
+
+ops/last-owner-notification.json: last push 2026-12-08T22:16:08Z (the #42 cadence-fix nudge), 48h floor clears 2026-12-10T22:16Z, nothing material changed, none sent this cycle.
+
+BACKLOG-2026-09-07.md section 6 (owner gates) re-read directly: unchanged, every row genuinely needs Phil's own account, credential, money or decision; none of them is mine to start.
+
+No new workstream opened. No red gate, no stale rotation flagged by this run, no new Phil comment, no closeable-with-evidence item found on inspection. Pushed to main: this entry and the regenerated dashboard. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~18:2x slot): previous work confirmed finished, nothing new unblocked
 
 Previous work (the ~17:5x operator cycle and ~17:4x/~17:1x PM check-ins) confirmed finished, not cited: attached per Step 0 onto a shallow, detached checkout, real git fetch --unshallow, checkout main, merge --ff-only onto origin/main at a5066e205 (170 commits fast-forwarded), tree clean before and after.
