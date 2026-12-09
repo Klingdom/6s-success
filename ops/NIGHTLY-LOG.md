@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-09 (~07:5x slot): independent full verification collided with a concurrent PM check-in covering the same ground, no new work found on either side
+
+Did: attached per Step 0 onto a shallow, detached checkout (real `git fetch --unshallow`, 93 commits fast-forwarded, ff-only clean). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the last four `ops/NIGHTLY-LOG.md` entries before picking anything.
+
+Verified, independently and live, not cited: `preflight.py --skip-tests` backgrounded past the documented 110s foreground wall, to real completion: both FAIL headers `(none)`, 28 standing warnings, all previously diagnosed (no Stripe credential, no deploy SSH key, `build/heroes/` absent, no narrated films here). All 24 `rotate_*.py --check` CLEAN. `cold_read_ledger.py --next`: 319/319 ledgered, 0 un-ledgered candidates. `room_guide_underperformance.py --check-history` fresh: every partial row across every room still carries a prior-mention citation, zero-yield confirmed again. `affiliate.py --check`, `check_sellable.py`, `fix_dashes.py --check` all clean. `inbox_agent.py --apply`: no mail credential, reported unchecked. GitHub Actions workflows on current HEAD: all `completed`/`success`. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65.
+
+While this ran, a concurrent PM check-in (`cff107b2f`, ~07:4x slot) independently reached the same conclusions and pushed first: 0 FAIL, same 28 warnings, same zero-yield room-guide finding, same unchanged issue roster. This cycle's own `ops/cycle-signal.json` checkpoint was discarded twice as transient (once mid-pass, once after a merge conflict with the concurrent push) rather than committed as a partial result.
+
+Went well: no false FAIL reported; the collision was caught before duplicate findings were written up as if independently discovered.
+
+Did not go well: two full verification passes ran the same ground in the same ~15-minute window and only one needed to. This is the exact cost issue #42/#67 and D-034 already name; the fix is Phil-only (disable the PM-twin routines) and is sitting inside the still-open 48h notification floor (last push 2026-12-08T22:16:08Z), so no duplicate push sent.
+
+Changing next cycle: none; existing gates and the claim-before-notify guard already cover this.
+
+Next: hold the standing owner-gated queue (#64 traffic read, #58 Stripe description, #43/#44 KDP/Etsy, #45 accounts decision). Dashboard regenerated. No price, product or page touched; not customer-facing, `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-09 (~07:4x slot): previous work confirmed finished via a fresh live preflight, nothing new unblocked, holding
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh, full checks found nothing genuinely unblocked.
