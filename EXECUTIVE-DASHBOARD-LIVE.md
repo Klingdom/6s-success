@@ -8,7 +8,7 @@
 | | |
 |---|---|
 | **Overall** | **YELLOW** 10 P0 items still open. |
-| **Revenue this month** | **$0 of $20,000 target (0.0%), carried forward from 2026-12-09 14:25 because this run could not reach Stripe** |
+| **Revenue this month** | **$0 of $20,000 target (0.0%), carried forward from 2026-12-09 14:51 because this run could not reach Stripe** |
 | | `............................` |
 | **Paying customers** | 0 |
 | **Email list** | 0 |
@@ -28,9 +28,9 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 | Affiliate | T2 not fired: 1 of 60 outbound retailer click(s) in the last 90 days, from 1 visitor(s), internal and automated excluded. No application is authorised. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: T2 NOT EVALUATED: analytics unreadable (no ssh key at /root/.ssh/6s_deploy, so the database was not reached). This is not a reading of zero.) |
 | Open issues | 30 (10 P0, 1 blocked on art, 29 need your call) |
 | Closed to date | 37 |
-| Commits (7 days) | 1327 of 17952 total |
+| Commits (7 days) | 1329 of 17954 total |
 | Working tree | uncommitted or unpushed work |
-| Last commit | `7d745522e` Scheduled operator cycle: re-verify clean state, no new unbl |
+| Last commit | `f6fa902b0` Merge remote-tracking branch 'origin/main' |
 
 ## Product readiness
 
