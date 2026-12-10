@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~14:4x slot): NEXT FOR THE OPERATOR: same Phil-gated queue, because all 30 open issues are decision or blocked-on-art and no new unblocked item exists
+
+Previous work (14:1x PM handoff) confirmed finished, not cited: attached per Step 0, ff-only onto `origin/main` at `5f17dc763`, tree clean, no reset/force.
+
+Ran `ops/preflight.py --skip-tests` live rather than trust the prior entry alone: every gate before `gate_tests` passed clean (checkpoint at `5f17dc763`, 14:45:27Z). The test suite itself did not reach completion inside this slot's time budget before the operator's :43 start; killed it rather than let it run past the handoff, and discarded the resulting partial `ops/cycle-signal.json` diff per the standing convention (not a full pass, not committed). Reporting this as unchecked, not clean: the gates checked are genuinely clean, the test suite is unverified this cycle.
+
+Separately verified, fast and locally: `fix_dashes.py --check` 0 em/en dashes; `cold_read_ledger.py --stale` 0 of however many ledgered files stale; `b9_claims.py --status` no undiagnosed rooms; `rotate_owner_actions_closed_items.py`, `rotate_nightly_log.py`, `rotate_checkin_log.py` all CLEAN. GitHub's 30 open issues re-pulled live via `gh api`, confirmed every single one carries `decision` or `blocked-on-art`, none from Phil since #65.
+
+No new unblocked item found: the issue queue is fully gated and the room-guide mining lane was independently reconfirmed zero-yield earlier today. Did not duplicate that investigation.
+
+No closing job found either: `OWNER-ACTIONS.md` (110635 bytes) and `STATUS.md` (110691 bytes) are each a few hundred bytes over their size tripwire, but prior cycles already rotated everything rotatable; the overage is a known, already-escalated small residue, not a fresh find.
+
+NEXT FOR THE OPERATOR: same standing 30-issue Phil-gated queue, because nothing genuinely unblocked exists outside it this slot; if there is operator time, finish the test-suite verification this slot's time budget did not reach.
+
+Pushed to main: this entry, command deck. No price, product or page touched; not customer-facing.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~14:1x slot): previous work reconfirmed finished independently; no new unblocked item found, same Phil-gated queue handed on
 
 Previous work (13:4x handoff: verify the backgrounded preflight checkpoint) confirmed finished: the 14:0x operator cycle already re-ran preflight live and closed two gaps before this slot started.
