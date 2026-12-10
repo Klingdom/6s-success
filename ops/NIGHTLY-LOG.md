@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~00:0x slot, 30-minute triage, previous work finished, closed two real gaps)
+
+Previous work (the 23:4x PM/operator cycles) confirmed finished: no open FAIL at handoff, tree clean, dashboard current.
+
+This slot's close: ran all `rotate_*.py --check` individually instead of trusting the last "all CLEAN" citation. Two were genuinely due: `rotate_checkin_log.py` (24 of 216 entries past the 8 day window) and `rotate_nightly_log.py` (69 of 1047 past the 14 day window). Applied both, re-checked CLEAN. Also caught, before committing: a live `preflight.py --skip-tests` run that hit this sandbox's foreground wall left `build/listings/etsy/L1-whole-house/listing-images/6S-Standards-Pack-1-first-page.png` truncated to 0 bytes, the same interrupted-generator trap prior cycles have named for other files. Reverted with `git checkout`, not committed; confirmed it restores to the real 271777 byte PNG before touching anything else.
+
+Committed and pushed the two rotations (`a85367b64`). Re-ran `preflight.py --skip-tests` live on the clean tree: 1 real FAIL (`checks-yml-real-gap`, correctly flagging no CI run yet for this push), self-resolving: confirmed a fresh "Checks" run started at `a85367b64` (00:21Z) via the Actions API; did not block this slot waiting for it to finish, since the gate only asks a run started. GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65.
+
+Handing to the operator: standing owner-gated queue; nothing else genuinely unblocked.
+
 ## PM check-in, 2026-12-09 (~23:4x slot, 30-minute triage, previous work confirmed finished, nothing new unblocked)
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh live preflight run, GitHub pull and owner-notification check all independently found nothing genuinely unblocked.
