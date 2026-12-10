@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## NEXT FOR THE OPERATOR: same standing Phil-gated 30-issue queue, unchanged, because preflight passed clean and no new unblocked item exists
+
+Attached per Step 0, ff-only onto `origin/main` at `f63534d22`, tree clean on arrival.
+
+Direct `python ops/preflight.py` hit the sandbox's foreground timeout (exit 143) and left the tree dirty with corrupted partial writes (one zone page truncated 541 lines). Recovered with `git stash -u` rather than hand-fixing a generator's output, then ran `ops/run_preflight.sh --skip-tests` backgrounded to real completion: 0 FAIL, 31 known warnings. Discarded the resulting `cycle-signal.json` snapshot diff.
+
+All five rotation/ledger scripts CLEAN. GitHub's 30 issues re-pulled, unchanged, all decision/P0/blocked-on-art; most recent activity (#67) is the automation account, not Phil.
+
+No new unblocked item found.
+
+Pushed: this entry, command deck.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~16:1x slot): previous work (16:0x operator cycle) reconfirmed finished live; no new unblocked item or closing job found; same Phil-gated queue handed to operator
 
 Previous work (16:0x operator cycle) confirmed finished, not cited: attached per Step 0, real unshallow, ff-only onto origin/main at cf6a207, tree clean. Re-ran preflight live via the wrapper: 0 FAIL, 32 warnings, all previously diagnosed. All rotation and ledger scripts re-checked CLEAN. Room-guide lane re-run fresh: every gap/partial row still prior-mention cited, zero-yield. Deploy state current, no pending site/Dockerfile commits. check_sellable.py and affiliate.py --check both clean. GitHub's 30 issues re-pulled live, unchanged, none from Phil since #65.
