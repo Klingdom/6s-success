@@ -240,13 +240,6 @@
  ],
  "runs": [
   {
-   "at": "2026-11-15T21:05:47Z",
-   "mode": "changed",
-   "offered": 2,
-   "accepted": 2,
-   "result": "HTTP 200 OK - accepted (empty body is the documented success response)"
-  },
-  {
    "at": "2026-11-15T21:26:55Z",
    "mode": "changed",
    "offered": 1,
@@ -658,6 +651,13 @@
    "offered": 1,
    "accepted": 1,
    "result": "HTTP 200 OK - accepted (empty body is the documented success response)"
+  },
+  {
+   "at": "2026-12-10T09:03:11Z",
+   "mode": "changed",
+   "offered": 1,
+   "accepted": 1,
+   "result": "HTTP 200 OK - accepted (empty body is the documented success response)"
   }
  ],
  "hashes": {
@@ -791,7 +791,7 @@
   "https://6s-success.com/zones/kitchen-the-sink-and-dishwashing-zone": "500841ca62d4faf7",
   "https://6s-success.com/zones/kitchen-the-upper-cabinets": "b88461ecee8bd7ea",
   "https://6s-success.com/zones/kitchen-the-utensil-and-utility-drawers": "db13c0b7211ed27c",
-  "https://6s-success.com/zones/laundry-room-the-detergent-and-treatment-zone": "9465d47a258ff489",
+  "https://6s-success.com/zones/laundry-room-the-detergent-and-treatment-zone": "d25f6dcc70c08857",
   "https://6s-success.com/zones/laundry-room-the-folding-surface": "feb5afae4a73e575",
   "https://6s-success.com/zones/laundry-room-the-hanging-and-air-dry-zone": "a40f87df80a448ed",
   "https://6s-success.com/zones/laundry-room-the-sorting-and-hamper-zone": "afb9a46633015d40",
