@@ -1,6 +1,6 @@
 # 6S Success: Live Executive Dashboard
 
-> Generated 2026-12-10 22:56 by `ops/dashboard.py`. Every figure is measured, not typed.
+> Generated 2026-12-10 22:59 by `ops/dashboard.py`. Every figure is measured, not typed.
 > Do not hand-edit. Re-run the script instead.
 
 ## The 60-second read
@@ -8,7 +8,7 @@
 | | |
 |---|---|
 | **Overall** | **YELLOW** 10 P0 items still open. |
-| **Revenue this month** | **$0 of $20,000 target (0.0%), carried forward from 2026-12-10 22:28 because this run could not reach Stripe** |
+| **Revenue this month** | **$0 of $20,000 target (0.0%), carried forward from 2026-12-10 22:47 because this run could not reach Stripe** |
 | | `............................` |
 | **Paying customers** | 0 |
 | **Email list** | 0 |
@@ -28,9 +28,9 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 | Affiliate | T2 not fired: 1 of 60 outbound retailer click(s) in the last 90 days, from 1 visitor(s), internal and automated excluded. No application is authorised. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: T2 NOT EVALUATED: analytics unreadable (no ssh key at /root/.ssh/6s_deploy, so the database was not reached). This is not a reading of zero.) |
 | Open issues | 30 (10 P0, 1 blocked on art, 29 need your call) |
 | Closed to date | 38 |
-| Commits (7 days) | 1322 of 18196 total |
+| Commits (7 days) | 1324 of 18198 total |
 | Working tree | uncommitted or unpushed work |
-| Last commit | `79a3b1b0f` Hourly check-in record |
+| Last commit | `c7b17224b` Fix nightly-log entry ordering from previous commit |
 
 ## Product readiness
 
