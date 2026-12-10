@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~08:1x slot, running long): collided with a concurrent operator cycle fixing the same two FAILs, merged onto their more thorough fix rather than hand-resolve
+
+NEXT FOR THE OPERATOR: watch `checks.yml` on commit `89310f012` (pushed this cycle); if green, `ci-conclusion-current` self-resolves and the queue is the same exhausted, Phil-gated one every cycle today has converged on. Nothing else to start.
+
+Attached per Step 0, ff-only, tree clean. Independently found the same two FAILs the concurrent operator cycle (6148d67f1/22b92614e) was already fixing: wrapped my own fix in `ops/run_preflight.sh` correctly (an earlier foreground `timeout` attempt was killed harmlessly, no damage), bumped OWNER-ACTIONS.md's stale "List reviewed" marker. My push collided: the concurrent cycle had already landed a more thorough fix (diffing the real tree, not just counting commits, closing issue #68 as a false alarm). Discarded my own redundant commit and merged onto their base rather than hand-resolve the generated files (dashboard, NIGHTLY-LOG.md): took their side on all four, regenerated the dashboard fresh, extended my cold-read-ledger note on `ops/preflight.py` to cover their diff too (3/3 in their new test pass). Pushed; a fresh `checks.yml` run started on the new commit, still in progress as this entry is written (~20 min in, longer than the usual 11-16 min, not yet concerning).
+
+Pushed: dashboard regen, cold-read-ledger, this entry. No price/product/page touched.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle: closed the previous PM check-in's own handoff by checking content, not just the commit count, and fixed the gate that produced the false alarm
 
 **Did:** Attached per Step 0 onto a shallow, detached checkout (unshallow, ff-only onto `origin/main`, tree clean, no reset/force). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest four log entries, all 2026-12-10, converging on one real, unfinished handoff: issue #68 and OWNER-ACTIONS item 26 both claimed production was 2 commits behind, citing `git log df8794f3b..HEAD -- site/ Dockerfile` listing `bfdb919f0` and `7749efb86`. Ran `ops/run_preflight.sh --skip-tests` (Step 2) and it genuinely FAILed, 2 gates: `ci-conclusion-current` (checks.yml red on commit `38e03ee4f7`) and `owner-actions-last-measured-current` (the "List reviewed" marker was 3 days behind the file's own newest body date). Investigated the handoff per CLAUDE.md 5d rather than acting on the count: `git diff df8794f3b HEAD -- site/ Dockerfile` is completely empty. `bfdb919f0` accidentally reverted `home-office-deck.html`'s asset fingerprint, `7749efb86` fixed it straight back 26 seconds later; net change zero. Production already matches HEAD. The "unexplained publish-image.yml trigger miss" the handoff flagged is explained by the same fact: GitHub's push path filter evaluates the net diff of a push, and the net diff here was zero, so it correctly built nothing.
