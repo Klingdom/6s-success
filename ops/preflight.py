@@ -4050,6 +4050,52 @@ def gate_dashboard_deploy_reachable_carry_forward() -> None:
              f"{nothing!r}")
 
 
+def gate_dashboard_deploy_assets_carry_forward() -> None:
+    """A carried-forward deploy verdict must carry its per-asset table too.
+
+    One more layer under gate_dashboard_deploy_reachable_carry_forward just
+    above, same bug shape, one more key over: that gate protects the nested
+    deploy["reachable"] flag from a run with no egress; this one protects
+    the nested deploy["assets"] list (path/live-hash/local-hash rows),
+    which ops/deploy_freshness.check() only ever fills in when it actually
+    reached production. An egress-less regeneration used to overwrite 13
+    real rows with an empty list right next to a correctly carried "13 of
+    13 current" verdict; a PM check-in on 2026-12-10 caught one live
+    instance by hand before committing it and a scheduled operator cycle
+    reproduced the exact same thing minutes later, because no gate existed
+    yet. This is that gate.
+
+    Proves the pure function with synthetic inputs, the same pattern
+    gate_dashboard_deploy_reachable_carry_forward uses.
+    """
+    sys.path.insert(0, os.path.join(ROOT, "ops"))
+    import dashboard
+    # This run could not reach production (its own fresh list is empty) but
+    # a prior real measurement left 13 real rows behind: keep them.
+    carried = dashboard.resolve_deploy_assets(
+        {"assets": []}, {"deploy": {"assets": [{"path": "x"}] * 13}}, True)
+    if carried != [{"path": "x"}] * 13:
+        fail("dashboard-deploy-assets-carry-forward",
+             f"resolve_deploy_assets() let an unmeasured run's own empty "
+             f"assets list override 13 carried real rows; got {carried!r}")
+    # A real measurement this run must always win over whatever was carried.
+    fresh = dashboard.resolve_deploy_assets(
+        {"assets": [{"path": "y"}]},
+        {"deploy": {"assets": [{"path": "x"}] * 13}}, True)
+    if fresh != [{"path": "y"}]:
+        fail("dashboard-deploy-assets-carry-forward",
+             f"resolve_deploy_assets() let a stale carried assets list "
+             f"override this run's own fresh measurement; got {fresh!r}")
+    # Nothing to carry at all (no prior data, no fresh data): stay honestly
+    # empty, not invent rows.
+    nothing = dashboard.resolve_deploy_assets({"assets": []}, {}, False)
+    if nothing != []:
+        fail("dashboard-deploy-assets-carry-forward",
+             f"resolve_deploy_assets() must not invent asset rows when "
+             f"nothing, carried or fresh, actually measured any; got "
+             f"{nothing!r}")
+
+
 def gate_dashboard_deploy_marker_carry_forward() -> None:
     """A confirmed-live deploy marker must reach the dashboard when prev cannot.
 
@@ -34824,6 +34870,7 @@ def main() -> int:
     run_gate(gate_link_retirement_refusal_surfaced)
     run_gate(gate_dashboard_deploy_carry_forward)
     run_gate(gate_dashboard_deploy_reachable_carry_forward)
+    run_gate(gate_dashboard_deploy_assets_carry_forward)
     run_gate(gate_dashboard_deploy_marker_carry_forward)
     run_gate(gate_dashboard_traffic_carry_forward)
     run_gate(gate_dashboard_all_time_carry_forward)

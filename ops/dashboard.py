@@ -1009,6 +1009,37 @@ def resolve_deploy_reachable(deploy: dict, prev: dict, deploy_verdict: str,
     return deploy_verdict in ("current", "stale")
 
 
+def resolve_deploy_assets(deploy: dict, prev: dict, deploy_carried: bool) -> list:
+    """Keep the nested deploy["assets"] table from being blanked by a run with no egress.
+
+    Same bug class as resolve_deploy_reachable() just above, one key over
+    again: that function protects the nested "reachable" flag, this one
+    protects the nested per-asset list (path/live-hash/local-hash) that
+    ops/deploy_freshness.check() only ever populates when it actually
+    reached production. Nothing in this codebase currently renders this
+    list's contents (the dashboard's own prose reads the flat, already-
+    protected deploy_checked_assets/deploy_stale_assets counts instead), but
+    state.json is committed and read by more than this file, and an egress-
+    less run silently overwriting 13 real, hashed rows with an empty list
+    right next to a correctly carried "13 of 13 current" verdict is the same
+    copy-and-control disagreement CLAUDE.md treats as a P0 trust defect,
+    just one layer deeper than the sentence a reader sees today.
+
+    Found 2026-12-10, reproduced live by this cycle's own regeneration after
+    an earlier PM check-in (~12:4x slot) had already hit it once and
+    reverted by hand with no gate to stop a repeat. This is that gate's
+    pure logic, mirroring resolve_deploy_reachable() itself.
+    """
+    if not deploy_carried:
+        return deploy.get("assets", [])
+    if deploy.get("assets"):
+        return deploy["assets"]
+    prev_assets = (prev.get("deploy") or {}).get("assets")
+    if prev_assets:
+        return prev_assets
+    return deploy.get("assets", [])
+
+
 def zone_photo_deploy_note(zone_photos_undeployed, zone_pages_with_image):
     """The photography half of the standing 'Redeploy the site' owner note.
 
@@ -1064,6 +1095,8 @@ S.update(resolve_deploy_verdict(S["deploy"], _prev, S["generated"],
                                 repo_build_id=_repo_build_id_for_marker()))
 S["deploy"]["reachable"] = resolve_deploy_reachable(
     S["deploy"], _prev, S["deploy_verdict"], S["deploy_carried"])
+S["deploy"]["assets"] = resolve_deploy_assets(
+    S["deploy"], _prev, S["deploy_carried"])
 
 try:
     import check_live_links

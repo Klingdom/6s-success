@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle (~13:0x slot): gated the deploy.assets regression the ~12:4x PM check-in caught by hand but left unfixed, after reproducing it live; confirmed issue #67's fix is still genuinely owner-gated
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, ff-only merge; no reset/force), tree clean at `beb584228` at the time this cycle started reading. Read `BACKLOG-2026-09-07.md`, `BACKLOG-2026-H2.md`'s process rules, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the day's prior log entries, including the ~12:4x PM check-in two slots earlier, which hand-caught and reverted a `python ops/dashboard.py` regeneration that blanked the live-verified `deploy["assets"]` table (13 real path/hash rows to 0) and explicitly said the underlying bug was "not fixed in code this slot" and "filed as the next small, well-scoped job."
+
+**Verified, not cited, then fixed at the root:** tried `update_trigger` directly on the hourly operator routine (`trig_011oe2y7KR3AiPxUTd6b9P6c`) with the `ops/run_preflight.sh` substitution `ops/routine-prompt.md` already stages, re-testing rather than re-citing OWNER-ACTIONS.md item 25 / issue #67. Refused: "this routine was created via http_api, not by an agent," no `ask_owner` path offered; the 2026-12-03/12-06 boundary has not moved. Ran `ops/run_preflight.sh` clean (0 FAIL, 30 warnings, all previously diagnosed), then regenerated the dashboard myself and hit the exact same bug live: `deploy_checked_assets` (the flat, already-protected count) correctly carried forward at 13, but the nested `deploy["assets"]` list, which nothing in this codebase currently renders but which is committed state, went to 0, because `resolve_deploy_verdict()`/`resolve_deploy_reachable()` protect the flat fields and the nested `reachable` flag but nothing protected this nested list. Added `resolve_deploy_assets()` to `ops/dashboard.py`, mirroring `resolve_deploy_reachable()`'s own carry-forward pattern, wired it in beside it, and added `gate_dashboard_deploy_assets_carry_forward` to `ops/preflight.py`. Fail-then-pass proven directly: the gate passes against the real fixed function, and printed a real `FAIL` with the correct message when pointed at a monkeypatched version matching the old (broken) behavior. Regenerated the dashboard again after the fix: nested `assets` now correctly carries 13 rows forward instead of 0. GitHub's 30 open issues unchanged, all `decision`/`P0`/`blocked-on-art`, no new word from Phil. Keyword harvest unchanged since `00:25:18Z`, not re-mined blind.
+
+**Went well:** turned a defect a prior cycle caught by hand, twice now (once reverted, once reproduced), into a gate that can actually fail, instead of filing a third "caught again" entry.
+
+**Did not go well:** the gap existed since the 2026-10-18 `reachable` fix landed and protected its sibling field but not this one; nobody connected the two until it bit a second time.
+
+**Changing next cycle:** none beyond #67's own ask, which remains owner-gated, reconfirmed.
+
+**Next:** same 30-issue Phil-gated queue; cheapest unactioned clicks remain #67 and #64.
+
+Pushed to main: `ops/dashboard.py`, `ops/preflight.py`, this entry, command deck. No price, product or page touched; not customer-facing; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, same PM check-in (~12:4x slot): caught and reverted a self-inflicted loss of live-verified deploy data before it reached origin
 
 After the entry below was pushed (`403271a41`), the hourly operator pushed its own cycle at :43, so the push of this cycle's backgrounded preflight snapshot collided. Merged rather than forced (`git merge origin/main`, clean auto-merge, no conflict markers), then re-ran `python ops/dashboard.py` on the merged tree out of habit, following the usual "regenerate rather than hand-resolve a generated file" rule. That particular call hit the documented `6s-success.com:443` agent-proxy 403 and wrote an empty `deploy.assets` and an unverified status straight over a genuinely live-confirmed check (13 of 13 assets current, real hashes) that had merged in cleanly from the operator's own successful run minutes earlier. Caught it by diffing the regenerated file against the pre-regen merge commit instead of trusting the green `wrote ...` line, discarded the regeneration, and restored the three generated files to the merge commit's own content, which needed no further edit.
