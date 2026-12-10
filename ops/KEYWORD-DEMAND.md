@@ -4,9 +4,9 @@
 
 **Harvested:** 2026-12-10T00:25:18Z from google, 151 seeds, 151 attempts: 112 returned completions, 39 had none, 0 errored. Canary: google ok.
 
-**Scored:** not recorded, so treat every status here as of unknown age against 244 page(s) at commit a85367b64. Coverage below describes the site at THAT moment, not when the queries were harvested. Re-derive with `python ops/keyword_demand.py --rescore`, which needs no network.
+**Scored:** 2026-12-10T08:53:04Z against 244 page(s) at commit 8357c2d37. Coverage below describes the site at THAT moment, not when the queries were harvested. Re-derive with `python ops/keyword_demand.py --rescore`, which needs no network.
 
-**Queries found:** 1154. Checked against 244 published page titles: 850 covered, 278 partial, 26 gap.
+**Queries found:** 1154. Checked against 244 published page titles: 851 covered, 277 partial, 26 gap.
 
 **This is not search volume.** An autocomplete suggestion proves an engine predicts the phrase, which means people type it often enough to be worth predicting. It carries no count, and `rank` orders suggestions only within the one seed that produced them. Anything here presented as a monthly volume is a fabrication (CLAUDE.md section 8).
 
@@ -50,7 +50,7 @@ Showing the top 26 of 26, ordered by the best rank the phrase reached in any one
 
 ## Partial: we are close, and the title does not use their words
 
-Showing the top 60 of 278.
+Showing the top 60 of 277.
 
 | Rank | Query | Our closest title | Coverage |
 |---|---|---|---|
@@ -129,7 +129,7 @@ Showing the top 60 of 278.
 | Home Office | 36 | 0 | 5 | 31 |
 | Kids Bedroom | 20 | 0 | 6 | 14 |
 | Kitchen | 46 | 0 | 8 | 38 |
-| Laundry Room | 49 | 0 | 6 | 43 |
+| Laundry Room | 49 | 0 | 5 | 44 |
 | Living Room | 46 | 2 | 16 | 28 |
 | Mudroom | 17 | 0 | 1 | 16 |
 | Nursery | 38 | 0 | 7 | 31 |

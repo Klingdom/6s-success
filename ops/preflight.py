@@ -1926,9 +1926,27 @@ def gate_generator_ownership() -> None:
     # silently reverted by `_restore(changed)`, discarding four real
     # entries with no record they had ever been written. Same shape as
     # every entry above, same fix.
+    #
+    # ops/zone-also-called.json joined 2026-12-10, demonstrated live by this
+    # same operator cycle: a real content fix (adding "laundry cupboards" to
+    # the Laundry Room's Detergent and Treatment Zone, the one genuinely new
+    # row a fresh keyword harvest had surfaced, CLAUDE.md 5d) landed in this
+    # file while a backgrounded `ops/run_preflight.sh --skip-tests` was still
+    # running its own ~70-generator loop. No generator in
+    # GENERATOR_OWNERSHIP_CHAIN writes this file; it is a hand/CLI-maintained
+    # record exactly like ops/cold-read-ledger.json above, just never
+    # previously caught in the act. Swept into `changed`, reported as "differs
+    # from what their generator produces", then silently reverted by
+    # `_restore(changed)`: the edit had to be redone from scratch after a
+    # `git diff` showed it missing. Same shape as every entry above, same fix.
+    # Still not a fix for the general race (ops/room-also-called.json and
+    # ops/zone-search-terms.json are the same category and remain exposed
+    # until one of them is actually hit this way), only for the one
+    # demonstrated this cycle.
     _own_output = {"EXECUTIVE-DASHBOARD-LIVE.md", "ops/dashboard.html",
                    "ops/state.json", "ops/cycle-signal.json",
                    "ops/cold-read-ledger.json", "CHANGELOG.md",
+                   "ops/zone-also-called.json",
                    "BACKLOG-2026-09-07.md", "BACKLOG-2026-09-07-ARCHIVE.md",
                    "BACKLOG-2026-09-07-CLOSED-ARCHIVE.md",
                    "BACKLOG-2026-09-07-ITEMS-ARCHIVE.md",

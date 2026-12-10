@@ -540,6 +540,14 @@
    "queries": 1,
    "covered": 0,
    "source": "ops/keyword-demand-global.json, read live 2026-11-18, mining Kids Bedroom's own 11%-uncovered partial tier (room_guide_underperformance.py): 'how to organise a kids playroom' (global, partial 0.5), a genuine misattribution, not a vocabulary gap: it was tied onto the Bed and Sleep Zone page on the bare word 'kids' alone (that page's own title is 'How to organize the kids bedroom bed'), while this zone, the room's real toy-holding zone, is the honest answer (purpose: 'Holds the bedroom toys so a small child can put them away without asking anyone'). Self-flattery checked first: 'playroom' appears on exactly 1 of 244 pages site-wide (an unrelated basement article mentioning a basement playroom as one of several possible uses), 0 titles or headings on any Kids Bedroom page, not a digital-collision term (checked against check_also_called_digital_collision_fast.py's own word list)."
+  },
+  "Laundry Room|Detergent and Treatment Zone": {
+   "names": [
+    "laundry cupboards"
+   ],
+   "queries": 1,
+   "covered": 0,
+   "source": "ops/keyword-demand.json, harvested 2026-12-10T00:25:18Z, found via ops/room_guide_underperformance.py --check-history: 'how to organize laundry room cupboards' (US, partial 0.667, best_page already /zones/laundry-room-the-detergent-and-treatment-zone.html, title match) has exactly one unmatched word, 'cupboards'. The one row in this history pass with no [prior mention] citation, confirmed by grep across ops/NIGHTLY-LOG.md, its archive, and the backlog archives: genuinely new, not a re-investigation. Checked collision first (CLAUDE.md 5c/5d): grepped every row in ops/keyword-demand.json containing 'cupboard'; the only two others are 'hall cupboard storage ideas' and 'how to organise a hall cupboard', both already covered against Hall Closet's own Linen Shelf Zone on the word 'hall', which this entry's query never carries. No existing zone-also-called.json entry uses the bare word cupboard unqualified; each instance (corner cupboard, linen cupboard, coat cupboard, crisps cupboard, sink cupboard, baking cupboard, under sink cupboard, airing cupboard, tool cupboard, larder cupboard) pairs it with a different qualifier, so 'laundry cupboards' cannot intercept any of them."
   }
  }
 }

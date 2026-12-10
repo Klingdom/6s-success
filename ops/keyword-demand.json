@@ -14254,13 +14254,11 @@
       "best_page": "/zones/laundry-room-the-detergent-and-treatment-zone.html",
       "best_page_title": "How to organize the laundry room detergent and supplies",
       "coverage": 0.667,
-      "heading_coverage": 0.667,
+      "heading_coverage": 1.0,
       "heading_page": "/zones/laundry-room-the-detergent-and-treatment-zone.html",
-      "matched_on": "title",
-      "status": "partial",
-      "unmatched_words": [
-        "cupboards"
-      ]
+      "matched_on": "heading",
+      "status": "covered",
+      "unmatched_words": []
     },
     {
       "query": "how to organize laundry room shelves",
@@ -22787,5 +22785,6 @@
       "unmatched_words": []
     }
   ],
-  "scored_against_commit": "a85367b64"
+  "scored_against_commit": "8357c2d37",
+  "scored_at": "2026-12-10T08:53:04Z"
 }

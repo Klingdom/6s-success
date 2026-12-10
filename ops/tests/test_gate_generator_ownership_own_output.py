@@ -84,12 +84,31 @@ def main():
                       "CHANGELOG.md, which should never happen: %r %r"
                       % (f, w))
 
+    # 6. Found live 2026-12-10: a real content fix to
+    #    ops/zone-also-called.json (a hand/CLI-maintained record, no owning
+    #    generator) landed while a backgrounded preflight run's own
+    #    generator loop was still going, got swept into `changed`, and was
+    #    silently reverted by `_restore(changed)`. Alone, it must not block
+    #    the dirty-tree precondition.
+    f, w = _run(["ops/zone-also-called.json"])
+    if any(name == "generator-ownership" for name, _ in f):
+        fails.append("ops/zone-also-called.json alone still failed the "
+                      "dirty-tree precondition: %r" % f)
+
+    # 7. ops/zone-also-called.json alongside a real hand edit elsewhere must
+    #    still block: this exclusion covers the one file, not the whole tree.
+    f, w = _run(["ops/zone-also-called.json", "site/hand-edited.html"])
+    if not any(name == "generator-ownership" for name, _ in f):
+        fails.append("a real extra dirty file was excused alongside "
+                      "ops/zone-also-called.json, which should never "
+                      "happen: %r %r" % (f, w))
+
     if fails:
         print("FAIL")
         for x in fails:
             print(" -", x)
         return 1
-    print("OK: gate_generator_ownership own-output exclusion, 5/5 checks pass")
+    print("OK: gate_generator_ownership own-output exclusion, 7/7 checks pass")
     return 0
 
 
