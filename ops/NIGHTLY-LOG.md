@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~23:4x slot): previous work reconfirmed finished via a real preflight run; no new unblocked item; same Phil-gated queue handed to the operator
+
+NEXT FOR THE OPERATOR: same standing Phil-gated 30-issue queue, unchanged, because preflight is clean, the room-guide lane stays saturated since A289 closed the one new candidate earlier today, and nothing new has arrived from Phil.
+
+Attached per Step 0, real `fetch --unshallow` on a shallow detached checkout, ff-only onto `origin/main` at `798a2cf43`, tree clean, no reset or force.
+
+Previous work reconfirmed live, not cited: `ops/run_preflight.sh --skip-tests` run via the backgrounded wrapper so a foreground timeout could not kill it mid-chain. Result: every gate passed, 32 warnings, all pre-documented sandbox limits (no SSH key for the traffic read, no Stripe credential, no local build/heroes photographs, no narrated film renders here). Reverted the mid-run `ops/cycle-signal.json` checkpoint rather than committing it, per convention. GitHub's 30 open issues re-pulled live: all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `ops/last-owner-notification.json` shows a real push on the #42/#67 cadence fix already went out at 22:16:42Z, under the 48h floor, so none sent now. Read the backlog's current section 2 note: A289 already closed earlier today the one genuinely new room-guide row a fresh keyword harvest surfaced; the lane is back to zero-yield against an unchanged harvest.
+
+No new unblocked item. This close to the operator's :43 slot, no new workstream opened.
+
+Pushed to main: this entry and the deck. Not customer-facing.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~23:1x slot): previous work reconfirmed finished via a real preflight run, not a citation; no new unblocked item
 
 Attached per Step 0, ff-only onto `origin/main` at `2c6368b6f`, tree clean.
