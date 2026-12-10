@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle: closed the previous PM check-in's own handoff by checking content, not just the commit count, and fixed the gate that produced the false alarm
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout (unshallow, ff-only onto `origin/main`, tree clean, no reset/force). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest four log entries, all 2026-12-10, converging on one real, unfinished handoff: issue #68 and OWNER-ACTIONS item 26 both claimed production was 2 commits behind, citing `git log df8794f3b..HEAD -- site/ Dockerfile` listing `bfdb919f0` and `7749efb86`. Ran `ops/run_preflight.sh --skip-tests` (Step 2) and it genuinely FAILed, 2 gates: `ci-conclusion-current` (checks.yml red on commit `38e03ee4f7`) and `owner-actions-last-measured-current` (the "List reviewed" marker was 3 days behind the file's own newest body date). Investigated the handoff per CLAUDE.md 5d rather than acting on the count: `git diff df8794f3b HEAD -- site/ Dockerfile` is completely empty. `bfdb919f0` accidentally reverted `home-office-deck.html`'s asset fingerprint, `7749efb86` fixed it straight back 26 seconds later; net change zero. Production already matches HEAD. The "unexplained publish-image.yml trigger miss" the handoff flagged is explained by the same fact: GitHub's push path filter evaluates the net diff of a push, and the net diff here was zero, so it correctly built nothing.
+
+**Verified, not cited:** Spot-checked `deploy_gap_material_commits('df8794f3b')` directly before and after the fix (old code: 2 commits; new code: 0), and confirmed a genuine historical gap (`d282a6b4`) still returns the real commit, not just the round-trip case. Wrote `ops/tests/test_deploy_gap_material_commits.py` against a disposable temp git repo (no dependency on this repo's own drifting history), proved fail-then-pass by stashing the fix and watching the new test fail for the right reason, then restoring it (3/3 pass). Re-ran `run_preflight.sh --skip-tests` to completion: both original FAILs gone; the only two FAILs left are the pre-existing CI-conclusion citation (self-heals once this push produces a fresh green run) and a working-tree-dirty generator-ownership check that clears on commit.
+
+**Went well:** the count-vs-content trap this cycle caught is exactly the shape CLAUDE.md 5c warns about, and it was about to cost a redundant image rebuild plus an open owner decision that needed no decision at all.
+
+**Did not go well:** nothing material. The underlying `ci-conclusion-current` FAIL exists because the PREVIOUS cycle's own fix (the gate-dormancy correction) still had this file's stale marker sitting uncorrected when it pushed, so checks.yml caught what a local `--skip-tests` run cannot: this file is a case for pushing promptly and watching CI rather than trusting a sandboxed pass alone.
+
+**Changing next cycle (10b):** `deploy_gap_material_commits()` now diffs the real tree before listing commits; any future round-trip on a watched path reads as zero gap instead of a false alarm, gated by the new test.
+
+**Next:** push and watch `checks.yml` run fresh against this commit; if it goes green, `ci-conclusion-current` self-resolves next read. Otherwise same exhausted, Phil-gated 29-item queue every cycle today has already independently converged on.
+
+Pushed to main: `ops/preflight.py`, `ops/tests/test_deploy_gap_material_commits.py`, `STATUS.md`, `OWNER-ACTIONS.md`, command deck, this entry. GitHub issue #68 closed with the finding. No price, product or published page touched; not customer-facing; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in: found a silently dormant gate behind a stale deploy-verdict citation, fixed it, and an unexplained publish-image.yml trigger miss
 
 Previous work finished and pushed, but that push made STATUS.md's deploy-verdict citations stale: 2 commits (bfdb919f0, 7749efb86, home office deck fingerprint fix) touched site/ with no new verdict since. The gate meant to catch this, gate_status_deploy_gap_count_current, had gone silently dormant: its entry-selection assumed the newest BLOCKER-001 chunk sits last (false now, two chunks coexist) and its truncation markers only matched one of four nouns this file rotates through. Fixed both in ops/preflight.py, fail-then-pass proven, 24/24 tests. Corrected five stale STATUS.md sections honestly. Separately found, unexplained: publish-image.yml never fired for that push despite matching its own site/** filter. Manually dispatching it was refused here as a production action. Handing the operator: investigate the trigger miss, catch production up.
