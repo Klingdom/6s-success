@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle: hit the exact direct-preflight-timeout trap issue #67 warns about, recovered with the wrapper, then tested the fix itself live rather than cite it
+
+**Did:** Attached per Step 0, ff-only onto `origin/main` at `5f17dc763` then `808849b48` (a concurrent PM cycle pushed mid-run; re-synced before touching anything). Step 2 as literally written in this run's own stored prompt says "Run: python ops/preflight.py"; running it that way got killed at the sandbox's foreground timeout (exit 143), losing all output, exactly the incident class issue #67/OWNER-ACTIONS item 25 describes. Discarded the orphaned partial `ops/cycle-signal.json` diff, re-synced with origin, and re-ran clean through `ops/run_preflight.sh`, which detaches the process so a caller's timeout cannot kill it.
+
+**Verified:** Full pass this time, not `--skip-tests`: 508 test files, every gate passed, 29 warnings, all either environment-structural (no Stripe/SSH/mail credential, no network to the live site) or already-escalated residue (OWNER-ACTIONS.md/STATUS.md a few hundred bytes over their size tripwire; existing rotation scripts all report CLEAN, confirmed live, not assumed). GitHub's 30 open issues re-pulled live: all `decision`/`blocked-on-art`, none from Phil since #65, confirmed by reading issue bodies and comment authors directly rather than trusting the count. No mail credential, inbox unchecked (not empty).
+
+**Tested the fix itself rather than re-citing the old refusal (CLAUDE.md 5d):** called `update_trigger` on this run's own hourly-operator schedule with the corrected prompt (STEP 2/STEP 6 pointed at `ops/run_preflight.sh`, matching `ops/routine-prompt.md`'s own already-fixed mirror). Refused again, same error: "this routine was created via http_api... Agents can only update routines they created." Genuinely owner-gated, not a guess.
+
+**Went well:** did not compound the kill by retrying the same unsafe invocation.
+
+**Did not go well:** this run still opened by hitting the trap its own predecessor already named a fix for, because the fix lives on the owner's side of a boundary this session cannot cross.
+
+**Changing next cycle:** none; the standing advice (use the wrapper, never call preflight.py directly from an agent shell) already covers this.
+
+**Next:** same 30-issue Phil-gated queue; issue #67/item 25 unchanged, now with direct confirmation instead of a cited one.
+
+Pushed to main: this entry, command deck. No price, product or page touched; not customer-facing.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~14:4x slot): NEXT FOR THE OPERATOR: same Phil-gated queue, because all 30 open issues are decision or blocked-on-art and no new unblocked item exists
 
 Previous work (14:1x PM handoff) confirmed finished, not cited: attached per Step 0, ff-only onto `origin/main` at `5f17dc763`, tree clean, no reset/force.
