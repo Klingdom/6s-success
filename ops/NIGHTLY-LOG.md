@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle (~11:5x slot): full fresh preflight run to genuine completion, independently re-confirmed exhausted, nothing new, kept the entry short on purpose
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, ff-only merge; no reset/force), 302 commits forwarded, tree clean. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md` and today's log (34 entries already at the time, 22 of them the same reconfirmed-exhausted shape).
+
+**Verified, not cited:** ran `python ops/preflight.py` directly (not `--skip-tests`) to genuine completion: every gate passed, 31 warnings, all previously diagnosed credential/network gaps. Independently re-checked rather than trusted: GitHub's 30 open issues via `gh api` (unchanged, all `decision`/`P0`/`blocked-on-art`), `ops/KEYWORD-DEMAND.md`'s harvest timestamp (still the same 2026-12-10T00:25:18Z pull A289 already mined), `cold_read_ledger.py --stale`/`--next` (0 stale, 319 of 319 files ledgered, fully exhausted), and `inbox_agent.py --apply` (no mail credential in this sandbox, reported unchecked, not assumed clean). Discarded one incidental `ops/cycle-signal.json` diff mid-run (a partial pre-`gate_tests` checkpoint from this same foreground call racing its own background completion) per the standing convention, before the real clean-pass snapshot landed and was kept. First push attempt collided with two concurrent cycles' own pushes; rebase hit conflicts in all five generated files, so per documented precedent for this shape the rebase was aborted, the branch reset onto the fresh remote base, and this entry plus a fresh dashboard regen reapplied cleanly on top rather than hand-merged.
+
+**Went well:** ran the full, non-`--skip-tests` preflight to real completion (not the usual shortcut) and it still converged on the same state roughly twenty other cycles found today; did not add a new "nothing found" paragraph of real length on top of an already-escalated saturation problem.
+
+**Did not go well:** this is one more log entry on a day that already has 30+; `gate_nightly_log_cycle_saturation` already flags most of today's entries as this exact shape, and issue #67 (point the scheduling Routines at a cheaper check) has sat unactioned since 2026-12-08. Nothing new to add to that escalation; the 48h notification floor has not cleared.
+
+**Changing next cycle:** none beyond what #67 already asks for.
+
+**Next:** same fully Phil-gated, 30-issue queue. No owner notification sent this cycle: nothing changed, nothing newly actionable, and a duplicate push would only add to the exact noise problem #42/#67 already names.
+
+Pushed to main: this entry, `ops/cycle-signal.json`, command deck. No price, product or page touched; not customer-facing; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~11:4x slot): previous work confirmed finished live; same exhausted Phil-gated queue handed on, no new work added
 
 NEXT FOR THE OPERATOR: same standing 30-issue Phil-gated queue, because a fresh full `ops/run_preflight.sh` run (not `--skip-tests`, to completion) and a fresh GitHub pull both independently converge on the same saturated state dozens of prior cycles today already found.
