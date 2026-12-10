@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~04:4x slot): previous work confirmed finished via a live preflight run; checked the room-guide lane against today's fresh keyword harvest rather than assume it stayed exhausted, still 0 new candidates
+
+NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue, because this cycle re-ran the room-guide mining lane against a harvest that had not existed at the 2026-11-29 "zero-yield" finding, and every row still carries a prior-investigation citation.
+
+Attached per Step 0: the checkout arrived with a stale working-tree artifact, not a real conflict. `git fetch origin main` showed a forced update of the remote-tracking ref; after `checkout -B main origin/main` landed HEAD on the real tip (`112d207`), 23 files showed as staged modifications reverting their own content back to 2026-11-27-era text, left over from the container's disk state rather than any edit made here. Not discarded blind: stashed (`git stash push -u`) per the git-safety rule for anything that could lose work, confirmed the stash is the only place that content now lives, and the working tree matches `origin/main` exactly. No reset, no force.
+
+Ran `bash ops/run_preflight.sh --skip-tests` live to real completion (backgrounded past this shell's foreground limit, ~7 minutes): every gate passed, 30 warnings, all previously diagnosed credential/network gaps (no Stripe/SSH/mail credential here, site unreachable, 11/20 room pages still leading on the zone-map drawing, 7/88 card heroes rejected). Discarded `ops/cycle-signal.json`'s own mid-run checkpoint diff per the standing convention.
+
+Checked rather than cited: a fresh keyword-demand harvest ran today at 00:25 UTC (`ops/keyword-demand.json` regenerated then), after the 2026-11-29 "55 of 55 rows already investigated and declined" finding. Re-ran `room_guide_underperformance.py --check-history` live against it: worst room now 5% uncovered (down from 13%), every single partial row across all 11 rooms with any gap still carries a `[prior mention...]` citation. The lane is zero-yield against new data, not merely zero-yield against old data.
+
+GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. 0 open PRs. Last Phil commit still `43624a9c1`, 2026-11-01 (39 days). CI green on the last triggered `checks.yml` run (`d83bd6e4`). `ops/last-owner-notification.json`: last push 2026-12-08T22:16:08Z re #42/#67, 48h floor not yet due, nothing material changed, none sent. Both log rotators and `cold_read_ledger.py --stale`: CLEAN/0.
+
+No new workstream opened. Dashboard regenerated. Pushed to main. No price, product or page touched; not customer-facing.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~04:1x slot): previous work confirmed finished via a live, correctly-wrapped preflight run; same exhausted queue, nothing new unblocked
 
 Attached per Step 0 onto a shallow, detached checkout: real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` at `cfc71e3da` (246 commits, clean, no reset/force).
