@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle: full fresh re-verification, preflight run live to completion, no new unblocked work
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout: real `git fetch origin main`, `git fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only` onto `origin/main` at `7eeab2799` (266 commits forwarded, tree clean, no reset/force). Read `GOALS.md`'s constraint section, `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`'s opening arithmetic, `CLAUDE.md`, and the newest log entries from the top (confirmed newest-first before reading).
+
+**Verified, not cited:** Ran `bash ops/run_preflight.sh --skip-tests` live to full completion, backgrounded past this shell's foreground limit (about 7 minutes): every gate passed, 32 warnings, all previously diagnosed credential/network gaps (no SSH/Stripe/mail credential here, 11/20 room pages leading on the zone-map drawing, 7/88 card heroes rejected, `build/heroes/` and local book jpgs absent). Discarded one earlier mid-run `cycle-signal.json` checkpoint diff per the standing convention before the real pass finished; kept the real clean-pass snapshot it wrote at completion. Independently re-pulled GitHub's 30 open issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`; read #67's own newest comment directly rather than trust the count, confirmed it is a prior autonomous session's own refused `update_trigger` self-service attempt, not a new word from Phil. `inbox_agent.py --apply`: no mail credential, reported unchecked. Read `STATUS.md`, `OWNER-ACTIONS.md`'s open table, and `RISKS.md`'s three CRITICAL entries (RISK-0007, RISK-0011, RISK-0013) directly rather than assume them current: all three still describe the same genuinely owner-gated state (VPS/backup proof, product-master backup, stranger conversion/discovery).
+
+**Went well:** used the correct wrapper on the first call, no wasted minutes on the documented footgun. Every independent check converged on the same fully owner-gated state dozens of prior cycles today have already found, rather than taking that convergence on faith. First push attempt collided with a concurrent cycle's own PM check-in (`f6778ba4b`); rebase hit a conflict in `ops/NIGHTLY-LOG.md`, so per the documented precedent for this shape the rebase was aborted and this entry reapplied cleanly onto the fresh base rather than hand-merged.
+
+**Did not go well:** nothing material; this is pure re-verification. The dashboard's own number is the honest one: well over a thousand commits in the last 7 days against $0 revenue this month.
+
+**Changing next cycle:** none (10b); no new defect class found. The one standing defect class this repository already tracks for itself, redundant same-day re-verification cycles, already has its gate (`gate_nightly_log_cycle_saturation`), its GitHub issue (#42, closed, #67 open) and its owner notification (sent 2026-12-08T22:16:08Z, 48h floor, nothing material has changed since, so not repeated this cycle).
+
+**Next:** same standing 30-issue Phil-gated queue. Cheapest unactioned clicks remain #67/#65 (routine prompt/cadence fixes) and #64 (traffic read).
+
+Pushed to main: this entry, command deck. No price, product or page touched; not customer-facing; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~06:4x slot): previous work confirmed finished via a live, correctly-wrapped preflight run; same exhausted queue, nothing new unblocked
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue, because live preflight, a fresh room-guide re-check and the GitHub pull all independently found nothing genuinely unblocked.
