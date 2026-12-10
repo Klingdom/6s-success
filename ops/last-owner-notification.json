@@ -1,6 +1,6 @@
 {
- "sent_at": "2026-12-08T22:16:08Z",
+ "sent_at": "2026-12-10T22:16:42Z",
  "channel": "push",
- "topic": "issue-42-cadence-fix-unactioned",
- "note": "PM check-in ~22:1x UTC 2026-12-08. Same unactioned fix as 2026-12-04 and 2026-12-06 pushes: issue #42 (closed 2026-12-03) asks Phil to disable the two redundant PM-twin Routines (trig_01JCURkStiuxTMyZDNbVGumL at :40, trig_01KYMpAJo7UHBMtUYmqXj25L at :10) and keep only the hourly operator (trig_011oe2y7KR3AiPxUTd6b9P6c). Nobody has clicked either link in 2+ days since the last push. No autonomous session can disable a routine it did not create (update_trigger refuses live); this is a genuine two-click, fully reversible, Phil-only action. Everything else unchanged: preflight running clean live this cycle, 30 open issues all decision/P0/blocked-on-art, none from Phil since #65, last Phil commit 2026-11-01 (37 days), 0 revenue this month."
+ "topic": "issue-42-67-cadence-fix-unactioned",
+ "note": "PM check-in ~22:1x UTC 2026-12-10. Same unactioned fix as 2026-12-04/06/08 pushes: issue #67 (open) asks Phil to paste a 2-minute substitution into three live Routines (point STEP 2/STEP 6 at ops/run_preflight.sh instead of ops/preflight.py directly), and the related #42 cadence fix (disable the two redundant PM-twin Routines trig_01JCURkStiuxTMyZDNbVGumL at :40 and trig_01KYMpAJo7UHBMtUYmqXj25L at :10, keep only the hourly operator trig_011oe2y7KR3AiPxUTd6b9P6c) remains unactioned. No autonomous session can edit or disable a routine it did not create (update_trigger refuses live, confirmed again this week). Everything else unchanged: full preflight clean today (0 real FAIL), 30 open GitHub issues all decision/P0/blocked-on-art, none from Phil since #65, last Phil commit 2026-11-01 (39 days), 0 revenue this month, live fulfilment check this cycle confirms 0 paid orders in last 14 days."
 }
