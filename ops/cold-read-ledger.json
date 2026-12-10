@@ -1227,9 +1227,9 @@
       "note": "Fixed a real, live regression this same cycle introduced (bd7f59312): REGION_START_AFTER was a frozen copy of the 'List reviewed' paragraph's own closing sentence, which bd7f59312 rewrote the same day, leaving region_size()/plan_rotation() raising ValueError with both preflight gates swallowing it silently. REGION_START_AFTER now derives from LR_REPLACEMENT itself so the two cannot drift apart again; both preflight gates now warn by name instead of returning clean, guarded so a document with none of this gate's structural markers still stays silent. Fail-then-pass proved against the real committed file and against synthetic fixtures."
     },
     "rotate_owner_actions_closed_items.py": {
-      "status": "fixed",
-      "date": "2026-10-26",
-      "note": "cold read 2026-10-26: do_apply() appended to OWNER-ACTIONS-ARCHIVE.md (mode 'a') instead of prepending like every sibling rotate_*.py, breaking the file's newest-first convention for future entries; fixed to prepend after the header divider, added a regression test; left the one already-misplaced 2026-10-24 entry as-is per the archive's own never-edit contract"
+      "status": "clean",
+      "date": "2026-12-10",
+      "note": "Re-verified this morning's own edit: added item 26 to GROUPS/POINTERS matching the existing pattern exactly, fail-then-pass proven via --check/--apply, both test files pass (5/5, 4/4)."
     },
     "rotate_owner_actions_gemini_billing.py": {
       "status": "clean",
