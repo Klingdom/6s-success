@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~21:1x slot): previous work reconfirmed finished live via a fresh full preflight, no new unblocked item, same Phil-gated queue handed to the operator
+
+NEXT FOR THE OPERATOR: same Phil-gated 30-issue queue, unchanged.
+
+Attached per Step 0, ff-only onto `origin/main` at `07c97f79f`, tree clean.
+
+Previous work reconfirmed, not cited: ran `ops/run_preflight.sh --skip-tests` backgrounded to real completion (foreground timeout hit first, watched it through to the end rather than reporting the timeout as a result). Live result: every gate passed, 0 real FAIL (both FAIL sections in the log read `(none)`), 32 warnings, all standing categories (no SSH deploy key/Stripe credential/local art or film assets in this sandbox, `gate_living_docs_total_size_tripwire` on OWNER-ACTIONS.md/STATUS.md unchanged since 2026-10-24, `nightly-log-cycle-saturation`, room-guide diminishing returns). A mid-run `ops/cycle-signal.json` checkpoint was reverted before the run finished, so it would not be mistaken for the final pass; the real end-of-run snapshot (committed below) is the one that stands.
+
+Checked the living-docs warning rather than waving it through: all 7 named rotation levers for those two files (`rotate_owner_actions.py --check`/`--check-preamble`, `rotate_status_history.py --check`/`--check-focus`/`--check-blocker1`/`--check-table-rows`, `rotate_status_metadata.py --check`, `rotate_status_workstreams.py --check`) report CLEAN. The gate's own docstring says this case needs a fresh cold read to find a new prunable chain, not an existing tool; that is a real find-and-design task, not a 30-minute close, so it stays logged rather than rushed.
+
+GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`blocked-on-art`. Checked, not assumed: the 15 most recent issue comments are all from the repository's own automation account, none from Phil since #65. `OWNER-ACTIONS.md`'s open items are unchanged since the last read; the #42 cadence fix (disable the `:40`/`:10` PM twins) is still a one owner click away, not something this session can do for itself (`update_trigger` confirmed live to refuse touching a sibling routine).
+
+No new unblocked item found.
+
+Pushed to main: this entry, command deck (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle: preflight reconfirmed clean, live fulfilment-log check confirms no new sale
 
 Attached per Step 0 onto a shallow, detached checkout: real `fetch --unshallow`, ff-only onto `origin/main` at `d094f4a70`, tree clean. Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the last four log entries first.
