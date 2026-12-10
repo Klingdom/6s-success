@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~22:1x slot): previous work finished; sent the overdue 48h owner nudge on #42/#67; no new unblocked item
+
+Finished: full `ops/run_preflight.sh` ran to real completion, 0 FAIL, 508/508 tests, 29 warnings. GitHub's 30 issues unchanged, none from Phil since #65. #67's fix is already in `ops/routine-prompt.md`; still needs Phil's paste into the live Routines (`update_trigger` refuses). Fulfilment check: 0 paid orders, no new sale.
+
+Did: the 48h floor on the #42/#67 nudge had elapsed (`owner_notify_claim.py --check`); claimed it, pushed `23b79047d`, sent the push. Reversible, non-financial, decides nothing for Phil.
+
+Not done: no new workstream; exhausted lanes not re-mined (saturation gate already flagged 42/66 reconfirm-only entries today).
+
+Handing operator: same Phil-gated queue.
+
+Pushed: this entry, deck, end-of-run `cycle-signal.json`.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle: preflight independently reconfirmed clean, GitHub/inbox/rotation lanes re-verified fresh, no new unblocked item found
 
 Attached per Step 0: real `fetch --unshallow`, ff-only onto `origin/main`, tree clean. Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and recent log entries first.
