@@ -325,12 +325,102 @@ def main() -> int:
             "'The prior entry,' aside: problem string did not read the "
             "current claim (0): %r" % problem)
 
+    # 20. The real live shape found 2026-12-10, PM check-in: the section
+    #     now holds TWO separate top-level "**"-chunks, not one. The
+    #     newest correction sits in the FIRST chunk (right after the
+    #     header); an older, still-kept-for-history entry citing a
+    #     different, superseded build_id sits in a SECOND chunk below it,
+    #     separated by a blank line (its own "Prior entry, kept because
+    #     the shape recurs:" marker only covers history nested inside its
+    #     own chunk, not the older sibling chunk that follows). The old
+    #     entries[-1] selection picked that older, last-in-file chunk as
+    #     "the latest entry", found it did not mention the current
+    #     build_id, and returned "" without ever reading the real, current
+    #     chunk sitting first. Must read the FIRST chunk's claim (2) and
+    #     fire when the real count has moved past it, never silently
+    #     pass because the LAST chunk cites an unrelated old build_id.
+    newest_chunk = (
+        "**Current claim: gap is 2 commits.** Confirmed build `%s`."
+        % BUILD_ID
+    )
+    older_chunk = (
+        "**CLOSED, an older, separately-kept historical entry.** "
+        "Confirmed a different, superseded build `deadbeefcafef00d`, "
+        "0 commits pending at the time. Superseded prior entries moved "
+        "to STATUS-ARCHIVE.md."
+    )
+    two_chunk_section = (
+        "# STATUS\n\n"
+        "## Some Other Section\n\nirrelevant text\n\n"
+        "## BLOCKER-001: Production State Verifiable Only From a Session "
+        "With Real Access\n\n"
+        + newest_chunk + "\n\n" + older_chunk +
+        "\n\n## BLOCKER-002: something else\n\nmore text\n"
+    )
+    problem = preflight.deploy_gap_count_problem(
+        two_chunk_section, real_count=3, build_id=BUILD_ID,
+        checked_at="2026-12-10T07:00:00Z")
+    if not problem:
+        fails.append(
+            "two top-level chunks, newest first citing 2, real 3: "
+            "expected a problem, got none (older last chunk's own "
+            "build_id/count silently won instead)")
+    elif "2 commit" not in problem:
+        fails.append(
+            "two top-level chunks: problem string did not read the "
+            "newest chunk's own claim (2): %r" % problem)
+
+    # 21. Same two-chunk shape, but the real count genuinely still matches
+    #     the newest chunk's claim (2): must not fire.
+    problem = preflight.deploy_gap_count_problem(
+        two_chunk_section, real_count=2, build_id=BUILD_ID,
+        checked_at="2026-12-10T07:00:00Z")
+    if problem:
+        fails.append(
+            "two top-level chunks, cited 2, real 2: still flagged: %r"
+            % problem)
+
+    # 22. The real live shape found 2026-12-10, PM check-in: the "Prior
+    #     state, kept because the shape recurs:" marker is only one of at
+    #     least four nouns this file actually rotates through ("state",
+    #     "entry", "paragraph", "confirmation"), one per section's own
+    #     house style. A newest-first claim followed by "Prior paragraph,
+    #     kept because the shape recurs:" and old, superseded history must
+    #     truncate exactly like the "state" phrasing does.
+    for noun in ("paragraph", "confirmation", "entry"):
+        newest_then_old_other_noun = (
+            "**Real gap is now 1 commit, not 0.** Confirmed build `%s`. "
+            "Prior %s, kept because the shape recurs: **An older, "
+            "superseded entry.** Confirmed a different build earlier. "
+            "Production matched the repository exactly, zero commits "
+            "undeployed." % (BUILD_ID, noun)
+        )
+        problem = preflight.deploy_gap_count_problem(
+            section(newest_then_old_other_noun), real_count=1,
+            build_id=BUILD_ID, checked_at="2026-12-10T07:00:00Z")
+        if problem:
+            fails.append(
+                "'Prior %s, kept...' marker: cited 1, real 1, but still "
+                "flagged (old appended '0' leaked in): %r" % (noun, problem))
+        problem = preflight.deploy_gap_count_problem(
+            section(newest_then_old_other_noun), real_count=2,
+            build_id=BUILD_ID, checked_at="2026-12-10T07:00:00Z")
+        if not problem:
+            fails.append(
+                "'Prior %s, kept...' marker: cited 1 real 2: expected a "
+                "problem, got none" % noun)
+        elif "1 commit" not in problem or "0 commit" in problem:
+            fails.append(
+                "'Prior %s, kept...' marker: problem string did not read "
+                "the newest claim (1), or leaked the old appended 0: %r"
+                % (noun, problem))
+
     if fails:
         print("FAIL")
         for f in fails:
             print(" -", f)
         return 1
-    print("PASS: 19 checks")
+    print("PASS: 24 checks")
     return 0
 
 

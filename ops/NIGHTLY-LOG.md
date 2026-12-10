@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in: found a silently dormant gate behind a stale deploy-verdict citation, fixed it, and an unexplained publish-image.yml trigger miss
+
+Previous work finished and pushed, but that push made STATUS.md's deploy-verdict citations stale: 2 commits (bfdb919f0, 7749efb86, home office deck fingerprint fix) touched site/ with no new verdict since. The gate meant to catch this, gate_status_deploy_gap_count_current, had gone silently dormant: its entry-selection assumed the newest BLOCKER-001 chunk sits last (false now, two chunks coexist) and its truncation markers only matched one of four nouns this file rotates through. Fixed both in ops/preflight.py, fail-then-pass proven, 24/24 tests. Corrected five stale STATUS.md sections honestly. Separately found, unexplained: publish-image.yml never fired for that push despite matching its own site/** filter. Manually dispatching it was refused here as a production action. Handing the operator: investigate the trigger miss, catch production up.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle: full fresh re-verification, preflight run live to completion, no new unblocked work
 
 **Did:** Attached per Step 0 onto a shallow, detached checkout: real `git fetch origin main`, `git fetch --unshallow`, `checkout -B main origin/main`, `merge --ff-only` onto `origin/main` at `7eeab2799` (266 commits forwarded, tree clean, no reset/force). Read `GOALS.md`'s constraint section, `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`'s opening arithmetic, `CLAUDE.md`, and the newest log entries from the top (confirmed newest-first before reading).

@@ -19342,9 +19342,26 @@ def deploy_gap_count_problem(status_text: str, real_count: int,
     if build_id not in section:
         return ""
     entries = re.split(r"\n\n(?=\*\*)", section)
-    latest = entries[-1] if entries else section
-    if build_id not in latest:
+    # entries[0] is the header text before the first "**" chunk, the rest
+    # are the section's top-level chunks. Found live 2026-12-10, PM
+    # check-in: the section can hold two or more separately-kept
+    # top-level chunks at once (a rolling, continuously-corrected current
+    # chunk, then an older entry kept below it for a different reason,
+    # blank-line-separated, its own "Prior entry, kept because the shape
+    # recurs:" marker only reaching history nested INSIDE its own chunk).
+    # The old entries[-1] selection assumed the newest chunk is always
+    # last, picked the older surviving chunk instead, found it cited an
+    # unrelated superseded build_id, and returned "" without ever reading
+    # the real, current chunk, so a genuine gap (the live case: 2 commits
+    # silently undeployed) went unflagged. Position is not reliable
+    # evidence either way, so pick whichever top-level chunk actually
+    # names the current build_id instead of guessing from order; build
+    # ids are unique hashes, so at most one chunk should ever match in
+    # practice, and the first match is used if more than one somehow does.
+    candidates = [e for e in entries[1:] if build_id in e]
+    if not candidates:
         return ""
+    latest = candidates[0]
     # This file's real convention is not "oldest first, newest appended at
     # the bottom" as originally assumed above: a correction is written at
     # the TOP of the entry, immediately followed by "Prior state, kept
@@ -19374,10 +19391,21 @@ def deploy_gap_count_problem(status_text: str, real_count: int,
     # up the historical number instead of the standing one. "The prior
     # entry," is this file's own phrase for introducing exactly that
     # aside, so it truncates the same way the existing marker does.
+    # Found live 2026-12-10, PM check-in: the fixed string "Prior state,"
+    # only matches that one noun. The file actually rotates through at
+    # least four ("Prior state,", "Prior entry,", "Prior paragraph,",
+    # "Prior confirmation,", each followed by ", kept because the shape
+    # recurs:"), one per section's own house style, so a marker fixed to
+    # one noun truncates correctly in that section and silently fails to
+    # truncate at all in every other, letting a stale trailing count leak
+    # back in exactly the way this function's own history already
+    # documents for other phrasing drifts. Matched on the shared suffix
+    # with any leading word instead of one fixed noun.
     newest = latest
-    for marker in ("Prior state, kept because the shape recurs:",
-                   "The prior entry,"):
-        newest = newest.partition(marker)[0]
+    cut = re.search(r"Prior \w+, kept because the shape recurs:|"
+                     r"The prior entry,", newest)
+    if cut:
+        newest = newest[:cut.start()]
     matches = list(re.finditer(r"\b(\d+|zero)\s+commits?\b", newest,
                                 re.IGNORECASE))
     if not matches:
