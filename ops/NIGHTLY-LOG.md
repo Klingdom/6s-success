@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~06:4x slot): previous work confirmed finished via a live, correctly-wrapped preflight run; same exhausted queue, nothing new unblocked
+
+NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue, because live preflight, a fresh room-guide re-check and the GitHub pull all independently found nothing genuinely unblocked.
+
+Attached clean onto `origin/main` at `7eeab2799`, no reset/force. Confirmed finished, not cited: `run_preflight.sh --skip-tests` live, 0 FAIL, 32 warnings, all previously-diagnosed. `cold_read_ledger.py --stale`: 0. All `rotate_*.py --check`: CLEAN. Fresh `room_guide_underperformance.py --check-history`: every row still prior-cited, zero-yield again.
+
+GitHub's 30 issues re-pulled live: unchanged, all `decision`/`blocked-on-art`; read #67/#65's newest comments directly, neither is Phil's word. 0 open PRs. Last Phil commit still `43624a9c1` (39 days). CI green. Notification floor (48h, last 2026-12-08T22:16Z) not due. No undiagnosed rooms, no active claims.
+
+No new workstream opened. Discarded the cycle-signal checkpoint diff per convention. No price, product or page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in
 
 Previous work finished: clean ff-only attach, tree clean, main pushed. preflight.py --skip-tests run live to full completion: every gate passed, 29 warnings, all standing credential/network gaps. GitHub's 30 issues unchanged, all decision/P0/blocked-on-art, none from Phil. room_guide_underperformance.py --check-history: every row still prior-mention cited, zero new candidates. No undiagnosed rooms, no rotations due, cold-read ledger clean, check_urls 236/236, dashes 0/0.
