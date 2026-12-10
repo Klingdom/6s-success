@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~09:4x slot): previous work confirmed finished via a checkpointed preflight run; closed a stale deploy-verdict citation in STATUS.md; same exhausted queue handed on
+
+NEXT FOR THE OPERATOR: same exhausted Phil-gated queue, because the room-guide lane stays zero-yield against today's unchanged harvest and all 30 open issues are decision or blocked-on-art.
+
+Attached per Step 0, ff-only onto origin/main, tree clean. Previous work confirmed finished: preflight --skip-tests checkpointed 0 FAIL through gate_tests before the documented network stall killed it. Closed a real gap: STATUS.md's BLOCKER-001, Production Knowledge, Public website, Production traceability and Currently Deployed Build sections all still cited the 2026-12-04 build (df8794f3b) though a newer verdict (699a752bd, ad8a2d35ddbba4e5, confirmed 09:14:41Z) had landed. Confirmed 0 material commits pending and fixed all five; gate_status_deploy_verdict_current now clean, its 14 tests pass.
+
+Pushed: STATUS.md, dashboard, this entry. Not customer-facing.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~09:1x slot): previous work confirmed finished via a fresh live preflight run; room-guide lane re-checked fresh, still zero-yield; same exhausted queue handed on
 
 Attached per Step 0 onto a shallow checkout, ff-only onto `origin/main` at `699a752bd`, tree clean.
