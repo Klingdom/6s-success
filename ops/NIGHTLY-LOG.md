@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in
+
+Previous work finished: clean ff-only attach, tree clean, main pushed. preflight.py --skip-tests run live to full completion: every gate passed, 29 warnings, all standing credential/network gaps. GitHub's 30 issues unchanged, all decision/P0/blocked-on-art, none from Phil. room_guide_underperformance.py --check-history: every row still prior-mention cited, zero new candidates. No undiagnosed rooms, no rotations due, cold-read ledger clean, check_urls 236/236, dashes 0/0.
+
+Did: closed a real staleness gap. OWNER-ACTIONS.md's Ledgerium umami-db note still read as current, "crash-looping right now," two months after its 2026-10-02 reading, with no sandboxed session able to re-check VPS access. Reworded to say plainly it is unverified since, per CLAUDE.md 0.4. Diagnosis itself untouched, still not ours to fix.
+
+Handing the operator: same exhausted Phil-gated queue.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle: full fresh re-verification, preflight clean through a concurrent lock, no new unblocked work
 
 Attached per Step 0 onto a shallow, detached checkout: real `fetch --unshallow`, ff-only onto `origin/main`, tree clean, no reset/force.

@@ -73,10 +73,14 @@ and it gets done; the security half no longer depends on your answer.
 **If you have kept posting by hand and nothing above squares with what you see, say so.**
 
 
-### Not ours, on your VPS, and crash-looping right now
+### Not ours, on your VPS: as of 2026-10-02, it was crash-looping. Not re-verified since; no sandboxed session has held VPS access to check again.
 
-**Ledgerium's `umami-db` container has restarted 20 times and is still failing,
-as at 2026-10-02 14:1x UTC.** Its log says the same thing every time:
+**Ledgerium's `umami-db` container had restarted 20 times and was still failing,
+as at 2026-10-02 14:1x UTC.** That is now over two months old, carried forward
+unread, not a current reading: no session running this file has held VPS/docker
+access since, so whether it is still failing, was fixed, or was replaced is
+genuinely unknown here, not "still happening." Its log said the same thing
+every time:
 `Database is uninitialized and superuser password is not specified`. It was
 recreated at 14:01:31 today by `/docker/ledgerium/docker-compose.yml`, it mounts
 the volume `ledgerium_umami-db-data`, and `POSTGRES_PASSWORD` is present in its
