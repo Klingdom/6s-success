@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-03T12:32:57Z",
+ "checked_at": "2026-12-10T00:51:30Z",
  "confirmed": {
   "https://6s-success.com/": {
    "section": "home",
@@ -102,7 +102,7 @@
   "http://www.bing.com:80/search?q=site%3a6s-success.com": {
    "section": "other",
    "first_seen": "2026-10-14T15:04:51Z",
-   "last_seen": "2026-12-03T12:32:57Z",
+   "last_seen": "2026-12-10T00:51:30Z",
    "first_engine": "bing_rss",
    "last_engine": "bing_rss"
   },
@@ -277,6 +277,21 @@
    "engines": {
     "duckduckgo": {
      "status": "http 202",
+     "url_count": 0,
+     "voided": true
+    },
+    "bing_rss": {
+     "status": "ok",
+     "url_count": 1,
+     "voided": false
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-10T00:51:30Z",
+   "engines": {
+    "duckduckgo": {
+     "status": "error: URLError: <urlopen error timed out>",
      "url_count": 0,
      "voided": true
     },
