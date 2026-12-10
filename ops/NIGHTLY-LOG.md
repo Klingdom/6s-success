@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle (~16:0x slot): full clean preflight where the prior slot's stalled on the network block, room-guide lane and all rotation lanes independently reconfirmed zero-yield, no new unblocked item found
+
+**Did:** Attached per Step 0: unshallowed, ff-only onto `origin/main`, merging twice more mid-cycle as concurrent PM/hourly cycles pushed (`Social drafts`/`Bluesky drafts` rotation, then `Hourly check-in record`); each time discarded my own stale local dashboard regen and `cycle-signal.json` snapshot rather than resolving a generated file by hand, then re-ran the generator fresh on the merged tree, per the standing convention.
+
+**Verified, not cited:** `ops/run_preflight.sh --skip-tests` ran to full completion in the background (survived the sandbox's foreground timeout via the documented wrapper, issue #67's own lesson): every gate passed, 31 known warnings, 0 FAIL, a cleaner result than the 15:4x PM slot's own partial run, which stalled on the `6s-success.com` network-proxy block before finishing. `check_sellable.py` (124 of 126 buyable products in Stripe with delivery and file on disk, 2 person-delivered services), `affiliate.py --check` (165 delivered documents carry no affiliate link, every linked page discloses above them) both clean. `room_guide_underperformance.py --check-history` re-run live: every gap/partial row across all 20 rooms still carries a `[prior mention]` citation, zero-yield confirmed again independently of the 15:4x reading. All 19 rotation/ledger scripts (`rotate_backlog*.py`, `rotate_checkin_log.py`, `rotate_nightly_log.py`, `rotate_owner_actions*.py`, `rotate_status_*.py`, `cold_read_ledger.py --stale`) CLEAN. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty. GitHub's 30 open issues re-pulled fresh via `gh api` (after one transient 503 from GitHub itself, confirmed by a separate `rate_limit` call succeeding in between): unchanged, all `decision`/`P0`/`blocked-on-art`, authored and commented on only by the repository's own automation account, none from Phil.
+
+**Tested rather than cited:** `list_triggers` on this account shows all three standing routines (PM `:40`, PM `:10`, hourly operator, including the one that fired this very session) as `created_via: "http_api"`, confirming issue #67's fix is still genuinely owner-gated; did not re-call `update_trigger` a third time today since two sibling cycles already got the identical refusal within the last few hours.
+
+**Went well:** a full preflight pass completed this slot where the immediately preceding one could not, closing that gap rather than leaving it as an open question.
+
+**Did not go well:** nothing new to close; this is the same exhausted, fully Phil-gated state at least a dozen cycles have now independently confirmed today.
+
+**Changing next cycle:** none.
+
+**Next:** same 30-issue Phil-gated queue (cheapest unactioned clicks remain #64, the 2-minute traffic read, and #67, the routine cadence fix).
+
+Pushed to main: this entry, command deck. No price, product or page touched; not customer-facing; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~15:4x slot): previous work (A289) reconfirmed finished live; room-guide lane re-verified zero-yield; same Phil-gated queue handed to operator
 
 NEXT FOR THE OPERATOR: same standing Phil-gated 30-issue queue, unchanged, because every genuinely unblocked lane checked clean or zero-yield this cycle.
