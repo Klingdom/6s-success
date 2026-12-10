@@ -1,8 +1,8 @@
 {
   "combined_hash": "d717a195b79760a1a253ce7da91a9e0648114b677ed1bde8651fa2d59833656f",
-  "git_head": "67360847853a87ac2b404bcc1ba468815f1e3fc7",
-  "note": "auto-recorded by preflight.py's own clean completion, git HEAD 6736084785",
-  "recorded_at": "2026-12-10T11:54:23Z",
+  "git_head": "403271a41ae2b83ed534ca87d0396dc1741d1497",
+  "note": "auto-recorded by preflight.py's own clean completion, git HEAD 403271a41a",
+  "recorded_at": "2026-12-10T12:54:01Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "4a7921395df76cf843b16e475714acf08292e9f4cf58b4cf6a3e9cae4ed66cb3",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",
