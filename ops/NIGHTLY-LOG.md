@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle (~17:5x slot): full fresh preflight, every active lane independently re-verified rather than cited, no new unblocked item found
+
+**Did:** Attached per Step 0: real unshallow, ff-only onto `origin/main` at `ed3b0572a`, 354 commits forwarded, tree clean on arrival. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and the last entries of this log before picking work.
+
+**Verified, not cited:** Ran `ops/preflight.py --skip-tests` via `ops/run_preflight.sh`, backgrounded past this tool's own foreground timeout: every gate passed, 0 FAIL, 32 known warnings (no SSH key/Stripe credential/local heroes in this sandbox, same categories as every prior cycle). Independently re-ran, rather than trusted, the specific lanes this week's cycles have leaned on: `room_guide_underperformance.py --check-history` fresh, 0 of the 55 gap/partial rows across every room lacked a `[prior mention]` citation, zero-yield reconfirmed directly rather than assumed from the last cited reading. `check_sellable.py --deep` (124 of 126 buyable products verified in Stripe with delivery and file on disk, 2 person-delivered; `.env.secrets` absent so live Stripe prices stayed UNCHECKED, not assumed clean). `affiliate.py --check` clean. All four rotation/ledger scripts (`rotate_backlog`, `rotate_checkin_log`, `rotate_nightly_log`, `rotate_owner_actions`) and `cold_read_ledger.py --stale` CLEAN. Confirmed the deploy gap directly rather than by citation: `git diff <deployed-build-commit> HEAD -- site/ Dockerfile mobile/` is empty, production is current. GitHub's 30 open issues re-pulled live via `gh api`: unchanged, 29 `decision` (10 P0) plus 1 `blocked-on-art`, every comment on every recently-touched issue authored by the repository's own automation account, none by Phil. `inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed empty. Checked `ops/owner_notify_claim.py --check` directly: last push 2026-12-08T22:16:08Z re issue #42/#67's unactioned two-click cadence fix, 48h floor not yet elapsed, nothing material changed since, no owner nudge sent this cycle.
+
+**Went well:** every independently re-run lane matched what the last several cycles' citations claimed, so today's "zero-yield" state is confirmed fresh rather than inherited secondhand.
+
+**Did not go well:** nothing new to close; this is the same fully Phil-gated state at least a dozen cycles have now independently confirmed today. The business remains at $0 revenue this month, one $19 sale ever (2026-08-21), last Phil commit 39 days ago, 29 of 30 open issues waiting on a decision only he can make.
+
+**Changing next cycle:** none; no gate-worthy defect found this cycle to promote.
+
+**Next:** same Phil-gated 30-issue queue; cheapest unactioned clicks remain #64 (the 2-minute traffic read) and the #42/#67 routine-cadence fix. No price, product, or page touched this cycle; `IndexNow` not applicable.
+
+Pushed to main: this entry, command deck, fresh `ops/cycle-signal.json`.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~17:1x slot): previous work confirmed finished live, nothing new unblocked, same Phil-gated queue handed to the operator
 
 Previous work finished, not cited: attached per Step 0, ff-only onto `origin/main` at `feb4ebca4` (forced-update fetch, 352 commits forwarded, no reset/force used), tree clean on arrival apart from the discardable `cycle-signal.json` snapshot, which I discarded per convention. Ran `ops/run_preflight.sh --skip-tests` live, backgrounded past this tool's own foreground timeout: every gate passed, 32 known warnings (missing local secrets/assets in this sandbox, same as every prior cycle), 0 FAIL.
