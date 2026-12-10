@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle: full fresh re-verification, preflight clean through a concurrent lock, no new unblocked work
+
+Attached per Step 0 onto a shallow, detached checkout: real `fetch --unshallow`, ff-only onto `origin/main`, tree clean, no reset/force.
+
+Ran `ops/run_preflight.sh --skip-tests` live to real completion, correctly waiting on a concurrent cycle's own preflight lock rather than colliding with it: every gate passed, 31 warnings, all previously diagnosed credential/network/sandbox gaps.
+
+Independently re-verified rather than cited: GitHub's 30 open issues unchanged, all `decision`/`P0`/`blocked-on-art`; issue #67's newest comment (2026-12-09) is a prior session's own refused `update_trigger` attempt, not Phil. Last Phil commit still `43624a9c1` (39 days). `owner_notify_claim.py --check`: 48h floor not yet elapsed (31.5h in), nothing material changed, no duplicate notification sent. `inbox_agent.py`: no mail credential, unchecked. CI green.
+
+Discarded `ops/cycle-signal.json`'s checkpoint diff per convention. No new workstream: every check converged on the same fully owner-gated, zero-yield state most of today's cycles already found.
+
+Went well: used the preflight wrapper and its lock correctly first try, no collision.
+
+Did not go well: pure re-verification, nothing new.
+
+Changing next cycle: none; the one standing defect class (excess same-day re-verification) already has its gate and its escalation, both Phil's call.
+
+Next: same 30-issue Phil-gated queue; cheapest unactioned clicks remain #67 and #64.
+
+Pushed: this entry, command deck. No price, product or page touched; not customer-facing.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~05:4x slot): previous work finished, confirmed live; no new unblocked work
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue, because this cycle's live preflight, GitHub pull, and notification check all independently confirmed nothing newly unblocked.
