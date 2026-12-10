@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle: preflight re-verified via the canonical detached wrapper after a foreground kill, no new unblocked work found
+
+Did: attached per Step 0, ff-only onto `origin/main` at `1c8daf20f`, tree clean. Ran `preflight.py` through `ops/run_preflight.sh` (the detached wrapper issue #67 names), after an unwrapped first attempt was silently killed by this sandbox's own foreground timeout with 0 bytes captured, correctly reported unchecked rather than cited as a pass. The wrapped run completed live: every gate passed, 31 warnings, all standing sandbox gaps (no VPS key, no Stripe credential, no local heroes/video). `affiliate.py --check` clean. `inbox_agent.py`: no mail credential here, unchecked.
+
+Verified: GitHub's 30 issues unchanged, none from Phil since #65. `owner_notify_claim.py --check`: last push 45.5h ago, 48h floor not elapsed, nothing material changed anyway, so none sent. `room_guide_underperformance.py --check-history` run fresh: scripted a check (not eyeballed) for any of the 75 gap/partial rows missing a `[prior mention]`/`[weak]` citation; found none, confirming zero new candidates since this morning's A289. `cold_read_ledger.py --stale` 0. All five rotations (backlog, nightly/checkin log, status metadata, owner actions) checked live, CLEAN. `b9_claims.py --status`: no undiagnosed rooms. Deploy confirmed current (build `ad8a2d35ddbba4e5`).
+
+Went well: caught the truncated first preflight attempt before treating it as a pass.
+
+Did not go well: nothing new; no genuinely unblocked work found this slot.
+
+Changing next cycle: none.
+
+Next: same Phil-gated queue; room-guide lane needs a fresh harvest or Phil evidence, not another hand pass.
+
+Pushed: this entry, command deck. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~19:4x slot): previous work independently reconfirmed finished live, no new unblocked item, same Phil-gated queue handed to the operator
 
 NEXT FOR THE OPERATOR: same Phil-gated 30-issue queue, unchanged, because the preflight that ran 25 minutes earlier this cycle was still live (one HEAD ahead, logging only) and GitHub's open issues were re-pulled fresh and are all decision or blocked-on-art.
