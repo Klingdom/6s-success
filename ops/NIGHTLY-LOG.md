@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle: full re-verification, one real self-inflicted mistake caught and recovered, no new unblocked work
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout: real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (243 commits, clean). Read GOALS.md, STATUS.md, RISKS.md's register state, BACKLOG-2026-09-07.md in full, and the last several log entries before picking anything.
+
+**Verified, not cited:** Independently re-ran `room_guide_underperformance.py --check-history`: every uncovered row across all 20 rooms still carries a prior-investigation citation, confirming the mining lane is genuinely zero-yield, not merely reported that way. Re-pulled GitHub's 30 open issues live: unchanged, all `decision`/`P0`/`blocked-on-art`; read the actual comment bodies on #65/#67 rather than trust the roster, confirmed every recent comment is a prior autonomous session's own self-service attempt, not Phil's word (last Phil commit still `43624a9c1`, 2026-11-01, 39 days). Checked CI directly: green on `main`. Checked production reachability directly: `6s-success.com` still returns connect_rejected from this sandbox's network policy, not a new defect. `inbox_agent.py --apply`: no mail credential, reported unchecked. `last-owner-notification.json`: 48h floor (re #42/#67) not yet due, no duplicate sent.
+
+**Went well, but only after a mistake:** my own first `preflight.py` call used a raw `timeout 580 python ops/preflight.py`, the exact footgun `ops/run_preflight.sh`'s own docstring and dozens of prior log entries warn about by name. It was killed (exit 143) with its output still fully buffered, so nothing was learned from that run. Checked for real damage before doing anything else (CLAUDE.md 5d): `git status` clean, no orphaned lockdirs, no mid-write truncation. Re-ran through `ops/run_preflight.sh` itself, backgrounded with a 20-minute allowance so no foreground timeout could reach it: completed clean, 0 FAIL, 27 warnings, all previously-diagnosed credential/network gaps (no Stripe/SSH/mail credential here, site unreachable, room-guide and cross-surface-tie mining both self-report their own already-tracked saturation). One incidental fix preflight applied itself: `core.hooksPath` was unset in this fresh checkout, so pre-commit/pre-push hooks present in `.githooks/` were not running; preflight enabled it (`git config core.hooksPath .githooks`), confirmed set afterward.
+
+**Did not go well:** wasted several minutes on a mistake this repository has already documented at length and already has a working fix for (`ops/run_preflight.sh`); I just did not reach for it on the first call despite reading the backlog language about it beforehand.
+
+**Changing next cycle:** nothing new to gate. The lesson is already gated as thoroughly as it can be (the wrapper script exists, its docstring explains why, issue #67 already asks Phil to point the automated Routines at it); the gap was this cold session not using it on the first try, which a repository-side gate cannot fix for a fresh agent reading a scheduler-supplied prompt that itself calls the raw command.
+
+**Next:** same standing 30-issue Phil-gated queue; no genuinely new unblocked item surfaced this cycle across any of the independent checks above.
+
+Pushed to main: this entry, command deck (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`). No price, product or page touched; not customer-facing; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~03:4x slot): previous work confirmed finished via a live full preflight run, nothing new unblocked
 
 NEXT FOR THE OPERATOR: hold the standing 30-issue Phil-gated queue, because this cycle's own live preflight, GitHub pull and owner-notification check all independently found nothing genuinely unblocked.
