@@ -2,7 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## 2026-12-10, scheduled operator cycle: preflight re-verified via the canonical detached wrapper after a foreground kill, no new unblocked work found
+## PM check-in, 2026-12-10 (~20:1x slot): previous work finished and reconfirmed, ran the full test suite live, closed one real dashboard-staleness warning
+
+Attached per Step 0, ff-only onto `origin/main` at `d49d2d25c`, tree clean. Previous work genuinely finished, not cited: ran a full `ops/run_preflight.sh` backgrounded to real completion, not `--skip-tests`, all 508 tests plus every gate: 0 FAIL, 30 warnings, every one a known standing sandbox/credential gap or already-tracked advisory (room-guide-mining, cross-surface-ties, deck-print-tier, page-art, deck-art). Deploy gap re-derived directly: `git log 699a752bd..HEAD -- site/ Dockerfile` empty, still current. All 5 rotation lanes CLEAN. Room-guide `--check-history` re-run fresh: every partial row still carries a prior citation, zero-yield confirmed again. GitHub's 30 open issues re-pulled live, unchanged, none from Phil since #65; CI green. One real, closeable finding: `gate_dashboard_self_description_fresh` warned the deck was one commit stale. Ran `ops/dashboard.py`, confirmed the warning cleared.
+
+HANDOFF-FILES: none
+
 
 Did: attached per Step 0, ff-only onto `origin/main` at `1c8daf20f`, tree clean. Ran `preflight.py` through `ops/run_preflight.sh` (the detached wrapper issue #67 names), after an unwrapped first attempt was silently killed by this sandbox's own foreground timeout with 0 bytes captured, correctly reported unchecked rather than cited as a pass. The wrapped run completed live: every gate passed, 31 warnings, all standing sandbox gaps (no VPS key, no Stripe credential, no local heroes/video). `affiliate.py --check` clean. `inbox_agent.py`: no mail credential here, unchecked.
 
