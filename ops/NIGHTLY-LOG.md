@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~12:2x slot): previous work confirmed finished; caught and recovered from a self-inflicted mid-chain write before shipping; same exhausted queue handed on
+
+Previous work confirmed finished: tree clean, main pushed, 30 GitHub issues unchanged, none from Phil since #65. `owner_notify_claim.py --check`: floor not elapsed, no repeat push.
+
+Found and fixed a self-inflicted problem before shipping: this cycle's own first preflight attempt used a raw foreground `timeout`, got SIGTERM-killed mid-chain (the exact failure `run_preflight.sh`'s docstring warns about), leaving 240 `site/` pages with a stripped `measure.js` fingerprint, uncommitted. Discarded with `git checkout -- site/` (never committed, nothing lost), re-ran clean via the safe wrapper: 0 FAIL, 31 warnings, all previously diagnosed. Rotations, cold-read ledger, room-guide lane all re-checked clean/zero-yield.
+
+No new workstream opened. Handing the operator the same exhausted queue; cheapest clicks remain #67 and #64.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle (~11:5x slot): full fresh preflight run to genuine completion, independently re-confirmed exhausted, nothing new, kept the entry short on purpose
 
 **Did:** Attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, ff-only merge; no reset/force), 302 commits forwarded, tree clean. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md` and today's log (34 entries already at the time, 22 of them the same reconfirmed-exhausted shape).
