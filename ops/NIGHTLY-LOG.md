@@ -2,7 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-10 (~17:1x slot): previous work confirmed finished live, nothing new unblocked, same Phil-gated queue handed to the operator
+## PM check-in, 2026-12-10 (~17:4x slot): previous work confirmed finished live, nothing new unblocked, same Phil-gated queue handed to the operator
+
+NEXT FOR THE OPERATOR: same Phil-gated 30-issue queue, because nothing genuinely unblocked was found this slot either.
+
+Previous work finished, not cited: attached per Step 0, ff-only onto `origin/main` at `ed3b0572a` (forced-update fetch, repo was shallow, unshallowed, no reset/force used), tree clean on arrival. Ran `ops/run_preflight.sh --skip-tests` live, backgrounded past this tool's own foreground timeout (took just under 4 minutes this run, longer than usual, no hang, confirmed the process genuinely finished rather than assumed): every gate passed, 32 known warnings (same shape as every prior cycle: missing local secrets/photo assets/ssh key in this sandbox), 0 FAIL. Nothing in the working tree needed fixing on arrival.
+
+Independently re-verified rather than trusted: `room_guide_underperformance.py --check-history` re-run fresh, same partial-only gaps across the same rooms, every row still carries a `[prior mention]` or `[weak, single word]` citation against issue #42, zero-yield confirmed again (network to 6s-success.com itself refused in this sandbox, unrelated to the check). `cold_read_ledger.py --stale` 0. `ops/deploy-verdict.json` still reads `current` against a recent commit. GitHub's 30 open issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `OWNER-ACTIONS.md`'s open queue re-read top to bottom: no item has quietly become done. `ops/last-owner-notification.json`'s 48h floor for the #42/#67 nudge (about this PM routine itself being one of the two the closed issue #42 asks Phil to disable) clears 2026-12-10T22:16:08Z, not yet eligible; none sent.
+
+No new unblocked item found. This slot's only change is `ops/cycle-signal.json`'s own clean-pass checkpoint from the preflight run above.
+
+**Went well:** confirmed the full preflight run genuinely completed (watched the process exit, read its real final line) rather than trusting a partial log tail.
+
+**Did not go well:** nothing new.
+
+**Next:** same Phil-gated 30-issue queue for the operator at :43; cheapest unactioned clicks remain #64 and #67, and the two PM-twin-routine links in OWNER-ACTIONS.md item "Corrected 2026-12-07" if Phil wants to cut this cadence back to the hourly operator alone.
+
+Pushed to main. `ops/cycle-signal.json`, `ops/NIGHTLY-LOG.md`, `BACKLOG-2026-09-07.md`, command deck.
+
+HANDOFF-FILES: none
+
 
 Previous work finished, not cited: attached per Step 0, ff-only onto `origin/main` at `feb4ebca4` (forced-update fetch, 352 commits forwarded, no reset/force used), tree clean on arrival apart from the discardable `cycle-signal.json` snapshot, which I discarded per convention. Ran `ops/run_preflight.sh --skip-tests` live, backgrounded past this tool's own foreground timeout: every gate passed, 32 known warnings (missing local secrets/assets in this sandbox, same as every prior cycle), 0 FAIL.
 
