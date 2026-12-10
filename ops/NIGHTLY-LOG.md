@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~09:1x slot): previous work confirmed finished via a fresh live preflight run; room-guide lane re-checked fresh, still zero-yield; same exhausted queue handed on
+
+Attached per Step 0 onto a shallow checkout, ff-only onto `origin/main` at `699a752bd`, tree clean.
+
+Previous work confirmed finished: fresh live `preflight.py --skip-tests`, every gate passed, 35 warnings, all previously diagnosed sandbox/credential gaps. All rotation and ledger checks CLEAN. GitHub's 30 issues unchanged, all `decision`/Phil-gated; #42 already closed as a tool boundary.
+
+Ran `room_guide_underperformance.py --check-history` fresh: every remaining row is `[prior mention]`, already declined. Zero-yield, same as prior cycles.
+
+No new workstream opened. Regenerated the dashboard; discarded the incidental `cycle-signal.json` diff per convention.
+
+Handing the operator: same Phil-gated queue, nothing hours-scale unblocked.
+
+Pushed: dashboard, this entry. Not customer-facing.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle: closed the one genuinely new room-guide gap a fresh harvest surfaced, "laundry cupboards", then gated a real self-inflicted mistake found in the same cycle
 
 **Did:** Attached per Step 0 onto a shallow, detached checkout (`git fetch origin main`, real `git fetch --unshallow`, `git checkout main`, ff-only merge; no reset or force), landing at `8357c2d37`, 282 commits forwarded, tree clean. Read `BACKLOG-2026-09-07.md` fresh: section 2's own 2026-11-29 note calls the room-guide SEO lane "zero-yield right now", all 55 gap/partial rows already investigated and declined as of that harvest. But `ops/KEYWORD-DEMAND.md` records a newer harvest, 2026-12-10T00:25:18Z, so re-ran `python ops/room_guide_underperformance.py --check-history` live against it rather than trust the stale verdict (CLAUDE.md 5d) instead of mining an exhausted queue a dozen prior cycles had already confirmed dry.
