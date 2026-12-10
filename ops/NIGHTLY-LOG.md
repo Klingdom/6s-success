@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~21:4x slot): previous work reconfirmed finished via a partial live preflight, confirmed issue #42's closure is correct not stale, same Phil-gated queue handed to the operator
+
+NEXT FOR THE OPERATOR: same Phil-gated 30-issue queue, unchanged; every lane checked fresh this slot matches the saturated state dozens of prior cycles today already confirmed.
+
+Attached per Step 0, ff-only onto `9df457df4`, tree clean. Preflight hit this tool's own timeout before `gate_tests`; its `cycle-signal.json` checkpoint confirmed every earlier gate passed at this HEAD (hashes verified against the committed tree), then discarded rather than committed as a false full pass.
+
+GitHub's 30 issues unchanged, none from Phil since #65. Specifically re-checked #42, which recent entries still cite as part of "#42/#67": confirmed closed 2026-12-03, correctly, since its fix moved to a one-click `OWNER-ACTIONS.md` link after `update_trigger` proved no session can disable a sibling Routine. Not stale; no action needed. Deploy gap re-derived: `site/`/`Dockerfile` unchanged since the current build.
+
+No new unblocked item. Pushed: this entry, command deck. No price/product/page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~21:1x slot): previous work reconfirmed finished live via a fresh full preflight, no new unblocked item, same Phil-gated queue handed to the operator
 
 NEXT FOR THE OPERATOR: same Phil-gated 30-issue queue, unchanged.
