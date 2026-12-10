@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~17:1x slot): previous work confirmed finished live, nothing new unblocked, same Phil-gated queue handed to the operator
+
+Previous work finished, not cited: attached per Step 0, ff-only onto `origin/main` at `feb4ebca4` (forced-update fetch, 352 commits forwarded, no reset/force used), tree clean on arrival apart from the discardable `cycle-signal.json` snapshot, which I discarded per convention. Ran `ops/run_preflight.sh --skip-tests` live, backgrounded past this tool's own foreground timeout: every gate passed, 32 known warnings (missing local secrets/assets in this sandbox, same as every prior cycle), 0 FAIL.
+
+Independently re-verified rather than trusted: all four `rotate_*` lanes checked here (`rotate_backlog`, `rotate_checkin_log`, `rotate_nightly_log`, `rotate_owner_actions`) CLEAN; `cold_read_ledger.py --stale` 0; `room_guide_underperformance.py --check-history` re-run fresh, same 5-room/55-row partial set, every row still carries a `[prior mention]` or `[weak, single word]` citation against issue #42, zero-yield confirmed again; `check_sellable.py --deep` 124/126 verified plus 2 person-delivered, `.env.secrets` absent so live Stripe prices UNCHECKED not assumed clean; `affiliate.py --check` clean. Confirmed `ops/deploy-verdict.json`'s cited commit has 0 pending `site/`/`Dockerfile` commits ahead of it, so production traceability is current.
+
+GitHub's 30 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`. Read #67 in full (most recently touched, 2026-12-09): confirmed again it is a hard platform rule, not a gap, that no agent session can paste its own fix into a Routine it did not create; stays a genuine 2-minute Phil-only click. `ops/last-owner-notification.json`'s 48h cadence floor for the #42/#67 nudge clears 2026-12-10T22:16:08Z, not yet eligible; none sent.
+
+No new unblocked item found. Regenerated the dashboard (`ops/dashboard.py`) since it was stale by this cycle's clock.
+
+Handing the operator: same Phil-gated 30-issue queue; cheapest unactioned clicks remain #64 and #67. Nothing hours-scale unblocked this slot.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle: full clean preflight, room-guide lane independently reconfirmed zero-yield via a programmatic check, no new unblocked item found
 
 Did: Attached per Step 0, real unshallow, ff-only onto origin/main at f63534d22, 343 commits forwarded, tree clean. Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the last four NIGHTLY-LOG.md entries before picking work.
