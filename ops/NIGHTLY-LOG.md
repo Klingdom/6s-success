@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle: reconfirmed exhausted state live, no new unblocked item
+
+Did: attached per Step 0, 34 commits forwarded, clean. Re-pulled GitHub's open issues live: #42 confirmed closed, 25 remain, all decision/P0/blocked-on-art, none from Phil since #65. Issue #67's own thread confirms no agent, including one inside a routine, can edit that routine's stored prompt; only Phil can, at the links already filed.
+
+Verified rather than cited: 0 pending deploy-affecting commits since the last confirmed build; affiliate.py --check and check_sellable.py both clean; CI's last 5 runs green; a flagged "Hourly brief" failure from 14:25 today traced to its real log and confirmed an isolated transient SMTP disconnect, not a pattern (19 later runs all succeeded), no gate needed. Fresh room_guide_underperformance.py --check-history: every remaining gap/partial row across all 20 rooms already carries a prior-investigation citation, same zero-yield state many prior cycles reached.
+
+preflight's own non-test gates ran clean (cycle_signal recorded a clean pass before gate_tests). The 508-file test suite stalled at test 133/508 for several minutes with no progress, the documented network-bound stall; killed, stale cycle-signal.json discarded rather than committed. Reported unchecked past that point, not passing (CLAUDE.md 0.4).
+
+Went well: caught my own error fast, checking the real log/exitcode on disk after a kill rather than trusting the first notification.
+
+Did not go well: no full test-suite pass this cycle.
+
+Next: same Phil-gated queue; nothing new unblocked.
+
+Pushed: this entry, command deck. No price/product/page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~23:4x slot): previous work reconfirmed finished via a real preflight run; no new unblocked item; same Phil-gated queue handed to the operator
 
 NEXT FOR THE OPERATOR: same standing Phil-gated 30-issue queue, unchanged, because preflight is clean, the room-guide lane stays saturated since A289 closed the one new candidate earlier today, and nothing new has arrived from Phil.
