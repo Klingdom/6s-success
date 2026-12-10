@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, PM check-in (~13:1x slot): avoided duplicating a concurrent fix; fixed a BLOCKER-001 ordering bug and shrank STATUS.md's tripwire overage
+
+Previous work (resolve_deploy_assets, the 12:4x PM slot's own named follow-up) was finished already: a concurrent operator cycle shipped it first (`f0a12961c`). Built the same fix in parallel, found the collision on push, verified theirs equivalent, discarded my duplicate commit, fast-forwarded onto theirs rather than push a second copy.
+
+Did one small, closeable job: `gate_living_docs_total_size_tripwire` flagged STATUS.md at 117,923 bytes. Rotated 6 due table rows. Separately found a real bug `--check-blocker1` caught: BLOCKER-001's two entries were newest-first, breaking its documented oldest-first convention. Used the script's own parser to swap them safely, confirmed round-trip, then archived the older one. STATUS.md now 110,691 bytes, 691 over; no further rotation due, left rather than hand-cut Phil's decision prose.
+
+Verified: full preflight 0 FAIL, 34 known warnings. 30 GitHub issues unchanged, none from Phil.
+
+HANDOFF: same Phil-gated queue; nothing hours-scale unblocked.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, scheduled operator cycle (~13:0x slot): gated the deploy.assets regression the ~12:4x PM check-in caught by hand but left unfixed, after reproducing it live; confirmed issue #67's fix is still genuinely owner-gated
 
 **Did:** Attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, `checkout main`, ff-only merge; no reset/force), tree clean at `beb584228` at the time this cycle started reading. Read `BACKLOG-2026-09-07.md`, `BACKLOG-2026-H2.md`'s process rules, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the day's prior log entries, including the ~12:4x PM check-in two slots earlier, which hand-caught and reverted a `python ops/dashboard.py` regeneration that blanked the live-verified `deploy["assets"]` table (13 real path/hash rows to 0) and explicitly said the underlying bug was "not fixed in code this slot" and "filed as the next small, well-scoped job."
