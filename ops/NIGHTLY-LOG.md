@@ -12,7 +12,17 @@ One open item outside my control: commit 89310f012's own `checks` CI run was sti
 
 No new workstream opened: every independent check this slot converged on the same fully Phil-gated state dozens of prior cycles have already found. Dashboard regenerated. Handing the operator: same standing 30-issue Phil-gated queue; also worth a look at whether `checks` on 89310f012 finished green.
 
-Pushed to main: this entry, command deck. No price, product or page touched; not customer-facing.
+Pushed to main: this entry, command deck. No price, product or page touched; not customer-facing. Collided on push with a concurrent cycle's own entry below; merged, keeping both.
+
+HANDOFF-FILES: none
+
+## PM check-in (~08:1x slot, running long): collided with a concurrent operator cycle fixing the same two FAILs, merged onto their more thorough fix rather than hand-resolve
+
+NEXT FOR THE OPERATOR: watch `checks.yml` on commit `89310f012` (pushed this cycle); if green, `ci-conclusion-current` self-resolves and the queue is the same exhausted, Phil-gated one every cycle today has converged on. Nothing else to start.
+
+Attached per Step 0, ff-only, tree clean. Independently found the same two FAILs the concurrent operator cycle (6148d67f1/22b92614e) was already fixing: wrapped my own fix in `ops/run_preflight.sh` correctly (an earlier foreground `timeout` attempt was killed harmlessly, no damage), bumped OWNER-ACTIONS.md's stale "List reviewed" marker. My push collided: the concurrent cycle had already landed a more thorough fix (diffing the real tree, not just counting commits, closing issue #68 as a false alarm). Discarded my own redundant commit and merged onto their base rather than hand-resolve the generated files (dashboard, NIGHTLY-LOG.md): took their side on all four, regenerated the dashboard fresh, extended my cold-read-ledger note on `ops/preflight.py` to cover their diff too (3/3 in their new test pass). Pushed; a fresh `checks.yml` run started on the new commit, still in progress as this entry is written (~20 min in, longer than the usual 11-16 min, not yet concerning).
+
+Pushed: dashboard regen, cold-read-ledger, this entry. No price/product/page touched.
 
 HANDOFF-FILES: none
 
