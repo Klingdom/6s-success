@@ -19247,8 +19247,33 @@ def verdict_resolved_commit(verdict: dict) -> str | None:
 def deploy_gap_material_commits(verdict_commit: str) -> list:
     """Commits after verdict_commit that touched site/ or Dockerfile, the
     paths a redeploy actually needs to carry. Empty if verdict_commit is
-    unknown."""
+    unknown, or if those paths come out byte-identical at HEAD despite
+    commits having touched them along the way.
+
+    Found 2026-12-10, scheduled operator cycle, reading a PM check-in's own
+    "2 commits pending" claim (STATUS.md BLOCKER-001, GitHub issue #68,
+    OWNER-ACTIONS.md item 26) rather than trusting it: `git log` correctly
+    named two real commits (`bfdb919f0`, `7749efb86`) that each touched
+    site/home-office-deck.html and site/build-id.txt, but the two were an
+    exact round trip, one accidentally reverting an asset fingerprint to a
+    stale value, the next fixing it straight back. `git diff
+    verdict_commit..HEAD -- site/ Dockerfile` was completely empty: the
+    tree at HEAD is byte-identical to the tree already confirmed deployed.
+    Counting commits that touched a path is not the same claim as the
+    deployed tree differing from the current one (CLAUDE.md 5c: a count is
+    not a finding until read), and this function's name promised the
+    second thing while only ever checking the first. Diff the real tree
+    before bothering to list commits, so a round trip can never again be
+    read as a pending redeploy.
+    """
     if not verdict_commit:
+        return []
+    diff = subprocess.run(
+        ["git", "diff", "--quiet", verdict_commit, "HEAD", "--",
+         "site/", "Dockerfile"],
+        cwd=ROOT, timeout=60,
+    )
+    if diff.returncode == 0:
         return []
     out = subprocess.run(
         ["git", "log", "--format=%H", "%s..HEAD" % verdict_commit,
