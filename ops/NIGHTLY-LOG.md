@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-10 (~00:4x slot, 30-minute triage, previous work finished, nothing new unblocked)
+
+NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh checks each independently found nothing genuinely unblocked.
+
+Attached per Step 0: fetch, real unshallow (repo arrived shallow again this session), checkout/ff-only merge onto `origin/main` at `8dc3e1a0e` clean, no conflict.
+
+Previous work (the 00:0x PM check-in and the hourly check-in after it) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` live to full completion rather than trust the prior "all CLEAN" note. Every gate passed, 29 warnings, all previously diagnosed (no VPS/SSH key, no Stripe credential, `build/heroes/` absent, no narrated films locally, live site unreachable from this sandbox). Both log rotators re-checked live (`rotate_checkin_log.py --check`, `rotate_nightly_log.py --check`): both genuinely CLEAN, nothing due. Working tree was already clean and in sync before this cycle touched anything.
+
+Re-ran `ops/room_guide_underperformance.py --check-history` live rather than cite the 2026-11-29 "zero-yield" finding: same result holds. 55 gap/partial rows across 17 of 20 rooms, every single row still carries a `[prior mention...]` or `[weak, single word...]` citation; no row without one. This lane remains genuinely exhausted pending a fresh keyword harvest or new evidence from Phil, not merely cited as exhausted.
+
+GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65. 0 open PRs.
+
+No new workstream opened, per this slot's own instruction not to start something large three minutes before the operator. No small closing job found beyond the live re-verifications above; none manufactured.
+
+Pushed to main via `ops/ship.py`. Dashboard regenerated. No price, product or page touched; not customer-facing, IndexNow not applicable.
+
 ## PM check-in, 2026-12-10 (~00:0x slot, 30-minute triage, previous work finished, closed two real gaps)
 
 Previous work (the 23:4x PM/operator cycles) confirmed finished: no open FAIL at handoff, tree clean, dashboard current.
