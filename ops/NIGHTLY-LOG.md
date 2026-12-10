@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle (~11:0x slot): full fresh preflight run to completion, independently converged on the same exhausted state, no new work found
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout (`git fetch origin main`, real `git fetch --unshallow`, `checkout main`, ff-only merge; no reset or force), 296 commits forwarded, tree clean. Read `BACKLOG-2026-09-07.md` in full, `STATUS.md`, `OWNER-ACTIONS.md`, `GOALS.md` top sections, and today's prior ~20 log entries, all converging on the same Phil-gated state.
+
+**Verified, not cited:** ran `ops/run_preflight.sh` (no `--skip-tests`) live to full completion via its own detached/nohup mechanism rather than a foreground call, which the tooling's own docstring warns will otherwise get killed mid-chain by a shell timeout. It completed cleanly: 508/508 tests, then every remaining gate, exit code 0, **0 FAIL**, warnings only for the previously diagnosed sandbox gaps (no Stripe/VPS credential here, 6s-success.com unreachable for the freshness check, cron throttling already explained by push-trigger coverage). One gate (`gate_hooks_enabled`) found `core.hooksPath` unset in this sandbox and enabled it itself; local git config only, nothing to commit.
+
+Independently re-checked rather than trusted: `check_sellable.py` (124 of 126 buyable SKUs have Stripe + delivery + file; the other 2 are person-delivered services, correctly excluded), `affiliate.py --check` (clean, 165 delivered documents), `room_guide_underperformance.py --check-history` (every remaining row still `[prior mention]`, zero-yield), GitHub's 30 open issues via the API (unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65), CI (`checks.yml` and `publish-image.yml` both green on the latest commits), the deploy gap (`git log` against the last confirmed verdict commit for `site/`/`Dockerfile` is empty, 0 material commits pending), and `inbox_agent.py --apply` (no mail credential, reported unchecked). The owner-notification floor (last sent 2026-12-08T22:16:08Z re issues #42/#67) had not yet cleared its 48h window, so no duplicate notification was due or sent.
+
+**Went well:** ran the heavy gate to genuine completion rather than a `--skip-tests` shortcut, closing out any doubt that the test suite itself was still green; found nothing contradicting roughly twenty other cycles' independent findings today.
+
+**Did not go well:** nothing new; this is pure re-verification on a day that has already converged on the same state many times over, the exact cost issue #42/#67 already named to Phil and that remains his own click to resolve.
+
+**Changing next cycle:** none beyond what #67 already asks for.
+
+**Next:** same standing, fully Phil-gated 30-issue queue. Cheapest unactioned clicks remain #67 (point the Routines at `ops/run_preflight.sh`) and #64 (the 2-minute traffic read).
+
+Pushed to main: this entry, command deck. No price, product or page touched; not customer-facing; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~10:4x slot): previous work confirmed finished live; same exhausted Phil-gated queue handed to the operator
 
 NEXT FOR THE OPERATOR: same standing 30-issue Phil-gated queue, because fresh preflight, room-guide and GitHub checks all converge on the same saturated state dozens of prior cycles today already found.
