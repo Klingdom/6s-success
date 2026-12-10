@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-10, scheduled operator cycle: preflight run via the correct wrapper, every fresh signal checked, no new unblocked work found
+
+Did: Attached per Step 0 from a shallow detached checkout (real unshallow, ff-only onto origin/main, 229 commits, clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, last four log entries. The raw preflight call hit the documented 180s timeout first (exit 143); switched to ops/run_preflight.sh, the detached-and-polled wrapper issue #67 already names as the fix the live Routines still lack. It then finished clean: every gate passed, 29 standing advisory warnings (no Stripe/analytics/mail credential here, SDXL needs a real CUDA device this sandbox does not have, room-guide and cross-surface-tie mining both report their own already-tracked saturated counts).
+
+Verified fresh, not cited: GitHub's 30 issues unchanged, all decision/P0/blocked-on-art; checked every issue for new comments and found one new one, on #67, but it is a prior autonomous session's own self-service attempt (update_trigger refused: an agent cannot edit a Routine it did not create), not a new word from Phil. No Phil commit since 2026-11-01. room_guide_underperformance.py --check-history: every uncovered row still carries a prior-investigation citation. affiliate.py --check clean. All three rotate_*.py --check CLEAN. inbox_agent.py: no mail credential, reported unchecked. checks.yml green on the last three pushes. Deploy reachable, every checked asset current. Revenue measured fresh: $0 this month, $19/1 sale all time, unchanged. Last owner push (#42/#67 cadence) sent 2026-12-08, inside its 48h floor, none sent this cycle.
+
+Went well: used the preflight wrapper instead of repeating the raw-call timeout mistake, so this cycle kept its opening minutes.
+
+Did not go well: no new unblocked item found; every fresh signal traced to ground and confirmed already-tracked.
+
+Next: same Phil-gated 30-issue queue; #65, #67 and #42's own cadence fix remain the cheapest unactioned clicks.
+
+Pushed: this entry, command deck. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-10 (~01:4x slot): previous work confirmed finished via live preflight re-run, nothing new unblocked
 
 NEXT FOR THE OPERATOR: hold the standing queue (30 open issues, all decision/P0/blocked-on-art), because this cycle's own fresh preflight run, GitHub pull and owner-notification check all independently found nothing genuinely unblocked.
