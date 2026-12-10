@@ -1049,7 +1049,7 @@
     "preflight.py": {
       "status": "clean",
       "date": "2026-12-10",
-      "note": "Re-read 322c35b16's fix to deploy_gap_count_problem() cold: picks the STATUS.md chunk naming the live build_id instead of assuming newest sits last, truncation marker matches any Prior <noun> phrasing. 24/24 in test_gate_status_deploy_gap_count_current.py pass."
+      "note": "Also cold-read 6148d67f1's deploy_gap_material_commits() fix (landed concurrently with my own now-superseded marker fix, merged in): diffs the real tree between verdict_commit and HEAD before listing commits, so a round-trip pair that nets to zero can never again be misread as a pending redeploy. 3/3 in test_deploy_gap_material_commits.py pass against a disposable test repo."
     },
     "prerender_shop.py": {
       "status": "clean",
