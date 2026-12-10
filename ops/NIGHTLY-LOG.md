@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~15:4x slot): previous work (A289) reconfirmed finished live; room-guide lane re-verified zero-yield; same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same standing Phil-gated 30-issue queue, unchanged, because every genuinely unblocked lane checked clean or zero-yield this cycle.
+
+Attached per Step 0, ff-only onto origin/main at fb9af780b, tree clean, no reset or force. preflight.py --skip-tests hit this sandbox's network-proxy block (6s-success.com and the Chromium download host both denied), 0 real FAIL in the 6 signals that completed before the stall. GitHub's 30 open issues unchanged, all decision/P0-decision, none from Phil.
+
+A289 (closed earlier today) reconfirmed shipped and correct. Fresh room_guide_underperformance.py --check-history: every gap/partial row across all rooms now carries a prior-mention citation again, zero-yield. rotate_backlog.py, rotate_checkin_log.py, rotate_nightly_log.py, rotate_owner_actions_closed_items.py, cold_read_ledger.py --stale, fix_dashes.py --check: all CLEAN, nothing to close.
+
+No new workstream opened.
+
+HANDOFF-FILES: none
+
 ## 2026-12-10, PM check-in (~15:1x slot): previous work reconfirmed finished independently; no new unblocked item and no closing job found
 
 Previous work (operator cycle 4bd56fd81) confirmed finished live, not cited: tree clean, ff-only attach, ops/run_preflight.sh --skip-tests ran to completion, every gate passed, 33 known warnings, 0 FAIL.

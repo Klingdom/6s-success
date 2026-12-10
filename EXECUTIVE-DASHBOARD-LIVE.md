@@ -1,22 +1,22 @@
 # 6S Success: Live Executive Dashboard
 
-> Generated 2026-12-10 15:23 by `ops/dashboard.py`. Every figure is measured, not typed.
+> Generated 2026-12-10 15:47 by `ops/dashboard.py`. Every figure is measured, not typed.
 > Do not hand-edit. Re-run the script instead.
 
 ## The 60-second read
 
 | | |
 |---|---|
-| **Overall** | **YELLOW** 10 P0 items still open. |
-| **Revenue this month** | **$0 of $20,000 target (0.0%)** |
+| **Overall** | **YELLOW** Could not reach GitHub, so issue counts are UNKNOWN, not zero. |
+| **Revenue this month** | **$0 of $20,000 target (0.0%), carried forward from 2026-12-10 15:23 because this run could not reach Stripe** |
 | | `............................` |
 | **Paying customers** | 0 |
 | **Email list** | 0 |
-| **Can the site take money?** | yes, confirmed live, 129 of 130 catalog items |
+| **Can the site take money?** | repository says yes (129 of 130 catalog items), **unconfirmed on the live site**: no Stripe credential in this environment to check the links a visitor actually hits |
 
 ### The one constraint
 
-The site can take money for 129 of 130 catalog items, each a live Stripe Payment Link or a real free download. Still not buyable: Corporate Lean 6S. All 241 forms still hand off to email by hand instead of capturing a list. The widened catalog has not moved revenue because almost nobody is arriving at the site yet. Discovery, not what can be bought, is the constraint now.
+The site can take money for 129 of 130 catalog items, each a live Stripe Payment Link or a real free download. Still not buyable: Corporate Lean 6S. All 241 forms still hand off to email by hand instead of capturing a list. Whether 6s-success.com reaches the site could not be checked from this run's network, so treat public reachability as unverified, not confirmed. The widened catalog has not moved revenue because almost nobody is arriving at the site yet. Discovery, not what can be bought, is the constraint now.
 
 ---
 
@@ -24,13 +24,13 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 
 | Stream | State |
 |---|---|
-| Traffic | 1048 pageviews from 97 visitors across 247 visits, 2026-08-20 to 2026-10-03. **441 of those pageviews came from 2 automated session(s)**, leaving 607 from 95 visitors. The remainder is not the same as strangers: it still includes Phil and any check run from a real browser. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: **not measured** (no ssh key at /home/runner/.ssh/6s_deploy, so the database was not reached). No number here means nobody looked, not that nobody came.) |
-| Affiliate | T2 not fired: 1 of 60 outbound retailer click(s) in the last 90 days, from 1 visitor(s), internal and automated excluded. No application is authorised. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: T2 NOT EVALUATED: analytics unreadable (no ssh key at /home/runner/.ssh/6s_deploy, so the database was not reached). This is not a reading of zero.) |
-| Open issues | 30 (10 P0, 1 blocked on art, 29 need your call) |
-| Closed to date | 38 |
-| Commits (7 days) | 1321 of 18142 total |
-| Working tree | clean, in sync |
-| Last commit | `0186bbf` PM check-in (~15:1x slot): previous work reconfirmed finishe |
+| Traffic | 1048 pageviews from 97 visitors across 247 visits, 2026-08-20 to 2026-10-03. **441 of those pageviews came from 2 automated session(s)**, leaving 607 from 95 visitors. The remainder is not the same as strangers: it still includes Phil and any check run from a real browser. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: **not measured** (no ssh key at /root/.ssh/6s_deploy, so the database was not reached). No number here means nobody looked, not that nobody came.) |
+| Affiliate | T2 not fired: 1 of 60 outbound retailer click(s) in the last 90 days, from 1 visitor(s), internal and automated excluded. No application is authorised. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: T2 NOT EVALUATED: analytics unreadable (no ssh key at /root/.ssh/6s_deploy, so the database was not reached). This is not a reading of zero.) |
+| Open issues | **UNKNOWN** (GitHub unreachable at generation time) |
+| Closed to date | UNKNOWN |
+| Commits (7 days) | 1323 of 18144 total |
+| Working tree | uncommitted or unpushed work |
+| Last commit | `fb9af780b` Hourly check-in record |
 
 ## Product readiness
 
@@ -63,67 +63,11 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 - **Authorise YouTube uploads** (5 min). **Still open: authorisation itself has not happened.** CLEARED 2026-09-26 was the desync that once cast doubt on this row, fixed and re-verified, not the authorisation itself.
 - **Paste the business description into Stripe** (2 min). The live account still has no product description; it is the first thing a buyer reads about us at checkout, and the account-level gap is visible today.
 - **Add one line to the cloud environment's setup script** (2 min). **Two standing costs, same single fix, same refusal every time an unattended cycle tries it ("needs a person's live approval").** (1) Cold containers spend 20+ minutes installing `pymupdf` each time (confirmed 2026-10-15, 2026-10-20, 2026-11-09: a real, slow-but-working download, not a broken proxy).
-- **#67** Decide/confirm: point all three Routines at ops/run_preflight.sh instead of calling preflight.py directly (OWNER-ACTIONS.md item 25, about 2 min, once)
-- **#65** Decide/confirm: fix the stale "Append" logging line in all three Routines (OWNER-ACTIONS.md item 24, about 2 min, never tracked as an issue)
-- **#64** Decide/do: run the traffic read yourself and paste the output back (OWNER-ACTIONS.md item 0b, 2 min, never tracked as an issue)
-- **#63** Decide/confirm: print the free Kitchen deck on a real printer and confirm it's legible (OWNER-ACTIONS.md item 19, about 5 min, never tracked as an issue)
-- **#62** Decide: paste the Sustain-anchor link into 12 already-published YouTube descriptions (OWNER-ACTIONS.md item 20, about 10 min, never tracked as an issue)
-- **#61** Decide/confirm: affiliate applications stay held until the T2 click trigger fires (OWNER-ACTIONS.md item 4, confirms existing plan, never tracked as an issue)
-- **#60** Decide: run the 16 on-device mobile app checks (OWNER-ACTIONS.md item 2, about 20 min, never tracked as an issue)
-- **#59** Decide: Rakuten's standing OAuth access to the support Google account (OWNER-ACTIONS.md item 1e, about 2 min, never tracked as an issue)
-- **#58** Decide: paste the Stripe business description and checkout logo (OWNER-ACTIONS.md item 1d, about 2 min, never tracked as an issue)
-- **#57** Decide/confirm: label your own devices so analytics can tell your clicks from a stranger's (OWNER-ACTIONS.md item 1c, about 1 min per device, never tracked as an issue)
-- **#56** Decide: deploy the photos API, and whether it may analyze images (OWNER-ACTIONS.md item 22, never tracked as an issue)
-- **#55** Decide: run a public MCP endpoint, or retire the unused mcp/ build entirely (OWNER-ACTIONS.md item 21, never tracked as an issue)
-- **#54** Decide: create Facebook and X accounts for 155 finished Facebook posts and 723 finished X posts (OWNER-ACTIONS.md item 18, never tracked as an issue)
-- **#53** Decide: the capped local demand test for In-Home Reset Days, a budget and a stop date (OWNER-ACTIONS.md item 17, ROADMAP G2 gate, never tracked as an issue)
-- **#52** Decide: create Pinterest and Instagram business accounts, post the 114 finished zone cards (OWNER-ACTIONS.md item 16, never tracked as an issue)
-- **#51** Decide: post the 114 finished vertical zone video clips to Shorts/TikTok/Reels (OWNER-ACTIONS.md item 11, never tracked as an issue)
-- **#50** Decide: close two public ports on the VPS, Umami and Listmonk (OWNER-ACTIONS.md item 8, never tracked as an issue)
-- **#49** Decide/confirm: product masters have one real backup copy (RISK-0011, OWNER-ACTIONS.md items 1g and 13, never tracked as an issue)
-- **#48** Decide: open Apple Developer and Google Play accounts for the phone app (OWNER-ACTIONS.md item 5, $99/yr + $25, never tracked as an issue)
-- **#47** Decide: turn on Gemini API billing (OWNER-ACTIONS.md item 1b, ~5 min + usage cost, never tracked as an issue)
-- **#46** Decide: authorise YouTube uploads via OAuth (OWNER-ACTIONS.md item 1, 5 min, never tracked as an issue)
-- **#45** Decide: the accounts layer, yes or no, and the privacy stance (OWNER-ACTIONS.md item 6, the largest single revenue gap, never tracked as an issue)
-- **#44** Decide: open the Etsy shop and publish 3 finished print-pack listings (OWNER-ACTIONS.md item 15, ~40 min, never tracked as an issue)
-- **#43** Decide: publish the finished book on Amazon KDP (OWNER-ACTIONS.md item 14, ~30 min, never tracked as an issue)
-- **#33** Decide: reintroduce Momentum, and keep Upgrade/Tool cards deleted (DECK-GAME-DESIGN.md section 7, items 2-3)
-- **#31** Decide: the deck gallery and the deck download are two different card designs
-- **#21** Decide: 6S Success and Ledgerium share one Stripe legal entity
-- **#18** Decide: chapter 47's 27 plates are monochrome while the rest of the book is colour
-- **#15** Decide: 6S Success needs its own Listmonk, or the shared one breaks both brands
+- **UNKNOWN.** GitHub could not be reached when this was generated, so the
+  decision queue could not be read. That is not the same as nothing being
+  blocked. Re-run `python ops/dashboard.py` once GitHub responds.
 
 ## Open issues
 
 | # | Title | Labels |
 |---|---|---|
-| 67 | Decide/confirm: point all three Routines at ops/run_preflight.sh instead of calling preflight.py directly (OWNER-ACTIONS.md item 25, about 2 min, once) | decision |
-| 65 | Decide/confirm: fix the stale "Append" logging line in all three Routines (OWNER-ACTIONS.md item 24, about 2 min, never tracked as an issue) | decision |
-| 64 | Decide/do: run the traffic read yourself and paste the output back (OWNER-ACTIONS.md item 0b, 2 min, never tracked as an issue) | P0, decision |
-| 63 | Decide/confirm: print the free Kitchen deck on a real printer and confirm it's legible (OWNER-ACTIONS.md item 19, about 5 min, never tracked as an issue) | decision |
-| 62 | Decide: paste the Sustain-anchor link into 12 already-published YouTube descriptions (OWNER-ACTIONS.md item 20, about 10 min, never tracked as an issue) | decision |
-| 61 | Decide/confirm: affiliate applications stay held until the T2 click trigger fires (OWNER-ACTIONS.md item 4, confirms existing plan, never tracked as an issue) | decision |
-| 60 | Decide: run the 16 on-device mobile app checks (OWNER-ACTIONS.md item 2, about 20 min, never tracked as an issue) | decision |
-| 59 | Decide: Rakuten's standing OAuth access to the support Google account (OWNER-ACTIONS.md item 1e, about 2 min, never tracked as an issue) | decision |
-| 58 | Decide: paste the Stripe business description and checkout logo (OWNER-ACTIONS.md item 1d, about 2 min, never tracked as an issue) | P0, decision |
-| 57 | Decide/confirm: label your own devices so analytics can tell your clicks from a stranger's (OWNER-ACTIONS.md item 1c, about 1 min per device, never tracked as an issue) | decision |
-| 56 | Decide: deploy the photos API, and whether it may analyze images (OWNER-ACTIONS.md item 22, never tracked as an issue) | decision |
-| 55 | Decide: run a public MCP endpoint, or retire the unused mcp/ build entirely (OWNER-ACTIONS.md item 21, never tracked as an issue) | decision |
-| 54 | Decide: create Facebook and X accounts for 155 finished Facebook posts and 723 finished X posts (OWNER-ACTIONS.md item 18, never tracked as an issue) | decision |
-| 53 | Decide: the capped local demand test for In-Home Reset Days, a budget and a stop date (OWNER-ACTIONS.md item 17, ROADMAP G2 gate, never tracked as an issue) | P0, decision |
-| 52 | Decide: create Pinterest and Instagram business accounts, post the 114 finished zone cards (OWNER-ACTIONS.md item 16, never tracked as an issue) | decision |
-| 51 | Decide: post the 114 finished vertical zone video clips to Shorts/TikTok/Reels (OWNER-ACTIONS.md item 11, never tracked as an issue) | decision |
-| 50 | Decide: close two public ports on the VPS, Umami and Listmonk (OWNER-ACTIONS.md item 8, never tracked as an issue) | P0, decision |
-| 49 | Decide/confirm: product masters have one real backup copy (RISK-0011, OWNER-ACTIONS.md items 1g and 13, never tracked as an issue) | P0, decision |
-| 48 | Decide: open Apple Developer and Google Play accounts for the phone app (OWNER-ACTIONS.md item 5, $99/yr + $25, never tracked as an issue) | decision |
-| 47 | Decide: turn on Gemini API billing (OWNER-ACTIONS.md item 1b, ~5 min + usage cost, never tracked as an issue) | decision |
-| 46 | Decide: authorise YouTube uploads via OAuth (OWNER-ACTIONS.md item 1, 5 min, never tracked as an issue) | decision |
-| 45 | Decide: the accounts layer, yes or no, and the privacy stance (OWNER-ACTIONS.md item 6, the largest single revenue gap, never tracked as an issue) | P0, decision |
-| 44 | Decide: open the Etsy shop and publish 3 finished print-pack listings (OWNER-ACTIONS.md item 15, ~40 min, never tracked as an issue) | P0, decision |
-| 43 | Decide: publish the finished book on Amazon KDP (OWNER-ACTIONS.md item 14, ~30 min, never tracked as an issue) | P0, decision |
-| 33 | Decide: reintroduce Momentum, and keep Upgrade/Tool cards deleted (DECK-GAME-DESIGN.md section 7, items 2-3) | decision |
-| 31 | Decide: the deck gallery and the deck download are two different card designs | decision |
-| 21 | Decide: 6S Success and Ledgerium share one Stripe legal entity | decision |
-| 18 | Decide: chapter 47's 27 plates are monochrome while the rest of the book is colour | decision |
-| 15 | Decide: 6S Success needs its own Listmonk, or the shared one breaks both brands | P0, decision |
-| 2 | Regenerate 7 remaining stale card images (was 9): needs a stronger model or photographs, not a retry | P0, blocked-on-art |
