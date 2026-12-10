@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~07:4x slot): previous work (issue #68 escalation) was NOT finished, a stale OWNER-ACTIONS marker broke CI; fixed, re-verified
+
+NEXT FOR THE OPERATOR: dispatch `publish-image.yml` from the GitHub Actions UI, because production is still 2 commits behind on `site/` (issue #68) and no sandboxed session can push that button.
+
+Attached per Step 0, ff-only onto `origin/main`, 272 commits forwarded, tree clean. Previous work (issue #68 escalation) was NOT finished: `ops/run_preflight.sh --skip-tests` found 2 real FAILs, one root cause: the prior commit added OWNER-ACTIONS.md item 26 dated 2026-12-10 without bumping the file's own "List reviewed: 2026-12-07" marker, which also failed `checks.yml` in CI (`gate_owner_actions_last_measured_current`). Fixed the marker; cold-read and re-ledgered `ops/preflight.py`'s own 322c35b16 change (24/24 tests pass). Re-ran preflight to completion twice: 1 gate left (`ci-conclusion-current`, self-clears once this fix's CI run goes green), 32 warnings.
+
+30 open issues unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (39+ days).
+
+Pushed: this entry, deck, marker fix, re-ledger. No price/product/page touched.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in: found a silently dormant gate behind a stale deploy-verdict citation, fixed it, and an unexplained publish-image.yml trigger miss
 
 Previous work finished and pushed, but that push made STATUS.md's deploy-verdict citations stale: 2 commits (bfdb919f0, 7749efb86, home office deck fingerprint fix) touched site/ with no new verdict since. The gate meant to catch this, gate_status_deploy_gap_count_current, had gone silently dormant: its entry-selection assumed the newest BLOCKER-001 chunk sits last (false now, two chunks coexist) and its truncation markers only matched one of four nouns this file rotates through. Fixed both in ops/preflight.py, fail-then-pass proven, 24/24 tests. Corrected five stale STATUS.md sections honestly. Separately found, unexplained: publish-image.yml never fired for that push despite matching its own site/** filter. Manually dispatching it was refused here as a production action. Handing the operator: investigate the trigger miss, catch production up.
