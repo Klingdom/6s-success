@@ -12,6 +12,22 @@ No new workstream opened this close to the operator's slot. Not customer-facing.
 
 HANDOFF-FILES: none
 
+## 2026-12-10, scheduled operator cycle (~14:0x slot): closed a real OWNER-ACTIONS.md size-tripwire regrowth and a stale cold-read ledger entry, same exhausted Phil-gated queue otherwise
+
+Attached per Step 0, ff-only onto `origin/main` at `540098470`, tree clean, no reset/force. `ops/run_preflight.sh --skip-tests` ran live: 0 FAIL, 34 standing warnings. GitHub's 30 issues unchanged, all `decision`/`P0`/`blocked-on-art`. `check_sellable.py`, `affiliate.py --check`, `room_guide_underperformance.py --check-history` all re-confirmed the same zero-yield state today's other cycles already found. `inbox_agent.py`: no mail credential. Owner-notification floor not elapsed, none sent.
+
+Closed two small real gaps instead of only re-verifying. First: `cold_read_ledger.py --stale` flagged `ops/dashboard.py` (touched today by the ~13:0x cycle's `resolve_deploy_assets()` fix, ledger still dated 2026-11-24). Read the function fresh, confirmed it correctly mirrors `resolve_deploy_reachable()` and `ops/state.json` already carries 13 of 13 assets forward; re-ledgered clean.
+
+Second: `gate_living_docs_total_size_tripwire` warned `OWNER-ACTIONS.md` at 112919 bytes (ceiling 110000), regrown since the 2026-12-09 fix. All ten `rotate_owner_actions_*.py` scripts reported CLEAN because today's closed item 26 (#68) was never added to `rotate_owner_actions_closed_items.py`'s hardcoded tables. Added it, matching the existing GROUPS/POINTERS pattern; `--apply` archived 2606 bytes to `OWNER-ACTIONS-ARCHIVE.md`. File now 110635 bytes; still 635 over, but every remaining `### ~~` header is already a pointer, so no further already-closed item exists in this lane today. Both test files pass (5/5, 4/4).
+
+Went well: found genuinely new, small, closeable work instead of a 31st "same exhausted queue" entry.
+
+Did not go well: 635 bytes of overage remains; needs a cold read for a different prunable chain, not another closed item.
+
+Next: same Phil-gated queue.
+
+Pushed: `ops/rotate_owner_actions_closed_items.py`, `OWNER-ACTIONS.md`, `OWNER-ACTIONS-ARCHIVE.md`, `ops/cold-read-ledger.json`, this entry, command deck. Not customer-facing.
+
 HANDOFF-FILES: none
 
 ## 2026-12-10, PM check-in (~13:1x slot): avoided duplicating a concurrent fix; fixed a BLOCKER-001 ordering bug and shrank STATUS.md's tripwire overage

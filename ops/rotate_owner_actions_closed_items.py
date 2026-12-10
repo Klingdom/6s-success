@@ -56,6 +56,8 @@ GROUPS = [
     ["### ~~10. Fix the hourly operator routine's own STEP 0.~~"],
     ["### ~~12. Regenerate the book cover.~~"],
     ["### 4b. The original framing, which was wrong"],
+    ["### ~~26. Dispatch `publish-image.yml` to catch production up on 2 "
+     "pending site/ commits.~~"],
 ]
 
 POINTERS = {
@@ -88,6 +90,14 @@ POINTERS = {
     "### 4b. The original framing, which was wrong":
         "4b. The original framing (superseded by item 4 above, which has "
         "the current ask). Full text archived to "
+        "`OWNER-ACTIONS-ARCHIVE.md`.",
+    "### ~~26. Dispatch `publish-image.yml` to catch production up on 2 "
+    "pending site/ commits.~~":
+        "~~26. Dispatch `publish-image.yml`.~~ RESOLVED BY ME 2026-12-10: "
+        "the \"2 pending commits\" were a round-trip fingerprint fix that "
+        "netted to zero content change, not a real deploy gap; "
+        "`deploy_gap_material_commits()` fixed at the root to diff content, "
+        "not count commits. Full text archived to "
         "`OWNER-ACTIONS-ARCHIVE.md`.",
 }
 

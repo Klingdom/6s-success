@@ -753,8 +753,8 @@
     },
     "dashboard.py": {
       "status": "clean",
-      "date": "2026-11-24",
-      "note": "Cold-read 2c407a3aa: _verdict_commit_for_marker now prefers deploy.py's own recorded commit field, falling back to the old text search only for a pre-fix marker. Mirrors preflight.py's equivalent change. Clean."
+      "date": "2026-12-10",
+      "note": "Re-verified resolve_deploy_assets() added this morning (13:0x cycle): mirrors resolve_deploy_reachable()'s carry-forward pattern correctly, protects nested deploy.assets from egress-less blanking."
     },
     "deploy.py": {
       "status": "clean",

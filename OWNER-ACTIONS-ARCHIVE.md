@@ -4,6 +4,20 @@
 
 ---
 
+## Archived 2026-12-10 by ops/rotate_owner_actions_closed_items.py
+
+The following numbered items from "Open, ranked by what they unblock" were already fully closed (DONE / WITHDRAWN / Superseded by their own header), duplicated an entry already in "Resolved today", or were explicitly labelled a wrong original framing. None is a standing owner action. Moved verbatim.
+
+### ~~26. Dispatch `publish-image.yml` to catch production up on 2 pending site/ commits.~~ RESOLVED BY ME 2026-12-10, no longer needs you: the "2 pending commits" were a round trip, not a content gap.
+
+**Found 2026-12-10, PM check-in, and corrected the same day.** A real push on 2026-12-09 06:17Z (`bfdb919f0`, `7749efb86`, the home office deck asset fingerprint fix) touched `site/home-office-deck.html` and `site/build-id.txt`. `publish-image.yml`'s own path filter covers `site/**`, but it never fired for this push at all, checked live via the GitHub Actions API: 0 workflow runs of any kind for `bfdb919f0`, and the push's head commit `7749efb86` triggered only the workflows with no path filter. The PM check-in read this as "production is 2 real commits behind the repository," citing `git log df8794f3b..HEAD -- site/ Dockerfile`.
+
+**That citation counted commits, not content, and the content check it skipped changes the answer.** `bfdb919f0` accidentally reverted `home-office-deck.html`'s asset fingerprint to a stale value (a side effect of that cycle's own work, not a deliberate edit); `7749efb86`, 26 seconds later, fixed it straight back, byte for byte. `git diff df8794f3b HEAD -- site/ Dockerfile` is completely empty: the tree at HEAD is identical to the tree in build `61a871be37d93f55`, already confirmed deployed 2026-12-04. There is nothing for `publish-image.yml` to catch up on, so there is no decision for you here, and dispatching the workflow would rebuild and republish a tree production already has.
+
+**Why the workflow didn't fire is now also explained, not just unverified.** GitHub's `paths` push filter is reported to evaluate the net diff between a push's before/after state, not each individual commit in isolation; since the two commits' combined effect on `site/**` was exactly zero, the filter correctly found nothing to build. This was the filter working as intended, not a silent miss.
+
+**Fixed at the root so this class of false alarm cannot recur:** `ops/preflight.py`'s `deploy_gap_material_commits()` only ever listed commits that touched a watched path, which is a count, not a read of whether the deployed tree actually differs (the exact CLAUDE.md 5c shape). It now diffs the real tree first and returns no gap when a round trip nets to zero, while still reporting a genuine change exactly as before. Fail-then-pass proven against a disposable test repo (`ops/tests/test_deploy_gap_material_commits.py`, 3/3). `STATUS.md`'s BLOCKER-001, Production Knowledge, Public website and Production traceability citations, and GitHub issue #68, corrected to match.
+
 ### Item 7, the pre-ticked-consent incident, archived 2026-12-07
 
 **THIRD FINDING, 2026-10-04, and it reverses part of the paragraph below: the route DID exist, and what it served was worse than nothing.** The 2026-09-04 note below says there is no route to Listmonk from the site at all. That stopped being true at some point after it was written: `site/nginx/default.conf` carried a `location = /subscribe` proxying `172.17.0.1:8081/subscription/form`, and `https://6s-success.com/subscribe` returned 200 with Listmonk's own public form.
