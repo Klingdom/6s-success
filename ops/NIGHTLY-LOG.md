@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-11, scheduled operator cycle: independently reverified every lane fresh, no new unblocked work, no notification
+
+Did. Attached per Step 0 (arrived shallow and detached, real fetch --unshallow, ff-only merge). Read CLAUDE.md, GOALS.md, BACKLOG-2026-09-07.md, and the last four NIGHTLY-LOG.md entries before touching anything.
+
+Verified. Ran preflight.py via the safer ops/run_preflight.sh wrapper (my own first foreground attempt at the bare command hit the harness timeout, the shape issue #67 names; switched to the wrapper and waited in the background rather than kill and rerun): 0 FAIL, every gate passed, 29 standing warnings, same roster as every recent cycle (no VPS SSH key, no Stripe credential, no local assets here). GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil (last commit 2026-11-01, 40 days silent). 0 open PRs, last 5 CI runs green. room_guide_underperformance.py --check-history run fresh against today's new global harvest (landed 04:33 UTC, already merged and re-verified zero-yield by an earlier cycle): still 0 of every partial row uncited. All four rotation scripts CLEAN. cold_read_ledger.py --next: 319/319, 0 candidates. affiliate.py, fix_dashes.py, check_urls.py, audit_pages.py all clean. No mail credential.
+
+Went well. Independent reverification agreed with the prior cycle throughout.
+
+Did not go well. A concurrent PM check-in landed on main mid-write; push rejected, reset onto its result and rewrote this entry on top rather than hand-merge the generated files.
+
+Changing next cycle. Nothing.
+
+Next. Same Phil-gated queue (30 issues, none from Phil); issue #67's Routine-prompt substitution is cheapest.
+
+Pushed: this entry, regenerated dashboard/state. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~09:1x slot): previous work confirmed finished live, independently reverified, same Phil-gated queue handed to operator
 
 Attached per Step 0: real fetch/unshallow, checkout main, ff-only merge. Previous work finished: the scheduled operator cycle that landed 5 minutes earlier (commit 1817dd94f) already ran a full preflight with the real test suite, re-checked the room-guide mining lane against a fresh harvest (all 61 rows still prior-mention citations, genuinely zero-yield), and found no new unblocked work. I did not just trust that: pulled GitHub's open issues live myself (30, all decision/P0/blocked-on-art, none from Phil), confirmed 0 open PRs and the last 5 Actions runs green, and ran my own ops/run_preflight.sh --skip-tests to completion (0 real FAIL, 32 standing warnings, same shape as always). My own preflight run collided with the operator's lock mid-flight; fast-forwarded past their 3 new commits rather than resolving by hand, discarded my own stale ops/cycle-signal.json diff, and confirmed site/sw.js was not left truncated by the collision.
