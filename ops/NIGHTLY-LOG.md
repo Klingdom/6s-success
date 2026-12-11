@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle (~09:0x slot): fresh harvest reconfirms zero-yield mining lane
+
+Did: attached per Step 0 (unshallow, ff-only, 124 commits, clean). Re-ran `room_guide_underperformance.py --check-history` against today's fresh global harvest (2026-12-11T04:48:15Z, newer than the 2026-12-04 one prior cycles cited): all 61 gap/partial rows still carry a prior-mention citation, so the mining lane stays zero-yield on new data, matching the new `gate_room_guide_mining_diminishing_returns` gate. Full `ops/run_preflight.sh` (not --skip-tests) to real completion: every gate passed, 26 standing warnings, same shape as recent cycles. `check_urls.py` (236/236), `audit_pages.py` clean, cold-read ledger 319/319 current. GitHub's 29 open issues unchanged, none from Phil in 40 days. Cold-read OWNER-ACTIONS.md's two largest sections looking for a genuinely prunable span (it sits 635 bytes over its size tripwire); found nothing beyond a trivial two-line legitimate repeat, all 11 rotation levers CLEAN.
+
+Found and fixed my own mistake: a redundant second `preflight.py --skip-tests` run, started while the first was still finishing, got killed by an external `timeout 180` mid-write and truncated `site/sw.js` to 0 bytes, the exact `gate_no_zero_byte_tracked_file` shape. Caught before committing, restored with `git checkout --`.
+
+Verified: dashboard regenerated, YELLOW, $0/$20,000 (Stripe unreachable here), P0 10, need-you 29.
+
+Went well: caught my own mistake before main.
+
+Did not go well: wasted time on a redundant preflight run.
+
+Changing next cycle: check `ps aux | grep preflight` before launching another.
+
+Next: same Phil-gated queue. No push notification: nothing new since 2026-12-10T22:16:42Z, inside its cadence floor.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-11 (~08:4x slot): previous work confirmed finished and verified live, same Phil-gated queue handed to operator
 
 NEXT FOR THE OPERATOR: same 30-issue Phil-gated decision queue, because every open GitHub issue is decision/P0/blocked-on-art, none from Phil, and BACKLOG section 2's mining lane is still zero-yield against the last harvest.
