@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~17:4x slot): previous work confirmed finished live, a real one-file FAIL caught and fixed through its own generator, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue, because GitHub's 30 open issues (re-pulled live) are all decision/P0/blocked-on-art and BACKLOG-2026-09-07.md sections 2-6 are each zero-yield, archived, done, or owner-gated.
+
+Attached per Step 0: shallow and detached on arrival, real fetch --unshallow, checkout main, merge --ff-only onto origin/main (197 commits), tree clean before and after the merge. Previous work confirmed finished: the prior ~17:1x entry's own live preflight run, 0 real FAIL, already pushed; 0 open PRs; last 5 Actions runs on main (hourly brief, Bluesky/social/LinkedIn drafts, status email) all success.
+
+GitHub's 30 open issues re-pulled live via the API: unchanged roster, every one decision/P0/blocked-on-art, none from Phil; confirmed directly via git log --author=phil and a commits-since-2026-12-10 listing (10 most recent authors all github-actions or Claude), last real Phil commit still 2026-11-01, now 40 days of owner silence. Issue #42 (closed 2026-12-03) and #67 (open) both read directly: the two one-click cadence fixes (disabling the :40 and :10 PM twins, pointing the three Routines at ops/run_preflight.sh) remain unactioned, confirmed via OWNER-ACTIONS.md's own routine links. BACKLOG-2026-09-07.md sections 2-6 read directly: section 2's mining lane was already re-verified zero-yield this same day by the ~15:5x operator cycle against today's fresh global harvest (04:33Z, no newer harvest since, confirmed via git log on ops/keyword-demand-global.json), so re-running --check-history now would only re-derive that verdict; sections 3-4 archived/done except owner-gated rows (C6 YouTube OAuth); section 5's Hold rows done-anyway or traffic-gated; section 6 the same ranked owner-gate table. All 5 rotation scripts checked live (status-metadata, backlog, nightly-log, checkin-log, owner-actions): CLEAN. STATUS.md's workstreams: 2 of 3 WIP slots open (Workstream 3 already closed 2026-10-03), both remaining ones Phil-gated, nothing to close. ops/last-owner-notification.json: last push 2026-12-10T22:16:42Z, about 19.5h elapsed, inside the 48h floor and nothing material changed since, so none sent.
+
+Ran `ops/run_preflight.sh --skip-tests` live to full completion. It found a real, standing `gate_generator_ownership` FAIL: `site/primary-bathroom-deck.html` carried stale `assets/css/site.css` / `assets/js/site.js` / `assets/js/measure.js` fingerprint query strings, already committed on `main` before this cycle, not something this pass introduced. Confirmed with `fingerprint_assets.py --check` directly (3 of 735 references stale, 1 of 245 pages), fixed through its own generator (`python ops/fingerprint_assets.py`), not by hand (CLAUDE.md 5b), and reconfirmed clean (735 of 735 current). Re-ran preflight after: 0 real FAIL, 31 standing warnings, same shape as every recent cycle (no VPS SSH key so T2/delivery unchecked rather than assumed clean, no local hero/narrated-video assets, 7 of 88 card heroes still rejected).
+
+Did not start new work: nothing genuinely unblocked beyond the standing queue. Regenerated the dashboard (`ops/dashboard.py`; revenue carried forward at $0 of $20,000, 1 sale $19 all-time, no change).
+
+Pushed to main: this log entry, the real generator-ownership fix, regenerated dashboard/state, preflight cycle-signal checkpoint. No price or product touched; IndexNow not applicable (asset-fingerprint churn only, same URL).
+
+HANDOFF-FILES: none
+
 ## PM check-in (~17:1x slot): previous work confirmed finished via a full live preflight, same Phil-gated queue handed to operator
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue, because GitHub's 30 open issues (re-pulled live) are all decision/P0/blocked-on-art and BACKLOG-2026-09-07.md sections 2-6 are each zero-yield, archived, done, or owner-gated.
