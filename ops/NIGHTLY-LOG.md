@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-11 (~04:4x slot)
+
+NEXT FOR THE OPERATOR: same Phil-gated queue, because the only fresh signal this pass, a global keyword harvest live at 04:48Z, mined zero-yield.
+
+Step 0 done: real fetch, ff-only merge (79 commits), tree clean. First preflight run (externally timed out at 150s) left the Etsy Holiday PDF dirty mid-render, gate_etsy_pdfs_current's own documented non-determinism, causing 2 false FAILs; restored via git checkout, re-ran with full budget: every gate passed, 30 warnings, same shape as recent cycles. GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art, none from Phil, 40 days silent. Pulled today's fresh global keyword harvest and ran room_guide_underperformance.py --check-history live: all 61 gap/partial rows already carry a prior-mention citation, 0 new candidates. No new work started.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle (~03:5x slot): full live verification, no new work found, OWNER-ACTIONS.md's tripwire checked again and still correctly left unpruned
 
 **Did:** Attached per Step 0: real fetch, unshallow (was shallow and detached on arrival), checkout main, merge --ff-only onto origin/main (71 commits), tree clean. Ran `ops/preflight.py --skip-tests` live to full completion rather than citing a prior run: 0 real FAIL, 30 warnings, same shape as every recent cycle (no VPS SSH key, no Stripe credential, no local heroes/narrated-video assets in this sandbox). A mid-run transient diff touched `site/primary-bedroom-deck.html` (asset-fingerprint churn from a concurrent generator check); `gate_generator_ownership`'s own restore reverted it by the time the run finished, confirmed by `git status`, so nothing was hand-fixed.
