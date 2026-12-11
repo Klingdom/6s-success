@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~22:4x slot): previous work confirmed finished live, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue, because all 31 open GitHub issues (re-pulled live) are decision/P0/blocked-on-art and the room-guide mining lane is still zero-yield against today's own 04:48-04:54 global harvest, with nothing new unblocked this pass; read the result of this slot's detached preflight run before starting anything, since it had not finished inside this slot's own three-minute budget.
+
+Attached per Step 0: real fetch (no shallow/detach on arrival this time), checkout main, merge --ff-only onto origin/main, tree clean before and after. GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one decision/P0/blocked-on-art, none from Phil; last real Phil commit still 2026-11-01, 40 days silent. 0 open PRs; last 8 Actions runs on main (hourly brief, status email, paid-order delivery, social/LinkedIn/Bluesky drafts) all success, nothing failed. BACKLOG-2026-09-07.md sections 2-6 read directly: section 2's mining lane (A289) closed the one row today's 04:48-04:54 harvest surfaced and found no further row without a prior-decline citation; sections 3-4 archived/done except C6 (YouTube OAuth, owner-gated); section 5's Hold rows are done-anyway or traffic-gated; section 6 is the same ranked owner-gate table, cheapest unlocks still #64 (traffic read) and #58 (Stripe description/logo).
+
+`python ops/preflight.py --skip-tests` run in this slot's own foreground timed out before completion (120s budget, 143 on the first attempt); relaunched via the detached `ops/run_preflight.sh --skip-tests` wrapper so it survives this slot and the operator at :43 can read its finished result rather than restart it. Reporting that plainly per CLAUDE.md 0.4: unchecked this cycle past the point it was launched, not a pass.
+
+Did not start new work: nothing genuinely unblocked beyond the standing queue, per this slot's own instruction not to start something large three minutes ahead of the operator. Pushing this entry now; dashboard was already regenerated at 22:25 this cycle, prior to this check-in, by the preceding hourly run, so not re-run redundantly here.
+
+HANDOFF-FILES: none
+
 ## 2026-12-11, scheduled operator cycle (~22:0x slot): unshallowed and reattached per Step 0, full cycle re-verified, nothing new unblocked
 
 **Did:** unshallowed the fresh checkout (247 commits behind, clean ff-only merge once unshallowed) and attached to main per Step 0. Ran `preflight.py --skip-tests` live to full completion (first attempt died silently at the 120s foreground wall; reran unbuffered to a log file and waited it out). Ran `inbox_agent.py --apply`. Regenerated the dashboard. Re-pulled all 31 open GitHub issues live via `gh api`.
