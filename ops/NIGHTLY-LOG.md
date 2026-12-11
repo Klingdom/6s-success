@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-11, scheduled operator cycle: full preflight run including all 508 tests, confirmed no genuinely new work, proposed the already documented network fix and had it refused as expected
+
+Did. Attached per Step 0 cleanly (real fetch, checkout main, ff only, 90 commits fast forwarded, tree clean). Read BACKLOG-2026-09-07.md in full and ROADMAP-2026-2029.md's arithmetic section. Ran python ops/preflight.py (not skip tests) live to real completion: every gate passed, both FAIL sections print none, 28 standing warnings, all 508 tests ran with none failing. Pulled GitHub's 30 open issues live: unchanged roster, all decision or P0 or blocked on art, none from Phil (git log confirms his last real commit still 2026-11-01, 40 days silent). Ran inbox_agent.py --apply: still no mail credential here. Checked whether the weekly global keyword harvest that landed at 04:33 UTC this morning opened a new room guide mining candidate; a near concurrent cycle already re ran check-history against it and confirmed zero yield, so nothing left to mine. Checked ops/last-owner-notification.json: a push already went out 2026-12-10T22:16:42Z about the issue #42/#67 cadence fix, inside the 48h floor, nothing material changed, none sent this cycle.
+
+Tried something new rather than only re confirm: called create_environment to request the exact network fix OWNER-ACTIONS.md item 1h already specifies, since this run's own preflight hit the live block (6s-success.com unreachable) itself. Refused, as expected with nobody watching this run; nothing changed, no retry.
+
+Went well. The full test suite ran clean end to end for once, not skipped.
+
+Did not go well. Accidentally started two concurrent preflight runs myself early on; the existing lock gate serialized them correctly with no damage, but it cost real time. Being more careful about background job tracking next cycle.
+
+Changing next cycle. None.
+
+Next. Same Phil gated queue, same 30 issues.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~05:1x slot): previous work was NOT finished, checks.yml was red on main, found and fixed the real root cause
 
 Previous work was not finished: STEP 2's own live check caught a real red gate the prior cycles missed because they all ran preflight.py --skip-tests. Attached per Step 0: real fetch, fetch --unshallow (was shallow and detached on arrival), checkout main, merge --ff-only onto origin/main (88 commits), tree clean. Re-ledgered two cold-read entries (ops/rotate_status_history.py, ops/preflight.py) that had gone stale on timestamp only, after actually re-reading the 2026-12-11 chain-glue fix that touched them: sound.
