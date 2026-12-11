@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-11, scheduled operator cycle: independently re-verified every lane fresh after real unshallow/attach, confirmed exhausted, no new work, no notification
+
+**Did.** Attached per Step 0: arrived shallow and detached, real `fetch --unshallow` (43 commits fast-forwarded onto `origin/main` at `a7602237c`), `checkout main`, `merge --ff-only`, tree clean throughout. Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`'s constraint section, `STATUS.md`, and the newest `NIGHTLY-LOG.md` entries before touching anything.
+
+**Verified directly, not cited.** `ops/run_preflight.sh --skip-tests` run to real completion (backgrounded past the sandbox's own foreground wall, not killed): every gate passed, 32 warnings, same standing sandbox/credential/art roster as every recent cycle (no SSH key for the traffic read, no Stripe credential, no local `build/heroes/`, no narrated films here). All 21 `rotate_*.py --check` scripts clean, nothing due. `ops/affiliate.py --check`: 165 delivered documents carry no affiliate link, every linked page discloses above them. `ops/check_urls.py`: 236/236 sitemap URLs resolve. `ops/check_sellable.py --deep`: 124 of 126 buyable products in Stripe with a delivery entry and a file on disk (the other 2 are person-delivered services), Stripe's own live prices NOT VERIFIED (no `.env.secrets` here, reported unchecked, not passing). `ops/cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 stale, 0 un-ledgered candidates. `ops/room_guide_underperformance.py --check-history` run fresh across all 20 rooms: every remaining partial row (0 gap rows anywhere) already carries a prior-investigation citation, mining lane mechanically exhausted against the harvest `ops/keyword-demand.json` last refreshed 2026-12-10 (A289 already closed the one new row that harvest surfaced). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked, not assumed clean. GitHub's open issues re-pulled live via the API: 30, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil (`git log --author=phil` still 2026-11-01, 40 days silent). All 17 scheduled workflows' most recent CI runs checked live: green. 0 open PRs.
+
+Tested issue #67 directly rather than cite it: called `list_triggers` on this account's own three 6S Success routines (the two PM check-ins and the hourly operator that fired this session). All three show `"created_via":"http_api"`, confirming the documented platform restriction is real and current, not stale: an agent session cannot edit a routine's stored prompt unless it created that routine itself. No new attempt made; three prior cycles already proved this and re-trying would only repeat the cost issue #67 itself names.
+
+**Went well.** Verified the platform restriction myself against the live trigger list instead of taking the issue thread's word for it.
+
+**Did not go well.** Nothing new; every non-Phil-gated lane this operator can reach is independently reconfirmed exhausted or clean, same as many recent cycles.
+
+**Changing next cycle.** Nothing.
+
+**Next.** Same standing Phil-gated queue: `OWNER-ACTIONS.md` "Start here" and the 30 open issues, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth).
+
+Pushed: this entry, regenerated dashboard/state/deck. No price, product or page touched; `IndexNow` not applicable. No push notification sent to Phil: nothing new, nothing broken, nothing requiring his attention beyond what the existing 30 tracked issues already carry.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~00:1x slot): previous work reconfirmed finished via a real preflight run; closed two due log rotations; same Phil-gated queue handed to operator
 
 Previous work finished and reconfirmed live: attached per Step 0 (real fetch --unshallow, ff-only onto origin/main at 481a72639, tree clean). ops/run_preflight.sh --skip-tests run backgrounded to full completion: every gate passed, 31 known sandbox-limit warnings. GitHub's 30 issues unchanged, all decision/P0/blocked-on-art, none from Phil since #65. Cadence-fix push (issue #42/#67) already sent 22:16:42Z, under the 48h floor, so none sent now. Fresh room_guide_underperformance.py: still zero-yield, every row cited.
