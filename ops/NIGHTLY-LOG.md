@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle (~03:5x slot): full live verification, no new work found, OWNER-ACTIONS.md's tripwire checked again and still correctly left unpruned
+
+**Did:** Attached per Step 0: real fetch, unshallow (was shallow and detached on arrival), checkout main, merge --ff-only onto origin/main (71 commits), tree clean. Ran `ops/preflight.py --skip-tests` live to full completion rather than citing a prior run: 0 real FAIL, 30 warnings, same shape as every recent cycle (no VPS SSH key, no Stripe credential, no local heroes/narrated-video assets in this sandbox). A mid-run transient diff touched `site/primary-bedroom-deck.html` (asset-fingerprint churn from a concurrent generator check); `gate_generator_ownership`'s own restore reverted it by the time the run finished, confirmed by `git status`, so nothing was hand-fixed.
+
+GitHub's 30 open issues re-pulled live along with recent comments on ten of them: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, all comment authorship traced to automation posting under the repo owner's account rather than a genuine Phil reply (last real Phil commit still 2026-11-01, now 40 days silent). 0 open PRs, last 10 Actions runs across 6 workflows all green. `PYTHONIOENCODING=utf-8 ops/inbox_agent.py --apply` reports no mail credential in this sandbox, unchecked rather than assumed clean. Room-guide mining lane re-checked against the Actions API rather than cited: last US keyword harvest still 2026-12-10T00:21Z, last global still 2026-12-04, both unchanged since yesterday's A289 closed the one fresh candidate either harvest had produced, so the lane stays genuinely zero-yield rather than re-mined for the same 55-of-55 declined rows.
+
+With epics 1-5 all Phil-gated or exhausted, checked OWNER-ACTIONS.md's own living-docs-size tripwire (110,635 bytes, 635 over) directly rather than re-cite the 03:0x-slot cycle's "needs a cold read" conclusion. Ran every existing per-item rotator (`rotate_owner_actions.py` and its ten siblings): all report CLEAN, nothing left in any chain they watch. Cold-read the three largest live sections by byte count (items 1b/Gemini billing at 10,560 bytes, 1/YouTube at 8,549, and the "Start here" block at 8,516): all three are dense but load-bearing today, not dead narrative, each one carries the specific per-item state (which zones/cards still need art, which cost figures, which exact files to open) that item's own "one step" depends on; shortening any of them risks losing information Phil needs to act, which is a worse failure than a 635-byte warning. Declined to force a prune, same as the preceding cycle, now for a stated reason rather than a repeated deferral.
+
+**Verified:** Preflight run live, not cited (above). Dashboard regenerated (`ops/dashboard.py`): YELLOW, $0 of $20,000 (carried forward, Stripe unreachable from this sandbox this month), $19 all-time/1 sale, P0 10, need-you 29, commits7d 1327.
+
+**Went well:** distrusted the standing "needs a cold read" citation and actually did the read this time, rather than deferring it a further cycle; confirmed with a stated reason (information density, not laziness) rather than just repeating "left for later."
+
+**Did not go well:** the tripwire is still 635 bytes over. No safe fix found; it needs either a genuinely new rotator for one of these three sections (risky, since each is a single coherent decision-support block rather than a chain of superseded entries) or Phil closing one of the underlying decisions so its section can retire.
+
+**Changing next cycle:** none.
+
+**Next:** same 30-issue Phil-gated queue; room-guide mining lane stays dataless until a fresh keyword harvest lands.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~03:0x slot): previous work reconfirmed finished live, same Phil-gated queue handed to operator, mining lane still dataless
 
 Attached per Step 0: real fetch --unshallow, checkout main, merge --ff-only (69 commits), tree clean. Previous work finished: ran ops/run_preflight.sh --skip-tests live to full completion, 0 real FAIL, 33 standing warnings, same shape as every recent cycle.
