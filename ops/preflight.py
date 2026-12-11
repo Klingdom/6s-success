@@ -21017,6 +21017,18 @@ def gate_room_guide_mining_diminishing_returns() -> None:
     clears the bar and confirms it warns, then runs the real gate against
     the real committed keyword-demand files and confirms today's real state
     (0 gap everywhere, worst room under the line) warns too.
+
+    Found 2026-12-11: a weekly keyword-demand-global.json harvest nudged
+    Family Room's raw shortfall from under the 15% line to 16% on 9
+    partial-tier rows every one of which ops/candidate_history.py already
+    cites as investigated and declined (issue #42), making this gate fall
+    silent on nothing but harvest noise in already-settled rows. When the
+    raw check alone would stay silent with 0 genuine gap rows anywhere
+    (never when a real gap row is driving the silence), this now retries
+    with room_guide_underperformance.py's discount_cited() stripping out
+    every row candidate_history.py finds a prior mention of first, so the
+    gate answers "is there a real, uncited candidate left" rather than a
+    ratio that can cross its own line on settled history alone.
     """
     us_path = os.path.join(ROOT, "ops", "keyword-demand.json")
     global_path = os.path.join(ROOT, "ops", "keyword-demand-global.json")
@@ -21032,7 +21044,24 @@ def gate_room_guide_mining_diminishing_returns() -> None:
                    for r in rgu.all_rooms()]
     except Exception:                                          # noqa: BLE001
         return
+    total_gap = sum(len(r["gap"]) if isinstance(r["gap"], list) else r["gap"]
+                     for r in results)
     problem = room_guide_mining_diminishing_returns(results)
+    if not problem and total_gap == 0:
+        try:
+            import candidate_history as ch
+            discounted = [rgu.discount_cited(r, ch.search_history)
+                          for r in results]
+            problem = room_guide_mining_diminishing_returns(discounted)
+            if problem:
+                problem += (
+                    " (Every gap/partial row driving that figure was "
+                    "already discounted as a prior-investigated-and-"
+                    "declined candidate, ops/candidate_history.py, issue "
+                    "#42, not re-mined from scratch; the raw, undiscounted "
+                    "shortfall crossed the line on harvest noise alone.)")
+        except Exception:                                      # noqa: BLE001
+            pass
     if problem:
         warn("room-guide-mining-diminishing-returns", problem)
 

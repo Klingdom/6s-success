@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-10",
-      "note": "Also cold-read 6148d67f1's deploy_gap_material_commits() fix (landed concurrently with my own now-superseded marker fix, merged in): diffs the real tree between verdict_commit and HEAD before listing commits, so a round-trip pair that nets to zero can never again be misread as a pending redeploy. 3/3 in test_deploy_gap_material_commits.py pass against a disposable test repo."
+      "date": "2026-12-11",
+      "note": "Re-read gate_status_history_chain_not_collapsed() change from 2026-12-11 (e9d0dcb4c): widened to shared CHAIN_GLUE_RE so it can no longer drift from rotate_status_history.py's own copy; sound fix, ledger was only stale on timestamp."
     },
     "prerender_shop.py": {
       "status": "clean",
@@ -1138,8 +1138,8 @@
     },
     "room_guide_underperformance.py": {
       "status": "clean",
-      "date": "2026-11-27",
-      "note": "Re-reviewed 2026-11-27 after adding the --check-history flag (opt-in, calls candidate_history.search_history per printed row). Core scoring logic (room_rows, score_room) unchanged; verified the new flag's output against a live 20-room run, no regression to the existing printed format when the flag is off."
+      "date": "2026-12-11",
+      "note": "Added discount_cited() 2026-12-11: filters gap/partial rows candidate_history.py cites as prior-investigated-and-declined before shortfall is recomputed, so preflight's diminishing-returns gate isn't tripped by weekly harvest noise on already-settled rows."
     },
     "room_image_variants.py": {
       "status": "clean",
@@ -1278,8 +1278,8 @@
     },
     "rotate_status_history.py": {
       "status": "clean",
-      "date": "2026-11-21",
-      "note": "Cold-read d4e88d8ad's assert_blocker1_chain_order() addition: refuses rather than guesses when the BLOCKER-001 chain's embedded timestamps contradict the assumed oldest-first order. Fail-then-pass proved by test_rotate_status_history.py cases 28-29 (confirmed failing against the unfixed function via git stash, passing against the fix). All four --check/--apply modes CLEAN on current HEAD."
+      "date": "2026-12-11",
+      "note": "Re-read after 2026-12-11 CHAIN_GLUE_RE change (e9d0dcb4c): adds one shared regex constant other code imports, no behavior risk found, ledger was only stale on timestamp."
     },
     "rotate_status_metadata.py": {
       "status": "clean",

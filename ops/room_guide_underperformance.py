@@ -115,6 +115,36 @@ def score_room(us_rows, global_rows, room):
     }
 
 
+def discount_cited(result, history):
+    """Return a copy of a score_room() result with every gap/partial row
+    `history` (ops/candidate_history.py's search_history) finds a prior
+    mention of removed, and 'uncovered_count'/'shortfall' recomputed over
+    the same on_topic_rows denominator.
+
+    Found 2026-12-11: the weekly keyword-demand-global.json harvest nudged
+    Family Room's raw shortfall from under preflight.py's
+    gate_room_guide_mining_diminishing_returns() 15% exhaustion line to
+    16%, on the same 9 partial-tier rows every one of which --check-history
+    already cites as investigated and declined (ops/NIGHTLY-LOG.md:10411,
+    issue #42). The raw percentage moved on harvest noise; the actual
+    backlog of unmined work did not. This exists so the gate asks the
+    question it actually cares about (is there a real, uncited candidate
+    left) instead of a raw ratio that can swing across its own line on
+    nothing but week-to-week churn in already-settled rows.
+    """
+    gap = [r for r in result["gap"] if not history(r["query"])]
+    partial = [r for r in result["partial"] if not history(r["query"])]
+    uncovered_count = len(gap) + len(partial)
+    on_topic_n = result["on_topic_rows"]
+    shortfall = (uncovered_count / on_topic_n) if on_topic_n else 0.0
+    out = dict(result)
+    out["gap"] = gap
+    out["partial"] = partial
+    out["uncovered_count"] = uncovered_count
+    out["shortfall"] = shortfall
+    return out
+
+
 def _print_history_note(history, query):
     result = history(query)
     if not result:

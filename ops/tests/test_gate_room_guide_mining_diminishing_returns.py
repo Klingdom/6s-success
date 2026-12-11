@@ -27,6 +27,19 @@ def _room(name, gap=0, shortfall=0.0):
     return {"room": name, "gap": [{"query": "x"}] * gap, "shortfall": shortfall}
 
 
+def _full_room(name, gap_queries=(), partial_queries=(), on_topic_rows=10):
+    """A score_room()-shaped result, full enough for discount_cited()."""
+    gap = [{"query": q} for q in gap_queries]
+    partial = [{"query": q} for q in partial_queries]
+    uncovered = len(gap) + len(partial)
+    return {
+        "room": name, "has_guide": True, "total_routed_rows": on_topic_rows,
+        "on_topic_rows": on_topic_rows, "gap": gap, "partial": partial,
+        "covered_count": on_topic_rows - uncovered, "uncovered_count": uncovered,
+        "shortfall": (uncovered / on_topic_rows) if on_topic_rows else 0.0,
+    }
+
+
 def main() -> int:
     fails = []
 
@@ -94,6 +107,55 @@ def main() -> int:
         fails.append("the real committed files did not warn; either the "
                      "lane has genuinely stopped being exhausted (good "
                      "news, update this test) or the wrapper is broken")
+
+    # 8. discount_cited(): every row cited -> shortfall drops to 0, nothing
+    #    left to mine. Found live 2026-12-11: the weekly harvest nudged a
+    #    room's raw shortfall over the line on rows every one of which
+    #    candidate_history.py already cites as investigated and declined.
+    result = rgu.discount_cited(
+        _full_room("Family Room", partial_queries=["cited a", "cited b"]),
+        history=lambda q: {"strength": "strong"})
+    if result["shortfall"] != 0.0 or result["gap"] or result["partial"]:
+        fails.append("discount_cited did not clear fully-cited rows: %r" % result)
+
+    # 9. discount_cited(): one row uncited -> that row alone survives, the
+    #    cited one does not, proving this discounts selectively rather
+    #    than all-or-nothing.
+    result = rgu.discount_cited(
+        _full_room("Family Room", partial_queries=["cited", "not cited"]),
+        history=lambda q: None if q == "not cited" else {"strength": "strong"})
+    if [p["query"] for p in result["partial"]] != ["not cited"]:
+        fails.append("discount_cited did not discount selectively: %r" % result)
+    if result["shortfall"] != 0.1:
+        fails.append("discount_cited shortfall wrong after partial discount: %r"
+                     % result["shortfall"])
+
+    # 10. The wrapper's retry path end to end: a synthetic room with 0 gap
+    #     but a shortfall over the line must still warn once every row
+    #     behind that figure is cited, and must still stay silent if even
+    #     one of those rows is genuinely uncited (real work may remain).
+    import candidate_history as ch
+    real_score_room, real_search_history = rgu.score_room, ch.search_history
+    try:
+        rgu.score_room = lambda us, gl, room: _full_room(
+            room, partial_queries=["needle-zz-unique-a", "needle-zz-unique-b"],
+            on_topic_rows=4)
+        ch.search_history = lambda q: {"strength": "strong"}
+        preflight.FAIL, preflight.WARN = [], []
+        preflight.gate_room_guide_mining_diminishing_returns()
+        if not preflight.WARN:
+            fails.append("wrapper stayed silent though every over-the-line "
+                         "row was cited")
+
+        ch.search_history = lambda q: None if q == "needle-zz-unique-b" else {"strength": "strong"}
+        preflight.FAIL, preflight.WARN = [], []
+        preflight.gate_room_guide_mining_diminishing_returns()
+        if preflight.WARN:
+            fails.append("wrapper warned despite one genuinely uncited "
+                         "over-the-line row: %r" % preflight.WARN)
+    finally:
+        rgu.score_room = real_score_room
+        ch.search_history = real_search_history
 
     if fails:
         print("FAIL (%d):" % len(fails))
