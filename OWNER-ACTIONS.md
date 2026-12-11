@@ -834,7 +834,7 @@ the host, which is why I have not run it for you: if another site's tracker
 points at the public address, it would stop reporting, and that is somebody
 else's analytics to decide about.
 
-### 9. HTTP/2 and HSTS. www to apex already fixed by me 2026-09-17 at the code level (`site/nginx/default.conf`, guarded by `ops/tests/test_nginx_www_redirect.py`); HTTP/2 and HSTS still live in Nginx Proxy Manager on the VPS and remain open, low priority. Full 2026-09-03 measurement narrative archived to `OWNER-ACTIONS-ARCHIVE.md`, trimmed 2026-12-11 for the size tripwire.
+### 9. HTTP/2 and HSTS. www to apex already fixed by me 2026-09-17 at the code level (`site/nginx/default.conf`, guarded by `ops/tests/test_nginx_www_redirect.py`); HTTP/2 and HSTS still live in Nginx Proxy Manager on the VPS and remain open, low priority. **Tracked 2026-12-11 as GitHub issue #69**, `decision`, never tracked as an issue before (`gate_owner_actions_items_tracked` flagged this item as the one entry citing no issue). Full 2026-09-03 measurement narrative archived to `OWNER-ACTIONS-ARCHIVE.md`, trimmed 2026-12-11 for the size tripwire.
 
 ### ~~10. Fix the hourly operator routine's own STEP 0.~~ DONE 2026-09-08, see R4 in "Resolved today" above (this item duplicated it). Full text archived to `OWNER-ACTIONS-ARCHIVE.md`.
 
