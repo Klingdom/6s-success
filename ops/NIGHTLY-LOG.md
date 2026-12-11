@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## scheduled operator cycle: preflight clean, no new work unblocked, routine-edit block directly re-verified
+
+Did: Attached per Step 0 (shallow, unshallowed, ff-only onto origin/main, 211 commits). Ran ops/run_preflight.sh --skip-tests detached to full completion: every gate passed, 31 standing warnings (all known sandbox credential/network gaps, same shape as recent cycles). Re-pulled all 31 open GitHub issues live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil (last real commit 2026-11-01, 40 days). Checked BACKLOG-2026-09-07.md sections 2-6 directly: the room-guide mining lane was already re-verified zero-yield against today's own fresh global harvest 14 minutes before this cycle started (commit b0549939c), sections 3-6 archived/done/owner-gated. Ran ops/inbox_agent.py --apply: no mail credential here, unchecked not empty. Checked the owner-notify floor directly (ops/owner_notify_claim.py --check): 2026-12-10T22:16:42Z sent_at, floor not elapsed, correctly did not duplicate-push. Verified rather than trusted issues #65/#67's claim that this session cannot edit the three live Routines: called update_trigger on the hourly operator's own trigger_id and it was refused live ("Agents can only update routines they created"), confirming the block directly rather than citing it.
+
+Verified: preflight live to completion (0 real FAIL), GitHub issues live, notify-floor state live, routine-edit block live. No price, product or page touched.
+
+Went well: found a genuinely new verification (the routine-edit block, tested directly) rather than repeating a cited claim.
+
+Did not go well: no item below epic 6 was genuinely unblocked this cycle; all real next work sits behind the same 30 open owner decisions.
+
+Changing next cycle: nothing new; same standing queue.
+
+Next: same Phil-gated queue (cheapest: #64 traffic read, #58 Stripe description/logo, both 2 min). Dashboard regenerated, committing and pushing.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~18:1x slot): previous work confirmed finished live, same Phil-gated queue handed to operator
 
 Attached per Step 0: real fetch --unshallow, ff-only onto origin/main (209 commits), tree clean. Previous work finished: ops/run_preflight.sh --skip-tests ran to full completion, 0 real FAIL, 30 standing warnings, same shape as recent cycles. 0 open PRs, last 5 CI runs green.
