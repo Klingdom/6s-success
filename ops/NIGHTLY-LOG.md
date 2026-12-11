@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-11 (~06:4x slot): previous work was NOT finished, a real red gate on site/zones/index.html found and fixed, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same 30 issue Phil gated decision queue, because GitHub's issues (re pulled live) are unchanged, all decision/P0/blocked on art, none from Phil since 2026-11-01.
+
+Attached per Step 0: shallow and detached on arrival, real fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main (1 commit), tree clean.
+
+Previous work was NOT finished: Step 2's own live preflight.py --skip-tests run caught 5 real gate failures (fingerprints, landmarks-current, nav-current, sitemap-lastmod-current, generator-ownership), all pointing at one root cause. site/zones/index.html had at some point been rewritten from build_zone_index.py's own bare template without its own wiring chain completing afterward: the file was missing its skip link, its <main id="main"> landmark, the PWA and measurement script blocks, and every asset fingerprint query string, and it wrongly marked "Rooms" as the current nav item instead of "Start a reset." This is the exact trap issue #26 already named and build_zone_index.py's own docstring already warns about: a standalone rebuild strips these unless the chained wiring passes (canonical_links, prune_catalog_js, wire_landmarks, wire_progressive, wire_measure, wire_pwa, wire_aria_current, build_avif, fingerprint_assets) run after it in the same pass.
+
+Fixed at the root, not by hand editing the page a generator owns: ran python ops/build_zone_index.py, which chains its own full pipeline per its own code. Confirmed by git diff site/zones/index.html showing zero difference afterward, byte identical to the committed version, nothing else on the site touched. Re ran preflight.py --skip-tests live to full completion a second time: 0 real FAIL, every gate passed, 29 standing warnings, cycle_signal recorded a clean pass at this HEAD.
+
+GitHub's 30 open issues re pulled live: unchanged roster, every one decision/P0/blocked on art. Checked recent comments on 10 of them directly: no new Phil activity. Last real Phil commit still 2026-11-01, now 40 days silent. 0 open PRs. Last 3 checks.yml runs on main: success (05:35), failure (04:59, the already fixed gate the 05:1x PM cycle caught and closed), success (03:00), so CI is green again on the current tip. ops/last-owner-notification.json: last real push 2026-12-10T22:16:42Z, inside the 48 hour floor, nothing material changed beyond this fix, none sent this cycle.
+
+Found, not fixed (small, time boxed): the roughly 64 stale "2026-11-27" date headers the 05:4x cycle flagged in this file are still there. Confirmed the count directly (64 header lines). Cosmetic only, the content dates inside each entry read correctly, so left for a future cycle rather than risk a bulk edit across a 994 entry file in this slot.
+
+No new workstream opened.
+
+Pushed to main: the generator-chain fix, this log entry, regenerated dashboard/state/deck, the cycle-signal snapshot. No price, product or page content was changed, only a generated page's own wiring was restored to the state its generator always produces; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-11 (~05:4x slot): previous work finished and verified, same Phil-gated queue handed on
 
 NEXT FOR THE OPERATOR: same 30-issue Phil-gated decision queue, because GitHub's issues (re-pulled live) are unchanged, all decision/P0/blocked-on-art, none from Phil since 2026-11-01.
