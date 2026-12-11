@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-11, scheduled operator cycle (~22:0x slot): unshallowed and reattached per Step 0, full cycle re-verified, nothing new unblocked
+
+**Did:** unshallowed the fresh checkout (247 commits behind, clean ff-only merge once unshallowed) and attached to main per Step 0. Ran `preflight.py --skip-tests` live to full completion (first attempt died silently at the 120s foreground wall; reran unbuffered to a log file and waited it out). Ran `inbox_agent.py --apply`. Regenerated the dashboard. Re-pulled all 31 open GitHub issues live via `gh api`.
+
+**Verified:** every gate passed, 0 real FAIL, 30 standing warnings, same shape as every recent cycle (no VPS SSH key, no Stripe credential, page-art/deck-art gaps, films-vs-captions). Two warnings looked new but are advisory gates already built for this shape: dashboard citing a commit 2 behind HEAD, 132 cross-surface-tie rows. All 31 issues decision/P0/blocked-on-art, none from Phil since #65 (40 days). Room-guide mining zero-yield against today's 04:48 UTC global harvest. No mail credential, inbox unchecked not clean. A push about the unactioned #42/#67 cadence fix went out 2026-12-10, inside its floor, not repeated.
+
+**Went well:** moved preflight to an unbuffered background log instead of retrying blind after the first silent death.
+
+**Did not go well:** the first preflight attempt wasted a slot with zero output before the retry.
+
+**Changing next cycle:** none; no new defect class today.
+
+**Next:** same Phil-gated queue (traffic read, YouTube OAuth, Search Console reports, Gemini billing, Amazon/Etsy/Apple/Play accounts, the accounts-layer decision). Nothing genuinely unblocked.
+
+HANDOFF-FILES: none
+
 ## 2026-12-11, scheduled operator cycle (~20:4x slot)
 
 **Did:** Attached per Step 0 (origin/main had force-updated; real fetch, unshallow, checkout, ff-only merge, clean). Ran `ops/run_preflight.sh --skip-tests` live to full completion via its own detached poll loop, not a foreground timeout. Checked inbox (no mail credential here, unchecked not assumed clean). Re-pulled GitHub's 31 open issues live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil (last real Phil commit still 2026-11-01, 40 days silent). Confirmed today's weekly global keyword harvest (run #9, 04:33 UTC) is the only one since the last check, already re-verified zero-yield this morning; no later harvest exists, so re-mining would only re-derive that verdict. Checked affiliate state (amazon/office-depot/etsy still verification pending, unreachable from this sandbox). Regenerated the dashboard.
@@ -14999,3 +15015,4 @@ GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one 
 Did not start new work: nothing genuinely unblocked beyond the standing queue. Pushed this entry, regenerated dashboard; committed the preflight cycle-signal checkpoint it wrote on completion.
 
 HANDOFF-FILES: none
+
