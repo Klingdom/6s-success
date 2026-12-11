@@ -69,6 +69,22 @@ ARCHIVE_PATH = os.path.join(ROOT, "STATUS-ARCHIVE.md")
 CHAIN_START_AFTER = "**Autonomous Execution Readiness:**"
 CHAIN_END_BEFORE = "**Business Data Knowledge,"
 
+# The inline handoff phrase that glues a superseded entry onto the SAME
+# physical line/paragraph as its replacement, defeating split_chain()/
+# split_blocker1_chain() below (each expects one entry per line/paragraph).
+# The noun in the middle has drifted at least four times across this
+# file's different sections and over time ("Prior state,", "Prior entry,",
+# "Prior paragraph,", "Prior confirmation,"), each drift silently
+# defeating a consumer that had the phrase hardcoded to one noun
+# (ops/preflight.py's deploy_gap_count_problem() was fixed for this
+# 2026-12-10; gate_status_history_chain_not_collapsed(), the gate built
+# to detect exactly this shape, was not, and missed both "Prior entry,"
+# in BLOCKER-001 and "Prior paragraph," in Production Knowledge for
+# weeks as a result, found 2026-12-11). This is the one place the pattern
+# is defined; anything that needs to detect or react to the glue phrase
+# should import it from here rather than keep its own copy.
+CHAIN_GLUE_RE = re.compile(r"Prior \w+, kept because the shape recurs:\s*")
+
 ARCHIVE_HEADER_FIRST_LINE = "# STATUS.md archive"
 # Entries use several bold-label conventions adopted at different times
 # ("**Production Knowledge, ...", "**Prior (...)", "**Superseded entry,

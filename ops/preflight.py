@@ -25182,9 +25182,29 @@ def gate_status_history_chain_not_collapsed() -> None:
     """STATUS.md's "Production Knowledge" and "BLOCKER-001" chains must
     not have their superseded entries glued onto one physical line (or,
     for BLOCKER-001, one paragraph) by the inline handoff phrase "Prior
-    state, kept because the shape recurs: ", because that is exactly the
+    <word>, kept because the shape recurs: ", because that is exactly the
     shape ops/rotate_status_history.py's own split_chain()/split_blocker1_
     chain() cannot see into.
+
+    Found again 2026-12-11, scheduled operator cycle: this gate itself
+    had gone exactly as blind as the tool it was built to watch. It
+    checked for the literal string "Prior state, kept because the shape
+    recurs: " only, but by this date Production Knowledge had drifted to
+    "Prior paragraph, kept..." (10 entries glued onto one line, back to
+    2026-11-24, 7539 of STATUS.md's bytes) and BLOCKER-001 to "Prior
+    entry, kept..." (9 entries glued onto one paragraph, 8359 bytes),
+    neither ever flagged, while STATUS.md sat over its own 110000-byte
+    tripwire the whole time. ops/preflight.py's own deploy_gap_count_
+    problem() had already been fixed for this exact drift on 2026-12-10,
+    widened from one fixed noun to `Prior \\w+, kept because the shape
+    recurs:`, but nobody told this gate, its own sibling, built for the
+    identical shape: the textbook "source corrected, sibling never told"
+    defect this repository's own history keeps naming. Fixed by using
+    the same pattern, now defined once (ops/rotate_status_history.py's
+    CHAIN_GLUE_RE) so both consumers read from one source instead of
+    keeping their own copy to drift apart again. Rotated STATUS.md by
+    hand the same cycle (archived 9 entries from each field verbatim to
+    STATUS-ARCHIVE.md, one live entry kept in each).
 
     Found 2026-11-02 (~15:3x UTC), scheduled operator cycle, while fixing
     a stale deploy-build citation: both chains had accumulated their
@@ -25244,7 +25264,7 @@ def gate_status_history_chain_not_collapsed() -> None:
         return
     import rotate_status_history as rsh
     text = io.open(path, encoding="utf-8").read()
-    delim = "Prior state, kept because the shape recurs: "
+    glue_re = rsh.CHAIN_GLUE_RE
     checks = [
         ("Production Knowledge", rsh.split_chain, "line"),
         ("BLOCKER-001", rsh.split_blocker1_chain, "paragraph"),
@@ -25254,18 +25274,19 @@ def gate_status_history_chain_not_collapsed() -> None:
             _, entries, _ = splitter(text)
         except ValueError:
             continue
-        glued = [e for e in entries if delim in e]
+        glued = [e for e in entries if glue_re.search(e)]
         if glued:
-            n = glued[0].count(delim) + 1
+            n = len(glue_re.findall(glued[0])) + 1
             warn("status-history-chain-not-collapsed",
                  "STATUS.md's %s field has %d superseded entries glued "
-                 "onto one physical %s with %r instead of separate "
-                 "%ss, so ops/rotate_status_history.py's own --check "
-                 "reports this field CLEAN while it is actually carrying "
-                 "a full, un-rotated history chain. Split the glued "
-                 "entries onto their own %ss and re-run --check/--apply, "
-                 "or rotate to STATUS-ARCHIVE.md by hand."
-                 % (label, n, unit, delim, unit, unit))
+                 "onto one physical %s with a 'Prior <word>, kept "
+                 "because the shape recurs:' handoff phrase instead of "
+                 "separate %ss, so ops/rotate_status_history.py's own "
+                 "--check reports this field CLEAN while it is actually "
+                 "carrying a full, un-rotated history chain. Split the "
+                 "glued entries onto their own %ss and re-run --check/"
+                 "--apply, or rotate to STATUS-ARCHIVE.md by hand."
+                 % (label, n, unit, unit, unit))
     for label in rsh.TABLE_ROW_LABELS:
         try:
             rsh.split_table_row_chain(text, label)
@@ -25281,7 +25302,7 @@ def gate_status_history_chain_not_collapsed() -> None:
                  "sit between two bold entries with nothing between "
                  "them): %s. ops/rotate_status_history.py's own --check-"
                  "table-rows cannot see past this; fix the cell by hand."
-                 % (label, delim, msg))
+                 % (label, rsh.TABLE_CHAIN_MARKER, msg))
 
 
 def gate_nightly_log_ordering() -> None:

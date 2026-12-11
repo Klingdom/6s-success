@@ -53,6 +53,21 @@ B1_GLUED = ("**CONFIRMED CURRENT 2026-11-02.** Newest entry. " + DELIM +
             "**STRUCTURALLY FIXED 2026-11-01.** Older entry.")
 B1_SINGLE = "**CONFIRMED CURRENT 2026-11-02.** Newest entry."
 
+# The real shape found live 2026-12-11: the handoff phrase's own noun had
+# drifted away from "state" ("Prior paragraph," for Production Knowledge,
+# "Prior entry," for BLOCKER-001), silently defeating a gate hardcoded to
+# the single literal "Prior state, kept because the shape recurs: ".
+DELIM_PARAGRAPH = "Prior paragraph, kept because the shape recurs: "
+DELIM_ENTRY = "Prior entry, kept because the shape recurs: "
+
+PK_GLUED_DRIFTED = ("**Production Knowledge, CORRECTED 2026-12-10.** "
+                     "Newest entry. " + DELIM_PARAGRAPH +
+                     "**Production Knowledge, CORRECTED 2026-12-04.** "
+                     "Older entry.")
+
+B1_GLUED_DRIFTED = ("**CLOSED 2026-12-10.** Newest entry. " + DELIM_ENTRY +
+                     "**REOPENED 2026-12-04.** Older entry.")
+
 # The real shape found live 2026-11-15: the delimiter put at the very
 # START of a table row's Evidence/Notes cell (ahead of the live entry)
 # with a second bold entry glued straight onto the first, no delimiter
@@ -190,12 +205,32 @@ def main() -> int:
                 fails.append("gate fired with no Production Status table "
                               "present: fail=%r warn=%r" % (f8, w8))
 
+    # 9. The handoff phrase's noun drifted away from "state" (the real
+    #    2026-12-11 shape): must still warn for each field by name, not
+    #    silently read as clean the way the literal-string gate did.
+    with tempfile.TemporaryDirectory() as tmp:
+        f9, w9 = _run_gate(tmp, _doc(PK_GLUED_DRIFTED, B1_GLUED_DRIFTED))
+    if f9:
+        fails.append("gate should WARN, not FAIL, on drifted-noun glued "
+                      "chains: %r" % f9)
+    joined9 = " ".join(msg for _, msg in w9)
+    if "Production Knowledge" not in joined9:
+        fails.append("gate did not name Production Knowledge for a "
+                      "drifted-noun ('Prior paragraph,') glued chain: %r"
+                      % w9)
+    if "BLOCKER-001" not in joined9:
+        fails.append("gate did not name BLOCKER-001 for a drifted-noun "
+                      "('Prior entry,') glued chain: %r" % w9)
+    if len(w9) != 2:
+        fails.append("expected exactly one warning per drifted-noun "
+                      "glued field, got %r" % w9)
+
     if fails:
         print("FAIL (%d):" % len(fails))
         for f in fails:
             print(" -", f)
         return 1
-    print("PASS: 8/8 cases ok.")
+    print("PASS: 9/9 cases ok.")
     return 0
 
 
