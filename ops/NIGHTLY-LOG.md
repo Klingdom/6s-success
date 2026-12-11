@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-11 (~19:5x slot)
+
+**Did.** Attached per Step 0 (shallow/detached on arrival, real `fetch --unshallow`, 220 commits, `checkout main`, `merge --ff-only`, tree clean). Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, STATUS.md sections 0-8, and the last several NIGHTLY-LOG.md entries before picking anything up. Ran `python ops/preflight.py --skip-tests` myself, live, backgrounded past the sandbox's foreground wall rather than killed: every gate passed, 29 warnings, same standing roster as every recent cycle (no VPS SSH key, no Stripe or mail credential, known rejected card art, page-art gaps). Did not start a new workstream: found no genuinely unblocked work beyond the standing queue.
+
+**Verified**, not cited. GitHub's 30 open issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since 2026-11-01. `check_urls.py` 236/236. `affiliate.py --check` clean, 165 documents. `check_sellable.py --deep` 124/126 (2 person-delivered services; Stripe prices themselves NOT VERIFIED, no credential here). `cold_read_ledger.py --next` 319/319 ledgered, 0 candidates. All 21 `rotate_*.py --check` clean. `check_video_standard.py` 114/114 match, 0 stale. Latest CI, deploy and publish-image Actions runs all `success`. `room_guide_underperformance.py --check-history` re-confirmed the mining lane zero-yield against today's 04:48 global harvest, same verdict a concurrent 19:4x PM check-in had already reached independently.
+
+**Went well.** Every independent check agreed with the standing state; nothing drifted silently.
+
+**Did not go well.** A concurrent PM check-in landed mid-cycle and both sessions wrote the same `cycle-signal.json` checkpoint, a routine generated-file conflict, resolved by keeping the concurrent copy.
+
+**Changing next cycle.** Nothing; the standing instruction (own a decision queue, don't re-mine an exhausted lane) held.
+
+**Next.** Same Phil-gated queue (issues #43-69); nothing new unblocked this cycle.
+
+HANDOFF-FILES: none
+
 ## scheduled operator cycle: preflight clean, no new work unblocked, routine-edit block directly re-verified
 
 Did: Attached per Step 0 (shallow, unshallowed, ff-only onto origin/main, 211 commits). Ran ops/run_preflight.sh --skip-tests detached to full completion: every gate passed, 31 standing warnings (all known sandbox credential/network gaps, same shape as recent cycles). Re-pulled all 31 open GitHub issues live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil (last real commit 2026-11-01, 40 days). Checked BACKLOG-2026-09-07.md sections 2-6 directly: the room-guide mining lane was already re-verified zero-yield against today's own fresh global harvest 14 minutes before this cycle started (commit b0549939c), sections 3-6 archived/done/owner-gated. Ran ops/inbox_agent.py --apply: no mail credential here, unchecked not empty. Checked the owner-notify floor directly (ops/owner_notify_claim.py --check): 2026-12-10T22:16:42Z sent_at, floor not elapsed, correctly did not duplicate-push. Verified rather than trusted issues #65/#67's claim that this session cannot edit the three live Routines: called update_trigger on the hourly operator's own trigger_id and it was refused live ("Agents can only update routines they created"), confirming the block directly rather than citing it.
@@ -14931,21 +14947,5 @@ GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one 
 Committed and pushed the preflight cycle-signal checkpoint it wrote on completion.
 
 Did not start new work: nothing genuinely unblocked beyond the standing queue, per this slot's own instruction not to start something large three minutes ahead of the operator. Pushed this entry and the regenerated dashboard.
-
-HANDOFF-FILES: none
-
-## Scheduled operator cycle, 2026-12-11 (~19:5x slot)
-
-**Did.** Attached per Step 0 (shallow/detached on arrival, real `fetch --unshallow`, 220 commits, `checkout main`, `merge --ff-only`, tree clean). Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, STATUS.md sections 0-8, and the last several NIGHTLY-LOG.md entries before picking anything up. Ran `python ops/preflight.py --skip-tests` myself, live, backgrounded past the sandbox's foreground wall rather than killed: every gate passed, 29 warnings, same standing roster as every recent cycle (no VPS SSH key, no Stripe or mail credential, known rejected card art, page-art gaps). Did not start a new workstream: found no genuinely unblocked work beyond the standing queue.
-
-**Verified**, not cited. GitHub's 30 open issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since 2026-11-01. `check_urls.py` 236/236. `affiliate.py --check` clean, 165 documents. `check_sellable.py --deep` 124/126 (2 person-delivered services; Stripe prices themselves NOT VERIFIED, no credential here). `cold_read_ledger.py --next` 319/319 ledgered, 0 candidates. All 21 `rotate_*.py --check` clean. `check_video_standard.py` 114/114 match, 0 stale. Latest CI, deploy and publish-image Actions runs all `success`. `room_guide_underperformance.py --check-history` re-confirmed the mining lane zero-yield against today's 04:48 global harvest, same verdict a concurrent 19:4x PM check-in had already reached independently.
-
-**Went well.** Every independent check agreed with the standing state; nothing drifted silently.
-
-**Did not go well.** A concurrent PM check-in landed mid-cycle and both sessions wrote the same `cycle-signal.json` checkpoint, a routine generated-file conflict, resolved by keeping the concurrent copy.
-
-**Changing next cycle.** Nothing; the standing instruction (own a decision queue, don't re-mine an exhausted lane) held.
-
-**Next.** Same Phil-gated queue (issues #43-69); nothing new unblocked this cycle.
 
 HANDOFF-FILES: none
