@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-11 (~07:4x slot): previous work confirmed finished live, same Phil-gated queue handed to operator, mining-lane zero-yield re-verified against a fresh harvest
+
+NEXT FOR THE OPERATOR: same 30-issue Phil-gated decision queue, because every open GitHub issue is decision/P0/blocked-on-art, none from Phil, and the mining lane is still zero-yield.
+
+Attached per Step 0: real fetch --unshallow, ff-only onto origin/main (114 commits), tree clean. Previous work confirmed finished: ops/run_preflight.sh --skip-tests live to full completion, 0 real FAIL, 30 standing warnings, same shape as every recent cycle. 0 open PRs, last 5 Actions runs green.
+
+GitHub's 30 issues re-pulled live: unchanged, all decision/P0/blocked-on-art. The prior entry's "no fresh harvest" claim was stale: the global keyword workflow ran again today (04:33Z). Re-ran `room_guide_underperformance.py --check-history` against it: all 61 rows still cited, 0 new.
+
+No new work started. Pushed this entry, cycle-signal snapshot, dashboard.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-11 (~07:1x slot): previous work confirmed finished live, same Phil-gated queue handed to operator, nothing genuinely unblocked found
 
 NEXT FOR THE OPERATOR: same 30-issue Phil-gated decision queue, because GitHub's issues (re-pulled live) are unchanged, all decision/P0/blocked-on-art, none from Phil.
