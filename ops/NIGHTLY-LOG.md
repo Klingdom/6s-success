@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-11, scheduled operator cycle: independent reconfirmation, one new check (size-tripwire root cause), no new work
+
+Did: Attached per Step 0, real fetch --unshallow (51 commits), checkout main, merge --ff-only onto origin/main, tree clean before and after. Ran preflight.py to full completion (backgrounded past the foreground wall): every gate passed, 31 standing warnings, same roster as the entry directly below (no VPS SSH key, no Stripe credential, no local heroes/jpg, no network path to 6s-success.com or Etsy's fee page here). affiliate.py --check and check_sellable.py both clean. room_guide_underperformance.py --check-history run fresh: all 55 partial rows across 17 of 20 rooms still carry a prior-mention citation against the same 2026-12-10 US / 2026-12-04 global harvests, mining lane still exhausted. GitHub's 30 open issues re-pulled live: unchanged roster, none from Phil (last real Phil commit still 2026-11-01). checks.yml and publish-image.yml both green on their last 3 runs.
+
+Verified, the one check this slot added beyond the entry below: OWNER-ACTIONS.md and STATUS.md both sit a few hundred bytes over the 110000-byte living-docs size tripwire (warn, not fail). Rather than trust the aggregate warning, checked all 10 OWNER-ACTIONS item/section rotators and all 4 STATUS rotators individually: every one reports CLEAN. So the overage is diffuse prose growth with no single rotatable cause, under 1% over, not worth a new gate yet.
+
+Went well: this pass did not rediscover anything already on record, and ran the whole queue independently rather than citing the entry below.
+
+Did not go well: nothing.
+
+Changing next cycle: none.
+
+Next: same Phil-gated queue; no fresh keyword harvest, no Phil comment, nothing newly unblocked.
+
+HANDOFF-FILES: none
+
 ## 2026-12-11, scheduled operator cycle: independently re-verified every lane fresh after real unshallow/attach, confirmed exhausted, no new work, no notification
 
 **Did.** Attached per Step 0: arrived shallow and detached, real `fetch --unshallow` (43 commits fast-forwarded onto `origin/main` at `a7602237c`), `checkout main`, `merge --ff-only`, tree clean throughout. Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`'s constraint section, `STATUS.md`, and the newest `NIGHTLY-LOG.md` entries before touching anything.
