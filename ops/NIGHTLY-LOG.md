@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~01:4x slot): previous work reconfirmed finished, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same 30-issue Phil-gated decision queue, because every open issue is still `decision`/`P0`/`blocked-on-art` and none is from Phil.
+
+Attached per Step 0: real `fetch`, `checkout main`, `merge --ff-only` onto `origin/main`; no divergence either direction, tree clean before and after. Previous work finished: no unfinished claims found, nothing uncommitted. `preflight.py --skip-tests` hit the documented `gate_etsy_pdfs_current` network wait (6s-success.com:443 blocked by this session's proxy), killed there to hold this slot's own three-minute budget; reported unchecked past that point, not passing, per CLAUDE.md 0.4, same wall every recent cycle hits. Checked live instead: `Checks` workflow's last 5 runs on main all success, 0 open PRs, GitHub's 30 open issues re-pulled unchanged, `fix_dashes.py --check` 0 em/en dashes. No new small closing job found beyond these re-checks. Nothing large started, per this slot's instruction.
+
+HANDOFF-FILES: none
+
 ## 2026-12-11, scheduled operator cycle: independently re-verified every lane fresh after real unshallow/attach, confirmed exhausted, no new work, no notification
 
 **Did.** Attached per Step 0: arrived shallow and detached, real `fetch --unshallow` (43 commits fast-forwarded onto `origin/main` at `a7602237c`), `checkout main`, `merge --ff-only`, tree clean throughout. Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`'s constraint section, `STATUS.md`, and the newest `NIGHTLY-LOG.md` entries before touching anything.
