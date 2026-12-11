@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~20:1x slot): previous work finished, a real mid-run drift caught and fixed, same Phil-gated queue handed to operator
+
+Attached per Step 0: real fetch, checkout main, ff-only onto origin/main (230 commits), tree clean. Previous work (the hourly cycle that landed `fbf7800ec`) was finished: committed and pushed, no claim left unverified.
+
+Ran `python ops/preflight.py --skip-tests` live myself; it hit this sandbox's own background time limit mid-run (SIGTERM, exit 143) before reaching `gate_tests`, leaving the tree dirty: 117 `site/*.html` pages had lost their `?v=` asset-fingerprint query string on `measure.js`, because an earlier generator in preflight's own chain had rewritten the bare path and `fingerprint_assets.py` (which runs last, by design) never got to re-stamp it before the kill. Reporting that plainly rather than papering over it: that first run is UNCHECKED, not a pass. Fixed it the generator-owned way, not by hand: ran `ops/fingerprint_assets.py` directly, which restamped all 117 pages back to the committed state (confirmed by `git status`, 0 real diff remaining beyond the cycle-signal checkpoint). Then re-ran the whole thing properly via `ops/run_preflight.sh --skip-tests` (the `setsid` wrapper built for exactly this, issue #67), polled it to completion rather than backgrounding it unchecked: 0 real FAIL, 29 standing warnings, same documented shape as every recent cycle (no VPS SSH key, no Stripe credential, page/deck-art gaps, films-vs-captions not run here). `gate_ledgerium` correctly reported unchecked, not clean, for the same missing-credential reason, per CLAUDE.md 36b.
+
+GitHub's 31 open issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil (`git log --author=phil` still shows 2026-11-01 as his last real commit). 0 open PRs; last 5 Actions runs on main (hourly brief, status email, paid-order delivery, social/Bluesky drafts) all success. `BACKLOG-2026-09-07.md` sections 2-6 read directly: section 2's room-guide mining lane is the 2026-12-10 zero-yield verdict (A289), every one of its 55 gap/partial rows already carries a prior-decline citation, no fresher harvest exists this cycle; sections 3-6 are archived, done, or owner-gated (same ranked table, cheapest unlocks still #64 traffic read and #58 Stripe description).
+
+Did not start new work: nothing genuinely unblocked beyond the standing queue, and the mid-run drift was the real closing work this slot.
+
+Handing to operator: same Phil-gated queue; no item mid-flight from this cycle to avoid colliding with.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-11 (~19:5x slot)
 
 **Did.** Attached per Step 0 (shallow/detached on arrival, real `fetch --unshallow`, 220 commits, `checkout main`, `merge --ff-only`, tree clean). Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, STATUS.md sections 0-8, and the last several NIGHTLY-LOG.md entries before picking anything up. Ran `python ops/preflight.py --skip-tests` myself, live, backgrounded past the sandbox's foreground wall rather than killed: every gate passed, 29 warnings, same standing roster as every recent cycle (no VPS SSH key, no Stripe or mail credential, known rejected card art, page-art gaps). Did not start a new workstream: found no genuinely unblocked work beyond the standing queue.
