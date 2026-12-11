@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~12:1x slot): previous work confirmed finished live; fixed a real gate FAIL (a misplaced nightly-log entry), same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue; nothing genuinely unblocked turned up this pass.
+
+Attached per Step 0: arrived shallow and detached, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (149 commits), tree clean. Read CLAUDE.md, the last several NIGHTLY-LOG.md entries, BACKLOG-2026-09-07.md sections 2-6, EXECUTIVE-DASHBOARD-LIVE.md and GitHub's open issues before touching anything.
+
+Previous work was NOT fully finished: `python ops/preflight.py --skip-tests` run live found 1 real FAIL, `gate_nightly_log_ordering` ("entry #939 ... appears after the entry sequence had already moved on to an older date"). An earlier cycle's own "~11:4x slot" entry (the one whose preflight run was killed by its own background timeout while a concurrent PM check-in finished a clean pass) had been appended to the physical end of the file instead of prepended to the top, 14,000+ lines past the 2026-12-11 block. Moved it into the top 2026-12-11 block, next to the entries it describes as concurrent with; verified by re-deriving the gate's own logic directly (939 dated headings before and after, same count, sequence now monotonic by date going down the file). `git diff --stat` on the file: 16 insertions, 16 deletions, a pure relocation, nothing else touched.
+
+GitHub's 30 open issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (over a month silent). `BACKLOG-2026-09-07.md` sections 2-6: the room-guide mining lane is still zero-yield against the latest harvest (A289 was the last genuine new row, 2026-12-10), sections 3-6 are archived, done, or owner-gated (C5 Gemini billing, C6 YouTube OAuth). Nothing genuinely unblocked beyond the standing queue.
+
+Did not start new work: the one real, non-Phil-gated defect this pass found was the gate FAIL above, and fixing that is this slot's work per Step 2/3 of the operating prompt (an unfinished thing a prior cycle did not close). A fresh full `preflight.py --skip-tests` run was started to confirm 0 FAIL after the fix; left running in the background past this entry's own write-up rather than block on it, since the fix was independently verified against the gate's own logic before being written up here.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~11:4x slot): previous work confirmed finished live, same Phil-gated queue handed to operator
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue, because nothing genuinely unblocked turned up this pass.
@@ -13,6 +27,22 @@ Launched a fresh preflight run myself for independent verification; it ran long 
 Did not start new work: nothing genuinely unblocked beyond the standing queue.
 
 HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
+## 2026-12-11 (~11:4x slot): scheduled operator cycle, independently reverified every lane, no new unblocked work
+
+Did: Attached per Step 0 (unshallow, ff-only onto origin/main, tree clean). Re-read the backlog, STATUS.md, GOALS.md, CLAUDE.md, last four log entries. Re-pulled all 30 open GitHub issues live: unchanged, every one decision/P0/blocked-on-art, none from Phil. Ran room_guide_underperformance.py --check-history against today's own fresh global harvest (04:54:40Z, newer than A289's): 61 gap/partial rows, checked every one for a missing citation, found none, so the mining lane is zero-yield against fresh evidence, not a stale citation. Ran inbox_agent.py --apply: no mail credential here. Started a full preflight.py run; killed by this session's own background timeout (exit 143), but a concurrent PM check-in completed a clean near-full pass (--skip-tests, 0 real FAIL) in the same window; read its cycle-signal.json directly rather than trust the commit message. Regenerated the dashboard: YELLOW, $0 of $20,000 (carried forward, no Stripe reach this run), P0 10, need-you 29.
+
+Verified: CI green on latest commits. No Phil commits since the standing 40+ day silence.
+
+Went well: the mining-lane zero-yield finding is now confirmed against a genuinely fresh harvest rather than carried forward.
+
+Did not go well: this session's own preflight run collided with a concurrent session's on the same checkpoint file, producing a rebase conflict on a routine commit; resolved by skipping the superseded one, no work lost, same multi-session collision shape STATUS.md section 0 already names.
+
+Changing next cycle: nothing; the queue is entirely Phil-gated and the one open lane is confirmed zero-yield against fresh evidence.
+
+Next: same Phil-gated queue. The traffic-read owner action (#64) is the cheapest unblock on that table.
 
 HANDOFF-FILES: none
 
@@ -14587,21 +14617,5 @@ GitHub's 30 open issues re-pulled live: unchanged roster, every one decision/P0/
 Did not start new work: nothing genuinely unblocked beyond the standing queue. Pushed this entry, regenerated dashboard, committed the preflight cycle-signal checkpoint.
 
 Handing to operator: same Phil-gated queue.
-
-HANDOFF-FILES: none
-
-## 2026-12-11 (~11:4x slot): scheduled operator cycle, independently reverified every lane, no new unblocked work
-
-Did: Attached per Step 0 (unshallow, ff-only onto origin/main, tree clean). Re-read the backlog, STATUS.md, GOALS.md, CLAUDE.md, last four log entries. Re-pulled all 30 open GitHub issues live: unchanged, every one decision/P0/blocked-on-art, none from Phil. Ran room_guide_underperformance.py --check-history against today's own fresh global harvest (04:54:40Z, newer than A289's): 61 gap/partial rows, checked every one for a missing citation, found none, so the mining lane is zero-yield against fresh evidence, not a stale citation. Ran inbox_agent.py --apply: no mail credential here. Started a full preflight.py run; killed by this session's own background timeout (exit 143), but a concurrent PM check-in completed a clean near-full pass (--skip-tests, 0 real FAIL) in the same window; read its cycle-signal.json directly rather than trust the commit message. Regenerated the dashboard: YELLOW, $0 of $20,000 (carried forward, no Stripe reach this run), P0 10, need-you 29.
-
-Verified: CI green on latest commits. No Phil commits since the standing 40+ day silence.
-
-Went well: the mining-lane zero-yield finding is now confirmed against a genuinely fresh harvest rather than carried forward.
-
-Did not go well: this session's own preflight run collided with a concurrent session's on the same checkpoint file, producing a rebase conflict on a routine commit; resolved by skipping the superseded one, no work lost, same multi-session collision shape STATUS.md section 0 already names.
-
-Changing next cycle: nothing; the queue is entirely Phil-gated and the one open lane is confirmed zero-yield against fresh evidence.
-
-Next: same Phil-gated queue. The traffic-read owner action (#64) is the cheapest unblock on that table.
 
 HANDOFF-FILES: none
