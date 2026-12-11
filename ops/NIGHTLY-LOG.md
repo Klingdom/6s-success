@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle: re-verify exhausted queue end to end, recover a mid-run push race cleanly
+
+**Did:** Attached per Step 0 (real fetch, origin force-updated, checkout main, ff-only merge, tree clean). Ran `bash ops/run_preflight.sh --skip-tests` live to full completion: every gate passed, 0 real FAIL, 30 standing warnings, same documented shape as recent cycles. A concurrent session pushed mid-run; rebased the checkpoint commit onto it cleanly rather than force. Checked affiliate compliance directly (clean, 165 delivered documents carry no link). Pulled all 31 open GitHub issues live; every comment on the six with prior discussion is from the repository's own account, none a distinct human reply; `git log --author=phil` still shows 2026-11-01, 41 days silent. Re-ran `ops/room_guide_underperformance.py --check-history` live: every row still carries a prior-mention citation, no fresh harvest since 04:48-04:54 UTC this morning, lane remains zero-yield. Ran `ops/inbox_agent.py --apply`: no mail credential here, reported unchecked. Read OWNER-ACTIONS.md items 7-18 in full: every open item is a genuine money/account/credential/legal decision already tracked as its own issue; nothing closeable without Phil.
+
+**Verified:** Preflight run live, not cited. CI: last 8 Actions runs all success. 0 open PRs.
+
+**Went well:** Recovered a real push race cleanly without losing either side's work or forcing.
+
+**Did not go well:** `gate_nightly_log_cycle_saturation` reports 16 of 55 of today's entries already no-op; same cost issue #42 named, still unactioned (two Routine-disable links sit in OWNER-ACTIONS.md, unclicked).
+
+**Changing next cycle:** Nothing; every lever left is gated on Phil.
+
+**Next:** Same standing Phil-gated queue. Re-check for a fresh harvest and any new Phil activity before re-mining anything already zero-yield.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~22:5x slot): previous work confirmed finished live, same Phil-gated queue handed to operator
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue, because all 31 open GitHub issues (re-pulled live) are decision/P0/blocked-on-art and none are from Phil, with nothing new unblocked this pass.
