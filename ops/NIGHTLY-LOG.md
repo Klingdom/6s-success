@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~13:1x slot): previous work confirmed finished live, same Phil-gated queue handed to operator
+
+Attached per Step 0: arrived with origin/main force-updated 161 commits ahead, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, tree clean before and after, no reset. Working tree had nothing outstanding from prior cycles.
+
+Ran `ops/run_preflight.sh --skip-tests` live, detached so a tool timeout could not kill it mid-chain, polled to real completion (about 4 minutes, past `gate_etsy_pdfs_current`'s documented network wait): every gate passed, 0 real FAIL, 31 standing warnings, same shape as every recent cycle (no VPS SSH key, no Stripe credential, no local heroes/narrated-video assets in this sandbox). `gate_status_currency` did not fire, so `STATUS.md` is current, not cited stale.
+
+GitHub's 30 open issues re-pulled live via the API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). 0 open PRs. Last 5 `Checks` runs on `main` all `success` except one transient failure at 04:59, already superseded by a success 36 minutes later. `BACKLOG-2026-09-07.md` read directly: section 2's room-guide mining lane is the standing zero-yield verdict (every partial/gap row carries a citation, no fresh keyword harvest since A289), sections 3-4 archived or done except the Phil-gated C5/C6, section 5's Hold rows are each done-anyway or traffic-gated, section 6 is the same ranked owner-gate table. All 5 `ops/rotate_*.py --check` scripts (backlog, checkin-log, nightly-log, status-history, owner-actions) CLEAN, nothing due.
+
+Did not start new work: nothing genuinely unblocked turned up beyond the standing Phil-gated queue. No new workstream opened, per the WIP cap.
+
+Pushed to main: this log entry, regenerated dashboard/state, the preflight cycle-signal checkpoint. No price, product or site page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## 2026-12-11, scheduled operator cycle: independently re-verified every lane fresh against the standing Phil-gated queue, no new work, no notification
 
 Did. Attached per Step 0: arrived shallow and detached (151 commits behind a forced-update remote), real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, tree clean throughout. Read CLAUDE.md, BACKLOG-2026-09-07.md in full, STATUS.md sections 0-8, and the tail of ops/NIGHTLY-LOG.md before touching anything.
