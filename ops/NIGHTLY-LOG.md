@@ -20,6 +20,22 @@ Pushed: this entry, regenerated dashboard/state/deck. No price, product or page 
 
 HANDOFF-FILES: none
 
+## PM check-in (~12:4x slot): previous work confirmed finished live, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue, because GitHub's 30 open issues (re-pulled live) are all decision/P0/blocked-on-art, BACKLOG-2026-09-07.md sections 2-6 are each zero-yield, archived, done, or owner-gated, and nothing new turned up this pass; the cheapest unlocks on that table stay #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min) and #46 (YouTube OAuth, 5 min for 114 built videos).
+
+Attached per Step 0: arrived shallow and detached, the real `fetch --unshallow` ran long and was left to finish in the background rather than killed or forced, then `checkout main`, `merge --ff-only` onto `origin/main`, tree clean before and after. GitHub's 30 open issues re-pulled live via the API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (over five weeks silent). 0 open PRs, last 5 Actions runs on main all success.
+
+`BACKLOG-2026-09-07.md` read directly, not cited: section 2's room-guide mining lane is still the fresh zero-yield verdict an earlier cycle today reached against the 04:33 global keyword harvest (landed 04:54); checked live whether a newer harvest has run since, it has not (US workflow last ran 2026-12-10T00:21Z, outside-US/global last ran 2026-12-11T04:33Z), so re-mining now would only re-derive today's own already-reached verdict. Sections 3-4 are archived or done except C5/C6, both Phil-gated. Section 5's Hold rows are each done-anyway or still waiting on traffic. Section 6 is the same ranked owner-gate table. All 20 `ops/rotate_*.py --check` scripts CLEAN. `OWNER-ACTIONS.md` at 109,061 bytes, under its 110,000-byte ceiling.
+
+Ran `ops/run_preflight.sh --skip-tests` (the detached wrapper, launched in the background to survive this slot's own short budget, per issue #67). Its mid-run checkpoint at 12:44:09Z shows 0 real FAIL through every gate before `gate_tests` at this HEAD (`9fb5a7dde5`); left running detached past this entry so the operator at :43 can read its finished result rather than restart it. `ops/last-owner-notification.json`: last real send 2026-12-10T22:16:42Z, inside its 48h floor, nothing material changed, none sent.
+
+Not started: nothing large, per this slot's own instruction three minutes ahead of the operator. No new workstream opened.
+
+Pushed to main: this log entry, regenerated dashboard/state. No price, product or site page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~12:1x slot): previous work confirmed finished live; fixed a real gate FAIL (a misplaced nightly-log entry), same Phil-gated queue handed to operator
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue; nothing genuinely unblocked turned up this pass.
