@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~13:4x slot): previous work confirmed finished, same Phil-gated queue handed to operator, preflight left running past this slot's budget
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue, because GitHub's 30 open issues (re-pulled live) are all decision/P0/blocked-on-art, BACKLOG-2026-09-07.md sections 2-6 are each zero-yield, archived, done, or owner-gated, and nothing new turned up this pass.
+
+Attached per Step 0: real `fetch` onto a force-updated origin, `checkout main`, `merge --ff-only` (161 commits), tree clean before this run started. Previous work confirmed finished: the prior `~13:1x` entry's own live preflight run, 0 real FAIL, already pushed; 0 open PRs; last 5 Actions runs on main all `success`.
+
+GitHub's 30 open issues re-pulled live via the API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `BACKLOG-2026-09-07.md` sections 2-6 read directly: room-guide mining lane still the standing zero-yield verdict, sections 3-6 archived, done, or owner-gated. All rotation scripts (`ops/rotate_*.py --check`) re-run this pass: CLEAN across backlog, checkin-log, nightly-log, owner-actions. `OWNER-ACTIONS.md` at 109,061 bytes, still under its 110,000-byte ceiling.
+
+Ran `ops/run_preflight.sh --skip-tests` live, detached. Its mid-run `cycle-signal` checkpoint at 13:45:23Z shows 0 real FAIL through every gate reached so far at this HEAD (`eedf50d647`), but the run had not reached `gate_tests` by this slot's own three-minute budget (last observed on `gate_generator_ownership`, the known-slow git-log-heavy gate). Reporting that plainly as a partial pass, not a full one, per CLAUDE.md 0.4. Left it running detached so the operator at :43 can read its finished result rather than restart it.
+
+Did not start new work: nothing genuinely unblocked beyond the standing queue, and this slot's own instruction is to hand off rather than start something large three minutes ahead of the operator.
+
+Pushed to main: this log entry, the cycle-signal checkpoint, regenerated dashboard/state. No price, product or site page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~13:1x slot): previous work confirmed finished live, same Phil-gated queue handed to operator
 
 Attached per Step 0: arrived with origin/main force-updated 161 commits ahead, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, tree clean before and after, no reset. Working tree had nothing outstanding from prior cycles.
