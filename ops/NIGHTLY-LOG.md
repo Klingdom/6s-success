@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-11, scheduled operator cycle: independently re-verified every lane fresh against the standing Phil-gated queue, no new work, no notification
+
+Did. Attached per Step 0: arrived shallow and detached (151 commits behind a forced-update remote), real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, tree clean throughout. Read CLAUDE.md, BACKLOG-2026-09-07.md in full, STATUS.md sections 0-8, and the tail of ops/NIGHTLY-LOG.md before touching anything.
+
+Verified. `preflight.py --skip-tests` run live to real completion: 0 FAIL, 33 standing warnings, same roster as every recent cycle (no Stripe/SSH credential here, page/deck-art gaps, films-vs-captions not run here). GitHub's 30 open issues re-pulled live via the API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest #67 (2026-12-06), none from Phil; `git log --author=phil` confirms his last real commit is still 2026-11-01, 40 days silent. `inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed clean. `affiliate.py --check`: 165 delivered documents clean, disclosure correct. `room_guide_underperformance.py --check-history` run fresh: every partial/gap row across every room carries a prior-mention citation, mining lane mechanically exhausted, not cited stale. `cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 un-ledgered candidates, 0 stale. All 21 `rotate_*.py --check` scripts clean, nothing due. Checked the three scheduled Routines directly (`list_triggers`): the 3x/hour cadence (PM :10, PM :40, operator :43) is Phil's own 2026-09-10 instruction, not a misconfiguration, and the fix for the redundancy it causes is already filed as issues #42/#67, genuinely Phil-gated (no autonomous session can edit or disable a Routine it did not create).
+
+Went well. Checked rather than cited every lane this operator can reach; all independently confirmed exhausted or clean.
+
+Did not go well. Made the exact mistake the log's own header warns against: appended this entry with `>>`, which put it at the physical end of a 14,000+ line file instead of the top, tripping `gate_nightly_log_ordering` (confirmed live: 1 real FAIL, re-run to completion rather than trusted from a truncated tail). Moved the entry to the top block programmatically (a pure relocation, verified by diff) and re-ran preflight to completion: every gate passed, 31 warnings, 0 FAIL.
+
+Changing next cycle. Nothing.
+
+Next. Same standing Phil-gated queue: OWNER-ACTIONS.md "Start here" and the 30 open issues, none from Phil.
+
+Pushed: this entry, regenerated dashboard/state/deck. No price, product or page touched; IndexNow not applicable. No push notification: last sent 2026-12-10T22:16:42Z about the same issue #42/#67 cadence finding, nothing material changed since.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~12:1x slot): previous work confirmed finished live; fixed a real gate FAIL (a misplaced nightly-log entry), same Phil-gated queue handed to operator
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue; nothing genuinely unblocked turned up this pass.
