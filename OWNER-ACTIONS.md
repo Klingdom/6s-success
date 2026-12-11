@@ -9,7 +9,7 @@ Nothing on this list stops other work.
 **Last measured:** 2026-10-02 UTC, traffic re-measured by a direct database read:
 49 visitors/121 visits/30 days. Earlier corrections accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`; each numbered item's own current status lives in its own entry below, not in this paragraph.
 
-**List reviewed:** 2026-12-10, every item below has been read as of this date. A separate marker, "Last measured" above (issue #38), is the exact sentence the dashboard parses for the real traffic-measurement date; bumping this marker must never imply a fresh database read. Earlier review history accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`.
+**List reviewed:** 2026-12-11, every item below has been read as of this date. A separate marker, "Last measured" above (issue #38), is the exact sentence the dashboard parses for the real traffic-measurement date; bumping this marker must never imply a fresh database read. Earlier review history accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`.
 
 **Deploy-gap and per-item history, 2026-09-04 through 2026-09-25, archived 2026-10-23 by `ops/rotate_owner_actions.py`:** none of it is a standing owner action any more. Current deploy status lives in `STATUS.md`'s `BLOCKER-001`; the one still-open ask this chain ever raised is item 0 below (`VPS_DEPLOY_KEY`). Moved verbatim to `OWNER-ACTIONS-ARCHIVE.md`.
 
@@ -834,40 +834,7 @@ the host, which is why I have not run it for you: if another site's tracker
 points at the public address, it would stop reporting, and that is somebody
 else's analytics to decide about.
 
-### 9. HTTP/2 and HSTS. (www to apex: done by me 2026-09-17, no longer needs you.)
-
-**www to apex is fixed and did not need the proxy.** The site's own nginx config
-(`site/nginx/default.conf`, in Git, shipped by the normal image build and
-`ops/deploy.py`) now answers any `www.` host with a 301 to
-`https://6s-success.com` plus the original path and query. Guarded by
-`ops/tests/test_nginx_www_redirect.py`. The measurement below is kept as the
-reason. HTTP/2 and HSTS still live in Nginx Proxy Manager and remain open, low
-priority.
-
-**Why it matters:** performance and search. Small, and needs the reverse proxy
-config that lives on the VPS.
-
-**Measured 2026-09-03, so this is no longer theoretical.** `https://www.6s-success.com/`
-answers **200 with the whole site**, not a redirect: `www` is a CNAME onto the
-same address and the proxy serves both names. Every one of the 185 pages
-therefore exists at two hostnames. Indexing is protected, because every
-canonical tag and every internal link names the apex, but two things still
-break:
-
-- A Search Console **URL prefix** property for `https://6s-success.com/` does
-  not cover `https://www.6s-success.com/`. Anyone who links to the www form,
-  and anyone who types it, is invisible in the data we are about to start
-  collecting. A **Domain** property would cover both, but that needs a DNS TXT
-  record at the registrar rather than a paste into a file.
-- Any inbound link that lands on www spends its value on a hostname we do not
-  otherwise use.
-
-The fix is one `server` block in the proxy config returning 301 to the apex.
-It is a production reverse-proxy change, which is `devops-sre` and
-`vps-docker-manager` territory, not something an SEO pass should do on its own.
-Also measured the same day: `http://` correctly 301s to `https://`, the site is
-served over **HTTP/1.1 only**, gzip is on, and no `X-Robots-Tag` header is being
-sent, so nothing at the header level is suppressing indexing.
+### 9. HTTP/2 and HSTS. www to apex already fixed by me 2026-09-17 at the code level (`site/nginx/default.conf`, guarded by `ops/tests/test_nginx_www_redirect.py`); HTTP/2 and HSTS still live in Nginx Proxy Manager on the VPS and remain open, low priority. Full 2026-09-03 measurement narrative archived to `OWNER-ACTIONS-ARCHIVE.md`, trimmed 2026-12-11 for the size tripwire.
 
 ### ~~10. Fix the hourly operator routine's own STEP 0.~~ DONE 2026-09-08, see R4 in "Resolved today" above (this item duplicated it). Full text archived to `OWNER-ACTIONS-ARCHIVE.md`.
 

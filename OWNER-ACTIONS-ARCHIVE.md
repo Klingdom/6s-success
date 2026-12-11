@@ -1082,3 +1082,45 @@ step away. No new comment added to issue #42 this cycle, matching its own
 last comment's stated intent; both options above still stand, unchanged.
 
 Closes the single most repeated line in this repository's whole operating history for good, not once. Every prior "redeploy" ask on this list has been a one-time chore that comes back the moment nobody happens to run it by hand for a few days; `CHECKIN-LOG.md`'s last several hourly check-ins each independently landed on "production is behind the repository, deploy" with no session able to act on it. `.github/workflows/deploy.yml` now exists, triggers itself the moment `publish-image.yml` finishes, and runs the exact `ops/deploy.py` a local session already runs by hand: pull the new image, recreate the container, refuse to claim success until production's own build id matches. It does nothing today because no sandbox holds the key to give it. Run `cat ~/.ssh/6s_deploy` on the machine that already has it (installed 2026-09-01), then `gh secret set VPS_DEPLOY_KEY < ~/.ssh/6s_deploy` (or paste the file's contents into Settings -> Secrets and variables -> Actions -> New repository secret, named exactly `VPS_DEPLOY_KEY`) in this repository. After that, every push that changes `site/**` reaches a customer within minutes, unattended, forever. Filed as GitHub issue #35 (`decision`) because it creates the first credential in this repository that gives GitHub Actions direct SSH access to production; recommendation is there, decision is yours. **Measured 2026-09-29: the gap served real 404s to search engines; full account archived to `OWNER-ACTIONS-ARCHIVE.md` now that the item above is closed.** Also, the "corrected 2026-11-02 PM check-in" note this row carried: it had still said the first automatic deploy "is to be verified" when `STATUS.md`'s own BLOCKER-001 and Production Knowledge sections recorded at least five separate automatic deploys confirmed since, most recently build `b150c19629689ad2` at 2026-11-01T22:33:43Z matching repository HEAD with zero commits undeployed; nothing left open on this item.
+
+---
+
+### Item 9 (HTTP/2 and HSTS, www-to-apex redirect), trimmed to a pointer 2026-12-11, scheduled operator cycle
+
+Full narrative below, archived now that `OWNER-ACTIONS.md` crossed its own
+110000-byte tripwire (`gate_living_docs_total_size_tripwire`) and this item's
+own action item (www to apex) has been done since 2026-09-17, leaving mostly
+stale 2026-09-03 measurement narrative as the item's weight.
+
+**www to apex is fixed and did not need the proxy.** The site's own nginx config
+(`site/nginx/default.conf`, in Git, shipped by the normal image build and
+`ops/deploy.py`) now answers any `www.` host with a 301 to
+`https://6s-success.com` plus the original path and query. Guarded by
+`ops/tests/test_nginx_www_redirect.py`. The measurement below is kept as the
+reason. HTTP/2 and HSTS still live in Nginx Proxy Manager and remain open, low
+priority.
+
+**Why it matters:** performance and search. Small, and needs the reverse proxy
+config that lives on the VPS.
+
+**Measured 2026-09-03, so this is no longer theoretical.** `https://www.6s-success.com/`
+answers **200 with the whole site**, not a redirect: `www` is a CNAME onto the
+same address and the proxy serves both names. Every one of the 185 pages
+therefore exists at two hostnames. Indexing is protected, because every
+canonical tag and every internal link names the apex, but two things still
+break:
+
+- A Search Console **URL prefix** property for `https://6s-success.com/` does
+  not cover `https://www.6s-success.com/`. Anyone who links to the www form,
+  and anyone who types it, is invisible in the data we are about to start
+  collecting. A **Domain** property would cover both, but that needs a DNS TXT
+  record at the registrar rather than a paste into a file.
+- Any inbound link that lands on www spends its value on a hostname we do not
+  otherwise use.
+
+The fix is one `server` block in the proxy config returning 301 to the apex.
+It is a production reverse-proxy change, which is `devops-sre` and
+`vps-docker-manager` territory, not something an SEO pass should do on its own.
+Also measured the same day: `http://` correctly 301s to `https://`, the site is
+served over **HTTP/1.1 only**, gzip is on, and no `X-Robots-Tag` header is being
+sent, so nothing at the header level is suppressing indexing.
