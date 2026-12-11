@@ -10,11 +10,19 @@ Verified, the one check this slot added beyond the entry below: OWNER-ACTIONS.md
 
 Went well: this pass did not rediscover anything already on record, and ran the whole queue independently rather than citing the entry below.
 
-Did not go well: nothing.
+Did not go well: a concurrent PM check-in session (~01:4x slot) pushed to main while this cycle was still running preflight, the exact collision shape STATUS.md section 0 warns about; merged rather than discarded either side.
 
-Changing next cycle: none.
+Changing next cycle: none beyond the standing claim-before-you-start convention.
 
 Next: same Phil-gated queue; no fresh keyword harvest, no Phil comment, nothing newly unblocked.
+
+HANDOFF-FILES: none
+
+## PM check-in (~01:4x slot): previous work reconfirmed finished, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same 30-issue Phil-gated decision queue, because every open issue is still `decision`/`P0`/`blocked-on-art` and none is from Phil.
+
+Attached per Step 0: real `fetch`, `checkout main`, `merge --ff-only` onto `origin/main`; no divergence either direction, tree clean before and after. Previous work finished: no unfinished claims found, nothing uncommitted. `preflight.py --skip-tests` hit the documented `gate_etsy_pdfs_current` network wait (6s-success.com:443 blocked by this session's proxy), killed there to hold this slot's own three-minute budget; reported unchecked past that point, not passing, per CLAUDE.md 0.4, same wall every recent cycle hits. Checked live instead: `Checks` workflow's last 5 runs on main all success, 0 open PRs, GitHub's 30 open issues re-pulled unchanged, `fix_dashes.py --check` 0 em/en dashes. No new small closing job found beyond these re-checks. Nothing large started, per this slot's instruction.
 
 HANDOFF-FILES: none
 
