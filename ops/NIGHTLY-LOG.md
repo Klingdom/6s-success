@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-12 (~20:4x slot): independently reconfirmed exhausted via targeted live checks, full preflight left running past the sandbox egress wall
+
+Attached per Step 0: fetch, unshallow, checkout main, ff-only onto origin/main, tree clean throughout.
+
+Verified live rather than cited: `check_sellable.py` 124 of 126 buyable products in Stripe with delivery and a file on disk (2 person-delivered services). `affiliate.py --check` 165 documents clean, disclosure correct. `check_urls.py` 236 of 236 sitemap URLs resolve. All 24 `rotate_*.py --check` CLEAN. `inbox_agent.py --apply`: no mail credential here, reported unchecked. GitHub's 31 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, 0 open PRs. `git log --author=phil` still 2026-11-01, 42 days silent. Latest 5 Actions runs (LinkedIn drafts, Deliver paid orders, Hourly brief, Social drafts, status email) all `success`. `ops/deploy-verdict.json` current as of 2026-12-10; 2 commits pending on `site/`/`Dockerfile` since, both this cycle's own bookkeeping, awaiting the Redeploy click. `check_ledgerium.py`: no Stripe credential, standing gap, isolation untouched.
+
+A full non-skip-tests preflight already completed clean at the ~19:4x slot this hour (0 FAIL, 508/508 tests). This cycle's own `run_preflight.sh --skip-tests` hit the documented sandbox egress wall and was still running when this was written; left running detached rather than killed mid-chain. The targeted checks above independently cover the P0 surface (payments, affiliate, links, deploy) without it.
+
+No new work started: every unblocked lane came back clean, the room-guide mining lane was already re-mined today elsewhere (zero-yield), and all 31 issues remain genuine Phil-gated decisions. Dashboard regenerated: YELLOW, $0/$20,000, $19 all-time, P0 10, need-you 30. Last owner notification within hours of the 48h floor; nothing material changed, none sent.
+
+Next: OWNER-ACTIONS.md "Start here," cheapest first (#64, #58, #46, #67).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 ~20:1x slot: previous work finished and independently reverified live, nothing new unblocked
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue (OWNER-ACTIONS.md, 31 issues), nothing newly unblocked.
