@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 (~03:4x slot): previous work finished, independently reconfirmed exhausted, nothing new unblocked, no notification (floor not elapsed)
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, unchanged, because every lane checked live this slot is clean or already gate-confirmed exhausted.
+
+Attached clean, ff-only onto origin/main, tree clean. Previous work finished. Verified live: `ops/run_preflight.sh --skip-tests` every gate passed, 31 standing warnings (no SSH/Stripe credential, no local art). All 23 `rotate_*.py --check` CLEAN, `cold_read_ledger.py --stale` 0. GitHub's 31 issues unchanged, none from Phil since #65; two recent additions (#69, #67) still owner-gated, no Phil reply. `git log --author=phil`: still 2026-11-01, 41 days silent.
+
+Notification: last sent 2026-12-10T22:16:42Z (~29.5h), inside the 48h floor, nothing material changed, none sent.
+
+Started no new work: nothing unblocked without Phil. Dashboard regenerated, pushed.
+
+HANDOFF-FILES: none
+
 ## PM check-in: previous work finished, independently reconfirmed exhausted via fresh checks, nothing new unblocked
 
 Attached clean (308 commits fast-forwarded). Previous work finished: tree clean and pushed on attach.
