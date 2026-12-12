@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 22:40 slot: previous work finished; notification floor had actually elapsed this slot, claimed and sent it
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue, OWNER-ACTIONS.md "Start here" and the 31 open issues, cheapest first, because nothing checked this slot is unblocked without Phil.
+
+Attached clean, 34 commits ff. Previous work finished: tree clean on arrival. Verified live: run_preflight.sh --skip-tests, 0 real FAIL, 31 standing warnings, cycle_signal clean. GitHub's 31 issues re-pulled: unchanged, decision/P0/blocked-on-art, none from Phil since #65. git log --author=phil still 2026-11-01, 41 days silent.
+
+Real action, not re-confirmation: owner_notify_claim.py --check showed the 48h floor had actually elapsed this slot (last push 2026-12-10T22:16:42Z), the first slot today that was true. Claimed it live (no race), then pushed Phil a direct notification naming the two unclicked Routine-disable links (#42) and the run_preflight.sh substitution (#67), and the real cost (gate_nightly_log_cycle_saturation reading most of today's entries as no-op).
+
+No new work started.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 22:1x slot: previous work finished, reconfirmed fully exhausted live
 
 Attached clean (34 commits ff). Previous work finished: tree clean and pushed on attach.
