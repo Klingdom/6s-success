@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 20:4x slot: previous work finished, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue, OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, unchanged, because every lane checked live this slot is still blocked on Phil.
+
+Attached clean. Ran `ops/run_preflight.sh --skip-tests` to completion (about 4 min, slow step a generator-ownership git log scan, not a hang): 0 real FAIL, 31 warnings, all standing sandbox/credential/art gaps. GitHub's 31 open issues re-pulled live, 0 PRs: unchanged, all decision/P0/blocked-on-art, none from Phil since Nov 1. STATUS.md: Workstreams 1 and 2 still BLOCKED, 3 CLOSED, nothing startable under the WIP cap.
+
+New check: called `update_trigger` on this own routine to test issue #67's fix directly. Refused live again: http_api-created, agents may only self-disable. #67 needs Phil.
+
+No notification: nothing material changed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 ~20:1x slot: previous work finished and independently reverified live, nothing new unblocked
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue (OWNER-ACTIONS.md, 31 issues), nothing newly unblocked.
