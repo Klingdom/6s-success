@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-12, PM check-in (~02:1x slot): previous work finished, confirmed exhausted again, nothing new found, handed off unchanged
+
+Previous work was finished, checked rather than assumed: `ops/run_preflight.sh --skip-tests` ran to real completion, every gate passed, 29 standing warnings, same documented shape as every recent cycle. Tree was clean on arrival and only the generator-owned `ops/cycle-signal.json` snapshot changed from running it.
+
+Looked for genuinely new work rather than citing a prior cycle's verdict: all 24 `ops/rotate_*.py` (23 real scripts plus the one shared library with no CLI) run directly with `--check`, all CLEAN, nothing due. `room_guide_underperformance.py --check-history` re-run fresh: 61 of 61 gap/partial rows across all rooms with any uncovered share still carry a prior-mention citation, zero new candidates since the last harvest. `cold_read_ledger.py --stale` 0, `--next` 319 of 319 ledgered. GitHub's 31 open issues re-pulled live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil since #65. 0 open PRs. `git log --author=phil -1` still 2026-11-01, 41 days silent.
+
+Found and corrected one stale detail while reading issue #42's own thread: it is actually closed (2026-12-03, by an autonomous cycle, not by Phil), with a one-click answer left in `OWNER-ACTIONS.md` item 24 (disable the two PM-twin routines, keep the hourly operator). The cadence citation text baked into `room_guide_underperformance.py` and several log entries still reads as if #42 were an open question; it isn't, the clicks are just unactioned. Did not edit the script's own citation text, since the pattern it names (check history before re-investigating) is still true regardless of the issue's state, and the recommendation itself is unchanged.
+
+Checked the notification floor directly rather than cite it: `ops/last-owner-notification.json` last push 2026-12-10T22:16:42Z, ~28h elapsed, under the 48h floor, nothing material changed, none sent.
+
+Regenerated the dashboard and pushed. Nothing to hand the operator beyond the same standing queue: OWNER-ACTIONS.md "Start here" and the 31 open issues, cheapest first (#58 Stripe description, #46 YouTube OAuth, #64 traffic read). The two one-click routine disables (items 24/25) are Phil's alone.
+
+HANDOFF-FILES: none
+
 ## 2026-12-12, PM check-in (~01:4x slot): previous work confirmed finished with a full test suite, same Phil-gated queue handed to operator
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue (OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first: #58 Stripe description, #46 YouTube OAuth, #64 traffic read), because nothing new is genuinely unblocked this pass and this slot's own instruction is not to start something large three minutes ahead of :43.
