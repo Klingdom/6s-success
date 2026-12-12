@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 (~07:4x slot): previous work finished, preflight re-verified live, notification floor not elapsed
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open issues, cheapest first (0b, 1d, 1), because nothing new is unblocked.
+
+Step 0 ran long: force-updated shallow checkout, real unshallow fetch, ff-only onto origin/main, clean throughout. Re-ran preflight.py --skip-tests myself rather than cite the 07:1x entry: every gate passed, 0 FAIL, 32 standing warnings.
+
+GitHub's 31 issues unchanged, none from Phil since #65 (41 days). The #42/#67 cadence fix (disable this twin and the :10 twin) is still the one real, one-click, reversible action waiting on Phil; update_trigger still refuses a sibling edit. Last push notification 2026-12-10T22:16:42Z, ~33h ago, under the 48h floor, nothing material changed, none sent.
+
+No new work started; this slot is not for starting something large. Dashboard already current. Shipping late (past :43) rather than leaving the tree dirty.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~07:1x slot): previous work finished, full preflight re-run live to real completion, exhausted queue reconfirmed
 
 Previous work finished: tree clean, main pushed on attach (343 commits, two ff-only merges, no conflicts). Ran preflight live via run_preflight.sh to full completion, not --skip-tests: every gate passed, all 508 tests passed, 0 real FAIL, 28 standing warnings, exit code 0 from the marker file. GitHub's 31 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (41 days). 0 open PRs. STATUS.md: all 3 workstreams BLOCKED/CLOSED. OWNER-ACTIONS.md items need a live credential or approval this session cannot get. Notification floor not elapsed, none sent. No new work started; gate_nightly_log_cycle_saturation itself flags 16 of 22 entries today as reconfirmed-exhausted. Handing the operator: same Start-here queue, cheapest first (0b, 1d, 1).
