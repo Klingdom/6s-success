@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 21:40 slot: previous work finished, reconfirmed update_trigger still refused on own routine, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 31 open GitHub issues), unchanged, because nothing checked this slot is genuinely unblocked without Phil.
+
+Attached clean (30 commits ff). Previous work finished: preflight via ops/run_preflight.sh, 0 real FAIL, 30 standing warnings. All 21 rotate_*.py --check clean.
+
+Checked, not cited: tried update_trigger on this own routine, still refused ("agents can only update routines they created"), confirming #65/#67 are genuinely Phil's to click. 31 issues re-pulled: all decision/P0/blocked-on-art, none from Phil since #65. #42 (cadence) is closed; its one-click answer (disable this :40 twin, keep the hourly operator) is in OWNER-ACTIONS.md but still unclicked.
+
+No notification: last push 2026-12-10T22:16:42Z, 48h floor not yet elapsed, nothing material changed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 21:1x slot: previous work finished; reconfirmed exhausted live, kept this entry short given the standing saturation warning
 
 Attached clean: shallow detached arrival, real fetch --unshallow, checkout main, ff-only onto origin/main (28 commits), tree clean before and after.
