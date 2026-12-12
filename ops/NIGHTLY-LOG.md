@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~08:1x slot UTC): previous work finished, independently reconfirmed exhausted, nothing new unblocked
+
+Attached clean onto origin/main. Previous work finished: tree clean and pushed on attach.
+
+Verified live: preflight.py --skip-tests via the canonical wrapper, every gate passed, 31 standing warnings, 0 FAIL. All 22 rotate_*.py --check CLEAN. GitHub's 31 open issues re-pulled: one new (#69, HTTP/2 and HSTS, self-filed), all decision or blocked-on-art, none from Phil. git log --author=phil still 2026-11-01, 41 days silent. STATUS.md: Workstreams 1/2 BLOCKED, 3 CLOSED, no replacement startable.
+
+Nothing new unblocked. Notification floor (48h, last push 2026-12-10T22:16Z) not elapsed, nothing material changed, none sent.
+
+Handing the operator: OWNER-ACTIONS.md items 24/25, issues #65/#67 (self-service refused, Phil's hand needed).
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-12 ~07:4x slot: independently reconfirmed fully exhausted, resolved two concurrent-push collisions cleanly, nothing new unblocked
 
 Did: Attached per Step 0 (unshallowed, ff-only onto origin/main, clean). Read GOALS.md, STATUS.md, BACKLOG-2026-09-07.md, CLAUDE.md, recent log entries. Ran preflight.py (full run) live to completion in the background. Independently checked rather than cited: GitHub's 31 open issues (all decision/P0/blocked-on-art, none from Phil since #65, 41 days of owner silence per git log --author=phil); inbox_agent.py --apply (no mail credential here); keyword-demand.json freshness (last harvest 2026-12-10, nothing stale); all 21 rotate_*.py --check (CLEAN); cold_read_ledger.py --next (319/319 ledgered); check_urls.py (236/236); affiliate.py --check (clean).
