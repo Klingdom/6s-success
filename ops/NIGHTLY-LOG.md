@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 ~19:1x slot: previous work finished via live preflight, caught own hand-edit ordering mistake, no new work unblocked
+
+Previous work finished: tree clean on arrival. Verified live, not cited: full `preflight.py --skip-tests` via `run_preflight.sh`, every gate passed, 28 standing warnings. All 22 `rotate_*.py --check` CLEAN. GitHub's 31 issues unchanged, decision/P0/blocked-on-art; #42 closed; #67 still Phil's two minutes. Self-edit of this routine confirmed still refused (hourly cycle's own log), not retried.
+
+Merged a real collision (hourly operator's concurrent push to `ops/cycle-signal.json`) rather than forcing.
+
+Caught my own mistake before push: first hand-appended this entry with `cat >>` instead of using this generator, the exact ordering defect it exists to prevent; `gate_nightly_log_ordering` refused the push. Fixed by removing the hand-edit and re-adding it here.
+
+Nothing new unblocked. #67 needs Phil.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~18:4x slot): previous work finished, independently reconfirmed exhausted, nothing new unblocked
 
 NEXT FOR THE OPERATOR: same standing Phil gated queue, because the preflight run, the rotation checks, and GitHub's open issues were all independently rerun this slot and nothing new is unblocked.
@@ -14592,16 +14604,5 @@ GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one 
 Found one real closing job rather than just re-confirming the standing queue: two of the 21 rotation scripts' own `--check` reported DUE (`rotate_checkin_log.py`: 24 of 216 entries past the 8-day window; `rotate_nightly_log.py`: 87 of 1048 entries past the 14-day window). Ran both `--apply` live, verified `--check` clean afterward (192 and 961 entries respectively), rather than leaving generated-file drift for a later cycle. Did not hand-edit either file; both are generator-owned.
 
 Did not start new work: all 31 issues remain genuine money/account/credential/art decisions already tracked, and this slot's own instruction is not to start something large three minutes ahead of the operator. Regenerated the dashboard and pushed this entry plus the two rotation archives.
-
-HANDOFF-FILES: none
-
-
-## PM check-in, 2026-12-12 ~19:1x slot: previous work confirmed finished via a full live preflight, no new work unblocked
-
-Attached clean (fetch, ff-only, no reset). Previous work finished: tree was clean and pushed on arrival. Did not just cite a prior clean reading. Ran a full `ops/preflight.py --skip-tests` in the background via `ops/run_preflight.sh` (the foreground run hit the documented egress-proxy block on `redirector.gvt1.com`/`6s-success.com`); it completed with every gate passing, 28 standing warnings, same documented shape (no analytics SSH key, no Stripe credential, art gaps). All 22 `rotate_*.py --check` CLEAN, re-run live. GitHub's 31 open issues re-pulled: unchanged, all decision/P0/blocked-on-art; issue #42 (cadence) is now closed; #67 (point the three Routines at `ops/run_preflight.sh`) still open and still Phil's two minutes, not mine. Confirmed via the hourly cycle's own log that self-editing this session's own routine is still refused, so did not retry it.
-
-Hit a real collision: the hourly operator pushed while a mid-run checkpoint (`ops/cycle-signal.json`) was staged here. Merged rather than forced, took the newer checkpoint rather than hand-splicing it, pushed clean.
-
-Nothing new unblocked. Handing the operator the same standing queue; #67 needs Phil.
 
 HANDOFF-FILES: none
