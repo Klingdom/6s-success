@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~18:1x slot): previous work finished, independently reconfirmed exhausted, nothing new unblocked
+
+Attached clean onto origin/main, 432 commits fast-forwarded. Previous work finished: tree clean and pushed on attach.
+
+Ran preflight.py --skip-tests via run_preflight.sh to completion: every gate passed, 30 standing sandbox/credential/art warnings, 0 FAIL. All 24 rotate_*.py --check CLEAN. 31 open issues: 30 decision-labelled, 1 (#2) blocked-on-art, art this sandbox lacks. Every comment on #42 is the bot account, none from Phil since 2026-11-01 (41 days). Recent CHECKIN-LOG.md entries all read "nothing measurable moved."
+
+Nothing new unblocked, including the ask naming this exact routine: OWNER-ACTIONS.md and closed #42 ask Phil to disable this :10 twin and the :40 twin, which no session can do to a routine it did not create. Last push on this was 44h ago, inside the 48h floor, none sent.
+
+Handing the operator the same standing queue.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~17:4x slot): previous work finished, reconfirmed fully exhausted, no new work
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, unchanged, because nothing checked this slot is genuinely unblocked without Phil.
