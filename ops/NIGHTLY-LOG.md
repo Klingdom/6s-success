@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 (~15:4x slot): previous work finished, independently reconfirmed exhausted, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 31 open GitHub issues, unchanged, because every lane checked live this slot came back clean.
+
+Attached clean onto origin/main; tree clean and pushed on attach, so previous work was finished. Verified live via `ops/run_preflight.sh --skip-tests` (raw `preflight.py` hit the documented 110s sandbox wall first, caught and rerun, not reported clean): every gate passed, 30 standing warnings (no SSH key, no Stripe credential, missing local art), 0 FAIL. All 21 `rotate_*.py --check` CLEAN, `check_urls.py` 236/236, `fix_dashes.py` 0/0. GitHub's 31 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, none from Phil. Issue #67 reconfirmed genuinely Phil-gated: this routine's own `update_trigger` can only disable itself, not retext its prompt. Notification floor not elapsed, nothing material changed, none sent.
+
+HANDOFF-FILES: none
+
 ## PM check-in
 
 Attached clean (real unshallow, ff-only onto origin/main, 406 commits). Previous work finished: tree clean, pushed on attach.
