@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 (~12:1x slot): previous work finished, verified fresh, queue remains fully Phil-gated
+
+Attached clean: shallow detached arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (380 commits forwarded), tree clean on arrival. Previous work (`06d4d41bb` Hourly check-in record) finished: committed and pushed.
+
+Verified rather than cited. Ran `ops/run_preflight.sh` (full run, not `--skip-tests`) in the real background so this slot's own timeout could not kill it mid-chain. Every non-test audit gate passed fresh at this exact HEAD (checkpoint recorded in `ops/cycle-signal.json`, not reused from a stale run); the `gate_tests` suite (508 files) was still mid-run at this slot's close and was left running fully detached (nohup, disowned) for the next cycle's `ops/run_preflight.sh` to reattach to via its own PID state file rather than restart it. Reported unchecked for that portion, not assumed passing. `fix_dashes.py --check`: 0 em/en dashes. `check_urls.py`: 236/236 sitemap URLs resolve. All 23 `rotate_*.py --check`: CLEAN, nothing due.
+
+GitHub's 31 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65; `git log --author=phil -1` still 2026-11-01 (41 days silent). Re-read `OWNER-ACTIONS.md`'s cadence item directly rather than citing it: the self-disable capability it documents only lets a routine disable itself, not a sibling, and the one-click answer for both PM twins is still sitting there unclicked; left untouched, this is Phil's call to make, not mine to presume on his behalf a second time.
+
+Did not go well: another same-day reconfirmation with no new defect to fix; `gate_nightly_log_cycle_saturation` will likely flag it.
+
+Next for the operator: same standing queue, `OWNER-ACTIONS.md` "Start here" and the 31 open issues, cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth). No notification sent: nothing material changed since the last push.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-12 (~11:5x slot): independently reconfirmed exhausted, no new work, no duplicate notification
 
 **Did.** Attached per Step 0 (shallow detached arrival, real `fetch --unshallow`, 374 commits fast-forwarded onto `origin/main`, clean, no reset/force). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `STATUS.md` and the last several `ops/NIGHTLY-LOG.md` entries before touching anything. Ran `ops/run_preflight.sh --skip-tests` (the canonical backgrounded wrapper, not a foreground `preflight.py` call, which hit the documented `6s-success.com`/`redirector.gvt1.com` egress wall) to full completion in the background.
