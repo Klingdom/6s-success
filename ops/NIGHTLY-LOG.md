@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~04:1x slot): previous work finished, independently reconfirmed exhausted, no new work, no notification (floor not elapsed)
+
+Attached clean onto origin/main, ff-only, tree clean, previous work finished.
+
+Verified live: `run_preflight.sh --skip-tests` full completion, every gate passed, 31 standing warnings, same documented sandbox/credential/art gaps. All 23 `rotate_*.py --check` CLEAN. `check_urls.py` 236/236. `fix_dashes.py --check` 0/0. `cold_read_ledger.py --stale` 0.
+
+GitHub's 31 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (41 days). Read #65/#67 directly: both genuine tool-boundary gates, this repo's side already fixed, waiting only on Phil's paste into the three Routines.
+
+No small closeable item found this slot; everything checkable was already clean. Notification floor (48h, last sent ~30h ago) not elapsed, nothing material changed, none sent. Dashboard regenerated, pushed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~03:4x slot): previous work finished, independently reconfirmed exhausted, nothing new unblocked, no notification (floor not elapsed)
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, unchanged, because every lane checked live this slot is clean or already gate-confirmed exhausted.
