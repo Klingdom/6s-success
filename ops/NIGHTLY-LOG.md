@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-12 (~19:4x slot): full non-skip-tests preflight pass, independently reconfirmed exhausted
+
+**Did:** Attached per Step 0 (fetch, real unshallow, ff-only onto origin/main, 806 commits, clean). Read BACKLOG-2026-09-07.md, STATUS.md, OWNER-ACTIONS.md and the last log entries before touching anything. Ran the full `ops/preflight.py` via the canonical `ops/run_preflight.sh` wrapper, not `--skip-tests`, to real completion: 0 FAIL, all 508 tests passed, 28 standing documented warnings. Regenerated the dashboard.
+
+**Verified, not cited:** GitHub's 31 open issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil (last commit 2026-11-01, 41 days silent; sampled comments on #42/#67/#64/#58/#53/#45, zero non-bot replies). 0 open PRs. All 24 `rotate_*.py --check` CLEAN. `affiliate.py --check` 165 docs clean. `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `cold_read_ledger.py --stale` 0, `check_sellable.py` 124/126 (2 person-delivered services), `check_video_standard.py` 114/114, `b9_claims.py --status` zero undiagnosed rooms. Room-guide/keyword-gap lane already re-checked earlier today against a fresh harvest: 61/61 rows cited, zero-yield. CI healthy: Checks, Deploy and Publish-image all last green. This session can see the two PM-twin routines in its own trigger list but deliberately did not touch them: disabling one is Phil's own click, not an automated firing's decision.
+
+**Went well:** A genuine full (non-skip-tests) preflight pass, not truncated by a foreground timeout, using the documented detached wrapper.
+
+**Did not go well:** Nothing new to fix; the backlog's unblocked lanes are genuinely exhausted today, same as recent cycles.
+
+**Changing next cycle:** Nothing; no new defect class found.
+
+**Next:** OWNER-ACTIONS.md "Start here" and the 31 open issues, cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 ~19:1x slot: previous work finished via live preflight, caught own hand-edit ordering mistake, no new work unblocked
 
 Previous work finished: tree clean on arrival. Verified live, not cited: full `preflight.py --skip-tests` via `run_preflight.sh`, every gate passed, 28 standing warnings. All 22 `rotate_*.py --check` CLEAN. GitHub's 31 issues unchanged, decision/P0/blocked-on-art; #42 closed; #67 still Phil's two minutes. Self-edit of this routine confirmed still refused (hourly cycle's own log), not retried.
