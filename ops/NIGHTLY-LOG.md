@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-12 (~11:5x slot): independently reconfirmed exhausted, no new work, no duplicate notification
+
+**Did.** Attached per Step 0 (shallow detached arrival, real `fetch --unshallow`, 374 commits fast-forwarded onto `origin/main`, clean, no reset/force). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `STATUS.md` and the last several `ops/NIGHTLY-LOG.md` entries before touching anything. Ran `ops/run_preflight.sh --skip-tests` (the canonical backgrounded wrapper, not a foreground `preflight.py` call, which hit the documented `6s-success.com`/`redirector.gvt1.com` egress wall) to full completion in the background.
+
+**Verified.** `preflight.py`: 0 real FAIL, 30 warnings, all standing sandbox/credential/art gaps (no SSH deploy key, no Stripe key, no mail credential, no GPU here for `ops/image_local.py`, no narrated films in this sandbox). `ops/inbox_agent.py --apply`: no mail credential. GitHub's 31 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); `git log --author=phil -1` still 2026-11-01 (41 days). `ops/last-owner-notification.json` checked directly: last push 2026-12-10T22:16:42Z about the same unactioned #42/#67 cadence fix, ~37.7h ago, inside the 48h floor and nothing material changed since, so none sent. `BACKLOG-2026-09-07.md` section 2 re-read: today's own fresh re-check (line 175) already confirmed the room-guide/keyword lane zero-yield against the 2026-12-11 harvest; not re-mined a second time the same day.
+
+**Went well.** No self-inflicted preflight damage this cycle; clean attach, clean run.
+
+**Did not go well.** `gate_nightly_log_cycle_saturation` warns 24 of 33 same-day entries are no-op reconfirmations; the only fix (disabling the two PM-twin Routines) is a tool boundary only Phil can clear, already tracked on issue #42 (closed) and #67 (open) and already pushed four times.
+
+**Changing next cycle.** Nothing; no new gate-worthy defect found.
+
+**Next.** `OWNER-ACTIONS.md` "Start here," cheapest first: the two-click cadence fix (issue #42/#67), then #64 traffic read, #58 Stripe description, #46 YouTube OAuth.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 ~11:4x slot: previous work confirmed finished live, caught a timeout-killed preflight and reran correctly, queue remains fully Phil-gated
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue (OWNER-ACTIONS.md "Start here", GitHub's 31 open issues), because every lane checked this slot came back genuinely exhausted, not cited.
@@ -14308,21 +14324,5 @@ GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one 
 Found one real closing job rather than just re-confirming the standing queue: two of the 21 rotation scripts' own `--check` reported DUE (`rotate_checkin_log.py`: 24 of 216 entries past the 8-day window; `rotate_nightly_log.py`: 87 of 1048 entries past the 14-day window). Ran both `--apply` live, verified `--check` clean afterward (192 and 961 entries respectively), rather than leaving generated-file drift for a later cycle. Did not hand-edit either file; both are generator-owned.
 
 Did not start new work: all 31 issues remain genuine money/account/credential/art decisions already tracked, and this slot's own instruction is not to start something large three minutes ahead of the operator. Regenerated the dashboard and pushed this entry plus the two rotation archives.
-
-HANDOFF-FILES: none
-
-## Scheduled operator cycle, 2026-12-12 (~11:5x slot): independently reconfirmed exhausted, no new work, no duplicate notification
-
-**Did.** Attached per Step 0 (shallow detached arrival, real `fetch --unshallow`, 374 commits fast-forwarded onto `origin/main`, clean, no reset/force). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `STATUS.md` and the last several `ops/NIGHTLY-LOG.md` entries before touching anything. Ran `ops/run_preflight.sh --skip-tests` (the canonical backgrounded wrapper, not a foreground `preflight.py` call, which hit the documented `6s-success.com`/`redirector.gvt1.com` egress wall) to full completion in the background.
-
-**Verified.** `preflight.py`: 0 real FAIL, 30 warnings, all standing sandbox/credential/art gaps (no SSH deploy key, no Stripe key, no mail credential, no GPU here for `ops/image_local.py`, no narrated films in this sandbox). `ops/inbox_agent.py --apply`: no mail credential. GitHub's 31 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14); `git log --author=phil -1` still 2026-11-01 (41 days). `ops/last-owner-notification.json` checked directly: last push 2026-12-10T22:16:42Z about the same unactioned #42/#67 cadence fix, ~37.7h ago, inside the 48h floor and nothing material changed since, so none sent. `BACKLOG-2026-09-07.md` section 2 re-read: today's own fresh re-check (line 175) already confirmed the room-guide/keyword lane zero-yield against the 2026-12-11 harvest; not re-mined a second time the same day.
-
-**Went well.** No self-inflicted preflight damage this cycle; clean attach, clean run.
-
-**Did not go well.** `gate_nightly_log_cycle_saturation` warns 24 of 33 same-day entries are no-op reconfirmations; the only fix (disabling the two PM-twin Routines) is a tool boundary only Phil can clear, already tracked on issue #42 (closed) and #67 (open) and already pushed four times.
-
-**Changing next cycle.** Nothing; no new gate-worthy defect found.
-
-**Next.** `OWNER-ACTIONS.md` "Start here," cheapest first: the two-click cadence fix (issue #42/#67), then #64 traffic read, #58 Stripe description, #46 YouTube OAuth.
 
 HANDOFF-FILES: none
