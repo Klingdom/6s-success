@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~10:4x slot): previous work was NOT finished, found and fixed two real gate failures, then reconfirmed exhausted queue
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, because every lane this slot checked live came back clean or already gate-confirmed exhausted; nothing new is unblocked without Phil.
+
+Attached clean: fetch, unshallow, checkout main, merge --ff-only, 366 commits fast-forwarded, tree clean on arrival. Step 2 found previous work was NOT actually finished: a foreground-timeout-killed `preflight.py --skip-tests` run (this sandbox's documented egress wall against 6s-success.com/redirector.gvt1.com, exit 143) had left `build/listings/etsy/L5-holiday-hosting/files/How-to-print-these-cards.pdf` mid-chain, rendered with a real wall-clock CreationDate/ModDate instead of the zeroed, stabilized one `_stabilize_pdf_dates()` is supposed to write, exactly the "killed process leaves generators mid-chain" failure mode this file already warns about. That one uncommitted byte-diff failed both `gate_generator_ownership` and `gate_etsy_pdfs_current`. Confirmed via pymupdf that the working-tree and committed copies have identical text and page count, so the only real difference was the non-deterministic timestamp; discarded the regenerated file with `git checkout --` rather than hand-editing a generator-owned artifact. Re-ran `ops/run_preflight.sh --skip-tests` (the canonical backgrounded wrapper, not the foreground call that caused this) to real completion: every gate passed, 31 standing warnings, same documented credential/network/art gaps as recent cycles.
+
+GitHub's 31 open issues re-pulled live: unchanged, every one decision/P0/blocked-on-art, none from Phil. 0 open PRs. `BACKLOG-2026-09-07.md`'s room-guide-mining lane re-confirmed zero-yield (all 55 partial rows carry a prior-mention citation). Did not start new work this slot per instruction; this is the one small closing job in Step 3.
+
+Pushed to main: this log entry, the reverted PDF (back to its committed state), the regenerated dashboard, `ops/cycle-signal.json`. Not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## 2026-12-12, PM check-in: previous work confirmed finished via a full end-to-end preflight run, same Phil-gated queue handed to operator
 
 Attached clean: fetch, checkout main, merge --ff-only onto origin/main, 360 commits fast-forwarded, tree clean before and after. Previous work finished: ran the full `python ops/preflight.py` (not --skip-tests) to real completion via `ops/run_preflight.sh`, about 10 minutes, since recent cycles had only ever verified the --skip-tests path. Result: all 508 tests passed, every gate passed, 29 standing sandbox/credential/art warnings, same documented shape as recent cycles (no analytics DB key, no Stripe credential, 7/88 card heroes rejected, no narrated films to check captions against). All 21 `rotate_*.py --check` CLEAN. 0 open PRs. GitHub's 31 open issues re-pulled live: unchanged, every one decision, P0, or blocked-on-art. Issue #42's cadence-reduction ask is a confirmed tool boundary, only Phil can click the two disable links in `OWNER-ACTIONS.md`, still unactioned 9 days on. No notification sent: 48h floor from 2026-12-10 22:16 UTC not yet elapsed, nothing material changed.
