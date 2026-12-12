@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 (~06:4x slot): previous work finished, reconfirmed exhausted, preflight unchecked this slot (timed out, not re-run to avoid operator collision)
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 31 open GitHub issues, cheapest first (#64, #58, #46), because every lane checked live this slot came back clean or already exhausted.
+
+Attached clean, tree clean on arrival, previous work finished. Verified live: all 24 rotate_*.py --check CLEAN. GitHub's 31 issues re-pulled: unchanged, all decision/P0/blocked-on-art. Confirmed #42 closed; #67 (routine wrapper) still open, update_trigger re-confirmed refused on all three live routines (created_via http_api, unedited since 2026-09-10). Last Phil commit still 2026-11-01, 41 days silent. Dashboard already current, nothing stale.
+
+Gap: run_preflight.sh --skip-tests was killed by sandbox timeout (exit 143) before completing. Not re-run, to avoid colliding with the operator firing at :43. Reporting preflight unchecked this slot, not passing.
+
+Notification floor (48h, last push ~32h ago) not elapsed, nothing material changed, none sent.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~06:1x slot): previous work finished, reconfirmed exhausted, closed one small hygiene warning, no notification
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first (#64, #58, #46).
