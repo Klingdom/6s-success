@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~08:4x slot): previous work finished, independently reconfirmed exhausted, nothing new unblocked
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 31 open GitHub issues, cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth), because every lane checked live this slot is clean or already gate-confirmed exhausted.
+
+Attached clean, 0 commits behind. Previous work finished: tree clean and pushed on attach. Verified live via `ops/run_preflight.sh`: 0 real FAIL, 30 standing warnings. All 23 rotators CLEAN. `check_urls.py` 236/236, `fix_dashes.py --check` 0/0.
+
+GitHub's 31 issues unchanged, none from Phil since the 2026-12-10T22:16:42Z notification. Issue #67 (Routines' STEP 2/6 fix) still unactioned; so is OWNER-ACTIONS.md's ask to disable this routine's own `:40`/`:10` twins. `gate_nightly_log_cycle_saturation`: 18 of today's 25 entries read as no-new-work, same cost already tracked, not new.
+
+Notification floor not elapsed, nothing material changed, none sent. Dashboard regenerated, pushed.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~08:1x slot UTC): previous work finished, independently reconfirmed exhausted, nothing new unblocked
 
 Attached clean onto origin/main. Previous work finished: tree clean and pushed on attach.
