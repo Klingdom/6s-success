@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-12 (~22:4x slot): reconfirmed fully exhausted live, correctly avoided a duplicate owner notification
+
+**Did:** Attached per Step 0 (fetch, unshallow, ff-only, 37 commits). Read GOALS.md, BACKLOG-2026-09-07.md sections 2-7, ROADMAP-2026-2029.md, CLAUDE.md, last log entries. Ran preflight.py --skip-tests live, backgrounded past the sandbox foreground wall, to full completion.
+
+**Verified:** Every gate passed, 32 standing warnings, 0 FAIL (same documented sandbox gaps: no local heroes/photos, no EPUB images, no narrated films). All 21 rotate_*.py CLEAN. check_urls.py 236/236. fix_dashes.py 0/0. affiliate.py 165 docs clean. cold_read_ledger.py 0 stale. room_guide_underperformance.py --check-history fresh: every remaining partial row still carries a prior citation, lane exhausted. GitHub's 31 open issues re-pulled live: unchanged, decision/P0/blocked-on-art, none from Phil since #65 (41+ days); git log --author=phil still 2026-11-01. 0 open PRs, checks.yml green x5. inbox_agent.py: no mail credential here, unchecked. BACKLOG sections 2-6: keyword-gap lane zero-yield, decks/images fully archived or Phil-gated (C5, C6), owner-gate table unchanged.
+
+**Went well:** A concurrent PM check-in pushed mid-cycle; merged cleanly, one conflict on generated cycle-signal.json resolved by taking the newer checkpoint, no force/reset. That sibling had already sent this slot's overdue owner notification on #42/#67, so this cycle correctly sent none, avoiding a duplicate.
+
+**Did not go well:** Same fully Phil-gated state as every recent cycle; nothing new to fix beyond the standing queue.
+
+**Changing next cycle:** None.
+
+**Next:** OWNER-ACTIONS.md "Start here" and issue #67 (the one-click Routine fix), unchanged.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 22:40 slot: previous work finished; notification floor had actually elapsed this slot, claimed and sent it
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue, OWNER-ACTIONS.md "Start here" and the 31 open issues, cheapest first, because nothing checked this slot is unblocked without Phil.
