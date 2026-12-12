@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-12 (~16:4x slot)
+
+Did: Attached per Step 0 (fetch, unshallow, checkout main, ff-only onto origin/main, 418 commits, clean). Read BACKLOG-2026-09-07.md, GOALS.md and the last four NIGHTLY-LOG.md entries fresh rather than cited. Tried to act on issue #67 directly rather than just note it again: called update_trigger on trig_011oe2y7KR3AiPxUTd6b9P6c with the ops/run_preflight.sh substitution. Refused live, confirmed with the exact reason rather than assumed: "this routine was created via http_api, not by an agent... Agents can only update routines they created." Checked the inbox (PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply): no mail credential here, unchecked rather than assumed clean. Ran ops/run_preflight.sh --skip-tests to real completion (it attached to an already-running preflight.py from this same cycle's own earlier foreground-timeout attempt, per the wrapper's own documented ATTACH behavior, rather than starting a second concurrent run). All 21 rotate_*.py --check: CLEAN. Regenerated the dashboard.
+
+Verified: preflight's own exit line read directly: "every gate passed, 31 warning(s) worth a read", 0 FAIL, all standing documented sandbox/credential/art gaps (no SSH key, no Stripe credential, no narrated films, missing local art). Pulled GitHub issues live: 31 open, every one decision/P0/blocked-on-art, none from Phil; last real Phil commit still 2026-11-01 (41 days). ops/last-owner-notification.json checked directly: last push 2026-12-10T22:16:42Z, about 42.5h ago, inside the 48h floor, same topic, nothing material changed, so none sent this cycle.
+
+Went well: did not just trust the prior cycles' "update_trigger refuses" claim; called it myself this cycle and got the same refusal with its exact wording, so the record now rests on a fresh check rather than a carried-forward one.
+
+Did not go well: gate_nightly_log_cycle_saturation flagged 30 of 47 same-day entries as reconfirmed-exhausted; this is another one, and the fix for that (issue #42/#67) is itself the thing just reconfirmed as un-actionable from here.
+
+Changing next cycle: nothing; no lane below the standing Phil-gated queue is unblocked.
+
+Next: standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues, cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~16:1x slot): previous work finished, reconfirmed exhausted, dashboard regenerated
 
 Attached clean onto origin/main (416 commits fast-forwarded on arrival); tree clean, main pushed, so previous work was finished. Verified live rather than cited: `ops/run_preflight.sh --skip-tests` to real completion, every gate passed, 33 standing warnings (no SSH key, no Stripe credential, missing local art, no narrated films), 0 FAIL. Ran all 21 `rotate_*.py --check` myself: all CLEAN, nothing due (`rotate_backlog_journal_core.py` is a shared library with no CLI, not a bug). Re-pulled all 31 open GitHub issues live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil since #65; last real Phil commit still 2026-11-01 (41 days). Regenerated the dashboard (`ops/dashboard.py`) as required every cycle: timestamp and commit counts moved, revenue correctly carried forward and reachability correctly marked unconfirmed since no Stripe/SSH credential exists here, no fabricated figures.
