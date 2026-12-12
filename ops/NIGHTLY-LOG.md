@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle: re-verified the exhausted Phil-gated queue fresh rather than cited, confirmed this sandbox has no GPU either
+
+Did: attached to main per Step 0 (unshallow, ff-only, tree clean). Ran python ops/preflight.py live to full completion: every gate passed, 0 real FAIL, 28 standing warnings, same shape as recent cycles. Re-pulled all 30 open GitHub issues live: unchanged roster, all decision/P0/blocked-on-art, none from Phil since 2026-11-01 (40+ days, confirmed by git log and by reading recent comments on five issues, all the bot account). Re-checked keyword-harvest timestamps instead of citing them: global ran 2026-12-11T04:33Z, US 2026-12-10T00:21Z, neither file changed since, so the room-guide mining lane stays zero-yield. Ran inbox_agent.py --apply: no mail credential, unchecked not clean. Checked this sandbox's own memory/GPU directly (13 GiB free, no GPU device) to confirm local image generation cannot run here either, a question never actually measured for this sandbox before.
+
+Verified: a concurrent PM check-in's log-rotation commit collided with preflight's own mid-run cycle-signal checkpoint while pushing; resolved by merge, keeping the newer, more complete note.
+
+Went well: every finding this cycle was freshly re-verified, not cited, including "no GPU here."
+
+Did not go well: the same cycle-signal push collision several recent cycles have hit, cheap but recurring.
+
+Changing next cycle: nothing structural.
+
+Next: same Phil-gated queue (30 issues); a new candidate needs a fresh harvest or a Phil decision.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle: re-verify exhausted queue end to end, recover a mid-run push race cleanly
 
 **Did:** Attached per Step 0 (real fetch, origin force-updated, checkout main, ff-only merge, tree clean). Ran `bash ops/run_preflight.sh --skip-tests` live to full completion: every gate passed, 0 real FAIL, 30 standing warnings, same documented shape as recent cycles. A concurrent session pushed mid-run; rebased the checkpoint commit onto it cleanly rather than force. Checked affiliate compliance directly (clean, 165 delivered documents carry no link). Pulled all 31 open GitHub issues live; every comment on the six with prior discussion is from the repository's own account, none a distinct human reply; `git log --author=phil` still shows 2026-11-01, 41 days silent. Re-ran `ops/room_guide_underperformance.py --check-history` live: every row still carries a prior-mention citation, no fresh harvest since 04:48-04:54 UTC this morning, lane remains zero-yield. Ran `ops/inbox_agent.py --apply`: no mail credential here, reported unchecked. Read OWNER-ACTIONS.md items 7-18 in full: every open item is a genuine money/account/credential/legal decision already tracked as its own issue; nothing closeable without Phil.
