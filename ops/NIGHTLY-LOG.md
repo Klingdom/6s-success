@@ -2,6 +2,34 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-12, PM check-in (~01:4x slot): previous work confirmed finished with a full test suite, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue (OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first: #58 Stripe description, #46 YouTube OAuth, #64 traffic read), because nothing new is genuinely unblocked this pass and this slot's own instruction is not to start something large three minutes ahead of :43.
+
+Attached per Step 0: arrived shallow and detached, `git fetch --unshallow` ran for real (787 commits of history pulled in, confirmed by `git rev-parse --is-shallow-repository` reading `false` afterward, not assumed), checkout main, merge --ff-only onto origin/main, tree clean before starting. Previous work finished, checked rather than assumed: ran the full `ops/run_preflight.sh` (not `--skip-tests`) end to end this time, including `gate_tests`'s 508-test suite, 0 real FAIL, 28 warnings read individually and all the same documented shape as every recent cycle (no `/root/.ssh/6s_deploy` key so traffic/affiliate T2 is UNCHECKED not zero, no Stripe credential so delivery is UNCHECKED, 11/20 room pages leading on the book's zone-map drawing not a photo, 7/88 card heroes rejected, no narrated films here to check against captions). All 24 `ops/rotate_*.py` run directly with `--check`: 23 real scripts CLEAN, the 24th (`rotate_backlog_journal_core.py`) is a shared library with no CLI, confirmed by reading it, not a rotation script that silently did nothing.
+
+GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one decision/P0/blocked-on-art, none from Phil since #65. 0 open PRs. `git log --author=phil -1` still 2026-11-01. Checked the notification floor directly rather than citing a prior cycle's reading: `ops/last-owner-notification.json` last push 2026-12-10T22:16:42Z about the unactioned #42/#67 cadence fix (this very `:40` twin slot, confirmed again this cycle: `update_trigger` is not mine to call on a routine I did not create), 27.4h elapsed at check time, under the 48h floor, nothing material changed since, so none sent.
+
+Collided once with the hourly operator, handled per Step 8: `origin/main` had moved on while preflight ran (the operator's own `:43` check-in commit, then the scheduled operator cycle logged just below), merged with `--ff-only` first, then a real `git merge` once origin/main diverged again; resolved the resulting conflict in this file by keeping both entries rather than discarding either, moved both to the top (newest-first, as this file's own header requires; an earlier version of this entry had wrongly appended both to the end of the file), and regenerated the dashboard/state files from the merged tree instead of hand-resolving them.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle: fresh checkout attached, preflight run to real completion, queue independently reconfirmed exhausted, no new work
+
+Did: unshallowed and attached cleanly to origin/main (285 commits), no conflict. Ran `ops/run_preflight.sh --skip-tests` backgrounded past the sandbox's foreground timeout to real completion. Re-pulled GitHub issues, PRs, Phil's commit history and the rotation scripts live rather than citing a prior cycle. Checked whether the two PM-twin routines issue #42/#67 ask Phil to disable are still both enabled: yes, both still fire every 30 minutes alongside this hourly operator. Left them alone; `OWNER-ACTIONS.md` already records that disabling a sibling routine is outside this session's own tool boundary and is Phil's own one click, not a finding to re-derive.
+
+Verified: preflight, every gate passed, 0 real FAIL, 29 standing warnings, same documented shape (no analytics SSH key, no Stripe credential, 11/20 room pages on a drawing not a photo, 7/88 card heroes rejected). `ops/affiliate.py --check` clean, 0 approved programmes. `ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked not clean. All 21 rotation scripts' own `--check`: CLEAN, nothing due. `ops/cold_read_ledger.py --stale`: 0. GitHub: 31 open issues, unchanged roster, every one decision/P0/blocked-on-art, none from Phil (`git log --author=phil -1` still 2026-11-01, 41 days silent); 0 open PRs.
+
+Went well: no rediscovery of Step 0's shallow-clone symptom this run.
+
+Did not go well: nothing new to fix; this is the same exhausted state the last several dozen entries describe.
+
+Changing next cycle: nothing; the standing instruction (hold until a traffic read, a Phil reply, an inbox event, or the owner-notification 48h floor clearing) still applies.
+
+Next: same Phil-gated queue (`OWNER-ACTIONS.md` "Start here", 31 open issues). Regenerated the dashboard and pushed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~01:1x slot): previous work finished, independently reconfirmed exhausted, nothing new unblocked
 
 Previous work finished: tree clean, pushed on attach (280 commits fast-forwarded).
@@ -13919,29 +13947,4 @@ Did not start new work: all 31 issues remain genuine money/account/credential/ar
 
 HANDOFF-FILES: none
 
-## Scheduled operator cycle: fresh checkout attached, preflight run to real completion, queue independently reconfirmed exhausted, no new work
-
-Did: unshallowed and attached cleanly to origin/main (285 commits), no conflict. Ran `ops/run_preflight.sh --skip-tests` backgrounded past the sandbox's foreground timeout to real completion. Re-pulled GitHub issues, PRs, Phil's commit history and the rotation scripts live rather than citing a prior cycle. Checked whether the two PM-twin routines issue #42/#67 ask Phil to disable are still both enabled: yes, both still fire every 30 minutes alongside this hourly operator. Left them alone; `OWNER-ACTIONS.md` already records that disabling a sibling routine is outside this session's own tool boundary and is Phil's own one click, not a finding to re-derive.
-
-Verified: preflight, every gate passed, 0 real FAIL, 29 standing warnings, same documented shape (no analytics SSH key, no Stripe credential, 11/20 room pages on a drawing not a photo, 7/88 card heroes rejected). `ops/affiliate.py --check` clean, 0 approved programmes. `ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked not clean. All 21 rotation scripts' own `--check`: CLEAN, nothing due. `ops/cold_read_ledger.py --stale`: 0. GitHub: 31 open issues, unchanged roster, every one decision/P0/blocked-on-art, none from Phil (`git log --author=phil -1` still 2026-11-01, 41 days silent); 0 open PRs.
-
-Went well: no rediscovery of Step 0's shallow-clone symptom this run.
-
-Did not go well: nothing new to fix; this is the same exhausted state the last several dozen entries describe.
-
-Changing next cycle: nothing; the standing instruction (hold until a traffic read, a Phil reply, an inbox event, or the owner-notification 48h floor clearing) still applies.
-
-Next: same Phil-gated queue (`OWNER-ACTIONS.md` "Start here", 31 open issues). Regenerated the dashboard and pushed.
-
-## 2026-12-12, PM check-in (~01:4x slot): previous work confirmed finished with a full test suite, same Phil-gated queue handed to operator
-
-NEXT FOR THE OPERATOR: same standing Phil-gated queue (OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first: #58 Stripe description, #46 YouTube OAuth, #64 traffic read), because nothing new is genuinely unblocked this pass and this slot's own instruction is not to start something large three minutes ahead of :43.
-
-Attached per Step 0: arrived shallow and detached, `git fetch --unshallow` ran for real (787 commits of history pulled in, confirmed by `git rev-parse --is-shallow-repository` reading `false` afterward, not assumed), checkout main, merge --ff-only onto origin/main, tree clean before starting. Previous work finished, checked rather than assumed: ran the full `ops/run_preflight.sh` (not `--skip-tests`) end to end this time, including `gate_tests`'s 508-test suite, 0 real FAIL, 28 warnings read individually and all the same documented shape as every recent cycle (no `/root/.ssh/6s_deploy` key so traffic/affiliate T2 is UNCHECKED not zero, no Stripe credential so delivery is UNCHECKED, 11/20 room pages leading on the book's zone-map drawing not a photo, 7/88 card heroes rejected, no narrated films here to check against captions). All 24 `ops/rotate_*.py` run directly with `--check`: 23 real scripts CLEAN, the 24th (`rotate_backlog_journal_core.py`) is a shared library with no CLI, confirmed by reading it, not a rotation script that silently did nothing.
-
-GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one decision/P0/blocked-on-art, none from Phil since #65. 0 open PRs. `git log --author=phil -1` still 2026-11-01. Checked the notification floor directly rather than citing a prior cycle's reading: `ops/last-owner-notification.json` last push 2026-12-10T22:16:42Z about the unactioned #42/#67 cadence fix (this very `:40` twin slot, confirmed again this cycle: `update_trigger` is not mine to call on a routine I did not create), 27.4h elapsed at check time, under the 48h floor, nothing material changed since, so none sent.
-
-Collided once with the hourly operator, handled per Step 8: `origin/main` had moved on while preflight ran (the operator's own `:43` check-in commit, then the scheduled operator cycle logged just above), merged with `--ff-only` first, then a real `git merge` once origin/main diverged again; resolved the resulting conflict in this file by keeping both entries rather than discarding either, and regenerated the dashboard/state files from the merged tree instead of hand-resolving them.
-
-HANDOFF-FILES: none
 
