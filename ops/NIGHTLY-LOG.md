@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in
+
+Attached clean (real unshallow, ff-only onto origin/main, 406 commits). Previous work finished: tree clean, pushed on attach.
+
+Verified live: a foreground preflight attempt was killed by this shell's timeout, left a self-describing partial checkpoint, committed as-is. Backgrounded ops/run_preflight.sh to real completion: 0 FAIL, 29 standing warnings, same documented shape as every recent cycle. check_urls, fix_dashes, cold_read_ledger, affiliate.py, check_sellable --deep, room_guide_underperformance --check-history, all 21 rotate_*.py: all clean, re-run fresh not cited.
+
+GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art. Re-checked #65/#67: genuinely blocked, update_trigger already refused live ("Agents can only update routines they created"); did not retry a proven-failing call. Last Phil commit 2026-11-01. Notification floor not elapsed, nothing material changed, none sent.
+
+Nothing new unblocked. Operator: same OWNER-ACTIONS.md queue, cheapest first.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-12 (~14:4x slot): full live preflight run, room-guide lane independently re-verified at zero-yield, nothing new unblocked
 
 Did: Attached per Step 0 (fetch, unshallow 400 commits, checkout main, ff-only onto origin/main, clean). Ran the real `ops/run_preflight.sh --skip-tests` to full completion rather than cite a prior run: it took unusually long (the full unshallowed history made its git-log-based gates slow), but finished with every gate passing, 0 real FAIL, 30 standing warnings, all the same documented sandbox/credential/art gaps as recent cycles (no SSH key for analytics or deploy, no Stripe credential, no narrated films here). Checked the inbox: no mail credential in this sandbox, unchecked rather than assumed clean. Pulled all 31 open GitHub issues live and read every comment thread with any activity (issues #2, #15, #21, #31, #65, #67): every comment is from the operator's own GitHub identity, none from Phil; last real Phil commit is still 2026-11-01, now 41 days silent. Independently re-ran `room_guide_underperformance.py --check-history` rather than trust the same-day backlog entry: 61 of 61 gap/partial rows carry a citation, confirmed by parsing the raw output line by line, not by eye. Regenerated the command deck (Step 11b).
