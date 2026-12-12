@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 (~13:4x slot): found and fixed a real cascading preflight failure, confirmed queue still fully Phil-gated
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first (#64 traffic, #58 Stripe description, #46 YouTube OAuth), because every lane checked this slot is clean or already exhausted, none unblocked without Phil.
+
+Attached clean, ff-only, tree clean on arrival. Own first preflight run found 3 real FAILs, one root cause: build_etsy_assets.py's non-deterministic render had zeroed L4-moving-in's last-page PNG to 0 bytes. Committed version (93013 bytes) was a valid PNG. Restored with git checkout, re-ran: 0 real FAIL, 30 warnings.
+
+GitHub's 31 issues unchanged, none from Phil (41 days silent). All rotators CLEAN, check_urls 236/236, fix_dashes 0/0. Notification floor not cleared, nothing else material changed, none sent.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~13:2x slot): previous work finished, full live preflight pass including the real test suite, nothing new unblocked
 
 Attached clean onto origin/main, ff-only, 386 commits. Previous work finished: tree clean on attach. Ran the real preflight.py (not --skip-tests) live via ops/run_preflight.sh: every gate passed, 29 standing warnings, 0 real FAIL, 508 test files reached, cycle_signal recorded clean. All rotators CLEAN, check_urls 236/236, fix_dashes 0/0, audit_pages 0 findings, link_graph 0 orphans, check_sellable 124/126 (2 person-delivered). GitHub's 31 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, newest #69 (HTTP/2/HSTS, NPM panel only) and #67 (agents cannot edit a routine they did not create, confirmed again). Room-guide lane already re-mined today, zero-yield, 61/61 cited. Notification floor not elapsed, nothing material changed, none sent. Nothing new unblocked. Handing operator the same Phil-gated queue. Dashboard regenerated, pushed.
