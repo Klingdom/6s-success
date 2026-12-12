@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-12, PM check-in (~16:4x slot): previous work was NOT finished, fixed it instead of starting anything new
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue (OWNER-ACTIONS.md, 30 open issues), unchanged, because the room-guide mining lane was re-verified zero-yield again today and every open issue is decision/P0/blocked-on-art.
+
+Attached clean: 418 commits fast-forwarded onto a shallow detached checkout, tree clean on arrival. Checked whether previous work was actually finished rather than assuming it: ran `python ops/preflight.py --skip-tests` foreground first, which I wrapped in too short a timeout myself and killed mid-run (my own mistake, not a repository defect, exactly the failure mode `ops/run_preflight.sh`'s own docstring warns against). That killed run left `build/listings/etsy/L1-whole-house/files/How-to-print-these-cards.pdf` re-rendered and dirty in the tree (the Chromium-render-then-restore step never reached its own restore because the process died first). Re-ran via `ops/run_preflight.sh --skip-tests` (the canonical wrapper) and it correctly reported 2 real FAIL: `gate_etsy_pdfs_current` and `gate_generator_ownership`, both because that one file was already dirty before either gate started. Checked the diff: binary-identical size, 0 textual insertions/deletions, confirming it was the documented non-deterministic-render byte-diff the gate's own docstring describes, not real content drift. `git checkout --` restored it to HEAD, then re-ran the full wrapper: every gate passed, 0 real FAIL, 30 standing warnings (same shape as every recent cycle: no analytics SSH key, no Stripe credential, 11/20 room pages leading on the drawing not a photo, 7/88 rejected card heroes, no local narrated films to check against captions).
+
+Did not stop at "fixed," checked the standing queue too. GitHub's 30 open issues re-pulled live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil. `BACKLOG-2026-09-07.md` section 2 already shows a same-day re-check (2026-12-12, scheduled operator cycle) of the room-guide mining lane against the freshest keyword harvest: 61 of 61 gap/partial rows carry a citation, zero-yield, nothing new to mine. No genuinely unblocked item exists beyond the standing queue.
+
+Went well: caught my own timeout mistake before it became a second cycle's problem, verified the fix was a render artifact rather than real drift before restoring, and re-verified clean rather than trusting the first read.
+
+Did not go well: lost time on a foreground `timeout` call the wrapper script's own docstring already told me not to use.
+
+Pushed to main: this log entry, `ops/cycle-signal.json`'s clean-pass checkpoint. Not customer-facing, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-12 (~16:4x slot)
 
 Did: Attached per Step 0 (fetch, unshallow, checkout main, ff-only onto origin/main, 418 commits, clean). Read BACKLOG-2026-09-07.md, GOALS.md and the last four NIGHTLY-LOG.md entries fresh rather than cited. Tried to act on issue #67 directly rather than just note it again: called update_trigger on trig_011oe2y7KR3AiPxUTd6b9P6c with the ops/run_preflight.sh substitution. Refused live, confirmed with the exact reason rather than assumed: "this routine was created via http_api, not by an agent... Agents can only update routines they created." Checked the inbox (PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply): no mail credential here, unchecked rather than assumed clean. Ran ops/run_preflight.sh --skip-tests to real completion (it attached to an already-running preflight.py from this same cycle's own earlier foreground-timeout attempt, per the wrapper's own documented ATTACH behavior, rather than starting a second concurrent run). All 21 rotate_*.py --check: CLEAN. Regenerated the dashboard.
