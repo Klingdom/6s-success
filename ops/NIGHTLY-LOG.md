@@ -20,6 +20,14 @@ Next: same queue, cheapest first (#58 Stripe description, #46 YouTube OAuth, #64
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-12 (~02:4x slot): previous work finished, independently reconfirmed exhausted, fixed one stale issue count
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue, OWNER-ACTIONS.md "Start here" and the 31 open issues, cheapest first (#64, #58, #46), because every lane checked live is clean and nothing is unblocked without Phil.
+
+Attached clean, ff-only onto origin/main, tree clean, previous work pushed. Verified live: full preflight.py (run_preflight.sh, backgrounded) 0 FAIL, 30 warnings; check_urls.py 236/236; fix_dashes.py 0/0; cold_read_ledger.py 0 stale; all rotators CLEAN; 0 open PRs. GitHub re-pulled: 31 open, not 30; #42 closed 2026-12-03, #67/#69 opened since; none from Phil since #65, 41 days silent. Tried update_trigger on this own routine per #67: refused (created via http_api, not by an agent), confirming it needs Phil. Fixed a stale row: STATUS.md said 30 open through #65; corrected to 31, #43-#69. Notification floor not elapsed, none sent.
+
+HANDOFF-FILES: none
+
 ## 2026-12-12, PM check-in (~02:1x slot): previous work finished, confirmed exhausted again, nothing new found, handed off unchanged
 
 Previous work was finished, checked rather than assumed: `ops/run_preflight.sh --skip-tests` ran to real completion, every gate passed, 29 standing warnings, same documented shape as every recent cycle. Tree was clean on arrival and only the generator-owned `ops/cycle-signal.json` snapshot changed from running it.
