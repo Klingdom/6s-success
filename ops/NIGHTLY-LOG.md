@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-12 (~03:2x slot): reconfirmed fully exhausted against fresh evidence, no new work landed
+
+Did: Checkout arrived shallow and detached; unshallowed (310 commits fast-forwarded), attached to main, clean ff-only merge. Read GOALS.md, BACKLOG-2026-09-07.md in full, STATUS.md sections 0-8, CLAUDE.md, and the last six NIGHTLY-LOG.md entries before touching anything. Ran preflight.py --skip-tests to full completion: every gate passed, 31 warnings, all previously diagnosed sandbox/credential gaps (no VPS/SSH/Stripe/mail credential here, no narrated video or hero photos in this checkout).
+
+Verified rather than cited: production traceability is current, `git log 699a752bd..HEAD -- site/ Dockerfile` is empty against current HEAD, 0 commits pending. A fresh global keyword harvest landed 2026-12-11 (one day after the last room-guide mining pass closed against the 2026-12-10 harvest), so re-ran `room_guide_underperformance.py --check-history` live against it rather than assume the prior zero-yield verdict still held: all 61 printed gap/partial rows across every room carry a `[prior mention]` or `[weak, single word]` citation, 0 uncited. The lane is still genuinely zero-yield, now reconfirmed against a harvest that did not exist when it was last declared so. Re-pulled GitHub's open issues live via the API: 29 open, every one `decision`-labelled and already a money/account/credential/art gate tracked in `OWNER-ACTIONS.md`, none from Phil since his last real commit (now over 40 days). `ops/inbox_agent.py --apply` reports no mail credential in this sandbox, reported unchecked rather than assumed clean.
+
+Went well: the fresh-harvest check against room-guide mining is exactly the kind of "verify before acting on a stale finding" discipline CLAUDE.md 5d asks for, and it would have been easy to just cite the 2026-11-29 zero-yield verdict instead.
+
+Did not go well: nothing. No new defect surfaced to gate.
+
+Changing next cycle: nothing; the queue genuinely has no operator-actionable item left outside the owner-gate table until Phil acts on one or a fresh harvest surfaces a real gap.
+
+Next: whichever of Phil's 29 open decision issues he actions first, or the next weekly keyword harvest (global: Wednesdays; US: Wednesdays; both already ran this week).
+
+HANDOFF-FILES: none
+
 ## PM check-in: previous work finished, independently reconfirmed exhausted via fresh checks, nothing new unblocked
 
 Attached clean (308 commits fast-forwarded). Previous work finished: tree clean and pushed on attach.
