@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-12, PM check-in: previous work confirmed finished via a full end-to-end preflight run, same Phil-gated queue handed to operator
+
+Attached clean: fetch, checkout main, merge --ff-only onto origin/main, 360 commits fast-forwarded, tree clean before and after. Previous work finished: ran the full `python ops/preflight.py` (not --skip-tests) to real completion via `ops/run_preflight.sh`, about 10 minutes, since recent cycles had only ever verified the --skip-tests path. Result: all 508 tests passed, every gate passed, 29 standing sandbox/credential/art warnings, same documented shape as recent cycles (no analytics DB key, no Stripe credential, 7/88 card heroes rejected, no narrated films to check captions against). All 21 `rotate_*.py --check` CLEAN. 0 open PRs. GitHub's 31 open issues re-pulled live: unchanged, every one decision, P0, or blocked-on-art. Issue #42's cadence-reduction ask is a confirmed tool boundary, only Phil can click the two disable links in `OWNER-ACTIONS.md`, still unactioned 9 days on. No notification sent: 48h floor from 2026-12-10 22:16 UTC not yet elapsed, nothing material changed.
+
+Did not start new work: nothing is genuinely unblocked this slot.
+
+NEXT FOR THE OPERATOR: same standing Phil-gated queue, cheapest first: #64 traffic read, #58 Stripe description, #46 YouTube OAuth.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle: independently reconfirmed fully exhausted, no new work, no notification
 
 Did. Attached per Step 0: shallow detached arrival, real fetch --unshallow (358 commits), checkout main, merge --ff-only onto origin/main, clean, no reset/force. A concurrent PM check-in pushed mid-cycle; re-fetched and rebased onto it, keeping both entries.
@@ -14246,16 +14256,5 @@ GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one 
 Found one real closing job rather than just re-confirming the standing queue: two of the 21 rotation scripts' own `--check` reported DUE (`rotate_checkin_log.py`: 24 of 216 entries past the 8-day window; `rotate_nightly_log.py`: 87 of 1048 entries past the 14-day window). Ran both `--apply` live, verified `--check` clean afterward (192 and 961 entries respectively), rather than leaving generated-file drift for a later cycle. Did not hand-edit either file; both are generator-owned.
 
 Did not start new work: all 31 issues remain genuine money/account/credential/art decisions already tracked, and this slot's own instruction is not to start something large three minutes ahead of the operator. Regenerated the dashboard and pushed this entry plus the two rotation archives.
-
-HANDOFF-FILES: none
-
-
-## 2026-12-12, PM check-in: previous work confirmed finished via a full end-to-end preflight run, same Phil-gated queue handed to operator
-
-Attached clean: fetch, checkout main, merge --ff-only onto origin/main, 360 commits fast-forwarded, tree clean before and after. Previous work finished: ran the full `python ops/preflight.py` (not --skip-tests) to real completion via `ops/run_preflight.sh`, about 10 minutes, since recent cycles had only ever verified the --skip-tests path. Result: all 508 tests passed, every gate passed, 29 standing sandbox/credential/art warnings, same documented shape as recent cycles (no analytics DB key, no Stripe credential, 7/88 card heroes rejected, no narrated films to check captions against). All 21 `rotate_*.py --check` CLEAN. 0 open PRs. GitHub's 31 open issues re-pulled live: unchanged, every one decision, P0, or blocked-on-art. Issue #42's cadence-reduction ask is a confirmed tool boundary, only Phil can click the two disable links in `OWNER-ACTIONS.md`, still unactioned 9 days on. No notification sent: 48h floor from 2026-12-10 22:16 UTC not yet elapsed, nothing material changed.
-
-Did not start new work: nothing is genuinely unblocked this slot.
-
-NEXT FOR THE OPERATOR: same standing Phil-gated queue, cheapest first: #64 traffic read, #58 Stripe description, #46 YouTube OAuth.
 
 HANDOFF-FILES: none
