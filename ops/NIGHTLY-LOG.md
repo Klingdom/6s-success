@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-12: independently reconfirmed fully blocked on owner action, no new work found
+
+Attach per Step 0: unshallowed (319 commits), checkout main, merge --ff-only onto origin/main, clean; one concurrent PM check-in landed mid-cycle, merged cleanly (generated files taken from theirs, then regenerated once more here).
+
+Did: read GOALS.md/BACKLOG-2026-09-07.md/ROADMAP-2026-2029.md/CLAUDE.md and the real NIGHTLY-LOG top cold, then checked live rather than cited. `ops/run_preflight.sh --skip-tests`: every gate passed, 32 known sandbox/credential warnings. `inbox_agent.py --apply`: no mail credential here, unchecked not clean. Re-pulled all 31 open GitHub issues via `gh api`: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (41 days silent). Checked all 16 scheduled Actions workflows: green; the latest "Deliver paid orders" job log read directly shows "service charges seen: 0, new: 0", confirming no Stripe charge beyond the one $19 sale. Read RISKS.md's three open CRITICAL rows end to end: current, already filed as owner-gated issues. `ops/last-owner-notification.json` shows a push ~30h ago inside its 48h floor, nothing material changed, so none duplicated here.
+
+Verified: preflight clean, inbox checked not assumed, CI green on all 16 workflows, 0 new charges from the fulfilment job's own log (not the dashboard's carried-forward figure), issue roster re-pulled live.
+
+Went well: every claim here came from a live source, not a prior cycle's citation (CLAUDE.md 5d).
+
+Did not go well: at least the twentieth consecutive cycle reaching this verdict; `gate_nightly_log_cycle_saturation` already flags most of today's entries as reconfirmed-exhausted. The one remaining fix (disable two redundant Routines, #42; point three Routines at `run_preflight.sh`, #67) needs a 2-minute edit no autonomous session can make.
+
+Changing next cycle: nothing new to gate; no undocumented defect found.
+
+Next: OWNER-ACTIONS.md "Start here", cheapest first (#64, #58, #46); none of it moves without Phil.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~04:4x slot): previous work finished, independently reconfirmed exhausted, noted but did not act on trigger-visibility finding
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, unchanged, because every lane checked live this slot is clean or already gate-confirmed exhausted, none unblocked without Phil.
@@ -14053,22 +14071,3 @@ Did not start new work: all 31 issues remain genuine money/account/credential/ar
 
 HANDOFF-FILES: none
 
-
-
-## Scheduled operator cycle, 2026-12-12: independently reconfirmed fully blocked on owner action, no new work found
-
-Attach per Step 0: unshallowed (319 commits), checkout main, merge --ff-only onto origin/main, clean.
-
-Did: read GOALS.md/BACKLOG-2026-09-07.md/ROADMAP-2026-2029.md/CLAUDE.md and the real NIGHTLY-LOG tail cold, then checked live rather than cited. `ops/run_preflight.sh --skip-tests`: every gate passed, 32 known sandbox/credential warnings. `inbox_agent.py --apply`: no mail credential here, unchecked not clean. Re-pulled all 31 open GitHub issues via `gh api`: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (41 days silent). Checked all 16 scheduled Actions workflows: green; the latest "Deliver paid orders" job log read directly shows "service charges seen: 0, new: 0", confirming no Stripe charge beyond the one $19 sale. Read RISKS.md's three open CRITICAL rows end to end: current, already filed as owner-gated issues. `ops/last-owner-notification.json` shows a push ~30h ago inside its 48h floor, nothing material changed, so none duplicated here.
-
-Verified: preflight clean, inbox checked not assumed, CI green on all 16 workflows, 0 new charges from the fulfilment job's own log (not the dashboard's carried-forward figure), issue roster re-pulled live.
-
-Went well: every claim here came from a live source, not a prior cycle's citation (CLAUDE.md 5d).
-
-Did not go well: at least the twentieth consecutive cycle reaching this verdict; `gate_nightly_log_cycle_saturation` already flags 8 of today's 13 entries as reconfirmed-exhausted. The one remaining fix (disable two redundant Routines, #42; point three Routines at `run_preflight.sh`, #67) needs a 2-minute edit no autonomous session can make.
-
-Changing next cycle: nothing new to gate; no undocumented defect found.
-
-Next: OWNER-ACTIONS.md "Start here", cheapest first (#64, #58, #46); none of it moves without Phil.
-
-HANDOFF-FILES: none
