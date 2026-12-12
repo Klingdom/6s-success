@@ -14,6 +14,24 @@ Dashboard regenerated, pushed.
 
 HANDOFF-FILES: none
 
+## 2026-12-12, scheduled operator cycle
+
+Did. Attached clean per Step 0 (real unshallow, ff-only onto origin/main, 384 commits fast-forwarded, tree clean). Ran the full gate twice rather than once: first `ops/run_preflight.sh --skip-tests` (0 real FAIL, 31 standing warnings), then the full `ops/run_preflight.sh` including the 508-test suite (0 real FAIL, 27 standing warnings, all previously documented sandbox/credential/art gaps: no SSH key to the analytics DB or Stripe, no narrated films here to check against captions, 11/20 room pages leading on the book's zone-map drawing, 7/88 card heroes rejected). Re-verified rather than cited: catalogue sellable (124 of 126 buyable products confirmed in Stripe with a delivery entry and a file on disk, the other 2 are person-delivered services), deploy-asset freshness (all current), CI on the latest commits (all green), all 24 `rotate_*.py --check` (clean, nothing due), `cold_read_ledger.py --stale` (0), and `room_guide_underperformance.py --check-history` (still every row cited, zero-yield confirmed again). Read the inbox (`ops/inbox_agent.py --apply`): no mail credentials in this sandbox, reported unchecked, not assumed clean. Re-pulled all 31 open GitHub issues live and read #42/#67's own threads directly: both still open/closed-but-unactioned exactly as the last several cycles found, none from Phil (last real Phil commit still 2026-11-01, 41 days). `RISKS.md`'s three CRITICAL rows (0007/0011/0013) unchanged, already tracked under owner-gated items.
+
+Verified. Everything above was checked live against the real files/tools, not carried forward from a prior cycle's prose. No price, product, or page touched, so no Stripe catalogue step and no IndexNow submission applied.
+
+Went well. The gate suite is genuinely clean end to end, including the full test run, which several recent entries had been skipping or hitting the sandbox's foreground timeout on; this cycle used the canonical backgrounded wrapper correctly, start to finish, no kill-and-retry needed on the real run.
+
+Went not well, twice, both self-inflicted and both caught by the gate rather than shipped. First, I started a second, redundant direct `python ops/preflight.py` instead of going straight to the canonical `ops/run_preflight.sh` wrapper, and had to kill it mid-run to avoid colliding with the real one; it left a stale "partial pass" `ops/cycle-signal.json` checkpoint that the real run correctly overwrote. Second, this entry's own first draft was appended to the bottom of this file instead of prepended to the top; `gate_nightly_log_ordering` correctly FAILed on it ("entry #906 ... appears after the entry sequence had already moved on to an older date"), caught before pushing, fixed by moving it above the other 2026-12-12 entries, re-verified clean.
+
+Changing next cycle. Use `ops/run_preflight.sh` directly on the first call, never a bare `python ops/preflight.py`. Prepend new entries to the top of this file, under the header's own intro line, never append to the bottom.
+
+Next. Same standing queue as every recent cycle: `OWNER-ACTIONS.md` "Start here," cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth), plus the still-unactioned #42/#67 cadence fix (one click, real ongoing cost, 22 days unactioned). Notification floor (`ops/last-owner-notification.json`, last sent 2026-12-10T22:16:42Z, 48h floor clears 2026-12-12T22:16:42Z) had not yet cleared at the time this cycle ran, and nothing materially new was found (no new sale, no Phil reply, no inbox event), so no repeat push sent this cycle.
+
+Pushed to main. Files touched: `ops/cycle-signal.json`, `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, this log entry. No price, product or page touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~12:1x slot): previous work finished, verified fresh, queue remains fully Phil-gated
 
 Attached clean: shallow detached arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (380 commits forwarded), tree clean on arrival. Previous work (`06d4d41bb` Hourly check-in record) finished: committed and pushed.
@@ -14354,3 +14372,4 @@ Found one real closing job rather than just re-confirming the standing queue: tw
 Did not start new work: all 31 issues remain genuine money/account/credential/art decisions already tracked, and this slot's own instruction is not to start something large three minutes ahead of the operator. Regenerated the dashboard and pushed this entry plus the two rotation archives.
 
 HANDOFF-FILES: none
+
