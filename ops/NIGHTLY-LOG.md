@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~12:4x slot): previous work confirmed finished live, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first (#64 traffic, #58 Stripe description, #46 YouTube OAuth), because every lane checked live this slot came back clean or already exhausted, none unblocked without Phil.
+
+Attached clean, 384 commits fast-forwarded, tree clean on arrival. Verified live: run_preflight.sh --skip-tests ran to full completion, every gate passed, 31 standing warnings (no SSH key, no Stripe credential, art/narration gaps). All 21 rotate_*.py --check CLEAN, check_urls.py 236/236, fix_dashes.py 0/0, room_guide_underperformance.py --check-history: every partial row carries a prior citation.
+
+GitHub's 31 issues unchanged, all decision/P0/blocked-on-art, none from Phil, 41 days silent. 0 open PRs. Issue #67 (Routines still call preflight.py directly) is the one open, Phil-only click; this run's own live prompt still names preflight.py directly, confirming it. Last owner notification 2026-12-10T22:16Z, under the 48h floor, none sent.
+
+Dashboard regenerated, pushed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~12:1x slot): previous work finished, verified fresh, queue remains fully Phil-gated
 
 Attached clean: shallow detached arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (380 commits forwarded), tree clean on arrival. Previous work (`06d4d41bb` Hourly check-in record) finished: committed and pushed.
