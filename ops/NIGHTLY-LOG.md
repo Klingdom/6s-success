@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-12 (~06:5x UTC): reconfirmed exhausted queue, cleared one stale dashboard citation, no notification
+
+Attached clean (336 commits fast-forwarded, tree clean). Ran preflight.py via the backgrounded wrapper to real completion: 0 real FAIL, 31 standing warnings, same previously diagnosed shape. GitHub's 31 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (41 days silent). Confirmed issue #42 (the cadence question) was already closed 2026-12-03 as a tool-boundary clarification, not a live decision. All 21 rotate_*.py --check CLEAN. Cold-read ledger 0 stale. b9 claims empty. Affiliate check clean. Inbox: no mail credential, unchecked not assumed clean.
+
+Found and closed one real thing: preflight's only warning was the dashboard citing a commit two behind HEAD. Regenerated it; verified directly that its own Last commit line now matches HEAD (1dbfab8c4).
+
+Went well: closed that warning instead of just re-citing exhaustion. Also caught my own mistake before pushing: a first draft of this entry was appended to the bottom of this file with a raw shell heredoc instead of ops/nightly_log.py, and a re-run of preflight correctly failed gate_nightly_log_ordering on it; removed the bad append and rewrote this entry with the proper tool.
+
+Did not go well: nothing newly unblocked. Another entry in the saturation pattern gate_nightly_log_cycle_saturation already flags; the gate is doing its job, the fix is Phil's own cadence decision, already one click away in OWNER-ACTIONS.md.
+
+Changing next cycle: use ops/nightly_log.py from the start, not a manual append.
+
+Next: standing Phil-gated queue, OWNER-ACTIONS.md Start here, cheapest first (YouTube OAuth, Search Console, Stripe description). No notification: last push 2026-12-10T22:16:42Z, 48h floor not elapsed, nothing material changed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~06:1x slot): previous work finished, reconfirmed exhausted, closed one small hygiene warning, no notification
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first (#64, #58, #46).
@@ -14120,4 +14136,5 @@ Found one real closing job rather than just re-confirming the standing queue: tw
 Did not start new work: all 31 issues remain genuine money/account/credential/art decisions already tracked, and this slot's own instruction is not to start something large three minutes ahead of the operator. Regenerated the dashboard and pushed this entry plus the two rotation archives.
 
 HANDOFF-FILES: none
+
 
