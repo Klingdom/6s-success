@@ -2,7 +2,15 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-12 (~15:4x slot): previous work finished, independently reconfirmed exhausted, nothing new unblocked
+## PM check-in, 2026-12-12 (~16:1x slot): previous work finished, reconfirmed exhausted, dashboard regenerated
+
+Attached clean onto origin/main (416 commits fast-forwarded on arrival); tree clean, main pushed, so previous work was finished. Verified live rather than cited: `ops/run_preflight.sh --skip-tests` to real completion, every gate passed, 33 standing warnings (no SSH key, no Stripe credential, missing local art, no narrated films), 0 FAIL. Ran all 21 `rotate_*.py --check` myself: all CLEAN, nothing due (`rotate_backlog_journal_core.py` is a shared library with no CLI, not a bug). Re-pulled all 31 open GitHub issues live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil since #65; last real Phil commit still 2026-11-01 (41 days). Regenerated the dashboard (`ops/dashboard.py`) as required every cycle: timestamp and commit counts moved, revenue correctly carried forward and reachability correctly marked unconfirmed since no Stripe/SSH credential exists here, no fabricated figures.
+
+Did not start new work: nothing genuinely unblocked outside the standing Phil-gated queue, same conclusion the ~15:4x PM and hourly cycles reached independently minutes before this one. Notification floor not elapsed, nothing material changed, none sent.
+
+Next for the operator: same standing OWNER-ACTIONS.md queue and 31 open issues, cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md and the 31 open GitHub issues, unchanged, because every lane checked live this slot came back clean.
 
