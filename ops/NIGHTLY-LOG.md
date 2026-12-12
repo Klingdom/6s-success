@@ -2,17 +2,29 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## Scheduled operator cycle, 2026-12-12 (~20:4x slot): independently reconfirmed exhausted via targeted live checks, full preflight left running past the sandbox egress wall
+## Scheduled operator cycle, 2026-12-12 (~20:5x slot): independently reconfirmed exhausted via targeted live checks; a concurrent PM push collided with this cycle's own preflight, confirmed transient
 
-Attached per Step 0: fetch, unshallow, checkout main, ff-only onto origin/main, tree clean throughout.
+Attached per Step 0: fetch, unshallow, checkout main, tree clean throughout. A concurrent PM check-in pushed mid-cycle (`5037d6069`); merged rather than forced, resolving this file by hand (both entries kept) and regenerating the three dashboard outputs fresh rather than picking either side.
 
-Verified live rather than cited: `check_sellable.py` 124 of 126 buyable products in Stripe with delivery and a file on disk (2 person-delivered services). `affiliate.py --check` 165 documents clean, disclosure correct. `check_urls.py` 236 of 236 sitemap URLs resolve. All 24 `rotate_*.py --check` CLEAN. `inbox_agent.py --apply`: no mail credential here, reported unchecked. GitHub's 31 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, 0 open PRs. `git log --author=phil` still 2026-11-01, 42 days silent. Latest 5 Actions runs (LinkedIn drafts, Deliver paid orders, Hourly brief, Social drafts, status email) all `success`. `ops/deploy-verdict.json` current as of 2026-12-10; 2 commits pending on `site/`/`Dockerfile` since, both this cycle's own bookkeeping, awaiting the Redeploy click. `check_ledgerium.py`: no Stripe credential, standing gap, isolation untouched.
+Verified live rather than cited: `check_sellable.py` 124 of 126 buyable products in Stripe with delivery and a file on disk. `affiliate.py --check` 165 documents clean. `check_urls.py` 236 of 236. All 24 `rotate_*.py --check` CLEAN. `inbox_agent.py --apply`: no mail credential here. GitHub's 31 open issues unchanged, all decision/P0/blocked-on-art, 0 open PRs, none from Phil since 2026-11-01. Latest 5 Actions runs all `success`. `ops/deploy-verdict.json` current as of 2026-12-10, 2 bookkeeping commits pending on `site/`/`Dockerfile`, awaiting the Redeploy click. `check_ledgerium.py`: no Stripe credential, standing gap.
 
-A full non-skip-tests preflight already completed clean at the ~19:4x slot this hour (0 FAIL, 508/508 tests). This cycle's own `run_preflight.sh --skip-tests` hit the documented sandbox egress wall and was still running when this was written; left running detached rather than killed mid-chain. The targeted checks above independently cover the P0 surface (payments, affiliate, links, deploy) without it.
+This cycle's own `run_preflight.sh --skip-tests` did complete (not stuck on the egress wall as first read): 1 gate(s) failed, `gate_generator_ownership` on `ops/last-brief-sent.json`/`ops/state-checkin.json`. Checked rather than assumed: both files, post-merge, are byte-identical to `origin/main`'s own copy, the concurrent check-in's correct output; the FAIL was this run reading them mid-write during the same race the generator-ownership gate's own docstring already names. No real defect.
 
-No new work started: every unblocked lane came back clean, the room-guide mining lane was already re-mined today elsewhere (zero-yield), and all 31 issues remain genuine Phil-gated decisions. Dashboard regenerated: YELLOW, $0/$20,000, $19 all-time, P0 10, need-you 30. Last owner notification within hours of the 48h floor; nothing material changed, none sent.
+No new work started: all 31 issues remain genuine Phil-gated decisions. Dashboard regenerated.
 
 Next: OWNER-ACTIONS.md "Start here," cheapest first (#64, #58, #46, #67).
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-12-12 20:4x slot: previous work finished, same Phil-gated queue handed to operator
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue, OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, unchanged, because every lane checked live this slot is still blocked on Phil.
+
+Attached clean. Ran `ops/run_preflight.sh --skip-tests` to completion (about 4 min, slow step a generator-ownership git log scan, not a hang): 0 real FAIL, 31 warnings, all standing sandbox/credential/art gaps. GitHub's 31 open issues re-pulled live, 0 PRs: unchanged, all decision/P0/blocked-on-art, none from Phil since Nov 1. STATUS.md: Workstreams 1 and 2 still BLOCKED, 3 CLOSED, nothing startable under the WIP cap.
+
+New check: called `update_trigger` on this own routine to test issue #67's fix directly. Refused live again: http_api-created, agents may only self-disable. #67 needs Phil.
+
+No notification: nothing material changed.
 
 HANDOFF-FILES: none
 
