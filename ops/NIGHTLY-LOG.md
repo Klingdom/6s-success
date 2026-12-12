@@ -14595,3 +14595,13 @@ Did not start new work: all 31 issues remain genuine money/account/credential/ar
 
 HANDOFF-FILES: none
 
+
+## PM check-in, 2026-12-12 ~19:1x slot: previous work confirmed finished via a full live preflight, no new work unblocked
+
+Attached clean (fetch, ff-only, no reset). Previous work finished: tree was clean and pushed on arrival. Did not just cite a prior clean reading. Ran a full `ops/preflight.py --skip-tests` in the background via `ops/run_preflight.sh` (the foreground run hit the documented egress-proxy block on `redirector.gvt1.com`/`6s-success.com`); it completed with every gate passing, 28 standing warnings, same documented shape (no analytics SSH key, no Stripe credential, art gaps). All 22 `rotate_*.py --check` CLEAN, re-run live. GitHub's 31 open issues re-pulled: unchanged, all decision/P0/blocked-on-art; issue #42 (cadence) is now closed; #67 (point the three Routines at `ops/run_preflight.sh`) still open and still Phil's two minutes, not mine. Confirmed via the hourly cycle's own log that self-editing this session's own routine is still refused, so did not retry it.
+
+Hit a real collision: the hourly operator pushed while a mid-run checkpoint (`ops/cycle-signal.json`) was staged here. Merged rather than forced, took the newer checkpoint rather than hand-splicing it, pushed clean.
+
+Nothing new unblocked. Handing the operator the same standing queue; #67 needs Phil.
+
+HANDOFF-FILES: none
