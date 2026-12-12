@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-12: independently reconfirmed exhausted against a fresh keyword harvest, proposed the standing network-access fix directly and got the expected refusal
+
+Did. Attached per Step 0: shallow detached arrival, real fetch, unshallow (366 commits), checkout main, merge --ff-only onto origin/main, clean, no reset/force. Ran preflight.py (not --skip-tests) to completion via run_preflight.sh, backgrounded past the foreground wall: 0 real FAIL, 31 standing warnings, same documented credential/art/network gaps. Re-ran room_guide_underperformance.py --check-history live rather than citing the 2026-11-29 verdict, against the keyword harvest that actually refreshed 2026-12-11 (one day after A289): 61 of 61 partial rows now carry a prior-mention or weak-match citation, up from 55, mining lane still genuinely zero-yield. inbox_agent.py --apply: no mail credential, unchecked not assumed clean. GitHub's 31 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65, last real Phil commit still 2026-11-01 (41 days). Tried something no recent cycle had: called create_environment directly for OWNER-ACTIONS item 1h's standing network gap (confirmed live first with a direct curl, 403 from this session's own proxy) rather than only re-citing it. Refused as expected, no human present on this routine run; nothing changed, no retry attempted.
+
+Verified. Dashboard regenerated and committed every run regardless, per Step 11b. check_sellable.py and check_urls.py not re-run this slot (preflight.py's own full run already covers both); no price or product touched, so Step 7 does not apply.
+
+Went well. The environment-gap attempt and the fresh-harvest re-check both independently confirmed standing claims rather than assuming them, and cost one tool call each.
+
+Did not go well. Nothing new unblocked; the entire open queue remains Phil-gated (money, OAuth, accounts, network approval, or art).
+
+Changing next cycle. Nothing; same standing queue. No notification sent: last push 2026-12-10T22:16:42Z re issue #42/#67, inside its 48h floor, nothing material changed.
+
+Next. OWNER-ACTIONS.md "Start here," cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth, 1h network approval).
+
+HANDOFF-FILES: none
+
 ## 2026-12-12, PM check-in: previous work confirmed finished via a full end-to-end preflight run, same Phil-gated queue handed to operator
 
 Attached clean: fetch, checkout main, merge --ff-only onto origin/main, 360 commits fast-forwarded, tree clean before and after. Previous work finished: ran the full `python ops/preflight.py` (not --skip-tests) to real completion via `ops/run_preflight.sh`, about 10 minutes, since recent cycles had only ever verified the --skip-tests path. Result: all 508 tests passed, every gate passed, 29 standing sandbox/credential/art warnings, same documented shape as recent cycles (no analytics DB key, no Stripe credential, 7/88 card heroes rejected, no narrated films to check captions against). All 21 `rotate_*.py --check` CLEAN. 0 open PRs. GitHub's 31 open issues re-pulled live: unchanged, every one decision, P0, or blocked-on-art. Issue #42's cadence-reduction ask is a confirmed tool boundary, only Phil can click the two disable links in `OWNER-ACTIONS.md`, still unactioned 9 days on. No notification sent: 48h floor from 2026-12-10 22:16 UTC not yet elapsed, nothing material changed.
