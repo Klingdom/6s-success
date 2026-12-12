@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 (~06:1x slot): previous work finished, reconfirmed exhausted, closed one small hygiene warning, no notification
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first (#64, #58, #46).
+
+Attached clean (333 commits fast-forwarded), tree clean. Previous work finished. Verified live: `run_preflight.sh --skip-tests` every gate passed, 32 standing warnings, same shape as recent cycles. All 24 `rotate_*.py --check` CLEAN. `check_urls.py` 236/236, `fix_dashes.py --check` 0/0, `cold_read_ledger.py --stale` 0, `affiliate.py --check` 165 docs clean.
+
+GitHub's 31 issues unchanged. Checked #42/#67's latest comments directly: both still self-authored (Klingdom bot, 2026-12-03/09), no Phil reply. Last Phil commit still 2026-11-01, 41 days silent.
+
+Closed one small item: `gate_nightly_log_handoff_marker_present` warned the prior entry was hand-edited; wrote this one with `ops/nightly_log.py` instead.
+
+Notification floor (48h, last push ~32h ago) not elapsed, nothing material changed, none sent. Dashboard regenerated, pushed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-12 (~05:4x slot): previous work finished, reconfirmed exhausted, no new work, no notification
 
 NEXT FOR THE OPERATOR: same standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, cheapest first (#64, #58, #46), because every lane checked live this slot came back clean or gate-confirmed exhausted.
