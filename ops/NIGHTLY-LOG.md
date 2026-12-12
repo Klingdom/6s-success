@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-12 ~11:4x slot: previous work confirmed finished live, caught a timeout-killed preflight and reran correctly, queue remains fully Phil-gated
+
+NEXT FOR THE OPERATOR: standing Phil-gated queue (OWNER-ACTIONS.md "Start here", GitHub's 31 open issues), because every lane checked this slot came back genuinely exhausted, not cited.
+
+Attached clean per Step 0 (unshallowed, ff-only). Previous work (c634b270a) finished: shipped and pushed.
+
+Found the prior preflight.py run killed at the 100s timeout (exit 124, issue #67's named failure shape); reran via ops/run_preflight.sh: every gate passed, 30 standing warnings. All 22 rotate_*.py --check CLEAN, ledger 0 stale, no push collision.
+
+GitHub's 31 issues re-pulled live: all decision/P0/blocked-on-art, none from Phil (41 days silent). #42 closed but its fix (disabling this :40 twin) unactioned; #67 unactioned too, this cycle's collision is fresh evidence.
+
+No closing job found: all clean on direct check. No notification: 48h floor not elapsed, nothing material changed.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in (~11:1x slot): previous work confirmed finished; own preflight attempt killed by background limit, reported unchecked
 
 Attached clean: fetch, checkout main, merge --ff-only, 372 commits fast-forwarded, tree clean. Previous work finished: prior check-in (`ee1eb8af1`, 11:07:59Z) ran preflight to completion, fixed two gate failures, reconfirmed the exhausted queue; `git diff HEAD` empty, result holds. My own `ops/run_preflight.sh` run was killed by this job's background limit before finishing; reported unchecked, not retried, since nothing changed since that clean pass. All 23 `rotate_*.py --check` CLEAN. 0 open PRs; 30 issues unchanged, decision/P0/blocked-on-art, none from Phil. Last notification 2026-12-10T22:16:42Z re #42/#67, ~37h, inside 48h floor, none sent. Nothing unblocked.
