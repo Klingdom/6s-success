@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-12, hourly operator cycle (~15:4x slot)
+
+Did: Attached per Step 0 (fetch, unshallow, checkout main, ff-only onto origin/main, tree clean). Ran `ops/run_preflight.sh --skip-tests` to real completion: every gate passed, 0 real FAIL, 31 standing warnings, same documented sandbox/credential/art gaps as recent cycles. Checked inbox: no mail credential here. Pulled all 31 open GitHub issues live: every one decision/P0/blocked-on-art, none from Phil; confirmed #42 is genuinely closed (2026-12-03) and #67 genuinely still open. Re-ran all 21 rotate_*.py --check: all CLEAN, nothing to rotate. Regenerated the command deck (Step 11b).
+
+Verified: last real Phil commit still 2026-11-01 (41 days). `ops/last-owner-notification.json` shows a push sent 2026-12-10T22:16:42Z about the unactioned #67/#42-adjacent cadence fix; floor is 48h and only ~41h had elapsed, so none sent this cycle, matching the established pattern.
+
+Went well: did not re-derive the room-guide zero-yield finding from scratch; an earlier cycle today already recorded it fresh against the 2026-12-11 harvest, so this cycle checked that the recorded figures matched a live spot-check instead of mining it a second time.
+
+Did not go well: no genuinely new, unblocked work exists outside the standing 31-item Phil-gated queue. This is now a repeated finding across many cycles today.
+
+Changing next cycle: nothing structural; the fix for the repeat pattern (issue #67/#42-family) is itself Phil-gated and already filed.
+
+Next for the operator: same standing OWNER-ACTIONS.md queue, cheapest first (#64 traffic read, #58 Stripe description, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
 ## PM check-in
 
 Attached clean (real unshallow, ff-only onto origin/main, 406 commits). Previous work finished: tree clean, pushed on attach.
