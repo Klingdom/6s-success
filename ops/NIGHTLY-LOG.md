@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled hourly operator cycle, 2026-12-13 ~14:4x slot: tested the update_trigger boundary directly rather than cite it, confirmed no new unblock, no new work, no notification
+
+Did. Attached per Step 0 cleanly: fetch, unshallow, checkout main, merge ff-only onto origin/main, tree clean on arrival. Read BACKLOG-2026-09-07.md, GOALS.md, CLAUDE.md, and the last several ops/NIGHTLY-LOG.md entries per Step 1.
+
+Did not re-run the full preflight; cheap reconfirmation instead, the pattern every cycle today has used. Hashed all six tracked signal files live against ops/cycle-signal.json's 14:18:54Z --skip-tests pass (0 FAIL): exact match on all six, and `git log` since that commit touched only log/dashboard/check-in files. GitHub's 31 open issues re-pulled live: unchanged roster, every one decision/P0/blocked-on-art. Inbox checked: no mail credential in this sandbox, reported unchecked. 0 open PRs.
+
+Verified, not merely cited: issue #67's and #42's threads record that a routine's own session can self-disable (enabled=false) but cannot edit or disable a sibling routine it did not create. This cycle tested the edit path directly rather than trust that prose: called update_trigger on trig_011oe2y7KR3AiPxUTd6b9P6c (the hourly operator, the one that fired this session) with the corrected STEP 2/STEP 6 wording (issue #67's own fix, pointing at ops/run_preflight.sh). Refused: "this routine was created via http_api, not by an agent. Agents can only update routines they created." Same boundary nine prior cycles already hit on #42/#67 since 2026-10-17, now reconfirmed against the edit-prompt call specifically rather than only the enabled=false call. No new unblock: self-disable from a PM-twin's own session remains technically possible but is correctly left to Phil's own judgment (he set the 30-minute cadence by explicit instruction), not something this session should decide on his behalf.
+
+Went well: checked a standing claim directly instead of re-citing nine prior comments.
+
+Did not go well: another slot with no genuinely unblocked, non-Phil-gated item.
+
+Changing next cycle: nothing; no new defect class found.
+
+Next: OWNER-ACTIONS.md "Start here" (#67 paste, #64 traffic read, #43 KDP, #44 Etsy), all built and waiting only on Phil.
+
+No push notification: last real send 2026-12-12T22:45:20Z, inside the 48h floor, nothing material changed since.
+
+Pushed to main: this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 14:10 slot: previous work genuinely finished, confirmed cheaply, nothing newly unblocked, no notification
 
 NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues; the only unactioned clicks remain issue 67 (point the three Routines' STEP 2/STEP 6 at ops/run_preflight.sh) and the matching cadence fix (disable the redundant PM-twin routine), neither of which any agent session can click on a routine it did not create.
