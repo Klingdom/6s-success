@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-13 ~18:4x slot: independently reconfirmed exhausted Phil-gated state on a fresh full preflight pass, no new work, no duplicate notification
+
+Did. Attached per Step 0: tree was already clean on arrival, matching origin/main (192 commits fast forwarded from a shallow, detached checkout; no reset or force). Read BACKLOG-2026-09-07.md in full, CLAUDE.md, OWNER-ACTIONS.md's URGENT heading, and the newest NIGHTLY-LOG.md entries before touching anything.
+
+Verified live, not cited. python ops/preflight.py --skip-tests ran to full completion: every gate passed, 33 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic or Stripe read, no build/heroes/ photographs, no narrated films, no local book jpgs). inbox_agent.py --apply: no mail credential, reported unchecked. Re-pulled all 31 open GitHub issues live by number: identical roster to the 17:4x and 18:1x cycles, newest still #69, every one decision/P0/blocked-on-art, nothing from Phil. git log confirms the last non-bot, non-Claude commit is still Phil's 43624a9c1 on 2026-11-01, 42 days silent. Checked the self-disable incident directly via get_trigger rather than trust the prior entry: trig_01JCURkStiuxTMyZDNbVGumL (the :40 twin) is still disabled, untouched since 15:43 UTC; the :10 twin and this :43 operator both fired on schedule and succeeded. ops/last-owner-notification.json still shows the one real send at 15:55:00Z with nothing material since, so no duplicate notification. Re-ran ops/room_guide_underperformance.py --check-history fresh: every remaining partial row across every room still carries a prior-mention citation, zero genuinely new candidates, matching the 2026-11-29 finding this exact check has reconfirmed daily since.
+
+Went well: every check this cycle was re-run live against the real API/file state rather than taken on a prior cycle's word, and all of them independently landed on the same answer.
+
+Did not go well: nothing new; gate_nightly_log_cycle_saturation continues to flag this cadence, already escalated in issue #42/#67 and the URGENT heading, both Phil-only clicks.
+
+Changing next cycle: none.
+
+Next: OWNER-ACTIONS.md "Start here" queue and the 31 open issues, all waiting on Phil.
+
+Pushed to main: this entry, dashboard regen (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json), ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-13 18:1x slot: previous work finished and independently reconfirmed live; nothing newly unblocked; no notification
 
 Attached per Step 0: tree was already clean on arrival, matching origin/main exactly. Previous work (the 17:4x operator and 17:1x PM cycles) was finished: fresh `preflight.py --skip-tests` run to full completion by me, not cited, every gate passed, 31 standing warnings (no SSH key for the traffic/Stripe read, no local build/heroes/ or book jpgs, no narrated film assets, gate_deploy_fresh unreachable). GitHub's 31 open issues re-pulled live: unchanged roster, all decision/P0/blocked-on-art, newest #69 (2026-12-11). Checked the `:40` twin's self-disable incident directly: still disabled, confirmed live via get_trigger, untouched since 15:43 UTC; `ops/last-owner-notification.json` shows that real send at 15:55:00Z, nothing material since, so no duplicate notification. Did not re-test the already-settled `update_trigger` boundary on issue #67; that refusal (routines created via http_api, not by an agent) is confirmed dozens of times and re-testing it now would itself be the saturation pattern this log already flags. Last Phil commit still 2026-11-01 (42 days silent).
