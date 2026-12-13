@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-13 07:10 slot: previous work was NOT finished, a real CI failure was open; fixed it
+
+Previous work (06:43 operator, 06:40/06:10 PM twins) was not fully finished: preflight's gate_ci_conclusion_current FAILed, pointing at checks.yml's run on commit eca7c34278. Pulled that job's log directly rather than trusting the gate's summary: `test_gate_owner_actions_item_history_not_oversized.py` failed because the real committed OWNER-ACTIONS.md still carried an unrotated 265-byte item -1 (usage-limit-stall) history block, left behind after the 06:43 cycle's own OWNER-ACTIONS.md edit. Ran `ops/rotate_owner_actions_item_history.py --apply`; re-ran the test directly (PASS 3/3) and `--check` (CLEAN). Full `--skip-tests` preflight still shows the same CI gate FAIL because it reads the last completed remote run, which predates this fix; it will clear once this push's checks.yml completes.
+
+Handing the operator: watch checks.yml on this push to confirm green, since this sandbox cannot run the full test suite to completion itself. Did not touch the standing Phil-gated queue (31 issues, none actionable by me).
+
+Pushed to main: OWNER-ACTIONS.md, OWNER-ACTIONS-ARCHIVE.md, this entry, dashboard regen.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-13 ~06:43 slot: closed a real gate_living_docs_total_size_tripwire warning, added a check to catch my own near-mistake
 
 Did: Attached per Step 0 onto a shallow, detached checkout; unshallowed, ff-only onto `origin/main` (112 commits), clean. Read GOALS.md, BACKLOG-2026-09-07.md, CLAUDE.md, recent NIGHTLY-LOG entries. Ran preflight (backgrounded past the foreground wall): clean, 33 warnings, all previously diagnosed. One of those warnings, `gate_living_docs_total_size_tripwire`, said `OWNER-ACTIONS.md` was 110078 bytes, 78 over its 110000 ceiling; every dedicated per-item rotation script (`rotate_owner_actions_*.py`, 9 of them) reported CLEAN, so the overage was in content none of them own. Trimmed the "Start here" table's rows that duplicate full prose already written in each item's own numbered section below, to a short summary plus a pointer. File is now 105043 bytes.

@@ -4,6 +4,10 @@
 
 ---
 
+### Item -1, usage-limit stall investigation, archived 2026-12-13
+
+Resolved as a live incident 2026-10-09, unrecurred since (re-checked 2026-11-03). One optional ask remains open: paste a sibling-health check into each PM Routine as a new STEP 0b (full text, both trigger links, archived to `OWNER-ACTIONS-ARCHIVE.md`). Issue #40. |
+
 ## Archived 2026-12-10 by ops/rotate_owner_actions_closed_items.py
 
 The following numbered items from "Open, ranked by what they unblock" were already fully closed (DONE / WITHDRAWN / Superseded by their own header), duplicated an entry already in "Resolved today", or were explicitly labelled a wrong original framing. None is a standing owner action. Moved verbatim.
