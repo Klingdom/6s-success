@@ -15613,6 +15613,75 @@ def owner_actions_untracked_items(text: str):
     return problems
 
 
+def owner_actions_start_here_dangling_refs(text: str):
+    """Return the item id of every "Start here" table row that points to
+    "below" for its full account, where no such account actually exists.
+
+    Found 2026-12-13, scheduled operator cycle, trimming OWNER-ACTIONS.md's
+    own "Start here" table to clear `gate_living_docs_total_size_tripwire`
+    (it had crept 78 bytes over its 110000 ceiling). Shortening a row by
+    replacing its prose with "full account at item `X` below" is safe only
+    when item X genuinely has a fuller "### X." section later in the file;
+    two of the seven rows trimmed that cycle (0b, 1h) had no such section,
+    the table row was the ONLY copy of that content, and the first draft of
+    the edit would have deleted it while leaving a pointer to nothing. Caught
+    before it was committed, by checking each reference by hand; nothing
+    then stopped a future trim from making the same mistake and shipping it.
+
+    A row "has a fuller account" if a later "### (~~)?<id>" heading exists
+    for its own item id (the word-boundary check stops "1" matching a "10."
+    heading). This only reads the Start-here table itself: the same word
+    "below" appears constantly in this file's ordinary prose elsewhere,
+    which is not the pattern this guards against.
+    """
+    sh = text.find("### Start here:")
+    if sh == -1:
+        return []
+    table_start = text.find("| # | Do | Time | Why", sh)
+    if table_start == -1:
+        return []
+    next_header = text.find("\n### ", table_start)
+    table = text[table_start:next_header if next_header != -1 else len(text)]
+    rest = text[next_header if next_header != -1 else len(text):]
+    row_re = re.compile(r"^\|\s*\*\*([^*]+)\*\*\s*\|(.*)$", re.M)
+    problems = []
+    for item_id, remainder in row_re.findall(table):
+        cols = remainder.split("|")
+        why = cols[-2] if len(cols) >= 2 else remainder
+        if "below" not in why.lower():
+            continue
+        header_re = re.compile(
+            r"^###\s+(~~)?" + re.escape(item_id) + r"(?![0-9a-zA-Z])", re.M
+        )
+        if not header_re.search(rest):
+            problems.append(item_id)
+    return problems
+
+
+def gate_owner_actions_start_here_refs_valid(path=None) -> None:
+    """The "Start here" table must not point to a fuller account "below"
+    that does not exist.
+
+    See owner_actions_start_here_dangling_refs() for the defect this closes.
+    Failing, not warning: this is a false claim in a document Phil reads
+    directly, the same class CLAUDE.md 0.4 names ("unknown is not unused"),
+    not a visibility gap like its sibling gate_owner_actions_items_tracked.
+    """
+    path = path or os.path.join(ROOT, "OWNER-ACTIONS.md")
+    if not os.path.exists(path):
+        return
+    text = io.open(path, encoding="utf-8").read()
+    problems = owner_actions_start_here_dangling_refs(text)
+    if problems:
+        fail(
+            "owner-actions-start-here-dangling-refs",
+            "%d \"Start here\" row(s) point to a fuller account \"below\" "
+            "that does not exist: %s. Either restore the full text inline "
+            "or add the ### section it claims to point at."
+            % (len(problems), ", ".join(problems)),
+        )
+
+
 def gate_owner_actions_items_tracked(path=None) -> None:
     """Every open, numbered OWNER-ACTIONS.md item should cite a GitHub issue
     somewhere in its own section, so Phil can find it from the one place he
@@ -34640,6 +34709,7 @@ def main() -> int:
     # by reading job logs by hand. Moved here for the same reason the three
     # gates above were moved on 2026-10-21.
     run_gate(gate_owner_actions_last_measured_current)
+    run_gate(gate_owner_actions_start_here_refs_valid)
     run_gate(gate_owner_actions_items_tracked)
 
     # site/build-id.txt is the third occurrence of the identical shape:

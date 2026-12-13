@@ -1,13 +1,13 @@
 {
-  "combined_hash": "69e4c01a74e26091e8026ff7fca3a5e64ba5d8fc89b142bf6a55af667bb13779",
-  "git_head": "c2ab24e1ede962f4fefcd0b33477ddefb4cb7217",
-  "note": "auto-recorded by preflight.py's own clean completion, git HEAD c2ab24e1ed",
-  "recorded_at": "2026-12-13T04:21:45Z",
+  "combined_hash": "bc369246c05a386dd9f4766be4a0418cc3d594fc32dda959a94876fd50ff7769",
+  "git_head": "0683f186c406d72484a7bb5a0e2ecbd2d34f9845",
+  "note": "partial pass: every gate before gate_tests passed, gate_tests and everything after it not reached this run (cycle_signal checkpoint, not a full preflight pass), git HEAD 0683f186c4",
+  "recorded_at": "2026-12-13T06:58:26Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "423164008651a5fd9c183c5a131b7a01a9f5e788f709bffa9aa272d5eeb42371",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",
     "GOALS.md": "7bfe2c3f00d0d21a1dc894849a2b6bc18278bef51ae3eb49795fd880762f3cb3",
-    "OWNER-ACTIONS.md": "42b1ed8534a9180d18a2de5101b69a5dff5f8b52c643d68e598d10df3cd064ca",
+    "OWNER-ACTIONS.md": "16ce44245fd68bc65fd0ca1f80a29501aad34ec37506a3809733d08fd4463ee1",
     "STATUS.md": "8ac9f71d3a602765c30ea2fd3f1ad3e952a9e5df2897adfdde22e501d1e97e20",
     "ops/deploy-verdict.json": "5189d4efb8cc5be6abd4777e46a769acafd8631456c46c5541aefe5137cada9f"
   }
