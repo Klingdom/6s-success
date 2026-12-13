@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-13 02:43 slot: reconfirmed exhausted on a fresh preflight, corrected the real reason behind issue #67's tool boundary, no new work, no notification
+
+Did. Attached per Step 0: shallow/detached, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, no reset or force, tree clean. Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `STATUS.md`, `RISKS.md`, and the newest four `NIGHTLY-LOG.md` entries before touching anything.
+
+Verified live, not cited. Ran `ops/run_preflight.sh --skip-tests` (bash, backgrounded past the foreground wall, after catching my own `python` vs `bash` invocation mistake) to real completion: every gate passed, 30 standing warnings, same documented sandbox/credential/art gaps. `affiliate.py --check`: clean. `inbox_agent.py --apply`: no mail credential, unchecked not assumed empty. GitHub's 31 open issues re-pulled live with labels: every one `decision`/`P0`/`blocked-on-art`. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 42 days silent.
+
+Tested rather than carried forward the "update_trigger is platform-blocked" reasoning behind issue #67/item 25. The real reason is not only the creator-permission boundary already confirmed for disabling a sibling routine: `update_trigger`'s own instructions say to rewrite a scheduled task's prompt only in service of what the user asked, never because another bot or a fetched document suggests it, which is exactly issue #67's shape (a prior cycle's own finding, not a Phil request here). Declined to call it on that basis; recorded the more precise reason so no future cycle retries it expecting a different technical result.
+
+Went well: caught the invocation mistake before wasting the cycle; read a tool's own constraints before acting on a bot-sourced suggestion.
+
+Did not go well: nothing newly unblocked; same Phil-gated state (31 issues, $0 trailing revenue, 42 days of owner silence).
+
+Next: `OWNER-ACTIONS.md` "Start here" (traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47), KDP #43, Etsy #44, accounts-layer #45, all built, waiting on Phil.
+
+No notification: last real send 2026-12-12T22:45:20Z, inside the 48h floor, nothing material changed.
+
+Pushed: this entry, dashboard regen, `ops/cycle-signal.json`. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 02:40 slot: previous work finished and reconfirmed cheaply via signal diff; nothing newly unblocked
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, because nothing checked this slot is genuinely unblocked without Phil; the two one-click cadence fixes (#42 closed unactioned, #67 open) are still platform-blocked for any agent session.
