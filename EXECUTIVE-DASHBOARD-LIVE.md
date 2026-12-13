@@ -1,6 +1,6 @@
 # 6S Success: Live Executive Dashboard
 
-> Generated 2026-12-13 06:44 by `ops/dashboard.py`. Every figure is measured, not typed.
+> Generated 2026-12-13 07:04 by `ops/dashboard.py`. Every figure is measured, not typed.
 > Do not hand-edit. Re-run the script instead.
 
 ## The 60-second read
@@ -8,15 +8,15 @@
 | | |
 |---|---|
 | **Overall** | **YELLOW** 10 P0 items still open. |
-| **Revenue this month** | **$0 of $20,000 target (0.0%)** |
+| **Revenue this month** | **$0 of $20,000 target (0.0%), carried forward from 2026-12-13 06:44 because this run could not reach Stripe** |
 | | `............................` |
 | **Paying customers** | 0 |
 | **Email list** | 0 |
-| **Can the site take money?** | yes, confirmed live, 129 of 130 catalog items |
+| **Can the site take money?** | repository says yes (129 of 130 catalog items), **unconfirmed on the live site**: no Stripe credential in this environment to check the links a visitor actually hits |
 
 ### The one constraint
 
-The site can take money for 129 of 130 catalog items, each a live Stripe Payment Link or a real free download. Still not buyable: Corporate Lean 6S. All 241 forms still hand off to email by hand instead of capturing a list. The widened catalog has not moved revenue because almost nobody is arriving at the site yet. Discovery, not what can be bought, is the constraint now.
+The site can take money for 129 of 130 catalog items, each a live Stripe Payment Link or a real free download. Still not buyable: Corporate Lean 6S. All 241 forms still hand off to email by hand instead of capturing a list. Whether 6s-success.com reaches the site could not be checked from this run's network, so treat public reachability as unverified, not confirmed. The widened catalog has not moved revenue because almost nobody is arriving at the site yet. Discovery, not what can be bought, is the constraint now.
 
 ---
 
@@ -24,13 +24,13 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 
 | Stream | State |
 |---|---|
-| Traffic | 1048 pageviews from 97 visitors across 247 visits, 2026-08-20 to 2026-10-03. **441 of those pageviews came from 2 automated session(s)**, leaving 607 from 95 visitors. The remainder is not the same as strangers: it still includes Phil and any check run from a real browser. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: **not measured** (no ssh key at /home/runner/.ssh/6s_deploy, so the database was not reached). No number here means nobody looked, not that nobody came.) |
-| Affiliate | T2 not fired: 1 of 60 outbound retailer click(s) in the last 90 days, from 1 visitor(s), internal and automated excluded. No application is authorised. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: T2 NOT EVALUATED: analytics unreadable (no ssh key at /home/runner/.ssh/6s_deploy, so the database was not reached). This is not a reading of zero.) |
+| Traffic | 1048 pageviews from 97 visitors across 247 visits, 2026-08-20 to 2026-10-03. **441 of those pageviews came from 2 automated session(s)**, leaving 607 from 95 visitors. The remainder is not the same as strangers: it still includes Phil and any check run from a real browser. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: **not measured** (no ssh key at /root/.ssh/6s_deploy, so the database was not reached). No number here means nobody looked, not that nobody came.) |
+| Affiliate | T2 not fired: 1 of 60 outbound retailer click(s) in the last 90 days, from 1 visitor(s), internal and automated excluded. No application is authorised. (carried forward from 2026-10-03 21:13; this run could not measure it fresh: T2 NOT EVALUATED: analytics unreadable (no ssh key at /root/.ssh/6s_deploy, so the database was not reached). This is not a reading of zero.) |
 | Open issues | 31 (10 P0, 1 blocked on art, 30 need your call) |
 | Closed to date | 38 |
-| Commits (7 days) | 1417 of 18720 total |
-| Working tree | clean, in sync |
-| Last commit | `f76cb74` PM check-in 06:40: signal diff reconfirms clean preflight, n |
+| Commits (7 days) | 1415 of 18723 total |
+| Working tree | uncommitted or unpushed work |
+| Last commit | `0ba395c00` Nightly log: closed OWNER-ACTIONS.md size-tripwire warning,  |
 
 ## Product readiness
 
@@ -56,13 +56,13 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 
 ## What needs you
 
-- **Check your Claude Code usage limit or plan status** (2 min). **Resolved as a live incident 2026-10-09; unrecurred since, re-checked directly 2026-11-03 (`list_triggers`: all three Routines' last_run is SUCCEEDED or PENDING, none FAILED).** The autonomous PM and operator Routines went dark 2026-10-04 to 2026-10-09 on `USAGE_LIMIT_REACHED`; full investigation archived to `OWNER-ACTIONS-ARCHIVE.md`, account also in `STATUS.md` INCIDENT-002 and GitHub issue #40.
-- **~~Add `VPS_DEPLOY_KEY` as a GitHub Actions secret~~ **DONE 2026-11-01 15:14Z, and the automatic deploy itself is now verified, repeatedly** (set from the owner-invoked CEO session on Phil's instruction, `gh secret list` confirms it; nothing left open on this item)** (2 min). Closed for good: `.github/workflows/deploy.yml` now fires automatically on every push that changes `site/**`, confirmed by at least five separate automatic deploys since.
-- **Run the traffic read yourself and paste the output back** (2 min). **Added 2026-11-02, scheduled operator cycle.** Filed as GitHub issue #64, 2026-11-08: this row had sat here for six days without ever being tracked as an issue, the same gap the 2026-10-31 KDP/Etsy/accounts-layer sweep closed for the rows that live in `BACKLOG-2026-09-07.md` section 6's numbered table, because this one lives only here under a lettered sub-item that sweep never scanned.
-- **~~Verify the site in Google Search Console~~, send the Pages/Performance reports** (2 min). **Corrected 2026-10-20, PM check-in: this row still described the original verification task as open, 6 days after the full `### 1a` section below it (line ~872) recorded Phil had done it.** Verification itself is done: Phil set up the Domain property via DNS TXT, confirmed live by `nslookup`, token recorded in `ops/site-verification.json`, `gate_site_verification_declared` now finds it.
-- **Authorise YouTube uploads** (5 min). **Still open: authorisation itself has not happened.** CLEARED 2026-09-26 was the desync that once cast doubt on this row, fixed and re-verified, not the authorisation itself.
-- **Paste the business description into Stripe** (2 min). The live account still has no product description; it is the first thing a buyer reads about us at checkout, and the account-level gap is visible today.
-- **Add one line to the cloud environment's setup script** (2 min). **Two standing costs, same single fix, same refusal every time an unattended cycle tries it ("needs a person's live approval").** (1) Cold containers spend 20+ minutes installing `pymupdf` each time (confirmed 2026-10-15, 2026-10-20, 2026-11-09: a real, slow-but-working download, not a broken proxy).
+- **Check your Claude Code usage limit or plan status** (2 min). Resolved as a live incident 2026-10-09, unrecurred since (re-checked 2026-11-03).
+- **~~Add `VPS_DEPLOY_KEY` as a GitHub Actions secret~~ **DONE 2026-11-01, verified repeatedly since** (2 min). Closed for good; `.github/workflows/deploy.yml` fires on every `site/**` push.
+- **Run the traffic read yourself and paste the output back** (2 min). Still open, issue #64.
+- **~~Verify the site in Google Search Console~~, send the Pages/Performance reports** (2 min). Verification itself is done (DNS TXT, 2026-10-14).
+- **Authorise YouTube uploads** (5 min). Still open: authorisation has not happened.
+- **Paste the business description into Stripe** (2 min). The live account still has no product description, the first thing a buyer reads at checkout.
+- **Add one line to the cloud environment's setup script** (2 min). Two standing costs, one fix, same "needs a person's live approval" refusal every time an unattended cycle tries it: cold containers spend 20+ minutes installing `pymupdf` each time, and every cycle's `preflight.py` reports `6s-success.com` unreachable, so production checks and IndexNow submissions run UNCHECKED.
 - **#69** Decide: enable HTTP/2 and HSTS in Nginx Proxy Manager (OWNER-ACTIONS.md item 9, low priority)
 - **#67** Decide/confirm: point all three Routines at ops/run_preflight.sh instead of calling preflight.py directly (OWNER-ACTIONS.md item 25, about 2 min, once)
 - **#65** Decide/confirm: fix the stale "Append" logging line in all three Routines (OWNER-ACTIONS.md item 24, about 2 min, never tracked as an issue)
