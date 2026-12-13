@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-13 ~21:4x slot: fresh full preflight, hooks self-healed, no new work, no notification
+
+Did. Attached per Step 0: shallow and detached on arrival, real fetch --unshallow (205 commits fast forwarded), checkout main, merge --ff-only onto origin/main, no reset or force, tree clean on attach. Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and the last four NIGHTLY-LOG.md entries before touching anything.
+
+Verified live, not cited. Ran python ops/preflight.py --skip-tests in the true background, waited on the real pid rather than trust the wrapper's own exit code: every gate passed, 32 warnings, all standing sandbox/credential/art gaps (no Stripe/SSH/mail credential here, no build/heroes/ photographs, no narrated films, site unreachable for the deploy-freshness and DNS checks). core.hooksPath was unset in this fresh container; the gate's own remediation set it, not a defect. Re-pulled all 31 open GitHub issues live: unchanged roster, every one decision/P0/blocked-on-art, newest still #69, nothing from Phil since 43624a9c1 on 2026-11-01, now 42 days. inbox_agent.py --apply: no mail credential, reported unchecked. All 23 rotate_*.py --check scripts ran individually: all CLEAN, nothing due. cold_read_ledger.py --next: 319/319 ledgered, 0 stale. Checked deck-print-tier's 19-of-20 warning directly rather than assume it was new: D-027 (DECISIONS.md, 2026-09-25, ACTIVE) deliberately defers print-tier alignment until a room actually goes to print; not actionable.
+
+Checked OWNER-ACTIONS.md's URGENT heading directly: the :40 PM twin's self-disable (15:43 UTC) is unchanged, still one-way from the autonomous side, nothing further for this session to do. ops/last-owner-notification.json shows the real send at 15:55:00Z, about 6 hours ago, inside the 48h floor, and nothing material has changed since (same $0 trailing-30-day revenue, $19 lifetime, same 31 issues, same owner-gated queue), so no repeat sent this cycle.
+
+**Verified:** 0 real FAIL on the full gate suite; GitHub roster, inbox, rotators, and cold-read ledger all re-checked live this cycle rather than carried forward.
+
+**Went well:** found one genuinely new candidate before the file to check (deck-print-tier) and traced it to a settled decision rather than letting it read as an open warning.
+
+**Went not well:** another entry in the saturated run gate_nightly_log_cycle_saturation already names (52 of 58 entries today are no-op); nothing new beyond what issue #42/#67 already escalated to Phil.
+
+**Changing next cycle:** none; every real lane is either gated or already gate-protected.
+
+**Next:** hold the standing OWNER-ACTIONS.md "Start here" queue (traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), or a reply on any open issue.
+
+Pushed to main: this entry, dashboard regen (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json), ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-13 ~21:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked
 
 Attached per Step 0: shallow, real fetch --unshallow (203 commits fast-forwarded), checkout main, merge --ff-only, no reset or force, tree clean on attach. Previous work (20:4x operator, 20:1x PM) was finished: pushed and clean on attach.
