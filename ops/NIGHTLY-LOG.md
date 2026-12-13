@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-13 ~19:4x slot: fresh keyword-demand rescore and gap-tier re-check, every row traced to a prior decline, nothing newly unblocked, no duplicate notification
+
+Did. Attached per Step 0: arrived shallow and detached, real `fetch --unshallow` (197 commits fast forwarded), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on attach.
+
+Verified live rather than cited. Ran `python ops/preflight.py --skip-tests` in the true background to real completion (the nohup wrapper itself returns before the python process exits, so waited on the actual pid rather than trust the wrapper's own exit code): every gate passed, 32 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic or Stripe read, no `build/heroes/` photographs, no local book jpgs, no narrated films). `inbox_agent.py --apply`: no mail credential, reported unchecked.
+
+Re-pulled all 31 open GitHub issues live, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest still #69 (2026-12-11), nothing from Phil since `43624a9c1` on 2026-11-01, now 42 days.
+
+Rather than cite the standing "keyword tier exhausted" verdict, ran `python ops/keyword_demand.py --rescore` fresh against current `HEAD`: 26 gap / 277 partial / 851 covered of 1154 queries, 0 drift from the stored reading (only the `scored_against_commit` metadata moved, from `8357c2d37` to `7a48fde79`). Read all 26 gap rows directly rather than trust the count. Checked the two that looked most plausibly on-topic by name against `ops/candidate_history.py` rather than assume: "den office design ideas" has a strong prior mention (already traced to the confirmed "design"/"decorate" different-intent class, declined); "examples of entertainment centers" matched weak (single word, "entertainment") but the specific shape ("examples of X" as furniture-shopping/design intent, not organizing intent) is the same declined class as the "decorate a living room" rows sitting in the same gap tier, confirmed by the cited 2026-11 archive entries that sampled 119+98+108 rows of exactly this cluster and found colour schemes, furniture style and decor intent, not organizing intent. The remaining 24 rows are the already-consolidated cribbage-tournament/CS2/vastu/bench-press/classroom-bench off-topic-intent class and "sidewalk chalk"/"dollar tree" dollar-store noise, both named by this exact history tool with strong or weak-but-sampled precedent. No genuinely new candidate in this tier today.
+
+Checked `OWNER-ACTIONS.md`'s URGENT heading (the `:40` PM twin's self-disable) directly: still fully accounted for, the self-re-enable is confirmed one-way from the autonomous side, nothing further for this session to do. `ops/last-owner-notification.json` shows the real send at 15:55:00Z covering exactly this incident; nothing material has changed since (same $0 revenue, same 31 issues, same gated queue), so no repeat sent this cycle.
+
+Went well: did not take the stored keyword-demand reading on trust; rescored it live and read the full gap tier rather than the count alone.
+
+Did not go well: nothing new; this is another reconfirmation cycle in a day that has had many, the cost `gate_nightly_log_cycle_saturation` already tracks and issue #42/#67 already escalate to Phil.
+
+Changing next cycle: none.
+
+Next: `OWNER-ACTIONS.md` "Start here" queue and the 31 open issues, all waiting on Phil; re-run the keyword-demand rescore after the next weekly harvest lands.
+
+Pushed to main: this entry, the keyword-demand rescore (`ops/keyword-demand.json`, `ops/KEYWORD-DEMAND.md`, 0 drift), dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-13 ~19:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked
 
 Attached per Step 0: shallow and detached on arrival, real `fetch --unshallow` (192 commits fast forwarded), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on attach.
