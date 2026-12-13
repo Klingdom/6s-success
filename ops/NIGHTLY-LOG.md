@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-13 04:10 slot: previous work finished and independently reconfirmed with a genuine full preflight run (not the test-skipping shortcut), nothing newly unblocked, no notification
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue in `OWNER-ACTIONS.md` "Start here" and the 31 open GitHub issues; none has moved since #69 (2026-12-11, HTTP2/HSTS), and nothing from Phil since commit `43624a9c1` (2026-11-01, now 42 days).
+
+Attached per Step 0: shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, clean fast-forward, no reset or force. Tree clean before this cycle's own writes.
+
+Previous work (the 03:43 operator cycle, its dashboard regen, and the 03:53 hourly check-in) was finished: tree was clean and pushed on attach, matching their own entries.
+
+Verified live, not cited, and went further than the standard `--skip-tests` shortcut this time: ran `python ops/preflight.py` with the full test suite included, backgrounded past this sandbox's documented foreground wall, to genuine completion. Result: every gate passed, all 508 of 508 tests passed, 29 standing warnings, the same documented sandbox/credential/art gaps as every prior cycle (no SSH key at `/root/.ssh/6s_deploy` so the traffic read and affiliate T2 trigger stay unevaluated not zero, no Stripe credential so per-customer delivery stays unchecked not failing, 11/20 room pages leading on the book's zone-map drawing rather than a photo, 7/88 card heroes rejected, no narrated films here to check against). All six rotators' own `--check`: CLEAN, nothing due. `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history` re-run across all 20 rooms: 0 true `gap` rows anywhere, and the small number of remaining `partial` rows (Guest Bathroom, Entryway, Workshop, Kitchen, Pantry) still carry their prior-mention citations; opened none fresh since they were already read and declined by name in earlier cycles.
+
+GitHub's 31 open issues re-pulled live via `gh api`, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. 0 open PRs. Noted directly this cycle, not assumed: this routine's own trigger id, `trig_01KYMpAJo7UHBMtUYmqXj25L`, is one of the two "PM-twin" routines issue #42/#67 and `OWNER-ACTIONS.md` already name as the one-click fix Phil has not clicked; no autonomous session can disable a routine it did not create, so this cycle ran as scheduled rather than attempt that again.
+
+Not starting anything new this slot: no genuinely unblocked item exists beyond the standing Phil-gated queue. Not notifying Phil: `ops/last-owner-notification.json` shows a real send at 2026-12-12T22:45:20Z, about 5.5 hours before this cycle, covering the same #42/#67 cadence point; nothing material has changed since (same $0 revenue this month, same 31 issues, same 42-day owner silence), so a repeat now would be noise, not news.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-13 03:43 slot: full preflight run to genuine completion, GitHub re-pulled live, nothing newly unblocked, no notification
 
 Did. Attached per Step 0: shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (clean fast-forward, no reset or force). Read `BACKLOG-2026-09-07.md` sections 0-7, `GOALS.md` sections 0-2, `OWNER-ACTIONS.md`'s resolved and open tables, and the newest `ops/NIGHTLY-LOG.md` entries before touching anything.
