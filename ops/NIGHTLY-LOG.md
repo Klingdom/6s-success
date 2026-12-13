@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-13 ~06:43 slot: closed a real gate_living_docs_total_size_tripwire warning, added a check to catch my own near-mistake
+
+Did: Attached per Step 0 onto a shallow, detached checkout; unshallowed, ff-only onto `origin/main` (112 commits), clean. Read GOALS.md, BACKLOG-2026-09-07.md, CLAUDE.md, recent NIGHTLY-LOG entries. Ran preflight (backgrounded past the foreground wall): clean, 33 warnings, all previously diagnosed. One of those warnings, `gate_living_docs_total_size_tripwire`, said `OWNER-ACTIONS.md` was 110078 bytes, 78 over its 110000 ceiling; every dedicated per-item rotation script (`rotate_owner_actions_*.py`, 9 of them) reported CLEAN, so the overage was in content none of them own. Trimmed the "Start here" table's rows that duplicate full prose already written in each item's own numbered section below, to a short summary plus a pointer. File is now 105043 bytes.
+
+Caught before committing: two of the seven trimmed rows (0b, 1h) had no fuller section elsewhere in the file, so the table row was the ONLY copy of that content, and my first draft would have shipped a pointer to nothing, the exact "source corrected, sibling never told" shape this repository's own gates exist to catch, this time inside one file rather than between two. Found by checking each "below" reference against the real file with grep rather than trusting my own edit, per CLAUDE.md 5d. Restored both rows' full text inline instead of leaving the false pointer.
+
+Added `gate_owner_actions_start_here_refs_valid` to `ops/preflight.py` (Step 10b) so a future trim of this same table cannot make the same mistake silently: it FAILs if any Start-here row points "below" to an item id with no matching `### <id>.` section anywhere else in the file. Fail-then-pass proven directly: planted a fake row pointing below to a nonexistent item, watched it fail by name, reverted, confirmed clean on the real file. New `ops/tests/test_gate_owner_actions_start_here_refs_valid.py`, 6 cases (dangling ref, resolved ref, no table present, struck-through-closed section still resolves, missing file does not crash, real committed file passes), all pass standalone.
+
+Verified: `gate_living_docs_total_size_tripwire` re-run directly against the committed file, clean. `rotate_owner_actions.py --check` and `--check-preamble` both still CLEAN (this edit did not touch either rotation's own anchors). Full preflight re-run on the clean committed tree (backgrounded); the one FAIL it reported was `gate_generator_ownership` correctly refusing on a tree later dirtied again by the dashboard regen, the same documented by-design shape prior cycles have hit, not a new defect. `ops/affiliate.py --check` clean (165 documents, no stray links). `PYTHONIOENCODING=utf-8 ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not clean. Regenerated the command deck per Step 11b.
+
+Went well: the near-miss was self-caught before it reached `git commit`, not after, and the fix was turned into a gate rather than just a corrected row.
+
+Did not go well: this cycle's own first edit would have shipped a false "see below" claim in a document Phil reads directly, had I trusted the edit instead of grepping for it. Worth naming plainly rather than only reporting the gate that now exists.
+
+Changing next cycle: when trimming duplicated prose to a pointer, grep for the target section before publishing the trim, not after; this cycle did it after, by luck rather than by habit.
+
+Next: GitHub still shows 28 open issues, all `decision`, none actioned by Phil since #65 (2026-11-14, confirming a hard platform refusal) and no real commit from Phil since 43624a9c1 (2026-11-01). Cheapest unactioned clicks remain #42/#67 (Routine cadence paste) and #64 (traffic read). Content-mining and traffic/conversion work stay owner-gated per BACKLOG sections 4-6, re-confirmed exhausted by this week's own entries.
+
+Pushed to main: this entry, `OWNER-ACTIONS.md`, `ops/preflight.py`, `ops/tests/test_gate_owner_actions_start_here_refs_valid.py`, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 06:40 slot: previous work genuinely finished, nothing newly unblocked, no notification
 
 NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues at :43, because every one still carries decision/P0/blocked-on-art and the cheapest unactioned click remains issue #67 (point STEP 2/STEP 6 of all three Routines at ops/run_preflight.sh), none from Phil since commit 43624a9c1 (2026-11-01, now 42 days).
