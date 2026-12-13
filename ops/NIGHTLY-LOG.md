@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-13 03:43 slot: full preflight run to genuine completion, GitHub re-pulled live, nothing newly unblocked, no notification
+
+Did. Attached per Step 0: shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main` (clean fast-forward, no reset or force). Read `BACKLOG-2026-09-07.md` sections 0-7, `GOALS.md` sections 0-2, `OWNER-ACTIONS.md`'s resolved and open tables, and the newest `ops/NIGHTLY-LOG.md` entries before touching anything.
+
+Verified live, not cited. Ran `bash ops/run_preflight.sh --skip-tests` myself this slot, backgrounded past the sandbox's foreground wall, to real completion rather than citing the 03:10 cycle's pass: every gate passed, 32 standing warnings, same documented sandbox/credential/art gaps (no SSH key at `/root/.ssh/6s_deploy` so the traffic read and affiliate T2 trigger are unevaluated not zero, no Stripe credential so per-customer delivery is unchecked not failing, 11/20 room pages leading on the book's zone-map drawing not a photo, 7/88 card heroes rejected, no local hero photographs or narrated films here to check against). One transient mid-run artifact: `ops/cycle-signal.json` briefly held a "partial pass" checkpoint the running preflight itself writes before reaching `gate_tests`; waited for the real finish rather than commit into that mid-run state, per the documented lesson several prior cycles already recorded for this exact shape. All 24 `rotate_*.py --check`: CLEAN, nothing due. `ops/affiliate.py --check`: clean, 165 delivered documents carry no affiliate link, every linked page discloses above them. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked not zero, same standing gap.
+
+GitHub's 31 open issues re-pulled live via `gh api`, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still #69 (2026-12-11, HTTP/2/HSTS). `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 42 days of owner silence. `STATUS.md`'s "Open claims" section: none open, so no other session currently owns active work.
+
+Checked `BACKLOG-2026-09-07.md`'s own sections directly rather than trust a carried-forward "exhausted" label: section 2 (micro zones) has no unstruck gap row, every remaining partial row already carries a prior-mention citation; sections 3-4 (decks, images/video) are done except the owner-gated Gemini billing (#47) and YouTube OAuth (#46); sections 5-6 (Hold, owner gates) are entirely Phil-gated. Nothing in epics 1-6 is actionable here that has not already been built.
+
+Went well: a genuine full-completion preflight pass this slot, not a signal diff, and caught the mid-run checkpoint before it could ship a stale status.
+
+Did not go well: same standing state as every recent cycle: 31 open issues, none actioned by Phil in 42 days, and the one-click PM-twin cadence fix (#42, closed unactioned) and the `run_preflight.sh` pointer fix (#67) both still unclicked.
+
+Changing next cycle: none.
+
+Next: `OWNER-ACTIONS.md` "Start here" (traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47), Amazon KDP #43, Etsy #44, the accounts-layer decision #45, and the #42/#67 cadence fixes, all fully built, waiting only on Phil's own action.
+
+No push notification: last real send 2026-12-12T22:45:20Z, about 5 hours ago, inside the 48h floor and on the identical standing topic; nothing material changed since (same $0 trailing revenue, same 31 issues, same two unclicked cadence fixes), so a repeat now would be noise, not news.
+
+Pushed to main: this entry, dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 03:40 slot: previous work finished and reconfirmed via signal diff, nothing newly unblocked, no notification
 
 NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues, because every one still carries decision/P0/blocked-on-art and none has moved since issue #69 (2026-12-11).
