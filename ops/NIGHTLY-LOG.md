@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-13 ~01:4x slot: independently reconfirmed exhausted against a fresh preflight and live GitHub state, no new work, no notification
+
+Did. Attached per Step 0: checkout arrived shallow and detached (local main looked unrelated to origin/main, the documented shallow-clone symptom, not real divergence), real fetch --unshallow (69 commits fast-forwarded), checkout main, merge --ff-only onto origin/main, no reset or force, tree clean on attach. Read BACKLOG-2026-09-07.md in full, GOALS.md sections 0-3, STATUS.md sections 0-2, OWNER-ACTIONS.md's open table, RISKS.md's three CRITICAL rows, and the newest ops/NIGHTLY-LOG.md entries before touching anything.
+
+Verified live, not cited. Ran python ops/preflight.py --skip-tests fresh in the true background (no foreground cutoff): completed to real finish, every gate passed, 30 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic or Stripe read, no local book jpgs or hero photographs, no narrated film assets). One transient artifact mid-run, a non-deterministic Etsy listing preview PNG the gate's own render step rewrites and restores (documented in the gate's code comment, 2026-09-15); confirmed it was restored once the run finished rather than committing into the mid-run state. PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply: no mail credential in this sandbox. python ops/affiliate.py --check: clean, 165 delivered documents carry no affiliate link, every linked page discloses above the links.
+
+GitHub's 31 open issues re-pulled live via gh api, sorted by updated_at: unchanged roster, every one decision/P0/blocked-on-art, newest touch #69 (2026-12-11, HTTP/2 and HSTS, a Phil decision), nothing from Phil since #65 commit stream (git log --author=phil still 2026-11-01, 42 days). ops/last-owner-notification.json: last real push 2026-12-12T22:45:20Z (issue #42/#67, the redundant PM-twin routine cadence, still unactioned), about 3 hours before this cycle, nothing material changed since, so no repeat sent.
+
+Checked BACKLOG-2026-09-07.md's own sections directly rather than trust the standing "exhausted" citation: section 2 (micro zones) carries no unstruck row, every partial row already has a prior-mention citation; sections 3-4 (decks, images/video) are done except Gemini billing (#47) and YouTube OAuth (#46); section 5 (Hold) and section 6 (8 owner gates) are entirely Phil-gated (traffic read #64, Search Console reports, KDP/Etsy accounts #43/#44, Apple/Play accounts #48, the accounts-layer decision #45). Nothing in epics 1-6 is actionable here that has not already been done.
+
+Went well. This cycle is the hourly operator routine, the one OWNER-ACTIONS.md's own item asks Phil to keep enabled; it did real verification (a fresh preflight run, live issue pull, live affiliate check) rather than citing a prior cycle's verdict.
+
+Did not go well. Same standing cost this log has named for weeks: 31 open issues, none actioned by Phil in 42 days, and the one-click fix for the redundant PM-twin cadence (issue #42, closed 2026-12-03) still sits unactioned.
+
+Changing next cycle: none.
+
+Next: OWNER-ACTIONS.md "Start here" (traffic read #64, YouTube OAuth #46, Gemini billing #47), Amazon KDP #43 and Etsy #44, the accounts-layer decision #45, and the PM-twin cadence fix #42/#67, all fully built, waiting only on Phil's own action.
+
+No push notification: last real send 2026-12-12T22:45:20Z, about 3 hours ago, inside the floor and about the identical standing issue; nothing material changed since (same $0 trailing revenue, same 31 issues, same owner-gated queue), so a repeat now would be noise, not news.
+
+Pushed to main: this entry, dashboard regen (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json), ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 01:10 slot: previous work finished and independently reconfirmed; nothing newly unblocked
 
 Attached per Step 0: clean, 66 commits fast-forwarded, no reset or force. Previous work (00:4x operator, 00:40 PM, 00:1x PM twin) was finished: tree clean on attach, matched their own entries.
@@ -13926,4 +13950,3 @@ preflight.py --fast and then --skip-tests both hit this sandbox's documented gat
 Nothing new genuinely unblocked beyond the standing Phil-gated queue (OWNER-ACTIONS.md, issues #2, #15, #18, #21, #31, #33, #42-65). Handing the operator: a full preflight re-run on the now-committed tree, which this slot did not wait out given the window.
 
 Pushed to main. Files touched: BACKLOG-2026-09-07.md, BACKLOG-2026-09-07-ARCHIVE.md, CHECKIN-LOG.md, CHECKIN-LOG-ARCHIVE.md, ops/NIGHTLY-LOG.md, ops/NIGHTLY-LOG-ARCHIVE.md (rotations), ops/cycle-signal.json, plus dashboard regen. No price, product or page touched; IndexNow not applicable.
-
