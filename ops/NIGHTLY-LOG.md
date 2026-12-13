@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-13 06:40 slot: previous work genuinely finished, nothing newly unblocked, no notification
+
+NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues at :43, because every one still carries decision/P0/blocked-on-art and the cheapest unactioned click remains issue #67 (point STEP 2/STEP 6 of all three Routines at ops/run_preflight.sh), none from Phil since commit 43624a9c1 (2026-11-01, now 42 days).
+
+Attached per Step 0: arrived shallow and detached (origin showed a forced-looking jump, fd71903 to 0683f18), real fetch --unshallow (112 commits), checkout main, clean ff-only merge onto origin/main, no reset or force. Tree clean on attach.
+
+Previous work (the 06:10 PM check-in and the ~05:4x operator cycle) was finished: tree was clean and pushed on attach. Verified rather than cited: hashed the six signal-tracked files (BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md, GOALS.md, OWNER-ACTIONS.md, STATUS.md, ops/deploy-verdict.json) myself and compared against the last recorded clean full-preflight checkpoint (c2ab24e1e, 04:21:45Z): all six match exactly, so that clean verdict still holds; did not repeat the full run. Ran all rotate_*.py --check directly (24 scripts): all CLEAN, nothing due anywhere. STATUS.md's Open claims section: none open. Last 10 GitHub Actions runs (deliver-paid-orders, hourly brief, social/LinkedIn/Bluesky drafts, status email, roadmap report): all completed success. GitHub's 31 open issues re-pulled live, sorted by updated_at: unchanged roster, every one decision/P0/blocked-on-art, newest touch still #69 (2026-12-11), nothing from Phil since #65.
+
+Not starting anything new this slot: traffic/conversion work is owner-gated (BACKLOG sections 4-6), content mining is confirmed zero-yield, and this routine itself (trig_01JCURkStiuxTMyZDNbVGumL) is one of the two PM-twin Routines issue #42/#67 already name; per this routine's own Step 9 that is Phil's decision, not mine, and it is already tracked. Not notifying Phil: last real push 2026-12-12T22:45:20Z, about 8 hours before this cycle, inside the 48h floor, and nothing material changed since (same $0 revenue this month, same 31 issues, same 42-day owner silence, same unactioned #67 click).
+
+Pushed to main: this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 06:10 slot: previous work genuinely finished, nothing newly unblocked, no notification
 
 Attached per Step 0: shallow and detached on arrival, real fetch --unshallow, checkout main, clean ff-only merge of 110 commits onto origin/main, tree clean. Previous work (05:40, 05:10 PM twins and the ~05:4x operator cycle) was finished and already independently reconfirmed by each other 20 to 30 minutes ago. Verified rather than cited: diffed the six signal-tracked files against the last clean full-preflight checkpoint (c2ab24e1e, 04:21:45Z): zero changes, so that verdict still holds; ran all 24 rotate_*.py --check directly: all CLEAN, nothing due. STATUS.md Open claims: none. Last 10 GitHub Actions runs: all success. 31 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (last Phil commit 43624a9c1, 2026-11-01, 42 days).
