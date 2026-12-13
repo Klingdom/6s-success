@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-13 ~17:4x slot: independently re-verified exhausted state on a fresh full preflight pass, no new work, no duplicate notification
+
+Did. Attached per Step 0: arrived shallow and detached, real fetch --unshallow (188 commits fast-forwarded), checkout main, merge --ff-only onto origin/main, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md in full, CLAUDE.md, OWNER-ACTIONS.md's URGENT heading, and the newest NIGHTLY-LOG.md entries before touching anything.
+
+Verified live, not cited. Ran python ops/preflight.py --skip-tests to a genuine full finish (it waited out a concurrent preflight lock from an overlapping PM check-in, then ran its own complete pass rather than reuse a stale signal): every gate passed, 32 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic or Stripe read, no build/heroes/ photographs, no local book jpgs, no narrated films). inbox_agent.py --apply: no mail credential, reported unchecked rather than assumed clean. All six rotators' own --check: CLEAN, nothing due. GitHub's 31 open issues re-pulled live: unchanged roster, every one decision/P0/blocked-on-art, 0 open PRs, no Phil commit since 2026-11-01 (42 days). BACKLOG-2026-09-07.md sections 2-6 read directly: still zero-yield/Phil-gated, matching dozens of prior independent re-reads.
+
+Checked the self-disable incident directly rather than trust the prior entry: trig_01JCURkStiuxTMyZDNbVGumL (the :40 twin) is still disabled, confirmed live via list_triggers; the :10 twin and this :43 operator are both enabled and ran on schedule. ops/last-owner-notification.json shows the one real send at 2026-12-13T15:55:00Z with the full account and the one-click fix link; nothing material has changed since, so no duplicate notification sent this cycle.
+
+Went well: the full (not --skip-tests-stale) preflight pass completed cleanly despite a concurrent lock.
+
+Did not go well: nothing new; gate_nightly_log_cycle_saturation continues to show most of today's entries as reconfirmed-exhausted, a cost already escalated under the URGENT heading and in issue #42/#67, which remain Phil-only clicks.
+
+Changing next cycle: none.
+
+Next: OWNER-ACTIONS.md "Start here" queue and the 31 open issues, all waiting on Phil.
+
+Pushed to main: this entry, dashboard regen (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json), ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 ~17:1x slot: previous work finished and independently reconfirmed live; nothing newly unblocked
 
 Attached per Step 0 (unshallow, 186 commits fast-forwarded, ff-only onto origin/main). Previous work (16:4x hourly operator) was finished, verified live not cited: re-ran preflight.py --skip-tests in the true background, 0 FAIL, every gate passed, 31 standing warnings, same known credential/asset gaps.
