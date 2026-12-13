@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-11",
-      "note": "Re-read gate_status_history_chain_not_collapsed() change from 2026-12-11 (e9d0dcb4c): widened to shared CHAIN_GLUE_RE so it can no longer drift from rotate_status_history.py's own copy; sound fix, ledger was only stale on timestamp."
+      "date": "2026-12-13",
+      "note": "Re-verified 2026-12-13 hourly operator: only change since last ledger entry is commit 6ab1300cb, adding gate_owner_actions_start_here_refs_valid (dangling 'below' pointer check in OWNER-ACTIONS.md's Start-here table). Read the diff, confirmed fail-then-pass proof is real: ran ops/tests/test_gate_owner_actions_start_here_refs_valid.py directly, PASS 6/6, one of the six cases is a planted FAIL that correctly goes red. No defect found."
     },
     "prerender_shop.py": {
       "status": "clean",
