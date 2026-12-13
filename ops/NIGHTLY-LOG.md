@@ -18,7 +18,7 @@ Checked ops/last-owner-notification.json: last real push 2026-12-12T22:45:20Z, a
 
 Not starting anything new this slot, per this routine's own instruction not to start something large three minutes ahead of the operator.
 
-Pushed to main: this entry, dashboard regen, ops/cycle-signal.json refresh. No price, product or page touched; IndexNow not applicable.
+Pushed to main: this entry, dashboard regen. ops/cycle-signal.json not touched; this cycle reused the 09:16:39Z signal rather than re-running preflight. No price, product or page touched; IndexNow not applicable.
 
 HANDOFF-FILES: none
 
