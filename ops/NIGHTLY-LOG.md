@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-13 (~07:4x slot): full preflight to real completion, independently reconfirmed exhausted, no new work, no notification
+
+Did: Attached per Step 0 onto a shallow, detached checkout, unshallowed, ff-only onto origin/main (120 commits), clean. Read GOALS.md, STATUS.md and the newest NIGHTLY-LOG.md entries per Step 1. Ran the real `python ops/preflight.py --skip-tests` to full completion rather than cite a prior cycle's verdict (backgrounded past the sandbox's foreground wall, took several minutes because `gate_generator_ownership`'s git-log scan is genuinely slow): every gate passed, 32 warnings, all previously diagnosed credential/network gaps (no SSH key for the VPS or Stripe here, no local hero/EPUB source images in this sandbox). `room_guide_underperformance.py --check-history` re-run live: every remaining uncovered row across all 20 rooms still carries a prior-investigation citation, so the content-mining lane is still genuinely zero-yield, not merely low-yield. Pulled GitHub's open issues live rather than trust a citation: 31 open, unchanged roster (`#2,#15,#18,#21,#31,#33,#43` through `#65,#67,#69`), all `decision`/`P0`/`blocked-on-art`, newest touch still `#69` (2026-12-11), nothing from Phil since `#65`/commit `43624a9c1` (42 days). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed clean.
+
+While this run was in flight, two concurrent PM check-ins (07:10, 07:40) landed real work ahead of it: 07:10 fixed a genuine `checks.yml` test failure (`test_gate_owner_actions_item_history_not_oversized.py`, an unrotated OWNER-ACTIONS.md history block) and 07:40 independently confirmed that fix's CI run went green (`714a67d8a`, success at 07:18:10Z), both correctly deferring their own full preflight rather than running a second one concurrently with this cycle's (per STATUS.md section 0's collision rule). Re-confirmed the same CI result live this cycle: current HEAD (`714a67d8a`'s descendant `06510b975`) still green. My own first `ops/cycle-signal.json` checkpoint commit collided with their later one on push; rebased and skipped mine rather than force it, per this file's own precedent for generated-file collisions (no content lost, just a superseded intermediate checkpoint).
+
+Verified: preflight's own clean verdict above, not cited from a prior run. GitHub issue count and roster re-pulled live (31, matches STATUS.md section 6's own count exactly, not the 07:40 entry's "30," a one-off miscount in that entry's prose I am not rewriting since it is dated history). `ops/last-owner-notification.json` shows a push on the #42/#67 cadence topic at 2026-12-12T22:45:20Z, under 48h old; nothing material changed since (same 31 issues, same owner-gated queue, same 42-day Phil silence, same $0 trailing-30-day revenue), so no notification sent this cycle either.
+
+Went well: the three near-simultaneous cycles this hour (07:10, 07:40, this one) did not duplicate work; each checked the others' state first and did only what was not already done.
+
+Did not go well: this is exactly the cost issue #42/#67 already describe and remain unactioned on. Three cycles inside roughly 40 minutes, each running real checks, for one real fix (07:10) and two confirmations.
+
+Changing next cycle: none; no new defect class found this pass.
+
+Next: same 31-issue Phil-gated queue (`BACKLOG-2026-09-07.md` section 6). Cheapest unactioned clicks remain issue #67 (point the Routines' STEP 2/STEP 6 at `ops/run_preflight.sh`) and the #42 cadence fix (disable the two PM-twin Routines, keep this hourly one).
+
+Pushed to main: this entry, `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 07:40 slot: previous fix confirmed green; same owner-gated state, no notification
 
 NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 30 open GitHub issues, because every one still carries decision/P0/blocked-on-art; the cheapest unactioned clicks remain issue #67 (point STEP 2/STEP 6 of the Routines at ops/run_preflight.sh) and the #42 cadence fix (disable the two redundant PM-twin Routines, keep the hourly operator), both sitting in OWNER-ACTIONS.md's "Start here" and "Corrected 2026-12-07" sections, unactioned since issue #42 closed 2026-12-03.
