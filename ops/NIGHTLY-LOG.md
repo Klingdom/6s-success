@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-13 ~16:4x slot: independently re-verified the exhausted state rather than cite it, nothing new unblocked, no duplicate notification
+
+Attached per Step 0: arrived shallow and detached, fetch then real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on arrival.
+
+Read `GOALS.md`, `BACKLOG-2026-09-07.md` (all seven sections), `CLAUDE.md`, `STATUS.md` sections 0-2, `OWNER-ACTIONS.md`'s URGENT heading and "Start here" queue, and the newest `ops/NIGHTLY-LOG.md`/`CHECKIN-LOG.md` entries before touching anything.
+
+Previous work (the 16:10 PM check-in) was finished, not merely claimed: tree was clean and pushed on attach, matching its own account. Checked the self-disable incident directly rather than trust the prior entry: `ops/last-owner-notification.json` still shows the one real send at 2026-12-13T15:55:00Z with the full account and the one-click re-enable link; nothing about it has changed in the 40-odd minutes since, so no second notification sent.
+
+Verified live rather than cited. Ran `python ops/preflight.py --skip-tests` fresh in the true background (foreground attempt hit this sandbox's documented timeout wall first, as expected): completed to real finish, every gate passed, 31 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic or Stripe read, no local book jpgs, hero photographs or narrated film assets). `check_urls.py` 236/236. `affiliate.py --check` clean, 165 delivered documents carry no affiliate link, every linked page discloses above the link. `room_guide_underperformance.py --check-history` re-run across the live corpus rather than assumed: every room still 0-3% uncovered, every remaining partial row still carries a prior-mention citation (issue #42's own check-history discipline), confirming the mining lane is still genuinely exhausted today, not merely carried forward.
+
+`PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. GitHub's 31 open issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still #69 (2026-12-11, no comments). Issue #42's thread re-checked directly: last Phil comment still 2026-12-03. 0 open PRs. `STATUS.md`'s own Open claims section: none open, no collision risk.
+
+Not starting anything new this slot: every non-Phil-gated lane in `BACKLOG-2026-09-07.md` sections 2-4 is already mined dry or shipped; sections 5-6 are Hold/owner-gated. No genuinely unblocked item exists beyond the standing queue.
+
+Handing the next cycle: nothing new beyond `OWNER-ACTIONS.md`'s URGENT one-click item and the rest of "Start here".
+
+Pushed to main: this entry, dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-13 16:10 slot: previous work genuinely finished, incident already handled and notified, nothing newly unblocked, no duplicate notification
 
 Attached per Step 0: arrived shallow and detached, fetch forced the usual unrelated-history ref update (176 commits fast-forwarded on unshallow), checkout main, merge --ff-only onto origin/main succeeded cleanly, no reset or force, tree clean on arrival.
