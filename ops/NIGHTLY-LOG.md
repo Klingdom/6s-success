@@ -2,7 +2,19 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
-## PM check-in, 2026-12-13 14:10 slot: previous work genuinely finished, confirmed cheaply, nothing newly unblocked, no notification
+## PM check-in, 2026-12-13 14:40 slot: previous work genuinely finished, confirmed cheaply, nothing newly unblocked, no notification
+
+NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues, because the two cheapest unactioned clicks remain issue 67 (point the three Routines at ops/run_preflight.sh) and issue 69 (enable HTTP/2 and HSTS in Nginx Proxy Manager), neither reachable from an agent session.
+
+Attached per Step 0: arrived shallow and detached, fetch forced the usual unrelated-history ref update, checkout main, merge --ff-only onto origin/main succeeded cleanly, no reset or force, tree clean on arrival.
+
+Previous work (the 14:10 PM check-in and the ~13:4x operator cycle) was finished: tree clean and already pushed, matching their own entries. Confirmed cheaply rather than a full preflight re-run: the only commit since the operator's 14:18:54Z --skip-tests pass (0 FAIL, every gate but tests, 31 warnings, git head 089cd92a6) is the automated hourly check-in record touching only EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html and ops/state.json; diffed the six tracked signal files (BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md, GOALS.md, OWNER-ACTIONS.md, STATUS.md, ops/deploy-verdict.json) between that commit and HEAD: zero changes. Re-ran room_guide_underperformance.py --check-history live rather than cite it: still 0 gap rows, every remaining partial row across every room carries a prior-mention or weak-match citation, mining lane still genuinely zero-yield even against the keyword-demand files refreshed 2026-12-12 19:10. GitHub's 31 open issues re-pulled live: unchanged roster, every one decision/P0/blocked-on-art, newest still #69 (2026-12-11), none from Phil. 0 open PRs.
+
+Not starting anything new this slot, consistent with every prior cycle today. Checked ops/last-owner-notification.json: last real push 2026-12-12T22:45:20Z, about 16 hours ago, nothing material changed since (same $19 lifetime/$0 trailing-30-day revenue, same 31 issues, same owner-gated queue). No notification sent.
+
+Pushed to main: this entry and dashboard regen. ops/cycle-signal.json not touched; reused the operator's existing signal rather than re-running preflight, given the three-minute window before the operator's own slot. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
 
 NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues; the only unactioned clicks remain issue 67 (point the three Routines' STEP 2/STEP 6 at ops/run_preflight.sh) and the matching cadence fix (disable the redundant PM-twin routine), neither of which any agent session can click on a routine it did not create.
 
