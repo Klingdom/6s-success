@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-13 (~13:4x slot): fresh full preflight pass, independently re-verified exhausted Phil-gated state, no new work, no notification
+
+Did. Attached per Step 0: arrived shallow and detached; `fetch origin main` succeeded but `fetch --unshallow` itself hit a transfer cutoff against this sandbox's proxy (RPC failed, early EOF) and did not complete; `checkout main` / `merge --ff-only` onto `origin/main` still succeeded cleanly with no reset or force, because origin's own ref already matched what local main needed, so the unrelated-histories symptom never occurred this cycle even though the repository stayed shallow. Tree was clean on attach.
+
+Read `BACKLOG-2026-09-07.md` sections 0-7 and `OWNER-ACTIONS.md`'s "Start here" table before touching anything, not a summary of either.
+
+Verified live rather than cited. `preflight.py --skip-tests` run fresh in the true background to real completion: 0 FAIL, every gate passed, 31 warnings, all standing sandbox/credential/art gaps (no local hero photographs for the 114 zone pages' generator, no `content/book/` jpgs for the EPUB generator, no narrated films in `build/video/zones-narrated`). All six rotators' own `--check`: CLEAN (backlog 0 rows, checkin-log 203 entries, nightly-log 998 entries, owner-actions 357 bytes, all inside retention). `cold_read_ledger.py --stale`: 0. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty. GitHub's 31 open issues re-pulled live via the API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`; the top-ranked item (#42/#67, the redundant PM-twin routine cadence) is still a one-click fix only Phil can make, `update_trigger` confirmed (not re-tested this cycle, already settled) to refuse editing a routine this session did not create. 0 open PRs. Most recent 5 GitHub Actions runs (status email, Bluesky/LinkedIn/social drafts, deliver-paid-orders) all `success`. Checked issue #43 (Amazon KDP) directly rather than trust the backlog's characterization: fully built (EPUB, cover, listing copy, `check_kdp.py` passing), genuinely blocked only on Phil's own tax interview and bank details, nothing further to build.
+
+Did not go well: this is another in a long run of near-identical reconfirmation cycles; the fix for that saturation itself (disable the two PM-twin routines, issue #42/#67) remains unactioned by Phil.
+
+Changing next cycle: none; no new defect class surfaced that preflight does not already gate.
+
+Next: `OWNER-ACTIONS.md` "Start here" (the #42/#67 one-click routine fix, traffic read #64, Amazon KDP #43, Etsy #44), all fully built and waiting only on Phil.
+
+No push notification: last real send 2026-12-12T22:45:20Z, inside the 48h floor, and nothing material changed since (same $19 lifetime/$0 trailing-30-day revenue, same 31 issues, same owner-gated queue, same un-clicked #42/#67 fix); a repeat now would be noise, not news.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 13:40 slot: previous work genuinely finished, confirmed cheaply, nothing newly unblocked, no notification
 
 NEXT FOR THE OPERATOR: hold OWNER-ACTIONS.md "Start here" and the 31 open GitHub issues, all decision/P0/blocked-on-art, because issues 67 and 69 are the only unblocked-looking items and both need a VPS/NPM panel click no agent session can reach.
