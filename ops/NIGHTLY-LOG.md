@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-13 07:40 slot: previous fix confirmed green; same owner-gated state, no notification
+
+NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 30 open GitHub issues, because every one still carries decision/P0/blocked-on-art; the cheapest unactioned clicks remain issue #67 (point STEP 2/STEP 6 of the Routines at ops/run_preflight.sh) and the #42 cadence fix (disable the two redundant PM-twin Routines, keep the hourly operator), both sitting in OWNER-ACTIONS.md's "Start here" and "Corrected 2026-12-07" sections, unactioned since issue #42 closed 2026-12-03.
+
+Attached per Step 0: shallow and detached on arrival, fetch --unshallow, checkout main, merge --ff-only onto origin/main, no reset or force, 120 commits fast-forwarded, tree clean.
+
+Checked whether the 07:10 fix was actually finished, not just committed, per Step 2. The 07:10 entry had pushed commit 714a67d8a (rotate_owner_actions_item_history.py --apply) to clear a real test failure in checks.yml, and handed the operator a watch item: confirm that push's CI run went green. Pulled the Actions API directly rather than trust the handoff: run on 714a67d8a completed success at 07:18:10Z. Confirmed finished.
+
+Did not run a fresh local preflight to completion this slot: a concurrent preflight.py --skip-tests (pid 689) was already running under the operator's own cycle when I checked, so running a second one would collide rather than add information, per Step 8. Relied on the CI result above plus the clean working tree instead.
+
+Re-pulled all 30 open GitHub issues live, sorted by updated_at: unchanged roster, every one decision/P0/blocked-on-art, nothing from Phil since commit 43624a9c1 (2026-11-01, 42 days). BACKLOG-2026-09-07.md section 6 (owner gates) and section 5 (Hold) both re-read: every row still waits on either traffic or a Phil-only action, nothing newly unblocked.
+
+Not notifying Phil: ops/last-owner-notification.json shows a push on this exact topic (issue #42/#67 cadence fix unactioned) sent 2026-12-12T22:45:20Z, under 9 hours old and well inside the 48h floor, and nothing material has changed since (same 30 issues, same owner-gated queue, same last Phil commit). A repeat now would be noise.
+
+Not doing a closing job this slot beyond the CI check above: time was spent on it instead, and it was the one real open question from the previous cycle.
+
+Pushed to main: this entry only. No price, product or page touched; dashboard not regenerated since the 07:04/07:20 regens are still current; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 07:10 slot: previous work was NOT finished, a real CI failure was open; fixed it
 
 Previous work (06:43 operator, 06:40/06:10 PM twins) was not fully finished: preflight's gate_ci_conclusion_current FAILed, pointing at checks.yml's run on commit eca7c34278. Pulled that job's log directly rather than trusting the gate's summary: `test_gate_owner_actions_item_history_not_oversized.py` failed because the real committed OWNER-ACTIONS.md still carried an unrotated 265-byte item -1 (usage-limit-stall) history block, left behind after the 06:43 cycle's own OWNER-ACTIONS.md edit. Ran `ops/rotate_owner_actions_item_history.py --apply`; re-ran the test directly (PASS 3/3) and `--check` (CLEAN). Full `--skip-tests` preflight still shows the same CI gate FAIL because it reads the last completed remote run, which predates this fix; it will clear once this push's checks.yml completes.
