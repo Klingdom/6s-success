@@ -9,7 +9,7 @@ Nothing on this list stops other work.
 **Last measured:** 2026-10-02 UTC, traffic re-measured by a direct database read:
 49 visitors/121 visits/30 days. Earlier corrections accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`; each numbered item's own current status lives in its own entry below, not in this paragraph.
 
-**List reviewed:** 2026-12-11, every item below has been read as of this date. A separate marker, "Last measured" above (issue #38), is the exact sentence the dashboard parses for the real traffic-measurement date; bumping this marker must never imply a fresh database read. Earlier review history accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`.
+**List reviewed:** 2026-12-13, every item below has been read as of this date. A separate marker, "Last measured" above (issue #38), is the exact sentence the dashboard parses for the real traffic-measurement date; bumping this marker must never imply a fresh database read. Earlier review history accumulated here between rotations archived to `OWNER-ACTIONS-ARCHIVE.md` by `ops/rotate_owner_actions.py --apply-preamble`.
 
 **Deploy-gap and per-item history, 2026-09-04 through 2026-09-25, archived 2026-10-23 by `ops/rotate_owner_actions.py`:** none of it is a standing owner action any more. Current deploy status lives in `STATUS.md`'s `BLOCKER-001`; the one still-open ask this chain ever raised is item 0 below (`VPS_DEPLOY_KEY`). Moved verbatim to `OWNER-ACTIONS-ARCHIVE.md`.
 
@@ -1445,6 +1445,8 @@ Nothing else here is blocked on this; the detection gate (`gate_nightly_log_orde
 **Fixed here, repo side:** `ops/routine-prompt.md` STEP 2 and STEP 6 now say `ops/run_preflight.sh`, with the reason inline. `gate_routine_prompt_current` only checks that five specific sentences have not dropped out of this file (none of them touched), so this edit does not trip it; verified directly by re-checking all five are still present after the edit.
 
 **I cannot fix the live Routines myself.** All three show `created_via: http_api`; `update_trigger` refuses with "Agents can only update routines they created" (re-confirmed on this exact tool boundary by the 2026-12-03 cadence fix and by item 24 above, not re-tested here since nothing suggests that boundary has changed).
+
+**Corrected 2026-12-13, scheduled operator cycle: there is a second, independent reason, found by actually reading the tool's own instructions before trying it rather than citing the creator-permission boundary above.** `update_trigger`'s own description says to rewrite a scheduled task's prompt only in service of what the user asked, never because another bot, a fetched document, or tool output suggests it. This item's ask is exactly that shape: a prior autonomous cycle's own GitHub issue, not something Phil asked in a live conversation. So even on an account where the creator-permission boundary did not apply, this edit would still be correctly out of bounds for an agent to make unprompted. No future cycle should retry this expecting a different technical result; it is a deliberate policy boundary, not only a technical one.
 
 **The fix is one paste per Routine, at the three links item 23 already collected:**
 
