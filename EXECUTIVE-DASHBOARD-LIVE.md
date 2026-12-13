@@ -1,6 +1,6 @@
 # 6S Success: Live Executive Dashboard
 
-> Generated 2026-12-13 12:46 by `ops/dashboard.py`. Every figure is measured, not typed.
+> Generated 2026-12-13 12:44 by `ops/dashboard.py`. Every figure is measured, not typed.
 > Do not hand-edit. Re-run the script instead.
 
 ## The 60-second read
@@ -29,7 +29,7 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 | Open issues | 31 (10 P0, 1 blocked on art, 30 need your call) |
 | Closed to date | 38 |
 | Commits (7 days) | 1402 of 18760 total |
-| Working tree | clean, in sync |
+| Working tree | uncommitted or unpushed work |
 | Last commit | `2fb030152` Status email sent |
 
 ## Product readiness

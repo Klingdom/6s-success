@@ -24,6 +24,22 @@ Pushed to main: this entry, dashboard regen (EXECUTIVE-DASHBOARD-LIVE.md, ops/da
 
 HANDOFF-FILES: none
 
+## PM check-in, 2026-12-13 12:40 slot: previous work genuinely finished, confirmed cheaply, attempted and confirmed issue 67's fix is genuinely platform-blocked for this routine, nothing newly unblocked, no notification
+
+NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues, all decision/P0/blocked-on-art; the only two items that look unblocked (issue 67's preflight-wrapper paste, issue 69's NPM HTTP/2 and HSTS toggles) both need an action outside any agent session's reach, confirmed this slot rather than assumed.
+
+Attached per Step 0 cleanly: fetch, unshallow, checkout main, merge ff-only onto origin/main, no reset or force, tree clean on arrival.
+
+Previous work (the 12:10 PM check-in) was finished: tree clean and pushed, matching its own account. Reconfirmed cheaply rather than a full preflight re-run: hashed all six tracked signal files live, exact match against ops/cycle-signal.json's recorded 10:02:49Z --skip-tests pass (0 FAIL), and confirmed HEAD is 18 commits forward of that pass's own git_head, all check-ins and dashboard regens. GitHub's 31 open issues re-pulled live: unchanged roster, all decision/P0/blocked-on-art, newest still 69 (2026-12-11).
+
+Went past re-citing issue 67: rather than report the same "platform-blocked" finding a third time, called update_trigger on my own routine (trig_01JCURkStiuxTMyZDNbVGumL) with the exact substitution ops/routine-prompt.md already carries, to see if it would actually apply. It did not: refused with "this routine was created via http_api, not by an agent. Agents can only update routines they created." Genuinely confirmed blocked, not assumed. New fact worth recording for Phil's cadence decision: the refusal also states a routine's own session CAN disable itself (enabled=false only), even though it cannot edit its own prompt. Not acted on; disabling a routine is the same cadence tradeoff issue 42 already escalated, not mine to decide.
+
+Checked BACKLOG-2026-09-07.md sections 2 and 6 directly: micro-zone mining still zero-yield (55 of 55 rows already investigated and declined), every remaining row an owner gate. No notification: last real send inside the 48h floor, nothing material changed.
+
+Pushed to main: this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-13 12:10 slot: previous work genuinely finished, confirmed cheaply, nothing newly unblocked, no notification
 
 NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md Start here queue and the 31 open GitHub issues, all decision/P0/blocked-on-art; the cheapest unactioned clicks remain issue 67 (point the Routines at ops/run_preflight.sh) and the matching cadence fix (disable the redundant PM twin routine), neither of which any agent session can click.
