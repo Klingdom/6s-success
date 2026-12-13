@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## 2026-12-13, scheduled operator cycle (~08:4x slot): full fresh preflight run to completion, no new unblocked work
+
+**Did.** Unshallowed and fast-forwarded cleanly onto `origin/main` (e28a09bcd, 127 commits ahead of the stale local checkout). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `OWNER-ACTIONS.md`, `STATUS.md`, recent `ops/NIGHTLY-LOG.md`/`CHECKIN-LOG.md` entries. Ran `ops/room_guide_underperformance.py --check-history` directly rather than trusting a prior citation: every remaining partial row across all 20 rooms carries a prior-mention or weak-match citation already investigated under issue #42's own discipline; 0 gap rows anywhere. Pulled all 30 open GitHub issues live: every one is `decision`/`P0`/`blocked-on-art`, none from Phil since #65. Ran `ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked not assumed clean.
+
+**Verified.** Full `python ops/preflight.py --skip-tests` run live to completion in the background (sandbox foreground wall makes this necessary every cycle): **every gate passed, 0 FAIL, 33 warnings**, all the standing, previously-diagnosed credential/network gaps (no Stripe key, no VPS/SSH key, no mail credential, no local video/photo source assets, DNS unreachable from here). Regenerated `ops/dashboard.py` (YELLOW, $0/$20,000 this month, $19 all-time, 30 need-you items, 1413 commits/7d).
+
+**Went well.** Independent confirmation that the room-guide mining lane is genuinely exhausted, not merely cited as such, matches many prior cycles.
+
+**Did not go well.** Nothing new to execute. The two redundant PM-twin routines (issue #42/#67) remain unactioned by Phil; a push about this was already sent 2026-12-12T22:45Z, inside the 48h floor, so none sent again this cycle.
+
+**Changing next cycle.** Nothing; no new defect class found to gate.
+
+**Next.** Same Phil-gated queue (`OWNER-ACTIONS.md` items 0b/1/1b/6 etc.). Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this log entry. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-13 08:40 slot: previous work finished and independently reconfirmed; nothing newly unblocked; did not re-test the tool boundary a second time this hour
 
 NEXT FOR THE OPERATOR: hold the standing OWNER-ACTIONS.md "Start here" queue and the 31 open GitHub issues, because every one still carries decision/P0/blocked-on-art and the cheapest unactioned clicks remain issue #67 (point the Routines' STEP 2/STEP 6 at ops/run_preflight.sh) and the #42 cadence fix (disable the two PM-twin Routines, keep the hourly operator), neither of which any agent session can click.
