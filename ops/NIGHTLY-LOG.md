@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-14 ~12:4x slot: full fresh preflight run to real completion, GitHub/inbox/rotations/mining lane independently reconfirmed, nothing newly unblocked
+
+**Did.** Step 0: checkout arrived shallow and detached (origin forced an update, 290 then 286 commits behind as the fetch ran), unshallowed, checked out main, fast-forwarded cleanly onto origin/main with `--ff-only`, no reset or force, tree clean on arrival. Read `BACKLOG-2026-09-07.md` in full (sections 0 through 7), `BACKLOG-2026-H2.md`'s process rules, `GOALS.md`'s main-goal and constraint sections, `CLAUDE.md`, `STATUS.md`'s workstreams, `OWNER-ACTIONS.md`, and the last several `NIGHTLY-LOG.md` entries before touching anything.
+
+**Verified.** Ran `bash ops/run_preflight.sh --skip-tests` live to real completion, backgrounded past this sandbox's own foreground wall and watched to finish rather than guessed at. 0 real FAIL (both FAIL sections print "(none)"), every gate passed, 32 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, 11 of 20 room pages lead on a drawing rather than a photo, 7 of 88 card heroes rejected, no local hero photographs or narrated films to check generators against). Independent spot checks beyond citing preflight: `check_sellable.py` (124 of 126 buyable products wired, 2 person-delivered services, unchanged), `check_urls.py` (236/236 resolve), `affiliate.py --check` (165 delivered documents carry no affiliate link, clean, disclosure present wherever links appear), every `rotate_*.py --check` script (clean, nothing due), `b9_claims.py --status` (no undiagnosed rooms left). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed clean.
+
+Re-pulled GitHub's 31 open issues live via `gh api` rather than trust a prior count: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch #69 (2026-12-11). Read the comment threads on #69/#67/#65/#64 directly: every comment is self-authored by a prior operator/PM cycle under the same identity, none reads as a human reply; `git log --author=phil -1` is still `43624a9c1` (2026-11-01), unchanged, now 43 days. Checked the keyword-demand mining lane directly: both US and global `scored_against_commit` values have at most 2 trivial, non-content `site/`-touching commits since, so no rescore is owed. Checked the five most recent GitHub Actions workflow runs live: all `success`. Checked `ops/last-owner-notification.json`: last push 2026-12-13T15:55Z, about 21h of the 48h floor elapsed, nothing material changed since (same 31 issues, same $0 trailing revenue, same gated queue), so not repeating it.
+
+**Went well:** caught and discarded a mid-run `ops/cycle-signal.json` checkpoint write before committing it, so the pushed snapshot reflects the finished preflight pass rather than a partial one.
+
+**Did not go well:** nothing new; same exhausted, fully owner-gated state as every cycle since 2026-11-14.
+
+**Changing next cycle:** none. No new defect was found, so no new preflight gate (Step 10b).
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min).
+
+Pushed to main: dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`, this entry. No price, product or page touched; `IndexNow` not applicable. **Not notifying Phil:** nothing material changed since the 2026-12-13T15:55Z push and the 48h floor has not elapsed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~12:1x slot: previous work finished, reverified live; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean onto origin/main (286 commits fast forwarded, no reset or force, tree clean on arrival). Previous work (11:4x operator cycle) was genuinely finished: ran `bash ops/run_preflight.sh --skip-tests` myself, live, to real completion. 0 real FAIL, every gate passed, 31 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, art and video asset gaps unchanged). Re-pulled GitHub's open issues live: 31 open, unchanged roster, all decision/P0/blocked-on-art, nothing from Phil since issue 65 (2026-11-14, 30 days). Checked the keyword harvest mining lane directly: only 2 trivial site/-touching commits since the global harvest's scored commit, neither content, so no rescore is owed. Read backlog sections 2 to 4 and section 7 directly: every item is archived done or explicitly owner gated.
