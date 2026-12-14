@@ -20009,7 +20009,7 @@ def _sentence_claims_phil_notified_directly(sentence: str) -> bool:
         return False
     if not _PHIL_DIRECT_CONTACT_VERB_RE.search(stripped):
         return False
-    if re.search(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", stripped):
+    if re.search(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z", stripped):
         return False
     if _PHIL_DIRECT_CONTACT_NEGATION_RE.search(stripped):
         return False
@@ -20030,6 +20030,13 @@ def _sentence_claims_fresh_notification_sent(sentence: str) -> bool:
     `_sentence_claims_phil_notified_directly`: see that function's own
     docstring for the live 2026-12-01 case neither phrasing alone caught.
 
+    Found live 2026-12-14 (PM/operator entries at ~21:4x and ~20:1x): this
+    repository's own "Owner-notification floor checked directly" boilerplate
+    cites a past send WITHOUT seconds ("...shows a push sent
+    2026-12-13T15:55Z..."), which the ISO-timestamp exclusion did not
+    match (it required seconds), so a true dated citation was misread as
+    a fresh-send claim. The exclusion now accepts seconds as optional.
+
     Deliberately narrow and extensible, the same posture as the
     GOALS.md-citation gate this repository already runs: it matches known
     real phrasings rather than attempting general negation parsing, and a
@@ -20049,11 +20056,13 @@ def _sentence_claims_fresh_notification_sent(sentence: str) -> bool:
         return False
     if not re.search(r"\b(push|notification)\b", stripped, re.IGNORECASE):
         return False
-    # A full ISO timestamp ("...already sent 2026-11-13T06:20:00Z...") is a
-    # citation of a past send, not a claim this cycle just sent one. A bare
-    # date alone is not excluded: every entry's own "## 2026-11-26, ..."
-    # header carries one and would otherwise exclude every entry outright.
-    if re.search(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", stripped):
+    # A full ISO timestamp ("...already sent 2026-11-13T06:20:00Z..." or,
+    # as this repository's own entries also write it, without seconds,
+    # "...shows a push sent 2026-12-13T15:55Z...") is a citation of a past
+    # send, not a claim this cycle just sent one. A bare date alone is not
+    # excluded: every entry's own "## 2026-11-26, ..." header carries one
+    # and would otherwise exclude every entry outright.
+    if re.search(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z", stripped):
         return False
     if _NOTIFICATION_SENT_NEGATION_RE.search(stripped):
         return False

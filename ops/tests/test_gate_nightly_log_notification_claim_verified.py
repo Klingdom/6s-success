@@ -161,12 +161,29 @@ def main() -> int:
         fails.append("negated 'notify Phil directly' wrongly fired: %r"
                      % problem)
 
+    # 15. Found live 2026-12-14 (~21:4x and 20:1x PM/operator slots): a
+    #     dated historical reference written WITHOUT seconds ("shows a
+    #     push sent 2026-12-13T15:55Z..."), this repository's own
+    #     "Owner-notification floor checked directly" boilerplate shape.
+    #     Case 6 above already covers the with-seconds form; must NOT fire
+    #     on the no-seconds form either.
+    no_seconds_log = entry(
+        "Owner-notification floor checked directly: "
+        "ops/last-owner-notification.json shows a push sent "
+        "2026-12-13T15:55Z, about 30h of the 48h floor elapsed, nothing "
+        "material changed since. No push sent this cycle.")
+    problem = preflight.nightly_log_notification_claim_mismatch(
+        no_seconds_log, "2026-12-13T15:55:00Z", NOW)
+    if problem:
+        fails.append("dated historical reference without seconds wrongly "
+                     "fired: %r" % problem)
+
     if fails:
         print("FAIL:")
         for f in fails:
             print(" -", f)
         return 1
-    print("OK: 14/14 cases")
+    print("OK: 15/15 cases")
     return 0
 
 
