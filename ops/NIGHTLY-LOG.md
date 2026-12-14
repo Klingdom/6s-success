@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-14 ~20:1x slot: previous work finished, reverified by diff rather than a redundant full preflight; same exhausted Phil-gated state; nothing newly unblocked
+
+Attached clean per Step 0 (shallow/detached arrival, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean). The immediately prior hourly cycle (19:4x) had just run `preflight.py` live to full completion: 0 FAIL, 32 standing warnings, all previously diagnosed. Started a fresh full preflight anyway, then killed it once `git diff --stat d7dabc9af..HEAD` showed only `EXECUTIVE-DASHBOARD-LIVE.md`/`ops/dashboard.html`/`ops/state.json` had changed since that verified commit, no source or content touched, so a second 20+ minute run would have been pure duplication. Reverted the aborted run's own partial `ops/cycle-signal.json` checkpoint rather than leave a half-finished signal in the tree. GitHub re-pulled live: newest issue touch is still #69 (2026-12-11, automation-authored), unchanged 31-issue roster, all `decision`/`P0`/`blocked-on-art`; last real Phil commit remains `43624a9c1`, 2026-11-01, 43 days now. Owner-notification floor checked directly: last push 2026-12-13T15:55Z, about 28h of the 48h floor elapsed, nothing material changed since, so none sent.
+
+Not starting new work: nothing outside the standing owner-gated queue is unblocked. Regenerated the dashboard (`ops/dashboard.py`); it honestly carried forward last month's revenue figure because this run could not reach Stripe, rather than inventing a fresh number.
+
+**Handing the operator:** the same queue, cheapest first: #64, #58, #46, #44, #43. Nothing left mid-flight by this cycle.
+
+Pushed to main: dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-14 ~19:4x slot: full fresh preflight to real completion, every lane reconfirmed exhausted, nothing newly unblocked
 
 **Did.** Attached per Step 0 (unshallow, ff-only onto `origin/main`, clean). Read the backlog, `STATUS.md`, `GOALS.md`, `OWNER-ACTIONS.md`, `RISKS.md`, recent log entries.
