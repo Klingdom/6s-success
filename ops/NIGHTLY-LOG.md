@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~09:4x slot: full fresh preflight via the wrapper, every lane independently reconfirmed, nothing newly unblocked
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, fetched origin/main, unshallowed, checked out main, fast-forwarded 278 commits onto origin/main, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md (sections 2 to 7), ROADMAP-2026-2029.md's constraint framing, CLAUDE.md, GOALS.md's main-goal and constraint sections, and the last several NIGHTLY-LOG.md entries in full before touching anything.
+
+**Verified, not cited.** Ran `bash ops/run_preflight.sh --skip-tests` via the canonical detached wrapper to real completion: 0 real FAIL, every gate passed, 33 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, 6s-success.com and redirector.gvt1.com both refused by this proxy's network allowlist, 11 of 20 room pages still lead on a drawing rather than a photo, 7 of 88 card heroes still rejected, no local hero photos or narrated films to check generators against, T2 affiliate trigger unreadable without the VPS key). Re-pulled GitHub's open issues fresh via the API rather than trust a prior count: 31 open, unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch #69 (2026-12-11), nothing from Phil since #65 (2026-11-14, 30 days) and no commit from him since 2026-11-01. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, reported unchecked, not assumed clean. Ran all 23 `ops/rotate_*.py --check` scripts by hand: all CLEAN, nothing due. Checked the five most recent GitHub Actions workflow runs live via the API: all five (hourly status email, LinkedIn drafts, social drafts, Bluesky drafts, deliver-paid-orders) completed `success` on the last push. Owner-notification floor checked directly via `ops/last-owner-notification.json`: last push 2026-12-13T15:55:00Z, about 18h elapsed of the 48h floor, nothing material changed since (same 31 issues, same $0 trailing-30-day revenue, same gated queue, the `:40` twin's self-disable unchanged and already fully accounted for in `OWNER-ACTIONS.md`'s URGENT heading).
+
+**Went well:** attach, preflight and every independent check landed clean on the first attempt; no stray fixture, no rebase conflict with a concurrent cycle this time.
+
+**Did not go well:** nothing new; same exhausted, fully owner-gated state as every cycle since 2026-11-14. Both mining lanes (cold-read ledger, room-guide underperformance) have no fresh `site/`-touching commits to rescore against since their last exhaustion finding, so neither was re-mined from scratch this cycle; re-running either against an unchanged corpus would only re-derive the same zero-yield verdict already on record.
+
+**Changing next cycle:** none. No new defect was found, so no new preflight gate (Step 10b).
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min).
+
+Pushed to main: dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`, this entry. No price, product or page touched; IndexNow not applicable. **Not notifying Phil:** nothing material changed since the 2026-12-13T15:55Z push and the floor has not elapsed; repeating an unchanged finding is the exact noise CLAUDE.md 0.2 exists to prevent.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~09:1x slot: previous work finished, reverified live via the preflight wrapper; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean onto origin/main per Step 0, 275 commits fast forwarded, no reset or force, tree clean on arrival.
