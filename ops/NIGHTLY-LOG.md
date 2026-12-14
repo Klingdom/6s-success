@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-14 (~06:4x slot): preflight self-healed a defect this cycle itself caused, repo otherwise exhausted of GREEN work
+
+**Did.** Attached per Step 0 (shallow, detached arrival, unshallowed, fast-forwarded onto `origin/main`, no reset/force). Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `STATUS.md`, `CLAUDE.md`, and the log tail. Ran `check_urls.py` (236/236 resolve), `audit_pages.py` (0 findings), `check_sellable.py --deep` (124/126 verified, 2 are person-delivered services; live Stripe check unavailable, no secret here), `affiliate.py --check` (clean). `inbox_agent.py --apply`: no mail credential. Re-derived the keyword-harvest staleness directly: 0 `site/`-touching commits since the last rescore, so the room-guide mining lane (already zero-yield per 2026-11-29) needed no fresh pass. GitHub's 31 issues re-pulled live: unchanged roster, all `decision`, nothing from Phil since #65 (30 days).
+
+**Did not go well, and worth naming plainly.** My own first `preflight.py` call used `timeout 110`, exactly the mistake `ops/run_preflight.sh`'s own docstring warns against (foreground timeout shorter than ~480s). The child process did not die with the timeout; it kept running orphaned, got killed mid-`test_audit_catalog.py` roughly 4 minutes later, and left a stray fixture (`site/_audit_catalog_fixture_1010.html`). The *next* real run, launched correctly via `ops/run_preflight.sh`, caught it: `gate_no_stray_probe_files` FAILed once, deleted the file itself, and a third run confirmed clean, 0 FAIL, 28 standing warnings.
+
+**Went well.** The self-healing gate did exactly what it was built for; no new gate was needed, since this exact shape (killed-mid-test stray file) is the one `gate_no_stray_probe_files`'s own docstring already names. Two sibling pushes landed mid-cycle; both rebased cleanly, no force.
+
+**Changing next cycle:** always launch `preflight.py` through `ops/run_preflight.sh`, never a bare foreground `timeout`.
+
+**Next:** standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~06:1x slot: previous work finished, reverified fresh by this cycle; nothing newly unblocked
 
 Attached clean per Step 0 (fetch, unshallow, fast-forward onto origin/main, 255 commits, no reset). Previous work (the 05:4x operator cycle's full preflight) was genuinely finished: confirmed by running `python ops/preflight.py --skip-tests` myself, live, to real completion rather than citing it (it ran long enough to need two foreground-timeout restarts via background wait; finished 0 FAIL, every gate passed, 31 standing warnings, all previously diagnosed: no Stripe/SSH/mail credential in this sandbox, site unreachable, no local hero photos or narrated films). Working tree was clean before and after except the transient `ops/cycle-signal.json` snapshot preflight itself writes.
@@ -14080,19 +14096,3 @@ Attached clean onto origin/main, tree clean. Previous work reverified fresh: pre
 
 Pushed to main: ops/cycle-signal.json, dashboard regen, this entry.
 
-
-## Scheduled operator cycle, 2026-12-14 (~06:4x slot): preflight self-healed a defect this cycle itself caused, repo otherwise exhausted of GREEN work
-
-**Did.** Attached per Step 0 (shallow, detached arrival, unshallowed, fast-forwarded onto `origin/main`, no reset/force). Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `STATUS.md`, `CLAUDE.md`, and the log tail. Ran `check_urls.py` (236/236 resolve), `audit_pages.py` (0 findings), `check_sellable.py --deep` (124/126 verified, 2 are person-delivered services; live Stripe check unavailable, no secret here), `affiliate.py --check` (clean). `inbox_agent.py --apply`: no mail credential. Re-derived the keyword-harvest staleness directly: 0 `site/`-touching commits since the last rescore, so the room-guide mining lane (already zero-yield per 2026-11-29) needed no fresh pass. GitHub's 31 issues re-pulled live: unchanged roster, all `decision`, nothing from Phil since #65 (30 days).
-
-**Did not go well, and worth naming plainly.** My own first `preflight.py` call used `timeout 110`, exactly the mistake `ops/run_preflight.sh`'s own docstring warns against (foreground timeout shorter than ~480s). The child process did not die with the timeout; it kept running orphaned, got killed mid-`test_audit_catalog.py` roughly 4 minutes later, and left a stray fixture (`site/_audit_catalog_fixture_1010.html`). The *next* real run, launched correctly via `ops/run_preflight.sh`, caught it: `gate_no_stray_probe_files` FAILed once, deleted the file itself, and a third run confirmed clean, 0 FAIL, 28 standing warnings.
-
-**Went well.** The self-healing gate did exactly what it was built for; no new gate was needed, since this exact shape (killed-mid-test stray file) is the one `gate_no_stray_probe_files`'s own docstring already names. Two sibling pushes landed mid-cycle; both rebased cleanly, no force.
-
-**Changing next cycle:** always launch `preflight.py` through `ops/run_preflight.sh`, never a bare foreground `timeout`.
-
-**Next:** standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP).
-
-Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`.
-
-HANDOFF-FILES: none
