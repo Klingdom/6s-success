@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-14 ~15:1x slot: previous work finished and reverified live; same exhausted Phil-gated state; nothing newly unblocked
+
+Previous work (the 14:4x hourly cycle's manual publish-image.yml/deploy.yml dispatch fixing a real 4.5-day deploy gap) was finished: attached clean onto origin/main, 307 commits fast-forwarded, no reset or force. Reverified independently, not cited: ran preflight.py via run_preflight.sh live to real completion (it ran long; waited for genuine completion rather than guess at a foreground timeout), 0 FAIL, 33 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, page-art and deck-art gaps, no local hero photos or narrated films to check generators against). Checked publish-image.yml and deploy.yml directly via the Actions API: both succeeded on 9fa9279fb at 14:27 and 14:42, confirming the deploy gap is really closed, not just claimed. All CI workflows green on the latest head.
+
+GitHub's 31 open issues re-pulled live: unchanged roster, all decision/P0/blocked-on-art, nothing from Phil since a GitHub comment on #65 (2026-11-14) or a commit (43624a9c1, 2026-11-01), now 43 days. Checked the :40 PM twin directly via get_trigger: still disabled from yesterday's one-way self-disable mistake; already logged and pushed to Phil within the 48h floor (2026-12-13T15:55Z), nothing material changed since, so not repeating. Checked issue #65's own prior finding before touching any routine: update_trigger on a routine's own prompt is refused by the API itself ("created via http_api, not by an agent"), so issue #67's "needs you" framing is correct, not an autonomous gap.
+
+Not starting anything new: nothing outside the standing owner-gated queue is unblocked. Not notifying Phil: no new P0, no reply to act on, last push inside its own floor.
+
+Pushed to main: dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-14 ~14:4x slot: found and closed a real 4.5-day deploy gap, not reported twice
 
 **Did.** While confirming CI picked up the ~13:4x cycle's own push, checked every recent GitHub Actions run rather than assume green: the last successful `publish-image.yml` run was 2026-12-10T09:02:56Z, yet two genuine `site/**`-touching commits (`14872d4bc`/`587b13dee`, 2026-12-12, the family-room-deck fingerprint fix) had landed since with no `publish-image.yml` run against either sha. Checked the workflow's own path filter directly: both commits match `site/**` with no exclusion, so this is not the filter-rule gap `BLOCKER-001` diagnosed before; it is a real, unexplained GitHub-side trigger miss, same shape, new instance.
