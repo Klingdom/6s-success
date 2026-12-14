@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-14 (~07:4x slot): fresh checkout, full live preflight independently reverified clean, nothing newly unblocked
+
+**Did.** Attached per Step 0: fetched origin/main, unshallowed, checked out main, fast-forwarded 269 commits, no reset or force. Read the backlog, roadmap, CLAUDE.md and the log head. Ran `ops/run_preflight.sh --skip-tests` via the canonical detached wrapper to real completion. Re-pulled GitHub's open issues live and ran `ops/inbox_agent.py --apply`.
+
+**Verified.** Preflight: 0 real FAIL, every gate passed, 32 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, site unreachable to this proxy, 11 of 20 room pages lead on a drawing not a photo, 7 of 88 card heroes rejected, no local hero photos or narrated films here, T2 affiliate trigger unreadable without the VPS key). GitHub: 31 open issues, unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch #69 (2026-12-11, automated), nothing from Phil since #65 (30 days), no commit from him since 2026-11-01. Inbox: no mail credential, unchecked not assumed clean. Last owner notification: 2026-12-13T15:55Z, nothing material changed since, none sent this cycle.
+
+**Went well.** Clean attach, clean preflight, no new defect. Confirmed directly that `update_trigger` cannot touch the three live Routines, so issue #67's ask for Phil to paste the fix himself stands; did not attempt it, per the documented one-way self-disable finding.
+
+**Did not go well.** Nothing new; same exhausted state as every cycle since 2026-11-14.
+
+**Changing next cycle:** none.
+
+**Next:** standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~07:1x slot: previous work finished, reverified live; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean onto origin/main, 261 commits fast forwarded, no reset or force. Previous work (06:4x operator cycle) was genuinely finished: ran `python ops/preflight.py --skip-tests` myself in the true background to real completion (my own first foreground attempt used a bare `timeout 110`, the exact mistake the 06:4x entry just warned against; it was killed at exit 143 but left no stray fixture this time, confirmed by `git status` and a clean `gate_no_stray_probe_files` pass in the real run). Result: 0 real FAIL, every gate passed, 30 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, 11 of 20 room pages still lead on a drawing rather than a photo, 7 of 88 card heroes still rejected, no local narrated films or hero photos to check generators against, analytics and the T2 affiliate trigger both unreadable without the VPS key). `gate_generator_ownership` transiently touched then restored about 170 `site/` files mid-run, the same documented shape prior cycles have named; confirmed restored by `git diff --stat`, not assumed.
