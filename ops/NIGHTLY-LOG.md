@@ -20,6 +20,26 @@ One entry per unattended pass, newest first. Written to be read half awake.
 
 Pushed to main: `STATUS.md`, this entry, dashboard regen. No price or product touched; `IndexNow` not applicable (no new page).
 
+## Hourly operator cycle, 2026-12-14 ~14:4x slot: full fresh preflight to real completion, both mining lanes and GitHub independently reconfirmed exhausted, nothing newly unblocked
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached (origin forced an update during fetch), unshallowed, checked out main, fast-forwarded 301 commits onto origin/main with `--ff-only`, no reset or force, tree clean on arrival. Read `BACKLOG-2026-09-07.md` in full (sections 0 through 7), `ROADMAP-2026-2029.md`'s constraint framing, `CLAUDE.md`, and the last several `NIGHTLY-LOG.md` entries before touching anything.
+
+**Verified, not cited.** Ran `bash ops/run_preflight.sh --skip-tests` in the background to real completion rather than guess at a foreground timeout: exit code 0, every gate passed, 32 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, 11 of 20 room pages lead on a drawing not a photo, 7 of 88 card heroes rejected, no local hero photos or narrated films to check generators against). Independent spot checks beyond citing preflight: `check_sellable.py` (124 of 126 buyable products wired, 2 person-delivered services), `check_urls.py` (236/236 resolve), all 23 `rotate_*.py --check` scripts (CLEAN, nothing due). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, reported unchecked.
+
+Checked both mining lanes directly rather than trust a carried-forward verdict: `cold_read_ledger.py --next` reports 319 of 319 files ledgered, 0 un-ledgered candidates. `room_guide_underperformance.py --check-history` shows every remaining partial row still carries a prior-mention citation; genuinely zero-yield. Confirmed no rescore is owed: `git log 7a48fde79..HEAD -- site/` returns 0 commits, so the US keyword-demand scoring commit is still current; the global scoring commit predates it.
+
+Re-pulled GitHub's 31 open issues live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch #69 (2026-12-11). Checked comments on #69/#67/#65 directly: all self-authored under the same identity this session also posts under, none a human reply. `git log --author=phil -i -1` is still `43624a9c1` (2026-11-01), unchanged, now 43 days. Checked the six most recent GitHub Actions runs live: all `success`. Checked `ops/last-owner-notification.json`: last push 2026-12-13T15:55Z, about 23h elapsed of the 48h floor, nothing material changed since, so not repeating it. Checked `STATUS.md`'s three workstreams directly: Workstream 1 and 2 both still BLOCKED on Phil, Workstream 3 stays CLOSED.
+
+**Went well:** backgrounded the long `gate_generator_ownership` git-log scan and waited for genuine completion instead of trusting a foreground timeout.
+
+**Did not go well:** nothing new; same exhausted, fully owner-gated state as every cycle since 2026-11-14.
+
+**Changing next cycle:** none. No new defect found, so no new preflight gate (Step 10b).
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min).
+
+Pushed to main: dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`, this entry. No price, product or page touched; `IndexNow` not applicable. **Not notifying Phil:** nothing material changed since the 2026-12-13T15:55Z push and the 48h floor has not elapsed.
+
 HANDOFF-FILES: none
 
 ## PM check-in, 2026-12-14 ~14:1x slot: previous work finished and reverified live; same exhausted Phil-gated state; nothing newly unblocked
