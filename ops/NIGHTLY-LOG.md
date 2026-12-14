@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~08:4x slot: full fresh preflight via the wrapper, nothing newly unblocked, no notification
+
+**Did:** Attached per Step 0 (shallow, detached arrival; fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 273 commits fast-forwarded, no reset or force, tree clean). Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the log head before touching anything. Ran `ops/run_preflight.sh --skip-tests` (the canonical detached wrapper, never a bare foreground timeout) to real completion. Re-pulled GitHub's open issues live, ran `inbox_agent.py --apply`, re-ran all 23 `rotate_*.py --check` scripts by hand, and ran `check_sellable.py`.
+
+**Verified, not cited:** preflight: 0 FAIL, every gate passed, 32 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, 6s-success.com unreachable through this proxy, 11 of 20 room pages lead on a drawing not a photo, 7 of 88 card heroes rejected, no local hero photos or narrated films). GitHub: 31 open issues, unchanged roster, all decision/P0, newest touch #69 (2026-12-11, self-authored), nothing from Phil since #65 (2026-11-14, 30 days) and no commit from him since 2026-11-01. Inbox: no mail credential, unchecked not assumed clean. Rotations: all 23 CLEAN, nothing due. check_sellable.py: 124 of 126 buyable products verified in Stripe with delivery. Owner-notification floor: last push 2026-12-13T15:55Z (the `:40` twin's accidental self-disable), about 17h elapsed of the 48h floor, nothing material changed since. No push sent this cycle.
+
+**Went well:** caught my own first preflight attempt using a bare foreground timeout (the exact documented mistake) before it could leave a stray fixture; relaunched correctly via the wrapper and confirmed `git status` clean except the transient `cycle-signal.json`/listing-png touches preflight itself restores.
+
+**Did not go well:** nothing new; same exhausted, fully owner-gated state as every cycle since 2026-11-14. `gate_nightly_log_cycle_saturation` warns 16 of 17 entries logged today already read this way.
+
+**Changing next cycle:** none; no new defect found, so no new gate.
+
+**Next:** standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~08:1x slot: previous work finished, reverified live via the preflight wrapper; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean onto origin/main, 271 commits fast forwarded, no reset or force, tree clean on arrival.
