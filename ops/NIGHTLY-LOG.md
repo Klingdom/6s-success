@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~20:4x slot: full fresh preflight to real completion, every mining lane independently re-verified exhausted, nothing newly unblocked
+
+**Did.** Attached per Step 0 (shallow/detached arrival, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 8 commits fast-forwarded, no reset or force, tree clean on arrival). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md`, and the log's recent entries before acting.
+
+**Verified, not cited.** Diffed current state against the last full clean preflight (`d7dabc9af`, ~19:4x) first: only bookkeeping files (dashboard, state, log) had changed, no source or content. Ran `python ops/preflight.py --skip-tests` live anyway, to real completion (~15 min, backgrounded): **every gate passed, 31 standing warnings**, all previously diagnosed (no Stripe/SSH/mail credential here, `build/heroes/` and local book `.jpg`s absent, no narrated films to check captions against). Independently re-ran rather than trusted: `ops/cold_read_ledger.py --stale` (0 of 319) and `--next` (319 of 319 ledgered, 0 un-ledgered candidates); `ops/room_guide_underperformance.py --check-history` (every remaining partial row across every room still carries a `[prior mention...]` citation into `NIGHTLY-LOG.md`/an archive, genuinely zero-yield). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, reported unchecked, not assumed clean. Pulled GitHub's 31 open issues fresh via the API: unchanged roster, all `decision`/`P0`; read #67 and #69 (the two most recently touched) comment by comment rather than trust the timestamp, every comment self-authored by the automation's own GitHub identity (`Klingdom`); last real Phil commit remains `43624a9c1`, 2026-11-01, 43 days of owner silence now.
+
+**Owner-notification floor checked directly.** `ops/last-owner-notification.json` shows a push sent 2026-12-13T15:55Z, about 29h of the 48h floor elapsed, nothing material changed since (same issue roster, no Phil reply, same exhausted backlog). No push sent this cycle.
+
+**Not starting anything new:** every mining lane (cold-read, room-guide) is mechanically exhausted; every open GitHub issue is Phil-gated; `BACKLOG-2026-09-07.md` section 7's own standing line still holds.
+
+**Went well:** confirming by diff against a preflight run less than an hour old before deciding whether a full re-run was needed, rather than skipping verification or re-running blind.
+
+**Did not go well:** nothing new found this cycle; one more cycle reconfirming the same fully owner-gated state (43 days of Phil silence, unchanged since the last several entries).
+
+**Changing next cycle:** nothing procedural; no new defect found, so no new gate (Step 10b N/A this cycle).
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58, #46 (YouTube OAuth, unlocks 114 built videos), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main: `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~20:1x slot: previous work finished, reverified by diff rather than a redundant full preflight; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean per Step 0 (shallow/detached arrival, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean). The immediately prior hourly cycle (19:4x) had just run `preflight.py` live to full completion: 0 FAIL, 32 standing warnings, all previously diagnosed. Started a fresh full preflight anyway, then killed it once `git diff --stat d7dabc9af..HEAD` showed only `EXECUTIVE-DASHBOARD-LIVE.md`/`ops/dashboard.html`/`ops/state.json` had changed since that verified commit, no source or content touched, so a second 20+ minute run would have been pure duplication. Reverted the aborted run's own partial `ops/cycle-signal.json` checkpoint rather than leave a half-finished signal in the tree. GitHub re-pulled live: newest issue touch is still #69 (2026-12-11, automation-authored), unchanged 31-issue roster, all `decision`/`P0`/`blocked-on-art`; last real Phil commit remains `43624a9c1`, 2026-11-01, 43 days now. Owner-notification floor checked directly: last push 2026-12-13T15:55Z, about 28h of the 48h floor elapsed, nothing material changed since, so none sent.
