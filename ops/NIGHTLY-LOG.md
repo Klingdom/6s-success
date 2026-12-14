@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-14 ~13:1x slot: previous work finished and independently reverified; both mining lanes reconfirmed exhausted; nothing newly unblocked
+
+Previous work finished: attached clean onto origin/main (293 commits fast-forwarded, tree clean). Ran preflight.py --skip-tests live via ops/run_preflight.sh (issue #67's own fix): 0 FAIL, 32 standing warnings, all previously diagnosed.
+
+Independently reconfirmed both mining lanes rather than trust a carried-forward verdict: cold_read_ledger.py --next, 319 of 319 ledgered, 0 candidates; room_guide_underperformance.py --check-history, 0 gap rows, every partial row already cited. inbox_agent.py: no mail credential, unchecked. GitHub's 31 issues unchanged, all decision/P0/blocked-on-art. Confirmed live via get_trigger that the :40 PM twin is still disabled from yesterday's one-way mistake; already pushed to Phil 2026-12-13T15:55Z, inside the 48h floor, not repeating. Rotations and CI clean.
+
+Not starting anything new. Not notifying Phil.
+
+Pushed: this entry, dashboard regen, ops/cycle-signal.json. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-14 ~12:4x slot: full fresh preflight run to real completion, GitHub/inbox/rotations/mining lane independently reconfirmed, nothing newly unblocked
 
 **Did.** Step 0: checkout arrived shallow and detached (origin forced an update, 290 then 286 commits behind as the fetch ran), unshallowed, checked out main, fast-forwarded cleanly onto origin/main with `--ff-only`, no reset or force, tree clean on arrival. Read `BACKLOG-2026-09-07.md` in full (sections 0 through 7), `BACKLOG-2026-H2.md`'s process rules, `GOALS.md`'s main-goal and constraint sections, `CLAUDE.md`, `STATUS.md`'s workstreams, `OWNER-ACTIONS.md`, and the last several `NIGHTLY-LOG.md` entries before touching anything.
