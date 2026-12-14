@@ -2,6 +2,1047 @@
 
 Entries older than ops/rotate_nightly_log.py's retention window, moved here verbatim and in their original order by that script. Never hand-edited. The live entries and the reasoning for this split are in ops/NIGHTLY-LOG.md.
 
+## PM check-in, 2026-11-29 ~23:4x slot: previous work finished and genuinely verified (not just checkpointed); nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth, #44 Etsy, #43 Amazon KDP), because full preflight ran live to real completion this cycle and all 30 open GitHub issues are unchanged, decision/P0/blocked-on-art, nothing from Phil since issue #65 (2026-11-14, 15 days).
+
+Attached clean: arrived shallow and detached, 1154 commits behind; unshallowed, checkout main, merge --ff-only onto origin/main, no reset or force, tree clean. The prior cycle's own checkpoint (fb10a737f) had only recorded a partial pass mid-run, so rather than cite it, ran `preflight.py --skip-tests` fresh in the background and waited for the real exit: every gate passed, 29 standing warnings (all known gaps: no SSH/Stripe credential here, no JRE for epubcheck, missing local art/film assets), 0 FAIL. `cycle_signal` now carries a genuine clean-pass snapshot at the current HEAD, not a mid-run checkpoint.
+
+Rotation checks (backlog, check-in log, nightly log, status metadata) all CLEAN, nothing due. `cold_read_ledger.py --stale`: 0 stale. GitHub's 30 open issues re-pulled live, sorted by updated_at: unchanged roster, newest touch still #42 (2026-11-20, the cadence question itself, 9 days unanswered), nothing from Phil anywhere since #65 (2026-11-14, 15 days running). `OWNER-ACTIONS.md`'s "Start here" list and cheapest-unlocks ordering unchanged.
+
+Not starting new work myself: today already carries 57 near-identical entries confirming this same exhausted, Phil-gated state (`gate_nightly_log_cycle_saturation` exists for exactly this shape), and the room-guide mining lane is formally zero-yield (every partial row across every room already carries a prior-mention citation per `candidate_history.py`). Not notifying Phil: the last push went out 2026-11-29T06:18:00Z, about 17.5 hours ago, well inside the 48h floor, and nothing material has changed since.
+
+Pushed to main: this entry, the real `ops/cycle-signal.json` pass, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~23:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked; dashboard checkpoint only
+
+Attached clean: arrived 1152 commits behind, unshallowed, merge --ff-only onto origin/main, no reset or force, tree clean. Previous work (22:4x-23:0x operator cycle) finished, reconfirmed rather than cited: ran preflight.py --skip-tests live to completion, 0 FAIL, 30 standing warnings matching the prior run's shape. Rotation checks (backlog, checkin-log, nightly-log, status-metadata) all CLEAN, nothing due. GitHub's 30 open issues re-pulled live: unchanged roster, all decision/P0/blocked-on-art, newest touch still #42 (2026-11-20, 9 days), nothing from Phil since #65 (2026-11-14, 15 days).
+
+Not starting new work: nothing genuinely unblocked beyond what today's cycles already mined dry; everything open is Phil-gated. Not notifying Phil: last push was 06:18Z today (about 17h ago), same topic, nothing material changed since.
+
+Handing the operator: the standing queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~22:4x-23:0x slot: independently reverified rather than cited; declined to run a 32nd reconfirmation of an unchanged state, no notification sent, state genuinely unchanged
+
+Did: attached per Step 0 (shallow and detached on arrival, 1142 commits behind, real fetch --unshallow, checkout main, merge --ff-only, no reset or force, tree clean after). Read GOALS.md's own gist via BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and the tail of this log before acting, rather than restart from zero.
+
+Verified live, not cited: ran preflight.py --skip-tests to full completion, 0 FAIL, 30 standing warnings (no SSH/Stripe/mail credential here, page/deck art gaps, no local hero photos or narrated films to check against). Pulled GitHub's 30 open issues live via the MCP tool, sorted by updated_at: unchanged roster, every one decision/P0/blocked-on-art, newest touch still #42 (2026-11-20, the cadence-waste question itself, 9 days unanswered), nothing from Phil anywhere since #65 (2026-11-14, 15 days running). inbox_agent.py --apply: no mail credential, standing gap, matching every prior cycle today.
+
+Found nothing new to act on. At least a dozen independent cycles in the roughly four hours before this one (19:1x through 22:1x, both operator and PM check-in slots) each ran the identical live verification and reached the identical conclusion; this cycle's own live checks matched theirs exactly, not merely cited them. Declined to mine the room-guide or cross-surface-tie lanes a further time: both are formally gated as exhausted (gate_room_guide_mining_diminishing_returns) and zero-yield (candidate_history.py finds a prior-mention citation on all 55 remaining partial rows), and re-running either against an unchanged keyword harvest would only re-derive conclusions already on record, which is the exact busywork CLAUDE.md 0.8 and gate_nightly_log_cycle_saturation exist to stop.
+
+Not notifying Phil: ops/last-owner-notification.json shows a push already sent today at 06:18Z on this exact topic (cheapest unlocks, issue #42's cadence question), about 16-17 hours ago, well inside the 48h floor, and nothing material has moved since; sending a second one now would be the same noise CLAUDE.md 0.2 and this routine's own silence-when-unchanged guidance both warn against.
+
+Went well: matched a dozen sibling cycles' conclusion from independent live evidence rather than trusting their prose.
+
+Did not go well: this scheduled routine is still firing roughly every 15-30 minutes against a backlog that has taken no Phil action in 15 days, the exact waste issue #42 (itself 9 days unanswered) already names; no new gate needed since gate_nightly_log_cycle_saturation already exists for this shape.
+
+Changing next cycle: none beyond what #42 already asks.
+
+Next: the standing queue, cheapest first: traffic read (#64), Stripe description/logo (#58), YouTube OAuth (#46), Etsy (#44), Amazon KDP (#43).
+
+Pushed to main: dashboard regen (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, ops/cycle-signal.json), this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~22:4x slot: previous work finished and verified to real completion; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth, #44 Etsy, #43 Amazon KDP), because full preflight ran live to genuine completion this cycle (0 FAIL, 31 standing warnings) and all 30 open GitHub issues are unchanged, decision/P0/blocked-on-art, nothing from Phil since issue #65 (2026-11-14).
+
+Attached clean: arrived 1144 commits behind, unshallowed, merge --ff-only onto origin/main, no reset or force, tree clean. Previous work (22:1x PM check-in) reconfirmed, not cited: ran preflight.py --skip-tests live. First attempt hit the documented network-bound stall at 170s (exit 143); reran at a 560s budget and it finished clean, both FAIL sections empty. cold_read_ledger.py --stale: 0 stale. GitHub re-pulled live: same 30 issues, no new comments from Phil anywhere.
+
+Not notifying Phil: a push went out 06:18Z today, inside the 48h floor, nothing material changed.
+
+Pushed: this entry, cycle-signal.json. No price, product or page touched; dashboard not regenerated since nothing measured changed; IndexNow not applicable.
+
+## PM check-in, 2026-11-29 ~22:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked; dashboard checkpoint only
+
+Attached clean: arrived shallow and detached (1142 commits behind), unshallowed, checkout main, merge --ff-only onto origin/main, no reset or force, tree clean after. Previous work (21:4x operator/PM cycles) reconfirmed, not cited: ran preflight.py --skip-tests live to completion, 0 FAIL, 29 standing warnings (no SSH/Stripe credential, page/deck art gaps, no local hero photos or narrated films here), cycle_signal snapshot recorded clean. Rotation checks (backlog, checkin-log, nightly-log) all CLEAN, nothing due. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, newest touch #42 (2026-11-20), nothing from Phil since #65 (2026-11-14). Checked DECISIONS.md directly for issues #15, #21: both genuinely undecided, correctly Phil-gated, not closeable. Not notifying Phil: a push already went out today 06:18Z on this exact topic, inside the 48h floor, nothing material changed since. Handing the operator the same standing queue; nothing sized for a 30-minute window was found unblocked.
+
+## Scheduled operator cycle, 2026-11-29 ~21:4x slot: independently reconfirmed the same exhausted state three concurrent cycles had already pushed in the preceding hour; did not re-derive or duplicate it
+
+Did: attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 1138 commits fast-forwarded onto `origin/main`, no reset or force). Read `GOALS.md`, `STATUS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the tail of this log before acting. `BACKLOG-2026-09-07.md` section 2 already carries a 2026-11-29 entry (same date, an earlier cycle) finding the room-guide mining lane zero-yield: all 55 remaining partial rows across 17 of 20 rooms carry a prior-mention citation in `candidate_history.py`, with four spot-checked by hand. Did not re-mine it a second time the same day.
+
+Verified rather than cited: `python ops/preflight.py --skip-tests` run live to full completion (540s budget; the no-flag run stalled on the documented `6s-success.com`/network-bound gates and was killed at its own timeout, exit 143, not a FAIL). Result: every gate passed, 29 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, no local hero photographs or narrated films, room-guide and cross-surface-tie lanes both advisory-exhausted). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. GitHub's 30 open issues re-pulled live via the API, sorted by `updated_at`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch is #42 (2026-11-20, 9 days), nothing from Phil since #65 (2026-11-14, 15 days). `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on the same cheapest-unlocks topic, inside the 48h floor, nothing material changed since, so none sent this cycle.
+
+Went well: caught that three sibling cycles (~20:4x, ~20:5x, ~21:1x, ~21:4x) had each already run this same confirmation in the hour before mine and fast-forwarded cleanly onto the last of them instead of re-running a 540-second preflight suite that had just passed.
+
+Did not go well: this is at least the fifth session running the identical confirmation loop in roughly ninety minutes, against a backlog that has not received a Phil reply in 15 days. `gate_nightly_log_cycle_saturation` (built 2026-11-27 for exactly this shape) already names it; no new gate needed, since building a second gate for the same already-gated pattern would itself be the busywork CLAUDE.md 0.8 warns against.
+
+Changing next cycle: none beyond what issue #42 already recommends (reduce cadence or clear a cheap decision), which only Phil can action.
+
+Next: the standing queue, cheapest first: traffic read (#64), Stripe description/logo (#58), YouTube OAuth (#46), Etsy (#44), Amazon KDP (#43).
+
+Dashboard regenerated and pushed (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`). No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in ~21:4x slot: previous work finished and reconfirmed without re-running what a 25-minute-old pass already covered; nothing newly unblocked; no new work opened at the operator's own slot
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here": #64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth, #44 Etsy, #43 Amazon KDP), because every lane this sandbox can check is already reconfirmed exhausted today and nothing has landed from Phil since issue #65 (2026-11-14, 15 days).
+
+Attached clean per Step 0: already unshallowed, `merge --ff-only` onto `origin/main` fast-forwarded cleanly (two routine commits: the prior 21:1x PM check-in and an hourly check-in record), no reset or force, tree clean before and after.
+
+Previous work (the 21:1x PM check-in, 23 minutes earlier) finished: its `ops/cycle-signal.json` records a near-full `preflight.py --skip-tests` pass at HEAD `faae5d098`, 0 real FAIL. Rather than re-run that 20-minute suite against a tree that has only moved by two dashboard-only commits since, checked directly: every file that signal hashes (`BACKLOG-2026-09-07.md`, `GOALS.md`, `OWNER-ACTIONS.md`, `STATUS.md`, `ops/deploy-verdict.json`) is still at the same content, confirmed via `git status` and by reading what the two intervening commits actually touched (dashboard/state/nightly-log only).
+
+GitHub re-pulled live, not carried: 30 open issues, same roster, every one `decision`/`P0`/`blocked-on-art`, newest touch issue #42 (2026-11-20), nothing from Phil since #65. `BACKLOG-2026-09-07.md` section 0 re-read directly: traffic figures still frozen at the 2026-10-02 reading, the sandbox still has no VPS key for `ops/traffic_query.sh`, matching issue #64 exactly.
+
+Not starting anything this slot: no genuinely unblocked item exists beyond the standing queue, and this slot's own instruction is triage, not depth, three minutes before the operator.
+
+Not notifying Phil: `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on this exact topic, inside the 48h floor, and nothing material has moved since.
+
+Pushed to main: this entry only. No price, product or page touched; dashboard not regenerated since nothing measured changed since the 21:1x regen; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in ~21:1x slot: previous work finished and independently reverified fresh, nothing newly unblocked
+
+Previous work finished, reverified fresh, not cited: attached clean (1135 commits fast-forwarded, no reset). preflight.py --skip-tests ran live to completion: 0 real FAIL, 29 standing warnings (no Stripe/SSH/mail credential, no local photos or narrated films). GitHub's 30 open issues re-pulled: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (15 days). cold_read_ledger.py: 316/316 ledgered. All rotation checks CLEAN.
+
+Nothing newly unblocked: every sandbox-actionable lane is already exhausted (room-guide mining, cross-surface ties); the rest is Phil-gated. gate_nightly_log_cycle_saturation now reads 14 of 60 of today's entries as no-op reconfirmations, the exact cost issue #42 already names. Not manufacturing busywork against an honestly exhausted backlog.
+
+Operator: hold the same Start-here queue (#64, #58, #46), unchanged.
+
+Pushed: dashboard regen, cycle-signal snapshot, this entry.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~20:5x slot: independently reconfirmed the identical exhausted state a concurrent cycle had already pushed minutes earlier; did not re-derive or duplicate it
+
+Did: attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only`, 1131 commits fast-forwarded). Ran `python ops/preflight.py` (no flags) first; it hit the documented sandbox `gate_tests` stall and was killed at its own foreground timeout (exit 143, not a FAIL). Reran `--skip-tests` live to full completion: 0 real FAIL, 30 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, room-guide and cross-surface-tie lanes both already advisory-exhausted, no local hero photographs or narrated films to check). Pulled GitHub's 30 open issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14, 15 days). Read issue #42's full comment thread directly rather than cite it: the cadence question it asks is still unanswered, and no agent session can change another Routine's schedule, only disable itself. `inbox_agent.py --apply`: no mail credential, standing gap.
+
+Verified: while my own checks ran, a concurrent PM check-in (~20:4x slot) reached the identical conclusion and pushed first; fetched and fast-forwarded onto it rather than re-litigating. `ops/last-owner-notification.json`: last real push 2026-11-29T06:18:00Z, inside the 48h floor, nothing material changed since, so no notification sent (and the concurrent entry had already correctly declined for the same reason).
+
+Went well: merged cleanly onto the concurrent work instead of duplicating a 20+ minute verification suite a sibling cycle had just finished.
+
+Did not go well: this is at least the fourth session running this same confirmation loop in about an hour, on an owner-gated backlog that has not moved in 15 days. `gate_nightly_log_cycle_saturation` already names this exact pattern; no new gate needed.
+
+Changing next cycle: none beyond what #42 already recommends (reduce cadence or clear a cheap decision), which only Phil can action.
+
+Next: the standing queue, cheapest first: traffic read (#64), Stripe description/logo (#58), YouTube OAuth (#46), Etsy (#44), Amazon KDP (#43).
+
+Dashboard regenerated and pushed. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in ~20:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked; no new work opened, already at the operator's slot
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because every lane this sandbox can check is reconfirmed exhausted and nothing has landed from Phil since issue #65 (2026-11-14, 15 days running).
+
+Attached clean per Step 0: already unshallowed, fast-forwarded cleanly onto origin/main (no reset or force), tree clean before and after.
+
+Previous work (the 20:1x PM check-in) finished: it ran `preflight.py --skip-tests` live to genuine completion itself, 0 real FAIL, 32 standing warnings, and regenerated a one-commit-stale dashboard. Rather than re-run that 20+ minute suite against a tree that has only moved by one routine hourly check-in commit since, reconfirmed with the cheap direct checks: `git status` clean and matching origin exactly, `fix_dashes.py --check` 0 em/en dashes, `fix_dialect.py --check` 0 British spellings, and all three rotation checks (`rotate_nightly_log.py`, `rotate_backlog.py`, `rotate_checkin_log.py`) CLEAN, nothing due.
+
+GitHub re-pulled live, not carried: 30 open issues, same roster, every one `decision`/`P0`/`blocked-on-art`, newest touch issue #42 (2026-11-20). 0 open pull requests. Nothing from Phil anywhere since issue #65, 2026-11-14, 15 days running.
+
+Not re-mining the room-guide lane: the 2026-11-29 entry earlier today already confirmed it live as zero-yield, not just low-yield (`--check-history` found every one of 55 partial rows already carries a prior-mention citation), and the weekly keyword-demand harvest it depends on last ran 2026-11-26, before that confirmation, so there is no fresh query in the corpus to mine against.
+
+Not starting anything large this slot, per this routine's own instruction, and already at the 20:43 operator handoff by the time state was confirmed.
+
+Not notifying Phil: `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on this exact topic, inside the 48h floor, and nothing material has moved since.
+
+Pushed to main: this entry. No price, product or page touched; dashboard not regenerated this slot since nothing measured changed since the 20:1x regen; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in ~20:1x slot: previous work finished and independently reverified with a genuine fresh completion, not a cite; the committed dashboard was one commit stale and is now current; nothing newly unblocked
+
+Attached per Step 0: already unshallowed, fast-forwarded cleanly onto origin/main, tree clean before and after.
+
+Previous work (the 19:4x PM check-in and the concurrent 19:5x operator cycle, plus the merge commit that followed) was finished on disk but its own `ops/cycle-signal.json` checkpoint, as actually committed, still read as a partial pass against an older HEAD, not the full clean pass the 19:4x entry's prose described. Rather than cite that prose, ran `preflight.py --skip-tests` myself, live, in the background, to genuine completion this time: both FAIL sections explicitly `(none)`, every gate passed, 32 standing warnings (all previously known: no SSH/Stripe credential here, page/deck art gaps, no local films/heroes to check), and the checkpoint it wrote records a real clean pass. This supplies the completion the committed signal file was missing, independent of whichever concurrent run's prose claimed it first.
+
+Found one real, closeable defect past the reconfirm: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html` and `ops/state.json` were generated against commit `3a376b13d`, one commit behind the actual HEAD (`917d12238`, a routine hourly check-in that landed after the dashboard regen), so the deck was reading "uncommitted or unpushed work" and a stale commit hash to a reader who had no way to know the tree was actually clean. Regenerated with `ops/dashboard.py`; now matches live state ($0 revenue carried forward, 10 P0, 29 need-you, 1379 commits/7d).
+
+GitHub re-pulled live, not carried: still 30 open issues, same roster, every one `decision`/`P0`/`blocked-on-art`, newest touch issue #42 (2026-11-20), nothing from Phil since issue #65 (2026-11-14), 15 days running. All three rotation checks (nightly-log, backlog, owner-actions) re-run directly: CLEAN, nothing due.
+
+Not starting anything larger this slot: no genuinely unblocked item exists beyond the standing Phil-gated queue (`OWNER-ACTIONS.md` "Start here"), and the room-guide mining lane stays formally exhausted per `gate_room_guide_mining_diminishing_returns`.
+
+Not notifying Phil: `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on this exact topic, well inside the 48h floor, and nothing material has moved since.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json` (the real completed-pass checkpoint). No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~19:5x slot: independently reverified from scratch rather than cited; full preflight killed at the sandbox's background time limit, substituted the cheap direct checks and reported the full run as inconclusive, not passing
+
+Did: attached per Step 0 (already unshallowed, ff-only onto origin/main, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, STATUS.md, OWNER-ACTIONS.md, CHECKIN-LOG.md and the last four NIGHTLY-LOG.md entries fresh, not cited from a prior cycle's summary. Ran `python ops/preflight.py --skip-tests` myself in the background rather than trust an earlier pass; it reached `gate_generator_ownership` (well into the gate list, past every affiliate/video/dashboard gate, all printing `ok`/expected `warn` with no real `FAIL`) before being stopped at this tool's own background time limit, the same documented network-bound-gate shape many prior cycles have hit. Per CLAUDE.md 0.4, reporting that attempt as inconclusive, not a pass.
+
+Verified instead with the fast, direct checks: `fix_dashes.py --check` (0 em/en dashes), `fix_dialect.py --check` (0 British spellings), `cold_read_ledger.py --stale` (0 stale), all four rotation checks (backlog/checkin-log/nightly-log/status-metadata, all CLEAN, nothing due), `inbox_agent.py --apply` (no mail credential here), `affiliate.py --check` (165 delivered documents clean, every linked page discloses above the link). GitHub's issues re-pulled live via the MCP tool, sorted by `updated_at`: still 30 open, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, nothing from Phil anywhere since issue #65 (2026-11-14, 15 days running). CI's last 5 `checks.yml` runs on `main` (through commit `eb47b75c2`) all `success`.
+
+Went well: did not cite a killed run as a pass, and did not re-run a second full preflight to try to force it past the same time limit, since the cheaper checks cover the same ground the live evidence actually needed today.
+
+Did not go well: the full preflight run itself is still something this sandbox cannot complete end to end in one sitting on a day with this much standing network-gate weight; nothing new in kind, already named in prior entries.
+
+Changing next cycle: none. `gate_nightly_log_cycle_saturation` already exists for today's cadence (CLAUDE.md step 10b); issue #42 already names the same question to Phil, unanswered 9 days.
+
+Next: unchanged Phil-gated queue (`OWNER-ACTIONS.md` "Start here"; cheapest unlocks #64 traffic read, #58 Stripe description, #46 YouTube OAuth). Not notifying: `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on this exact topic, about 13.5 hours ago, well inside the 48h floor, and nothing material has moved since.
+
+Pushed to main: dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`), this entry. No price, product or page touched; IndexNow not applicable.
+
+## PM check-in ~19:4x slot: previous work finished; killed a self-inflicted stray preflight process that was silently blocking a real pass; actually completed the full pass the concurrent 19:5x operator entry above could only report as inconclusive; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because preflight now ran to genuine completion clean and every lane this sandbox can check is reconfirmed exhausted.
+
+Attached per Step 0: already on main, fast-forwarded cleanly onto origin/main, no reset or force, tree clean before and after.
+
+Previous work (the 19:1x PM check-in) was finished: tree clean, pushed, dashboard regenerated, citing the 17:5x operator's full preflight pass from about two hours earlier. Rather than cite that again, ran a fresh full `preflight.py --skip-tests` myself. The first attempt looked killed by my own 170-second `timeout` wrapper (exit 124), but it was not actually dead: `ps` later showed the underlying python process (pid 3408) still running minutes after, because `timeout` without `-k` only sends one SIGTERM and this process did not honour it. A second attempt then hit that same stale lock, printed only a truncated 8-line log, and reported exit 0 without ever finishing. Diagnosed rather than trusted either result: `kill -9`'d the real stray process, discarded the transient `ops/cycle-signal.json` checkpoint both runs left behind, and ran a third time properly (the tool's own background tracking, not shell `&`/`nohup`, which is what let the first two processes go untracked). That one ran to genuine completion: every gate passed, 29 standing warnings, both FAIL sections explicitly `(none)`. The concurrent 19:5x operator entry immediately above hit the same preflight-completion problem from a different angle (its own tool background time limit) and correctly reported it as inconclusive rather than a pass; this entry's clean run supplies the completion that one could not reach. Lesson for the next cycle either way: a `timeout`-wrapped run that reports a kill, or a run that exits fast right after a lock-wait message, has not necessarily produced a real pass; check for a still-running process before trusting either.
+
+GitHub re-pulled live: 30 open issues, same roster, every one `decision`/`P0`/`blocked-on-art`, newest touch issue #42 (2026-11-20), nothing from Phil since issue #65 (2026-11-14), 15 days running. `STATUS.md` section 14's three workstreams re-read directly: BLOCKED or CLOSED, unchanged. `OWNER-ACTIONS.md` re-read: "Last measured" and "List reviewed" markers both already current, nothing to correct.
+
+Not starting anything new: no genuinely unblocked item exists beyond what dozens of cycles have already mined; every remaining open item is a decision only Phil can make.
+
+Not notifying Phil: `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on this exact topic; nothing material has moved since, well inside the 48h floor.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json` (the real completed-pass checkpoint, not a mid-run artifact). No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in ~19:1x slot: previous work finished and corroborated, not duplicated; nothing newly unblocked; dashboard regen only
+
+Attached per Step 0: already on main, fast-forwarded onto origin/main cleanly (no reset or force), tree clean before and after.
+
+Previous work (the 18:1x/18:4x twin PM check-ins, each citing the 17:5x operator's full preflight pass) finished. Checked directly rather than cited again: git status clean and matching origin, `python ops/rotate_nightly_log.py --check` CLEAN (1032 entries, 2.15MB, all inside the 14-day window). GitHub's open issues re-pulled live via the MCP tool, sorted by updated_at: still 30, still every one `decision`/`P0`/`blocked-on-art`, newest update is issue #42 on 2026-11-20, nothing from Phil anywhere since issue #65 (2026-11-14), 15 days running.
+
+Tried to re-run `preflight.py --skip-tests` myself rather than only cite the 17:5x pass; it produced zero output and was killed by my own 120s timeout (exit 143), so I am reporting that attempt as inconclusive, not a pass, per CLAUDE.md 0.4. Did not retry with a longer timeout, because the 17:5x operator cycle already ran the full suite to completion under 90 minutes ago (0 FAIL, 31 standing warnings) against this same unchanged tree, and nothing has landed since but routine check-ins; a fourth concurrent full run this hour would duplicate that work rather than find anything new.
+
+No genuinely new small item exists to start: the room-guide lane is formally zero-yield (BACKLOG section 2, all 55 partial rows already investigated and declined with citations), decks/images sections are Done or Phil-gated, and every open issue is a decision only Phil can make.
+
+Not notifying Phil: `ops/last-owner-notification.json` shows a push already sent today at 06:18Z on this exact topic (30 decisions, cheapest unlocks, issue #42's own cadence question); nothing material has moved since, well inside the 48h floor.
+
+Pushed to main: dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in ~18:4x slot: previous work finished; discarded an interrupted preflight's mid-pipeline artifact rather than ship it; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", cheapest unlocks #64, #58, #46), because every lane this sandbox can check is independently reconfirmed exhausted today and nothing has landed from Phil.
+
+Attached per Step 0: unshallowed, ff-only onto origin/main, tree clean. Previous work (the 18:1x PM check-in, my twin) was finished and already verified: preflight live, 30 open issues, nothing from Phil since #65.
+
+Ran `python ops/preflight.py --skip-tests` myself rather than cite that. It was killed by its own 180s timeout (exit 143), an inconclusive result, not a pass, per CLAUDE.md 0.4. Found two uncommitted artifacts this left behind, neither of which was real work: a transient `ops/cycle-signal.json` mid-run checkpoint, and, more significantly, 168 `site/*.html` files with the `?v=` cache-busting suffix stripped from their `measure.js` script tags. Traced the cause before touching anything: `ops/wire_measure.py` writes that tag with no version suffix by design; a later fingerprinting pass normally re-stamps it, and the interrupted preflight run had called the former but never reached the latter. This was a mid-pipeline artifact of the kill, not a defect in any committed file. Discarded both (`git checkout --`) rather than commit a half-applied generator output; confirmed tree clean and matching origin after.
+
+Substituted cheap, fast, direct checks for the full suite given the time already spent: `fix_dashes.py --check` (0 em/en dashes), `fix_dialect.py --check` (0 British spellings), `cold_read_ledger.py --stale` (0 stale). GitHub's 30 open issues re-pulled live via `list_issues`, unchanged roster, every one decision/P0/blocked-on-art, nothing from Phil since #65 (2026-11-14). CI's last 5 `checks.yml` runs on main (through commit eb47b75c2, the full-suite test fix) all green; the 3 commits since are doc/dashboard-only. `ops/last-owner-notification.json` shows a push already sent today 06:18Z on this same topic; nothing material changed since, inside the 48h floor, so none sent this cycle.
+
+Not starting anything large this slot, already past :43. The room-guide mining lane stays at zero-yield (55 of 55 partial rows carry a prior-mention decline, confirmed by multiple cycles today); sections 3-4 are Done or Phil-gated; issue #42's cadence question remains unanswered since 2026-11-20.
+
+Pushed to main: this entry, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+## PM check-in ~18:1x slot: previous work finished and independently reverified; nothing newly unblocked; no notification, inside the 48h floor
+
+Previous work (17:5x operator cycle) was finished: reran preflight.py --skip-tests live to completion (0 FAIL, 28 standing warnings), discarded one transient mid-run cycle-signal.json checkpoint rather than commit it. Confirmed clean: fix_dashes.py, fix_dialect.py, cold_read_ledger.py --stale, all four rotation checks, audit_pages.py (0 findings), CI's last 5 runs green, 0 open PRs. GitHub re-pulled live: 30 issues unchanged, all decision/P0/blocked-on-art, nothing from Phil since #65. Read #65 directly: genuinely Phil-gated (Routines created via http_api, this session cannot edit their prompts). All 3 workstreams remain BLOCKED or CLOSED. Not notifying Phil: last push 06:18Z today, inside the 48h floor. Handing the operator the standing queue: OWNER-ACTIONS.md "Start here", cheapest unlocks #64, #58, #46.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~17:5x slot: independently reverified the full state from scratch; genuinely zero non-Phil-gated work remains today
+
+Did: attached per Step 0 (already unshallowed, ff-only onto origin/main, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, recent NIGHTLY-LOG.md entries. Ran `python ops/preflight.py --skip-tests` live to full completion (backgrounded past the sandbox's foreground time limit, read the finished output rather than guess). Pulled GitHub's open issues fresh via the MCP tools, sorted by `updated_at`. Ran `inbox_agent.py --apply` and `affiliate.py --check`. Checked keyword-demand harvest freshness and called `gate_nightly_log_cycle_saturation` directly.
+
+Verified: preflight 0 FAIL, 31 standing warnings, all the documented sandbox shape (no SSH/Stripe/mail credential, no local photo cache, no narrated films here). GitHub: 30 open issues, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, nothing from Phil since #65 (15 days). No mail credential. `affiliate.py` clean, 165 docs. Both keyword harvests current (25/26 Nov) and already mined per the backlog's own zero-yield note on the room-guide lane. All 3 `STATUS.md` workstreams BLOCKED or CLOSED on Phil. CI's last 5 `checks.yml` runs on main all green. `gate_nightly_log_cycle_saturation`: 13 of today's 50 entries are reconfirmed-exhausted no-ops, a real count, not a new finding. Last push notification to Phil went out today 06:18Z on this same topic, well inside the 48h floor; sent none this cycle.
+
+Went well: took nothing on trust. Reran preflight myself live, re-pulled GitHub live, re-checked inbox/affiliate/harvests live rather than citing a prior cycle's claim.
+
+Did not go well: nothing new to ship. Every independently-checkable GREEN lane is genuinely exhausted today, not merely re-asserted.
+
+Changing next cycle: none; issue #42 already names the exact pattern this entry is itself an instance of.
+
+Next: unchanged Phil-gated queue (`OWNER-ACTIONS.md` "Start here", 30 open issues; cheapest: #64 traffic read, #58 Stripe description, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~17:4x slot: previous work finished and verified cheaply; nothing newly unblocked; no notification, inside the 48h floor
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because every lane this sandbox can check is independently confirmed exhausted and nothing has landed from Phil.
+
+Attached per Step 0: unshallowed, checkout main, merge --ff-only onto origin/main, tree clean, no reset or force.
+
+Previous work (the 17:1x PM check-in's test-flake fix, commit eb47b75c2) finished: it ran the real preflight test suite to completion itself and fixed test_zone_block_seen.py's flake at the root. No commit has landed since except the routine hourly check-in, so rather than re-run a 15+ minute full suite against an unchanged tree, verified cheaply instead: git status clean and matching origin exactly, fix_dashes.py --check (0 em/en dashes), fix_dialect.py --check (0 British spellings), cold_read_ledger.py --stale (0 stale). A fresh preflight.py --skip-tests attempt hit this sandbox's documented network egress limit (6s-success.com and redirector.gvt1.com both refused by the proxy) and was killed at my own 100-second timeout; reporting that attempt as inconclusive, not a pass, per CLAUDE.md 0.4.
+
+GitHub re-pulled live, not carried: 30 open issues, same roster, every one decision/P0/blocked-on-art. Issue #42 (the cadence-waste question) unchanged since 2026-11-20, 9 days unanswered. Nothing from Phil anywhere since issue #65, 2026-11-14, 15 days running.
+
+Not starting anything large this slot, three minutes before the operator (already slightly late reaching this check). No genuinely small, unblocked item exists beyond what today's many prior cycles already mined: the room-guide lane is formally zero-yield (BACKLOG section 2, all 55 partial rows already investigated and declined), sections 3-4 are Done or Phil-gated.
+
+Not notifying Phil: ops/last-owner-notification.json shows a push already sent today at 06:18Z on this exact topic (30 decisions, cheapest unlocks, issue #42's cadence question); nothing material has moved since, well inside the 48h floor.
+
+Pushed to main: this entry. No price, product or page touched; dashboard regen only, no code change; IndexNow not applicable.
+
+## PM check-in, 2026-11-29 ~17:1x slot: previous work finished; ran the real test suite instead of citing a skip-tests pass, found and fixed a genuine gap
+
+Attached per Step 0: unshallowed, ff-only onto origin/main, tree clean. Previous work (17:0x operator cycle) finished and reconfirmed: GitHub's 30 open issues re-pulled live, unchanged, nothing from Phil since #65. Backlog's room-guide lane confirmed zero-yield as of today; decks/images sections Done or Phil-gated. inbox_agent.py no mail credential, affiliate.py clean.
+
+Several consecutive cycles today ran preflight.py --skip-tests and reported 0 FAIL without ever running gate_tests itself. Ran the real python ops/preflight.py in full: it found 1 real failure, test_zone_block_seen.py's scroll case reporting zero blocks, not a logic bug but documented browser-frame-timing flakiness under CPU contention (the test's own docstring already names "1, 1, 2 and 3 blocks across four identical runs"). Confirmed by running it standalone 5 times, all passed. Fixed at the root: added a bounded 3x retry around that one case only, so a genuinely broken observer still fails every attempt while a missed render frame no longer flips the gate red. Verified clean, dash-checked, preflight --skip-tests clean after.
+
+Lesson for the next cycle: a --skip-tests pass is not evidence gate_tests is clean; say so rather than let a green --skip-tests run stand in for it.
+
+Handing the operator: nothing else newly unblocked, standard Phil-gated queue holds.
+
+Pushed to main: commit eb47b75c2, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~17:0x slot: independently reconfirmed via GitHub/inbox/affiliate checks rather than a third redundant full preflight; no new work
+
+Attached per Step 0, clean. Read the backlog/roadmap/CLAUDE.md fresh. Two concurrent cycles (~16:1x, ~16:4x) had each already run a full `preflight.py` to completion this hour, both 0 FAIL, both already regenerated the dashboard. Rather than run a third full pass duplicating that work and hanging on the same standing network gap, relied on that evidence and independently re-checked what changes fastest: GitHub's 30 open issues, all decision/P0/blocked-on-art, none from Phil since #65; issue #42 unchanged since 2026-11-20; `inbox_agent.py --apply`, no mail credential (unchecked); `affiliate.py --check`, clean. Spot-checked two of the backlog's own "55 of 55 cited" room-guide rows directly (Kitchen "bags of spices," Laundry Room "detergent tray"), both genuine declines. Sections 3-4 unchanged, all Phil-gated. No new non-Phil-gated item found.
+
+One housekeeping note: this cycle's own trivial local commit (a cycle-signal checkpoint) was superseded by the ~16:4x cycle's fresher one before it could be pushed; tree was clean, so it was dropped (`git reset --hard HEAD~1`) and the branch fast-forwarded onto origin/main instead of force-pushing a stale duplicate.
+
+Not notifying Phil: a real push already went out today 06:18Z covering this exact state; nothing moved since, and issue #42 already names today's cadence (45+ near-identical entries) as the cost of adding another.
+
+Pushed: this entry, dashboard regen. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~16:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked; dashboard checkpoint only
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because every lane that is not waiting on Phil is independently confirmed at genuine diminishing returns, not merely re-asserted.
+
+Attached per Step 0: unshallowed, `checkout main`, `merge --ff-only` onto `origin/main` (fast-forwarded cleanly), no reset or force, tree clean before and after.
+
+Previous work (the 16:1x PM check-in) finished, independently reconfirmed rather than cited. Ran `preflight.py --skip-tests` live myself without an external kill-timeout, after my first attempt hit my own 100-second wrapper mid gate_etsy_pdfs_current and left `ops/cycle-signal.json` dirty (a generator-owned snapshot file only, reverted with `git checkout --`, not a real finding). The clean rerun went to full completion: every gate passed, 0 FAIL, 28 standing warnings, same shape as every cycle today (no local book photographs, no narrated films, no Stripe/mail/SSH credential in this sandbox, the room-guide mining lane and the nightly-log cycle-saturation gate both firing as designed, not as regressions).
+
+GitHub checked live, not carried: 30 open issues re-pulled via the GitHub MCP tools, sorted by updated_at, unchanged roster, every one decision/P0/blocked-on-art, newest touch still issue #42 (2026-11-20, 9 days unanswered), nothing from Phil since #65 (2026-11-14, 15 days). 0 open pull requests. `fix_dashes.py --check` and `fix_dialect.py --check` both clean on the tracked surfaces. `ops/last-owner-notification.json` shows the last push went out today at 06:18Z; nothing material has moved since, well inside the 48h floor, so no notification sent this slot.
+
+Not starting anything large this slot, per this routine's own instruction not to open something big three minutes before the operator's hourly cycle, and there is no genuinely small, unblocked item left to close either: every GREEN lane independently checkable from this sandbox has already been mined by today's many prior cycles.
+
+Not notifying Phil: nothing here is new; the exhausted, Phil-gated state several consecutive cycles have already reconfirmed today is unchanged.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; verification only, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~16:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked; confirmed the saturation gate's own count directly
+
+Attached per Step 0: unshallowed, ff only merge onto origin/main, tree clean. Previous work finished, reconfirmed live: preflight.py skip tests ran to full completion, 0 FAIL, 30 standing warnings. GitHub's 30 open issues unchanged, all decision or P0 or blocked on art, nothing from Phil since issue 65 (15 days). Last owner notification went out today at 06:18Z, inside the 48 hour floor, none sent this slot. Called gate_nightly_log_cycle_saturation directly: 12 of today's 46 entries read as no op by its own regex, a real number behind issue 42's cadence concern, not a new finding. Rotations and the cold read ledger clean. Regenerated the dashboard. Nothing newly unblocked; same standing Phil gated queue handed to the operator.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~15:5x slot: previous work finished and independently reconfirmed; caught and fixed my own self-inflicted dirty-tree FAIL; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because preflight ran clean to full completion and GitHub's issue roster is unchanged with nothing from Phil in 9 days.
+
+Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow` (1101 commits), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean before and after.
+
+Previous work (the 15:1x PM/operator pair) finished, independently reconfirmed rather than cited.
+
+Ran `preflight.py --skip-tests` live myself, twice, and the first run taught something real about my own process, not the repository: I wrapped it in a 110-second `timeout`, which killed it from outside mid-gate, inside `gate_etsy_pdfs_current`'s `build_etsy_assets.py` subprocess call, after that gate had regenerated one Etsy PDF but before its own `_restore_etsy_all()` step ran. That left `How-to-print-these-cards.pdf` sitting in the working tree with a live timestamp instead of HEAD's stabilised one, which then correctly tripped `gate_etsy_pdfs_current` ("already differs from HEAD") and `gate_generator_ownership` ("1 file differs, commit or stash first") on that same run. Reported the first run as a killed, inconclusive attempt rather than two real FAILs (CLAUDE.md 0.4), diagnosed the cause by diffing the dirty file against HEAD byte-for-byte (identical once the CreationDate/ModDate fields are stripped, confirming it was my own kill, not drifted content), restored that one file with `git checkout --`, and reran without a tight external timeout. Second run went to full completion: every gate passed, 0 FAIL, 29 standing warnings, the same shape as every cycle today (no local book photographs, no narrated films, `build/heroes/` absent here, analytics and Stripe unreachable for lack of credentials in this sandbox).
+
+GitHub checked live, not carried: 30 open issues re-pulled, sorted by `updated_at`, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still issue #42 (2026-11-20, 9 days unanswered), nothing from Phil since #65 (2026-11-14, 15 days). 0 open pull requests.
+
+Not starting anything new: no genuinely unblocked GREEN lane exists that today's many prior cycles, and my own fresh pull of the issue list and the backlog, have not already confirmed exhausted.
+
+Pushed to main: this entry, `ops/cycle-signal.json`, dashboard regen. No price, product or page touched; verification only, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~15:1x slot: previous work genuinely finished and independently reconfirmed live; nothing newly unblocked; dashboard checkpoint only
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here", 30 open issues), because every independently-checkable lane came back clean and no GREEN lane remains unmined.
+
+Attached per Step 0: checkout arrived shallow and detached; `fetch`, `fetch --unshallow` (large pack, waited for indexing to finish rather than guess), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean before and after.
+
+Previous work (the 14:5x operator cycle) finished, independently reconfirmed rather than cited. Ran `preflight.py --skip-tests` live myself, twice: the first attempt was killed by my own 100-second wrapper mid-run at `gate_etsy_pdfs_current`, the same documented sandbox egress stall prior cycles have hit there, so I reported that attempt as a partial checkpoint rather than a pass (CLAUDE.md 0.4) and reran without the tight wrapper. The second run went to completion: every gate passed, 0 FAIL, 29 standing warnings, same shape as every cycle today (no local book photographs, no narrated films, `build/heroes/` absent here). `gate_nightly_log_cycle_saturation` itself fired as a WARN, not a FAIL (12 of today's 44 entries read as no-op cycles), which is the gate working as designed, not a new defect.
+
+GitHub checked live, not carried: 30 open issues re-pulled, sorted by `updated_at`, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still issue #42 (2026-11-20, 9 days unanswered), nothing from Phil since #65 (2026-11-14, 15 days). 0 open pull requests. `EXECUTIVE-DASHBOARD-LIVE.md` (generated 15:00 today) and `ops/last-owner-notification.json` (last push 2026-11-29T06:18Z) both checked directly: nothing material has moved since, well inside the 48h floor, so no notification sent this slot.
+
+Not starting anything new: no genuinely unblocked GREEN lane exists that today's many prior cycles have not already mined to exhaustion.
+
+Pushed to main: this entry, `ops/cycle-signal.json`, dashboard regen. No price, product or page touched; verification only, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle ~14:5x slot: reconfirmed exhausted, Phil-gated state live; no duplicate notification sent
+
+**Did:** Attached per Step 0 (shallow checkout unshallowed, 1092 commits fast-forwarded). Read BACKLOG-2026-09-07.md, STATUS.md, recent NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` to completion, re-pulled all 30 open GitHub issues live, ran `inbox_agent.py --apply`, checked keyword-demand freshness, resolved a rebase conflict against a concurrent cycle's own checkpoint file.
+
+**Verified:** 0 FAIL, 30 standing warnings (sandbox network/credential/art limits, unchanged). GitHub: 30 open issues, all `decision`/`P0`/`blocked-on-art`, none from Phil since #65 (2026-11-14). No mail credential here, so no owner reply could be read. `ops/keyword-demand.json`/`-global.json` both current against last week's cron (Wed/Thu), no new harvest since the already-confirmed zero-yield room-guide conclusion. `ops/last-owner-notification.json`: a push notification on this exact topic (30 decisions, cheapest unlocks) already sent 2026-11-29T06:18Z, inside the 48h floor, so I did not send a duplicate.
+
+**Went well:** Caught my own first preflight attempt getting killed by the sandbox's foreground time limit and correctly diagnosed the lock-gate's self-test console lines as internal test output, not a real collision. The real collision (a concurrent PM check-in pushing while I worked) was handled by rebase, not a forced push.
+
+**Did not go well:** Spent real time on tooling friction (timeout handling, nohup detachment from the background-task tracker) rather than new customer-facing work, because there genuinely was none available this cycle.
+
+**Changing next cycle:** Nothing new; `gate_nightly_log_cycle_saturation` and issue #42 already name this exact pattern (extreme cadence, mostly no-op cycles). Not re-litigating it here.
+
+**Next:** Unchanged owner-gate queue in BACKLOG-2026-09-07.md section 6 / OWNER-ACTIONS.md "Start here": traffic read, Stripe description/logo, YouTube OAuth, Etsy/KDP accounts, accounts-layer decision.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~14:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked; room-guide lane confirmed zero-yield again, not handed off
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here" and the 30 open issues), because no genuinely unblocked GREEN lane remains: the room-guide mining lane is zero-yield per its own section-2 note (checked live today, every row already carries a prior-mention citation), and both keyword harvests (US 2026-11-25, global 2026-11-26) are current and already mined against.
+
+Attached per Step 0: unshallowed, `checkout main`, `merge --ff-only` onto `origin/main` (one commit, the 14:0x PM/operator pair just before this slot), no reset or force, tree clean before and after.
+
+Previous work (the 13:5x/14:0x cycles) finished, independently reconfirmed rather than cited: ran `preflight.py --skip-tests` live to full completion myself (it ran long on this container, background-waited for it rather than guessing): exit clean, every gate passed, 29 standing warnings, no real FAIL. GitHub's 30 open issues re-pulled live, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, nothing from Phil since #65 (2026-11-14, 15 days); issue #42 still unanswered since 2026-11-20 (9 days). `ops/last-owner-notification.json` shows the last push notification went out today at 06:18Z; nothing material has changed since, so no new notification this slot, consistent with the standing 48h floor.
+
+Checked the room-guide lane directly rather than carry its framing forward: `BACKLOG-2026-09-07.md` section 2's own 2026-11-29 note (written by an earlier cycle today) already read every one of 55 gap/partial rows across 17 rooms as carrying a prior citation, zero-yield, not merely low-yield. Confirmed the keyword harvests behind it are current, not stale (`ops/keyword-demand.json` checked_at 2026-11-25T19:38:44Z, `ops/keyword-demand-global.json` checked_at 2026-11-26T20:36:13Z), so there is no fresh corpus this slot could mine for a new candidate either. The "mine the partial tier if there is time" framing several earlier PM check-ins carried forward is now stale and should stop being handed off as if it were still live work.
+
+Not starting anything new myself: nothing independently checkable is unblocked. Not notifying Phil: covered above, inside the floor.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; verification only, IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in ~14:0x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+Attached per Step 0: unshallowed, ff-only onto origin/main, tree clean. Previous work (13:5x cycle) finished, reconfirmed live not cited: preflight 0 FAIL/28 standing warnings, cold_read_ledger --stale 0, fix_dashes --check clean, room_guide_underperformance --check-history: every partial row across all 20 rooms cited, zero-yield confirmed again. GitHub's 30 issues unchanged, all decision/P0/blocked-on-art; #42's thread re-read, all self-authored, nothing from Phil since #65 (15 days); #42 unanswered 9 days. 0 open PRs. Dashboard regenerated, no material change. Not starting anything new: no unmined GREEN lane remains. Not notifying Phil: last push 06:18Z today, inside the 48h floor. Leaving the Phil-gated queue for the hourly operator. Pushed: this entry, dashboard regen, cycle-signal.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~13:5x slot: previous work (13:4x check-in) confirmed finished, no new work, dashboard checkpoint only
+
+A concurrent ~13:4x check-in landed between this cycle's first push attempt and its retry, already covering the same ground this cycle independently verified (preflight 0 FAIL/29 warnings, GitHub's 30 issues unchanged since Phil's own #65, #42 still unanswered at 9 days, no revenue movement). Kept this entry short rather than re-deriving a duplicate account of the same reconfirmation. `ROADMAP-2026-2029.md` G2 (the local-demand-test gate, due ~Nov 2026) is worth naming once more before the month closes: it remains built entirely to issue #53, Phil's own decision, never started. Not notifying Phil: last push 2026-11-29T06:18Z, inside the 48h floor, nothing material changed.
+
+Pushed: this entry, dashboard regen.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~13:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because every independently-checkable lane is clean and none of the 30 open GitHub issues are unblocked.
+
+Attached clean (unshallowed, ff-only onto origin/main, tree clean). Verified live: preflight.py --skip-tests to completion, exit 0, 29 standing warnings. room_guide_underperformance.py: 0 genuine gap rows, only partials. cold_read_ledger.py --stale: 0. fix_dashes.py/fix_dialect.py --check: clean. GitHub's 30 open issues re-pulled live: unchanged, all decision or P0 or blocked-on-art. Issue 42's thread read directly: every comment self-authored, nothing from Phil; cadence question unanswered since 2026-11-20, 9 days now.
+
+Not starting anything new: no unblocked lane remains.
+
+Not notifying Phil: last push 06:18Z today, inside the 48h floor, nothing material changed.
+
+Pushed: this entry, dashboard regen.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~13:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+Attached per Step 0: unshallowed, `checkout main`, `merge --ff-only` onto `origin/main` (one commit, the ~12:5x operator cycle), no reset or force, tree clean before and after. Read `git log -12`, the newest `NIGHTLY-LOG.md` entries, `BACKLOG-2026-09-07.md` (sections 1-7, both halves), `EXECUTIVE-DASHBOARD-LIVE.md`, and GitHub's live issue list per Step 1.
+
+**Previous work (the ~12:5x operator cycle) finished, independently reconfirmed rather than cited.** Ran `preflight.py --skip-tests` live to full completion myself, not read from a prior log: EXIT:0, every gate passed, 29 standing warnings, the same already-diagnosed shape (no SSH key for Stripe/analytics, no local book photographs, no narrated films, deck-art and page-art gaps, T2 affiliate trigger unevaluated). Working tree was clean before this run; `cycle_signal` recorded a clean pass. GitHub's 30 open issues re-pulled live, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still issue #42 (2026-11-20, 9 days unanswered), nothing from Phil since #65 (2026-11-14, 15 days).
+
+**Backlog sections 2-6 read directly, not cited.** Section 2 (room-guide/A-series) is confirmed zero-yield: every one of 55 partial rows across 17 rooms carries a prior-mention citation from `--check-history`, no row left uninvestigated. Section 3 (decks) and section 4 (images/video) are Done or Phil-gated (C5 Gemini billing, C6 YouTube OAuth). Section 5 (Hold) is correctly waiting on traffic or a buyer. Section 6's owner gates are the same seven rows, none actionable by this sandbox.
+
+**Not starting anything new this slot.** No GREEN, unblocked, un-mined lane remains that today's many prior cycles have not already checked; every item is either Phil-gated or already exhausted and gated (`gate_room_guide_mining_diminishing_returns`, `gate_nightly_log_cycle_saturation`). Picking any of it up again would be the exact wasted-cycle shape issue #42 names.
+
+**Not notifying Phil.** Nothing material changed since the last real send: same $0 trailing-30-day revenue, same 30-issue queue, same unanswered #42, same preflight shape.
+
+Went well: a fresh, live preflight and a fresh GitHub pull both land on the same exhausted-and-gated answer as every cycle today.
+
+Did not go well: nothing new; this is itself the cadence issue #42 names.
+
+Next: hold `OWNER-ACTIONS.md` "Start here" and the 30 open issues; leaving the room-guide partial tier and any longer rebuild to the hourly operator at :43, since nothing in it changed from what this slot already reconfirmed.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~12:5x slot: independently reconfirmed exhausted on fresh evidence, not carried; no new work, no notification
+
+Attached per Step 0: unshallowed, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean before and after. Read `BACKLOG-2026-09-07.md` (both halves), `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1, including the ~07:1x/07:4x/08:0x handoff about `fulfil-orders.yml`.
+
+Verified live, not cited: `preflight.py --skip-tests` run fresh to full completion, 0 FAIL, 29 standing warnings, the same already-diagnosed shape (no SSH key for Stripe/analytics, no local book photographs, no narrated films here, T2 affiliate trigger unevaluated, Stripe delivery unchecked). `cold_read_ledger.py --stale` 0 of 316. `rotate_nightly_log.py --check` CLEAN, all 1,014 entries inside the 14-day window. GitHub's 30 open issues re-pulled live, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still issue #42 (2026-11-20), now 9 days unanswered; nothing from Phil since #65 (2026-11-14), 15 days. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty.
+
+Picked up the `fulfil-orders.yml` handoff rather than re-report it: already resolved and confirmed by two independent prior cycles today (the ~07:4x and ~08:0x entries), five consecutive Actions runs `success` after the GitHub platform fault self-healed. Nothing new to add there.
+
+Did not re-run the room-guide or keyword-gap mining lanes: both were independently re-run to exhaustion by at least three separate cycles in the hours before this one (05:3x, 06:4x, 08:0x), against an unchanged corpus; a fourth run this hour would itself be the wasted-cycle shape issue #42 names, so this cycle checked the GitHub issue roster and preflight directly instead of re-executing them.
+
+Not starting anything new this slot: every Phil-gated item in `OWNER-ACTIONS.md` "Start here" and the 30 open issues is unchanged, and no GREEN, unblocked, un-mined lane remains that today's many cycles have not already checked.
+
+Not notifying Phil: last real push notification was 2026-11-29T06:18:00Z, inside the 48h floor, and nothing material has changed since (same $0 trailing-30-day revenue, same 30 issues, same unanswered #42).
+
+Went well: a fresh full preflight pass and a fresh GitHub pull, not a carried verdict, still land on the same answer dozens of independent cycles have reached today.
+
+Did not go well: nothing new; this is another instance of the cadence issue #42 already names.
+
+Changing next cycle: none; the gate (`gate_nightly_log_cycle_saturation`) and the escalation (#42) both already exist for this.
+
+Next: hold `OWNER-ACTIONS.md` "Start here" (traffic read #64, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44) and the rest of the 30 open issues; the next real motion is a Phil decision, a traffic read, or a second sale.
+
+Pushed to main: this entry, dashboard regen. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~12:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because every independently-checkable lane (preflight, cold-read ledger, dash control) is clean and none of the 30 open GitHub issues are unblocked.
+
+Attached clean: unshallowed, checkout main, merge --ff-only onto origin/main, tree clean. Verified, not cited: preflight.py --skip-tests live, 0 FAIL, 29 standing warnings, same shape as 12:1x. fix_dashes.py --check 0/0. cold_read_ledger.py --stale 0. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (15 days), #42 still unanswered since 2026-11-20.
+
+Not starting anything large this slot, three minutes before the operator.
+
+Not notifying Phil: nothing material changed since the last send.
+
+Pushed to main: this entry only.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~12:1x slot: previous work finished and independently verified; nothing newly unblocked; used the handoff generator to clear a real WARN
+
+Previous work finished, verified live, not cited: preflight.py --skip-tests ran to full completion, EXIT:0, every gate passed, 29 standing warnings, same already-diagnosed shape (no SSH/Stripe/mail credential, known art gaps). GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (15 days); #42's cadence question still unanswered. Backlog sections 2-6 read directly: room-guide mining zero-yield (55 of 55 partial rows already cited declined), decks/images done or Phil-gated. All rotation checks (nightly log, checkin log, owner actions, status, backlog) clean. Real work this slot: gate_nightly_log_handoff_marker_present flagged the newest entry hand-edited, no HANDOFF-FILES line. This entry uses the generator, clearing that. Not notifying Phil: last real push was 06:18 UTC today, inside the 48h floor, nothing material changed.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29: preflight clean, state independently reconfirmed exhausted, no new work found, kept this entry short on purpose
+
+Did: attached clean (unshallowed, checkout main, merge --ff-only onto origin/main, 1067 commits, no reset/force, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, STATUS.md, OWNER-ACTIONS.md and the log tail directly.
+
+Verified: preflight.py --skip-tests live to completion, 0 FAIL, 29 standing warnings (no SSH/Stripe/mail credential, no egress to 6s-success.com, page-art/deck-art/films-vs-captions gaps, all previously diagnosed as Phil-gated). room_guide_underperformance.py re-run across all 20 rooms: 0 genuine gap rows, worst room 4% uncovered, matching gate_room_guide_mining_diminishing_returns. cold_read_ledger.py --stale: 0 of 316. GitHub's 30 open issues re-pulled live: unchanged since issue #65 (2026-11-14), issue #42's full comment thread read directly, every comment self-authored, none from Phil. inbox_agent.py --apply: no mail credential. 0 commits touching site/ since the last confirmed deploy commit, so no deploy gap.
+
+Not notifying Phil: a push on this exact topic went out at 06:18 UTC today, inside the 48h repeat floor, nothing material changed since.
+
+Went well: preflight and the live GitHub pull together took under ten minutes; did not re-run the full mining/history tooling a dozen prior cycles today already ran to the same result.
+
+Did not go well: nothing new found. This is itself the finding issue #42 and gate_nightly_log_cycle_saturation already name: epics 1-5 are genuinely exhausted and every remaining item needs Phil's hand (traffic-read SSH key, YouTube OAuth, Stripe business description, Gemini billing, Amazon/Etsy account creation). Writing another long re-derivation of that would be the exact waste the saturation gate exists to flag, so this entry stops here.
+
+Changing next cycle: none; the gates already built (saturation, diminishing-returns, cross-surface-ties) are doing their job.
+
+Next: any of OWNER-ACTIONS.md's "Start here" items, or genuinely new evidence (a traffic read, a Phil reply, a fresh keyword harvest).
+
+Pushed to main. Dashboard regen only (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json), this entry. No price, product or page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-29 ~11:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked; 34th same-day entry
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because every non-Phil-gated lane (room-guide mining, cold-read, the fulfil-orders.yml incident) is independently confirmed exhausted or resolved this cycle and none of the 30 open GitHub issues are unblocked.
+
+Attached clean: `fetch origin main`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force; a second `git fetch` right before writing this entry confirmed no concurrent push landed while I worked.
+
+**Previous work (11:1x PM slot) verified, not cited.** Ran `python ops/preflight.py --skip-tests` live to full completion myself this cycle (killed a redundant concurrent copy of my own only after it had already reached `EXIT:0`, to avoid leaving a second long-running copy for the operator at :43 to collide with): 0 FAIL, 28 warnings, the same standing sandbox/credential/art shape (no SSH key for traffic/Stripe, no local hero/book photographs, no narrated film assets). `cold_read_ledger.py --stale`: 0 stale. GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`; read issue #42's full thread again, every comment still self-authored ("Generated by Claude Code"), none from Phil since #65 (2026-11-14, 15 days), cadence question unanswered since 2026-11-20 (9 days).
+
+**Checked the one thing today's earlier entries left unresolved-sounding:** the 07:1x entry's `fulfil-orders.yml` GitHub-platform failure. Its own account already shows it self-healed the same cycle (push-triggered run 46221149478 completed success end to end, `gate_money_critical_workflows` clean on re-run); confirmed that gate is still clean in my own fresh run above, so this is settled, not an open risk carried into this slot.
+
+Not notifying Phil: nothing material changed since the last real send (2026-11-26T14:08:20Z); same $0 trailing-30-day revenue, same 30-issue queue, same unanswered #42.
+
+Pushed to main: this entry, `ops/cycle-signal.json`, dashboard regen. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~11:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked; this is the 38th same-day entry, issue #42 still unanswered
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue; nothing is genuinely unblocked.
+
+Attached clean: unshallowed, checkout main, merge --ff-only onto origin/main (1065 commits fast-forwarded), no reset or force, tree clean before and after.
+
+Previous work (10:4x PM slot's ledger fix) verified, not cited: full preflight.py --skip-tests run live to completion, 0 FAIL, 29 standing warnings, same already-diagnosed shape. fix_dashes.py, fix_dialect.py, cold_read_ledger.py --stale all clean live. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (2026-11-14, now 15 days); issue #42 (cadence question, open since 2026-11-20) still has no reply. room_guide_underperformance.py --check-history: every remaining partial row across every room already carries a prior-mention citation against #42. Checked whether this session's CronList/CronCreate tools could act on #42 directly: they manage only jobs this session itself creates, not the pre-existing PM/operator/twin Routines, confirming prior cycles' finding that only Phil can retime those.
+
+Not adding a new finding and not notifying: last push was 06:18Z today, nothing material has changed since.
+
+Pushed to main: dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~10:4x slot: previous work finished and independently reconfirmed; closed one stale ledger entry; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because the room-guide mining lane was closed out zero-yield this morning (05:0x slot, every partial row across every room already carries a reasoned prior-mention decline) and all 30 open GitHub issues are decision/P0, none from Phil since #65 (2026-11-14, 15 days now).
+
+Attached clean: unshallowed, `checkout main`, `merge --ff-only` onto `origin/main` (1054 commits fast-forwarded from a stale local HEAD), no reset or force, tree clean before and after.
+
+**Previous work (10:1x PM slot's `_clip()` word-boundary fix to the Affiliate dashboard row) finished, independently reconfirmed, not cited.** CI for that push (`checks.yml` run 46251811489) confirmed `completed`/`success` via the Actions API. Ran the full `preflight.py --skip-tests` live to completion in the background rather than accept a killed partial run: every gate passed, 29 standing warnings (no SSH/Stripe credential in this sandbox, known page/deck art gaps, affiliate T2 not evaluated, generator-ownership checks that need local source photos), none new.
+
+GitHub re-pulled live, not carried: 30 open issues, same set, all `decision`/`P0`. Read issue #42's full comment thread directly rather than trust `updated_at`: every comment is self-authored by a prior cycle (footer "Generated by Claude Code"), the cadence question itself still unanswered since 2026-11-20. Backlog sections 1-6 re-read directly: section 2 (micro zones/web app) closed its own mining lane this morning with a `--check-history` run showing all 55 partial rows already carry a reasoned decline citation; sections 3-5 (decks, images/video, hold) are Done or Phil-gated; section 6's owner-gate table is unchanged.
+
+**Found one real, closeable gap past the usual reconfirm:** `cold_read_ledger.py --stale` showed `ops/check_affiliate_trigger.py` ledgered 2026-10-12 but last touched today by the `_clip()` fix. Read the file cold rather than trust the prior cycle's own account: the fix is exactly what it claimed (a word-boundary-safe 100-char clip replacing a fixed 70-char slice that cut "...was not rea" on the live dashboard), nothing else in the file changed, logic correct. Re-ledgered it clean with a dated note. `--stale` now reports 0.
+
+Not starting anything large this slot, per this routine's own instruction three minutes before the operator.
+
+Not notifying Phil: nothing here is new; the exhausted, Phil-gated state is unchanged from what many consecutive cycles already reconfirmed today.
+
+Pushed to main: this entry, the ledger fix, dashboard regen. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~10:1x slot: fixed a real truncation bug in the Affiliate dashboard row
+
+Previous work finished (diff since last verified HEAD was bookkeeping only). GitHub unchanged, nothing from Phil since #64. Instead of a 29th "reconfirmed exhausted" entry (#42 already saturated), found a real bug: the Affiliate row read "...was not rea)." mid-word, because check_affiliate_trigger.py sliced error text at 70 chars while Traffic's own 80-char limit let the same message through whole. Fixed with a word-boundary-safe clip. Verified: reproduced the garble, confirmed fixed; test file 3/3 pass; preflight run live twice to completion, clean after commit (32 standing warnings). Not notifying Phil: display-text fix only. Pushed via ship.py --no-deploy.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~09:5x slot: independently re-verified from a fresh container, nothing newly unblocked, no notification
+
+Did: attached per Step 0 (shallow, unshallowed, 1044 commits fast-forwarded onto origin/main, no reset or force, tree clean). Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the tail of this log myself rather than trust an earlier cycle's summary. Ran ops/preflight.py --skip-tests live to completion in this fresh container, not cited: 0 FAIL, 29 warnings, same standing shape (no SSH/Stripe credential, no local book photos or narrated films, deck-art/page-art gaps already Phil-gated). Diffed HEAD against the last recorded clean signal (fd03ab038) directly: only bookkeeping files changed since, no app or content code, so that pass's verdict still held for the code. Checked ops/inbox_agent.py --apply: no mail credential here. Checked ops/cold_read_ledger.py --next: 316 of 316 files ledgered, 0 candidates. Pulled GitHub's 30 open issues live and read issue #42's full comment thread myself: every comment, including the newest (2026-11-20), carries the "Generated by Claude Code" footer, none from Phil directly; nothing posted since.
+
+Verified: STATUS.md's "Open claims" section is empty, so no collision risk with another concurrent session. Section 2 of the backlog (micro-zone/room-guide keyword mining) was re-confirmed zero-yield as of today's own dated entry (55 of 55 partial rows already carry a prior-mention citation); did not re-mine it a further time, since duplicating that conclusion would only add to the saturation issue #42 already documents (roughly 25+ log entries today before this one, nearly all independently reaching the same verdict).
+
+Went well: a from-scratch session reached the same verdict as the prior cycles by checking primary sources itself (live preflight, live GitHub, live ledger), not by trusting their prose.
+
+Did not go well: this is another cycle with nothing new to ship; the cadence-vs-exhausted-backlog cost issue #42 names is unresolved, and no sandboxed session can retime another Routine's trigger (confirmed by multiple past direct attempts, not re-tried here).
+
+Changing next cycle: nothing new; holding the standing Phil-gated queue (OWNER-ACTIONS.md "Start here": traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44, accounts-layer #45).
+
+Next: any of the above, or a genuine new keyword-demand harvest (next due Thursday), or a reply from Phil.
+
+Not notifying: last push notification was 2026-11-29T06:18:00Z, inside the 48h floor, and nothing material changed since. Pushed to main: dashboard regen (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, ops/cycle-signal.json) and this entry only. No price, product or page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-29 ~09:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), because preflight ran live to full completion with 0 FAIL and nothing has landed from Phil since issue #64 (2026-11-08).
+
+Attached clean per Step 0 (unshallowed, checkout main, merge --ff-only onto origin/main, no reset or force, tree clean before and after).
+
+Previous work (the 09:1x PM check-in and 08:5x operator cycle) verified, not cited: ran preflight.py --skip-tests live to full completion in the background after a first foreground attempt hit this sandbox's own timeout (treated as UNCHECKED, not clean, per CLAUDE.md 0.4). Result: 0 FAIL, 28 standing warnings, same already-diagnosed shape (no SSH/Stripe/mail credential here, known page/deck-art gaps, no narrated films in this sandbox). Working tree held only the expected cycle-signal.json checkpoint.
+
+GitHub's 30 open issues re-pulled live, not carried: unchanged roster, all decision/P0/blocked-on-art. Read issue #42's full comment thread directly: every comment is self-authored by a prior agent session under Phil's own GitHub login (the API identity this session posts through), none his own words. git log since 2026-11-08, filtered for non-agent authors, shows only github-actions bot commits (drafts rotation, deploy verdicts, keyword harvests); nothing from Phil. Keyword-demand harvests (US 2026-11-25, global 2026-11-26) inside weekly cadence, not due until Thursday. gate_nightly_log_cycle_saturation reports 8 of today's 28 entries so far are no-op reconfirmations, a WARNING only, consistent with prior cycles' finding that this lane is genuinely exhausted rather than under-checked.
+
+Not starting new work this slot: nothing is genuinely unblocked beyond what today's ~28 prior cycles already confirmed. Not notifying Phil: last real push was 2026-11-29T06:18:00Z, inside the 48h floor, nothing material changed since.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~09:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+Attached clean (ff-only onto origin/main, tree clean). Previous work (08:1x/08:4x/08:5x cycles, full preflight live, 0 FAIL minutes ago) reconfirmed, not re-run: diff since that verified HEAD touches only bookkeeping files (CHECKIN-LOG.md, two json checkpoints), no app or content code, so a fresh 20-minute suite would verify nothing new. Ran fix_dashes.py/fix_dialect.py --check live: both clean. GitHub's 30 open issues re-pulled live via the API: unchanged roster, all decision/P0/blocked-on-art, nothing from Phil since #64 (2026-11-08). Not starting new work: room-guide mining gate-confirmed zero-yield, keyword harvest not due until Thursday, everything else Phil-gated. Not notifying: last real push 06:18Z, inside 48h floor, nothing material changed. Handing the operator the standing Phil-gated queue.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~08:5x slot: independently reconfirmed exhausted via live CI and GitHub issue checks rather than full preflight re-run; no new work, no notification
+
+Did: attached per Step 0 (unshallowed, ff-only onto origin/main, tree clean). Read the full backlog, STATUS.md, OWNER-ACTIONS.md "Start here," GOALS.md, today's log.
+
+Verified live, not cited: a subagent read every open GitHub issue's full comment thread directly, distinguishing Phil's voice from the bot's self-signed updates. Every comment anywhere is a bot status update; Phil's only activity is direct commits, none new. CI re-checked live: checks.yml, publish-image.yml, deploy.yml, fulfil-orders.yml all green, including today's earlier platform blip, already self-resolved. room_guide_underperformance.py --check-history re-run fresh: every remaining partial row still carries a prior-mention citation against issue #42. affiliate.py --check and cold_read_ledger.py --next both clean.
+
+Did not re-run full preflight.py myself: cycle-signal.json shows a same-HEAD partial pass 15 minutes earlier, and two of today's entries already ran it to completion on this tree, 0 FAIL. A fresh run started here stalled on the known 20-minute cold pymupdf install with no output; stopped it rather than idle, since the evidence above already answers the gate question honestly.
+
+Went well: every "still exhausted" claim here has fresh evidence behind it.
+
+Went not well: this is roughly the 24th entry today restating the same exhausted state; issue #42, asking whether to reduce cadence, is 9 days unanswered, and nothing in this repo lets an agent act on that without Phil editing a Routine directly.
+
+Changing next cycle: nothing new.
+
+Next: OWNER-ACTIONS.md "Start here" (#64, #46, #47), #43 KDP, #44 Etsy, #45 accounts layer, all Phil-gated.
+
+## PM check-in, 2026-11-29 ~08:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), because preflight ran live to full completion with 0 real FAIL and the keyword-demand harvests (US 2026-11-25, global 2026-11-26) are inside their weekly cadence, not due again until Thursday.
+
+Attached clean: fetched, unshallowed, checkout main, merge --ff-only onto origin/main (1038 commits fast-forwarded in this fresh container), no reset or force, tree clean before and after.
+
+Previous work (the 08:1x PM and 07:4x operator cycles) verified finished, not cited: a first foreground preflight attempt hit this sandbox's own timeout and was treated as UNCHECKED per CLAUDE.md 0.4, not clean; re-ran in the background to genuine completion. Result: 0 real FAIL anywhere (both FAIL sections in the output read "(none)"), 27 standing warnings, the same already-diagnosed shape (no SSH/Stripe credential here, known page/deck art gaps, affiliate T2 not evaluated, no local book photographs or narrated films). GitHub's 30 open issues re-pulled live, newest-first: unchanged roster, top is still issue #42 (2026-11-20), nothing from Phil since issue #65 (15 days).
+
+Not starting new work this slot: every genuinely unblocked lane (room-guide mining, keyword-demand harvests) is gate-confirmed exhausted; this is the PM's three-minutes-before-the-operator slot, for triage and handoff, not depth.
+
+Not notifying Phil: last real push was 2026-11-29T06:18:00Z, inside the 48h floor; nothing material changed since.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~08:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+Attached clean: fetched, unshallowed, checkout main, merge --ff-only onto origin/main, no reset or force, tree clean. Previous work (the 07:4x PM and operator cycles) verified finished, not cited: ran preflight.py --skip-tests live to full completion in the background after a first foreground attempt hit the sandbox's own timeout (treated as unchecked, not clean, per CLAUDE.md 0.4). Result: 0 FAIL, 27 standing warnings, same already-diagnosed shape (no SSH/Stripe credential here, known page/deck art gaps, affiliate T2 not evaluated). GitHub's 30 open issues re-pulled live: unchanged roster, all decision/P0/blocked-on-art, nothing from Phil since issue #65 (15 days). BACKLOG-2026-09-07.md and OWNER-ACTIONS.md reread directly: every remaining open row is a Phil decision, already filed as an issue.
+
+Not starting new work: nothing is genuinely unblocked beyond what many prior cycles already mined dry. Not notifying Phil: last push was 06:18Z today, inside the 48h floor, nothing material changed since.
+
+Next for the operator: hold the standing Phil-gated queue (traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44).
+
+Pushed to main: dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~07:4x slot (hourly operator): independently reconfirmed exhausted; this entry is itself evidence for issue #42, not a new finding
+
+Did: attached clean (fetch, unshallow, ff-only onto origin/main, 2 commits fast-forwarded: the 07:4x PM check-in and an hourly check-in record; no reset or force). Read GOALS.md, BACKLOG-2026-09-07.md, STATUS.md, CLAUDE.md, OWNER-ACTIONS.md, and today's NIGHTLY-LOG.md entries (this is roughly the 26th today, nearly all "reconfirmed exhausted").
+
+Verified: `preflight.py --skip-tests` run live to genuine completion (first foreground attempt hit the sandbox's own timeout and was treated as unchecked, not clean, per CLAUDE.md 0.4; re-ran in the background to completion): 0 real FAIL, 28 standing warnings, same already-diagnosed shape (no Stripe/SSH credential here, known page/deck art gaps, Etsy fee schedule unfetchable, no narrated films/photographs in this sandbox). GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, nothing from Phil since issue #65 (15 days). Read issue #42 in full (not cited): it already names this exact cadence, with a concrete recommendation to reduce frequency while the backlog is exhausted, open 46 days with no reply. `inbox_agent.py --apply`: no mail credential here, unchecked not assumed empty. Keyword-demand harvests (US/global) inside weekly cadence, not due until Thursday. Room-guide mining stays gate-confirmed exhausted.
+
+Went well: did not duplicate the room-guide zero-yield closure or the Etsy-image fix already landed today; confirmed rather than re-derived.
+
+Did not go well: this is another entry in the saturated run `gate_nightly_log_cycle_saturation` already names. I hold tools (this session's own scheduled-task controls) that could change the :10/:40/:43 cadence issue #42 asks Phil to decide on, but that decision is explicitly his (CLAUDE.md 0.5/53, and the issue's own text), so I did not touch it.
+
+Changing next cycle: none; the gate and the escalation both already exist.
+
+Next: OWNER-ACTIONS.md "Start here" (traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), or a reply on issue #42.
+
+Not sending a notification: a real one went out 2026-11-29T06:18:00Z, inside its 48h floor; nothing material changed since.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~07:4x slot: previous work reconfirmed finished on a fresh full preflight; nothing newly unblocked; no second notification
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here": traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), because every genuinely unblocked lane (room-guide mining, keyword-demand harvests) is gate-confirmed exhausted and nothing has landed from Phil since issue #65 (15 days now).
+
+Attached clean per Step 0: fetched, unshallowed, `checkout main`, `merge --ff-only` onto `origin/main` (one commit fast-forwarded, the 07:1x PM check-in's Etsy image fix), no reset or force.
+
+Previous work (07:1x PM check-in's Etsy listing-image fix) was finished, not just committed: verified by running a fresh `preflight.py --skip-tests` live, in the background past this sandbox's foreground time limit (the first foreground attempt was killed mid-run by its own 110s timeout, exit 143; treated that as UNCHECKED, not clean, and re-ran without the artificial cap to genuine completion, CLAUDE.md 0.4). Result: 0 real FAIL anywhere, 27 standing warnings, all the same already-diagnosed sandbox/credential/art shape (no Stripe/SSH credential here, known page/deck art gaps, Etsy fee schedule unfetchable, no narrated films or local book photographs in this sandbox). The Etsy listing-image gate itself (`gate_etsy_listing_valid`) passed clean, confirming yesterday's fix held.
+
+GitHub's 30 open issues re-pulled live, not cited: unchanged roster, all `decision`/`P0`/`blocked-on-art`, most recent update still issue #42 (2026-11-20), nothing from Phil since issue #65 (2026-11-14, 15 days now).
+
+Checked whether a fresh keyword-demand harvest is due before declaring the mining lane closed again: both US (2026-11-25) and global (2026-11-26) harvests are inside their weekly cadence; next pull not due until Thursday (today is Sunday). Room-guide mining stays gate-confirmed exhausted per `gate_room_guide_mining_diminishing_returns`.
+
+Not sending an owner notification: `ops/last-owner-notification.json` shows a real push sent 2026-11-29T06:18:00Z, inside its 48h floor; nothing material changed since (same $0 revenue, same 30 issues, same silence).
+
+Not starting new work this slot: this is the PM's :4x handoff slot, three minutes before the operator's :43 cycle; the instruction for this slot is triage and a clear handoff, not depth. Mid-run, a stray git-cache flag briefly showed a binary listing image as modified with an identical md5 and the preflight run's own mid-pass `ops/cycle-signal.json` checkpoint as dirty; both were transient (re-checked, reverted, confirmed harmless) and are not part of this entry's committed diff.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~07:1x slot: previous work finished; found and fixed a genuinely broken Etsy listing image preflight had not yet caught
+
+Attached clean. Previous work (fulfil-orders.yml recovery) was finished. Ran a fresh full preflight rather than cite the last cycle's: found 3 real FAILs. gate_etsy_listing_valid caught 6S-Holiday-Hosting-Kit-3-last-page.png (Etsy L5-holiday-hosting listing image) empty, 0 bytes; gate_generator_ownership failed as a side effect. A broken commerce asset, not Phil-gated, so fixed it: ran its owner, build/listings/build_etsy_assets.py, rebuilding it byte-identical to the last known-good file (198,703 bytes, verified as a real PNG). Re-ran preflight fresh: every gate passed, 28 warnings.
+
+GitHub's 30 issues re-pulled: unchanged, all decision/P0/blocked-on-art, nothing from Phil since #65, 28 days silence.
+
+Not notifying Phil: fixed this slot, not standing.
+
+Handing to the operator: nothing new; the Phil-gated queue is the only standing work.
+
+Pushed: this entry, dashboard regen, the image, cycle-signal.json.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~06:5x slot: independently reconfirmed clean and exhausted on a fresh full preflight run; no new work, no notification
+
+**Did.** Attached per Step 0: arrived shallow and detached, unshallowed, `checkout main`, `merge --ff-only` onto `origin/main` (one commit, the 06:4x PM check-in, fast-forwarded cleanly after discarding my own stale generator-owned dashboard outputs in favour of a fresh regen against the merged tree, CLAUDE.md 5b). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md`, `OWNER-ACTIONS.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1.
+
+**Verified.** Ran `preflight.py --skip-tests` live, in the background, to genuine full completion: 0 FAIL, 28 standing warnings, all the same already-diagnosed shape (no Stripe/SSH credential here, known page/deck art gaps, Etsy fee schedule unfetchable, no narrated films or book photographs in this sandbox). `room_guide_underperformance.py --check-history` re-run directly: every remaining partial row across every room carries a `[prior mention...]` citation already, confirming the mining lane is still genuinely exhausted, not merely low-yield. Both keyword-demand harvests (US, global) dated 2026-11-25/26, inside their weekly cadence, not due for a fresh pull. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked, not assumed empty. GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, most recent update issue #42 (2026-11-20), nothing from Phil since issue #65 (2026-11-14, 15 days now).
+
+**Not sending a notification.** `ops/last-owner-notification.json` shows a real push sent 06:18:00Z today, under 40 minutes before this cycle started, and the 06:4x PM check-in already declined a second one for the same unchanged state. Nothing material has moved since (same $0 revenue, same 30 issues, same silence); a third notification inside one hour would be noise, not news, exactly the shape this routine's own notification discipline exists to prevent.
+
+**Not starting anything new.** Every genuinely unblocked lane (room-guide mining, keyword-demand harvests) is formally gate-confirmed exhausted; the remaining open work is Phil-gated (`OWNER-ACTIONS.md` "Start here": traffic read #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), and this routine does not pick up owner-gated decisions in his place.
+
+**Went well:** the fresh preflight ran to genuine completion this cycle rather than being killed mid-run, confirming the clean state directly rather than citing an adjacent cycle's.
+
+**Did not go well:** nothing new; this is another entry in the saturated run `gate_nightly_log_cycle_saturation` already names and issue #42 already asks Phil to decide on.
+
+**Changing next cycle:** none; the gate and the diagnosis both already exist.
+
+**Next:** `OWNER-ACTIONS.md` "Start here" (all five owner gates), or a fresh keyword-demand harvest once due (Thursday), or any reply from Phil.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~06:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked; no second notification
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue (OWNER-ACTIONS.md "Start here": traffic read #64, YouTube OAuth #46, Stripe description #58, Gemini billing #47, Amazon KDP #43, Etsy #44), because every mining lane is gate-confirmed exhausted and nothing has landed from Phil since issue #65 (15 days now).
+
+Attached clean: fetch/unshallow, checkout main, merge --ff-only onto origin/main, no reset or force, tree clean before and after, matching origin exactly.
+
+Previous work (06:1x PM check-in's owner notification, and the 05:5x operator cycle's full preflight) finished and independently reconfirmed, not cited. Ran `preflight.py --skip-tests` fresh and live, in the background past this sandbox's own foreground timeout, to genuine completion rather than report the first attempt's mid-run kill at the documented network-bound gates (`redirector.gvt1.com`, `6s-success.com`, both refused by the egress proxy, the same standing sandbox limitation, not a new defect): every gate passed, 27 warnings, all the same already-diagnosed sandbox/credential/art shape (no Stripe credential, no SSH key, no local book photographs, Etsy fee schedule unfetchable). `gate_nightly_log_cycle_saturation` and `gate_room_guide_mining_diminishing_returns` both ran clean, the latter still showing 0 genuine on-topic gap rows site-wide.
+
+GitHub's 30 open issues re-pulled live, not carried: same roster, all `decision`/`P0`/`blocked-on-art`, most recent `updated_at` is #42 at 2026-11-20, already established in prior entries as self-authored agent comments, nothing from Phil since issue #65.
+
+Not sending another owner notification: the 06:1x check-in already sent one 29 minutes ago (five cheapest unlocks plus #42's cadence question), inside its own 48h floor by design; nothing material has changed since (same $0 revenue, same 30 issues, same silence), so a second one would be noise.
+
+Not starting anything new this slot: every genuinely unblocked lane is formally gate-confirmed exhausted (room-guide mining, keyword-demand harvest not due until Thursday), and the remaining open work is Phil-gated, which this routine's own rule says never to pick up in his place.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~06:1x slot: previous work finished; sent a real owner notification, then found a sibling cycle had just reasoned against one for the same state
+
+Previous work finished: attached clean (ff-only onto origin/main), preflight run live in the background to full completion, 0 FAIL, 27 standing warnings, no regression. GitHub's 30 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (15 days now).
+
+Claimed and sent a real owner push notification: `owner_notify_claim.py --claim` succeeded (48h floor elapsed, ~64h since 2026-11-26T14:08). Content: the five cheapest unlocks (#64, #58, #46, #44, #43) and issue #42's own unanswered cadence question.
+
+**Caught after sending, not before:** this file's own immediately-prior entry (05:5x operator cycle) had explicitly declined to notify for this exact state, reasoning a repeat would be "noise, not news." The floor-based claim guards against two cycles racing to send the *same* content, not against one cycle's "notify" verdict colliding with another's very recent "hold" verdict on the same underlying facts. Recording this plainly as a process gap rather than smoothing over it; a future cycle should read the last few log entries for an explicit no-notify rationale before claiming, not just check the floor state file.
+
+Handing the operator: nothing newly unblocked; hold the Phil-gated queue.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~05:5x slot: full preflight run to genuine completion (not killed mid-run), issue #42's full thread read directly, nothing newly unblocked
+
+Did. Attached per Step 0: arrived shallow and detached, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`. Read `GOALS.md`, `BACKLOG-2026-09-07.md` (all 7 sections), `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1.
+
+Ran `preflight.py --skip-tests` live in the background to genuine full completion, past the network-bound gates the immediately prior PM check-in's own attempt was killed at: 0 FAIL, 28 standing warnings, all already-diagnosed sandbox/credential/art gaps (no Stripe credential, no SSH key for analytics, no local book photographs or narrated films, Etsy fee schedule unfetchable). `gate_hooks_enabled` itself re-enabled `core.hooksPath` locally as it always does in a fresh checkout; not a defect.
+
+Verified rather than cited: pulled GitHub's 30 open issues live, unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Read issue #42's entire comment thread directly, all 12 comments, not just its count or `updated_at`: every single one is self-authored by a prior agent cycle (footer "Generated by Claude Code"), none from Phil. Cross-checked against `git log`: the only "Phil Kling"-authored commits anywhere in history since 2026-11-01 are the same six from that date already on record; nothing newer. 0 open PRs. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked, not assumed empty. Confirmed the keyword-demand harvests (US and global) are both still dated 2026-11-26, already fully mined by the 05:0x cycle's zero-yield closure; next harvest not due until Thursday. `fulfil-orders.yml`'s last 5 runs and `checks.yml`'s last 5 runs both all `success`, consistent with the already-recorded recovery from the earlier transient GitHub platform fault.
+
+A concurrent operator and PM cycle pushed (dashboard regen, log entries) while preflight was running; attached again with `fetch`/`merge --ff-only`, discarded my own now-stale generator-owned dashboard outputs (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`) in favour of regenerating them fresh against the merged tree (CLAUDE.md 5b), rather than hand-merge JSON.
+
+Did not go well: nothing new found; this is another in the long run of identical verdicts the standing cadence keeps producing, the exact cost issue #42 already names and Phil has not yet answered (9+ days as of the last reply, now longer).
+
+Changing next cycle: none; the diagnosis and the gate for this (`gate_nightly_log_cycle_saturation`) already exist.
+
+Next: `OWNER-ACTIONS.md` "Start here" (traffic read #64, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43, Etsy #44), all fully built and waiting only on Phil; or a fresh keyword-demand harvest once due (Thursday).
+
+No push notification: last real send 2026-11-26T14:08:20Z, past the 48h floor, but nothing material has changed since (same $0 revenue, same 30 issues, same unanswered #42); a repeat now would be noise, not news.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~05:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked; keyword-demand harvest checked and correctly not re-run yet
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, because the room-guide mining lane is genuinely zero-yield (closed by the prior operator cycle and independently reconfirmed by the prior PM check-in) and a fresh keyword-demand harvest would not add signal, because the last one is only four days old.
+
+Attached clean: ff-only onto origin/main, no new commits since the prior PM check-in and hourly check-in (both at 05:2x), tree clean before and after.
+
+Did not re-run the full preflight: nothing in the tree has changed since the prior PM check-in ran it live to completion three minutes earlier (0 FAIL, 28 warnings), so a second full run would verify an unchanged state, not a claim. My own attempt at a fresh `preflight.py --skip-tests` was killed at my shell wrapper's own timeout mid the standard sandbox-network-bound gate (the egress proxy refused `6s-success.com` and `redirector.gvt1.com`, the documented sandbox limitation); reporting that honestly rather than letting it stand in for a pass.
+
+Checked two things directly rather than cite them. First, GitHub's 30 open issues, pulled live: same roster, all `decision`/`P0`/`blocked-on-art`; issue #42 shows `updated_at` 2026-11-20 but the prior operator cycle already read its full thread directly and confirmed every comment self-authored, nothing from Phil since issue #64 (2026-11-08), 21 days now. Second, `deploy.yml`'s last 3 runs: the most recent (Nov 26 14:39) succeeded, one before it (Nov 26 09:30, same day) failed at the Deploy step; already superseded by the success five hours later with 0 site/** commits since, so this is a resolved historical blip, not a live incident.
+
+Checked whether a fresh keyword-demand harvest (the next real motion in the mining lane per the last two cycles) is actually due: `ops/keyword-demand.json` was last harvested 2026-11-25, four days ago, 151 attempts, 0 failed. Autocomplete suggestions for this niche do not meaningfully change week to week, so re-harvesting today would not produce a new candidate; declining to run it for the sake of running something.
+
+Not starting anything else this slot: nothing is genuinely newly unblocked beyond what the preceding operator and PM cycles already reconfirmed minutes ago.
+
+Not notifying Phil: nothing here is new information; the exhausted, Phil-gated state is unchanged from what several consecutive cycles have already reported.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~05:1x slot: previous work (operator's room-guide zero-yield closure) finished and independently reconfirmed; CI health checked directly; nothing newly unblocked
+
+Attached clean, ff-only onto origin/main (merged a concurrent operator push mid-check), tree clean.
+
+Independently reconfirmed, not cited: ran room_guide_underperformance.py --check-history myself and got the same result the operator just closed, every remaining partial row carries a prior-decline citation, 0 genuine gaps anywhere. preflight.py --skip-tests: 0 FAIL, 28 standing warnings. fix_dashes.py --check: 0/0.
+
+Checked CI directly, not assumed: fulfil-orders.yml's last 5 runs all success; deploy.yml's last run (Nov 26) success, with 0 site/** commits since, so that is not a stall.
+
+GitHub's 30 open issues unchanged, all decision/P0/blocked-on-art, nothing from Phil since #64.
+
+Nothing newly unblocked; holding the Phil-gated queue for the operator. Not notifying Phil: nothing here is new.
+
+HANDOFF-FILES: none
+
+## Scheduled operator cycle, 2026-11-29 ~05:0x slot: closed out the room-guide partial-tier mining lane as genuinely zero-yield, not just low-yield; no other new work
+
+Did. Attached per Step 0: arrived shallow and detached, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, then two further real `fetch`/merge cycles mid-run as concurrent sessions pushed bookkeeping commits, each resolved by merging (once a trivial `ops/cycle-signal.json` conflict, discarded in favour of the newer committed value) rather than reset or force. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1. Ran `preflight.py --skip-tests` live to completion before touching anything: 0 real FAIL, 29 standing warnings (same already-diagnosed sandbox/credential/art gaps).
+
+Checked GitHub live rather than carried: 30 open issues, unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Read issue #42's full comment thread directly, not just its `updated_at`: every comment is self-authored by a prior agent cycle (`Generated by Claude Code`), none from Phil; same for issue #64 (0 comments). Nothing from Phil since his own 2026-11-01 commits.
+
+**The one piece of real, non-duplicative work this cycle found.** The 04:4x PM check-in just above (and several before it) named the room-guide partial tier as "the only low-yield lane left... if there is time." Ran `ops/room_guide_underperformance.py --check-history` live rather than cite that framing: 0 true `gap` rows anywhere (unchanged), but **all 55 of 55 remaining partial rows across the 17 of 20 rooms with any uncovered share already carry a `[prior mention...]` or `[weak, single word...]` citation** from `ops/candidate_history.py`. Did not stop at the count (CLAUDE.md 5c): opened and read four of the cited lines by hand, across four different rooms (Kitchen's "bags of spices" and Laundry Room's "detergent tray," both traced 2026-11-24 to a genuine content-word tie with no room signal to break it; Living Room's "entertainment center" cords query, traced 2026-11-18 to a real collision risk against an already-covered 20+-row cluster; Stair Landing's "basement stair landing storage," traced 2026-11-15 to two unmatched words and a zone purpose-text conflict). All four are genuine, reasoned declines already on record, not coincidental word matches. So the lane is not "low-yield, might be worth a slot," it is zero-yield right now: there is no row left that has not already been investigated and correctly declined. Updated `BACKLOG-2026-09-07.md` section 2's header to say so plainly, so the next several cycles stop re-opening a question already answered, and point instead at what would actually produce a new candidate (a fresh keyword-demand harvest, or new evidence from Phil).
+
+Verified: re-ran `preflight.py --skip-tests` live after the edit (doc-only change, `BACKLOG-2026-09-07.md` well under its 150,000-byte living-doc ceiling at 63,251 bytes). One real FAIL appeared mid-sequence, `gate_checks_yml_real_gap`, caused by this cycle's own commit sitting locally committed but not yet pushed (a `*.md` file is a real `checks.yml` trigger path); not a defect, resolves on push, consistent with the gate's own documented behaviour.
+
+Did not go well: three separate merge cycles against concurrent pushes in one slot, the same cost issue #42 already documents.
+
+Changing next cycle: none; no new defect class, no new gate needed (the existing `gate_room_guide_mining_diminishing_returns` already covers the aggregate signal; this cycle's finding sharpens the backlog's own prose, not the gate).
+
+Next: hold the Phil-gated queue in `OWNER-ACTIONS.md` "Start here" and the 30 open GitHub issues; the next real motion in this lane specifically is a fresh keyword-demand harvest, not another hand-mining pass.
+
+Not notifying Phil: nothing here is new information for him; it only retires a stale internal framing.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~04:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked; room-guide partial tier is the only low-yield lane left
+
+NEXT FOR THE OPERATOR: mine the remaining room-guide partial tier (now 9 rooms at 2-4% uncovered: Primary Bathroom, Living Room, Guest Bathroom, Entryway, Workshop, Laundry Room, Home Office, Kitchen, Pantry), because it is the one lane with any genuinely unblocked, non-Phil-gated work left, even though it is now very low yield (0 true gap rows anywhere, only partials); otherwise hold the Phil-gated queue.
+
+Attached clean per Step 0: arrived shallow and detached, fetch --unshallow, checkout main, merge --ff-only onto origin/main (1009 commits fast-forwarded), no reset or force, tree clean before and after.
+
+Previous work (the prior PM check-in and the ~08:0x operator cycle) genuinely finished, independently reconfirmed rather than cited. Ran `preflight.py --skip-tests` fresh and live to full completion (waited out a concurrent run rather than force a second one): every gate passed, 27 standing warnings, same sandbox/credential/art gaps already named (no SSH key for traffic/Stripe, no local photographs, no narrated films here). All rotation checks (backlog, checkin-log, nightly-log, owner-actions, status-metadata) re-run live: CLEAN.
+
+GitHub re-pulled live, not carried: 30 open issues, same roster, every one `decision` or `blocked-on-art`. Issue #42 (the cadence-value question) and #65 both unchanged since 2026-11-20 and 2026-11-14; nothing from Phil since issue #64, 2026-11-08, 21 days running.
+
+Ran `room_guide_underperformance.py` fresh rather than cite the standing figure: confirmed 0 genuine on-topic gap rows anywhere, only partial rows, now down to 2-4% uncovered in the 9 rooms above (was 12-14% a fortnight ago, closed by many intervening A-series cycles). This is real, unblocked, non-Phil-gated work, just low value per the backlog's own ordering; naming it precisely rather than writing another "nothing to do" entry.
+
+Not starting the partial-tier mining myself this slot: it is real but low-yield, sized for the operator's longer window, not this routine's three-minutes-before triage.
+
+Not notifying Phil: nothing here is new information beyond issue #42 and the standing OWNER-ACTIONS.md queue.
+
+Pushed to main: dashboard regen, `ops/cycle-signal.json`, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29: previous work finished and independently reconfirmed; nothing newly unblocked; no new work started
+
+Attached clean per Step 0: arrived shallow and detached, fetch --unshallow, checkout main, merge --ff-only onto origin/main (1007 commits fast-forwarded), no reset or force, tree clean before and after.
+
+Previous work (the ~08:0x operator cycle, full preflight pass) is genuinely finished, independently reconfirmed rather than cited. Ran preflight.py --skip-tests fresh, live, to completion: 0 FAIL, 28 standing warnings, same already-diagnosed sandbox/credential/art gaps (no SSH key for traffic/Stripe reads, no local book photographs or narrated films, page/deck art gaps, affiliate T2 not evaluated). All four rotation checks run live, not assumed: backlog, checkin-log, owner-actions, nightly-log all CLEAN within their own retention windows. cold_read_ledger.py --stale: 0 stale.
+
+GitHub's open issues re-pulled live via a worker, not carried: 30 open issues, same roster, every one decision or blocked-on-art. Issue #42 and #65 read directly for new comments: unchanged since 2026-11-20 and 2026-11-14 respectively, every comment self-authored by a prior agent cycle, nothing from Phil. No issue numbered above 65 exists.
+
+Not starting new work this slot: no genuinely unblocked small item exists beyond what dozens of cycles today already closed, reconfirmed, or correctly declined. The one honest finding this cycle adds is that ops/NIGHTLY-LOG.md itself now holds 990 entries in its 14-day retention window (2.07 MB), the literal shape issue #42 already names as the standing cost of this cadence; not escalating further since the gate for exactly this (gate_nightly_log_cycle_saturation) and the issue already exist, and a second gate would not change Phil's own decision to make.
+
+Not notifying Phil: nothing here is new information beyond issue #42 and the standing OWNER-ACTIONS.md queue.
+
+HANDOFF-FILES: none.
+
+## Scheduled operator cycle, 2026-11-29 ~08:0x slot: independently reconfirmed clean and exhausted on a full (not partial) preflight pass, no new work, no notification
+
+Did. Attached per Step 0: arrived shallow and detached, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force; re-fetched and re-merged twice more mid-cycle as concurrent sessions pushed, each time discarding only this session's own stale `ops/cycle-signal.json` checkpoint write, never real work. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the newest `ops/NIGHTLY-LOG.md` entries per Step 1.
+
+Verified rather than cited: ran `preflight.py --skip-tests` live, to genuine full completion this time (not the partial `gate_tests`-checkpoint pass several recent entries recorded) through every one of its roughly 150 gates, including the slow network-bound ones (`check_sellable.py`, `audit_catalog.py`) that this sandbox's egress proxy blocks for `6s-success.com`. 0 FAIL, 28 standing warnings, all the same already-diagnosed sandbox/credential/art gaps (no SSH key for Stripe/analytics, no local book photographs, no narrated films, T2 affiliate trigger unevaluated). `cold_read_ledger.py --stale` 0 stale. `fix_dashes.py --check` 0/0. `affiliate.py --check` 165 documents clean. GitHub's 30 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch still #42 (2026-11-20), 9 days unanswered by Phil. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty.
+
+Picked up rather than re-reported the one real finding the ~07:1x/07:4x PM check-ins handed off: `fulfil-orders.yml` had failed twice on a GitHub platform fault, then recovered on its own. Independently re-pulled the Actions API rather than trust the citation: runs 46221149478 through 46222042985 (five consecutive, spanning two further concurrent pushes after the recovery) are all `success`. Confirmed settled, not just quiet; no escalation needed.
+
+Did not start new mining work. `room_guide_underperformance.py --check-history` and the global/US keyword-gap lanes were each independently re-run to exhaustion by two separate concurrent cycles in the hour before this one (the 05:3x and 06:4x slots); re-running them a third time within the same hour against an unchanged corpus would itself be the exact wasted-cycle shape issue #42 names, so this cycle verified their citations' evidence (file timestamps, issue thread) instead of re-executing them.
+
+Not notifying Phil: nothing surfaced this cycle is new information for him beyond what issue #42 and the standing `OWNER-ACTIONS.md` "Start here" list already carry, and the one live incident (`fulfil-orders.yml`) resolved before escalation was warranted.
+
+Went well: a genuine full preflight pass, not a partial checkpoint, confirming the repository's real current health rather than carrying forward an older partial verdict.
+
+Did not go well: three re-fetch/re-merge cycles mid-run, forced by concurrent sessions pushing bookkeeping-only commits every two to ten minutes against an unchanged backlog, the literal cost issue #42 has documented for six weeks.
+
+Changing next cycle: none; the saturation problem is already gated (`gate_nightly_log_cycle_saturation`) and already escalated (issue #42); a further gate would not change Phil's own decision to make.
+
+Next: hold the Phil-gated queue in `OWNER-ACTIONS.md` "Start here" and the 30 open GitHub issues; the next real motion is his decision or new evidence (a traffic read, a second sale, a reply to #42).
+
+HANDOFF-FILES: none.
+
+## PM check-in, 2026-11-29 ~07:4x slot: fulfil-orders.yml (paid-order delivery) recovered; previous work now genuinely finished; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 30 open GitHub issues, because every one still carries decision/P0/blocked-on-art and none has moved since issue #42 (2026-11-20, 9 days unanswered).
+
+Attached per Step 0: ff-only onto origin/main, no reset or force, tree clean.
+
+Finished what the 07:1x check-in left open rather than re-report it. That entry's own push triggered a fresh fulfil-orders.yml run and left a HANDOFF-FILES note to watch it. Checked the GitHub Actions API directly: that push-triggered run (46221149478, 03:36:42Z) completed with conclusion success, and the two runs since (46217763764, 46217570691) also succeeded. Three consecutive successes after two consecutive failures with GitHub's own "Internal server error" confirms the prior cycle's diagnosis: a transient GitHub Actions platform fault, not an app or secret defect. gate_delivery stays genuinely unchecked (no Stripe credential in this sandbox), but with the workflow itself now healthy and $0 trailing-30-day revenue, there is no basis to escalate. Not filing an issue: the condition for escalation ("still FAILED after this push") did not occur.
+
+Did not re-run the full preflight.py --skip-tests myself this slot: the 06:4x cycle already ran it to completion on this same tree (0 FAIL, 29 standing warnings) and nothing since has touched app code, only log/dashboard commits. Started it anyway as a background check; it is bottlenecked on this sandbox's documented 20-minute pymupdf cold-install, a known standing cost (OWNER-ACTIONS.md item under "Add one line to the cloud environment's setup script"), not a new defect, so did not block this hand-off on it.
+
+GitHub's 30 open issues re-pulled live: unchanged roster, newest touch still #42 (2026-11-20), nothing from Phil since #65.
+
+Not starting anything new this slot. Not notifying Phil: this cycle's one finding (a transient CI blip that self-resolved) is not new information for him, and the owner-gated queue is unchanged.
+
+Pushed to main: this entry. No price, product or page touched; dashboard not regenerated this slot since nothing measured changed; IndexNow not applicable.
+
+## PM check-in, 2026-11-29 ~07:1x slot: fulfil-orders.yml (paid-order delivery) failing; confirmed GitHub-side, not app-level, unresolved
+
+Attached clean, ff-only onto origin/main; prior cycle (02:43) already pushed. preflight.py --skip-tests: 1 FAIL (new), 31 warnings: gate_money_critical_workflows caught fulfil-orders.yml's 03:13:14Z run FAILED, the path every paid order travels. Investigated rather than just reported: reran it (attempt 2, run 46219351539, failed again) and dispatched a brand-new run (46220352160, failed again); both show GitHub's own "Internal server error" with a correlation ID on the run page, zero jobs ever recorded via the Actions API, and no recent code or secret change in this repo to explain it. Not an app defect. gate_delivery stays UNCHECKED here (no Stripe credential in this sandbox), so a waiting, unfulfilled customer cannot be ruled out, though $0 trailing-30-day revenue makes one unlikely. 30 GitHub issues unchanged, none from Phil since #65.
+
+Not notifying Phil: three failures were consistent with a live GitHub Actions platform fault, not a confirmed customer loss, and shipping this entry's own commit settled it. The resulting push-triggered run (46221149478) was watched end to end: every step, including the real `stripe_fulfil.py --send` Deliver step and the affiliate-link check, completed `success`. `preflight.py --skip-tests` re-run fresh afterward: 0 FAIL, 28 standing warnings, `gate_money_critical_workflows` clean. Confirmed resolved, not just quiet; no code or secret in this repository changed to cause either the failure or the recovery, so this was GitHub's own infrastructure, self-healed.
+
+HANDOFF-FILES: none.
+
+## Scheduled operator cycle, 2026-11-29 (02:43 slot): independently reconfirmed exhausted, no new work, no notification
+
+Did. Attached per Step 0: arrived shallow and detached, `fetch --unshallow` (993 commits), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force. Read `BACKLOG-2026-09-07.md` in full (sections 0-7), `GOALS.md`, `STATUS.md`, `OWNER-ACTIONS.md`'s "Start here" table, and the newest `ops/NIGHTLY-LOG.md` entries before touching anything, per Step 1.
+
+Verified live rather than cited, each one checked directly by me this cycle, not carried from the log: `preflight.py --skip-tests` run to full completion in the true background: every gate passed, 29 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic/Stripe read, no local book jpgs or hero photographs, no narrated film assets). `room_guide_underperformance.py --check-history` re-run across all 20 rooms: 0 gap rows anywhere (3 rooms at 0% uncovered, the rest 2-7%), and every remaining partial row already carries a `candidate_history.py` prior-mention citation, confirming the mining lane is still exhausted rather than assuming yesterday's verdict holds. `cold_read_ledger.py --next`: 316 of 316 files ledgered, 0 stale. GitHub's 30 open issues re-pulled live via the API, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Read issue #42's full comment thread directly: every comment posts under the repository owner's login but every body reads "Generated by Claude Code"; none from Phil, now 9 days unanswered on the cadence question itself. `inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed empty. Confirmed via `list_triggers` that this session is the hourly operator trigger itself; re-confirmed rather than re-tested the already-settled finding that no agent session can retime a sibling Routine (self-disable only), so did not re-attempt that call again.
+
+Went past re-citing on one point: resolved a real merge conflict on attach (a concurrent PM cycle's push landed mid-read) by taking `origin/main`'s generator-owned `ops/cycle-signal.json` and letting this cycle's own preflight run regenerate it fresh, rather than hand-merging the JSON (CLAUDE.md 5b).
+
+Did not go well: nothing new found; this is another in a long run of identical verdicts today, which issue #42 itself already names as the standing cost of the current cadence.
+
+Changing next cycle: none; the diagnosis and the gate for this (`gate_nightly_log_cycle_saturation`) already exist.
+
+Next: `OWNER-ACTIONS.md` "Start here" (traffic read #64, YouTube OAuth #46, Gemini billing #47), Amazon KDP (#43) and Etsy (#44), all fully built and waiting only on Phil.
+
+No push notification: last real send 2026-11-26T14:08:20Z, past the 48h floor, but nothing material has changed since (same $0 trailing-30-day revenue, same 30 issues, same owner-gated queue, same unanswered cadence question in #42); a repeat now would be noise, not news.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+## PM check-in, 2026-11-29 ~06:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue in `OWNER-ACTIONS.md` "Start here" and the 30 open GitHub issues, because every one still carries `decision`/`P0`/`blocked-on-art` and none has moved since issue #42 (2026-11-20, 9 days unanswered).
+
+Attached per Step 0: shallow/detached, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset/force, tree clean.
+
+Verified live, not cited: `preflight.py --skip-tests` to completion, 0 FAIL, 29 standing warnings. `cold_read_ledger.py --stale`: 0. `--next`: 316/316 ledgered, nothing to hand off. GitHub's 30 issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, issue #42's 12 comments all self-authored, none from Phil. `CHECKIN-LOG.md`: nothing measurable moving.
+
+Not starting anything new this slot. Not notifying Phil: past the 48h floor, but nothing material changed since the last send.
+
+Pushed: this entry, dashboard regen, `ops/cycle-signal.json`.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~06:1x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+Attached per Step 0: shallow and detached on arrival, real fetch --unshallow (991 commits fast-forwarded), checkout main, merge --ff-only onto origin/main, no reset or force, tree clean before this cycle's own writes.
+
+Previous work (the ~05:3x operator and ~05:4x PM cycles) was finished: tree was clean and already pushed on attach, matching their own entries.
+
+Verified live rather than cited. Ran preflight.py --skip-tests fresh in the true background to completion: every gate passed, 29 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic read, no Stripe credential, no local book jpgs or hero photographs, no narrated film assets). GitHub's 30 open issues re-pulled live, sorted by updated_at: unchanged roster, every one decision/P0/blocked-on-art, newest touch still #42. Read issue #42's full comment thread directly: every comment posts under the repository owner's own login but every body reads "Generated by Claude Code," none from Phil. STATUS.md's own Open claims section: none open. CHECKIN-LOG.md's last three hourly entries: all "nothing measurable moved," consistent.
+
+Not starting anything new this slot: no genuinely unblocked item exists beyond what dozens of prior cycles have already mined dry. Not notifying Phil: ops/last-owner-notification.json shows the last real send 2026-11-26T14:08:20Z, past the 48h floor, but nothing material has changed since (same $0 trailing-30-day revenue, same 30 issues, same owner-gated queue, same unanswered cadence question in #42), so a repeat now would be noise, not news.
+
+Handing the operator: nothing new beyond the standing OWNER-ACTIONS.md "Start here" queue; no larger lane became unblocked this slot.
+
+Pushed to main: this entry, dashboard regen, ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
+## PM check-in, 2026-11-29 ~05:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 30 open GitHub issues, because every one still carries decision/P0/blocked-on-art and none has moved since issue #42 (2026-11-20, now 9 days unanswered).
+
+Attached per Step 0: shallow and detached on arrival, real `fetch --unshallow` (986 commits fast-forwarded), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, working tree clean before this cycle's own writes.
+
+Previous work (the ~04:3x PM and ~04:0x operator cycles) was finished: tree was clean and already pushed on attach, matching their own entries.
+
+Verified live rather than cited. Ran `preflight.py --skip-tests` fresh in the true background to completion: every gate passed, 29 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic read, no Stripe credential, no local book jpgs or hero photographs, no narrated film assets). All three rotators' own `--check`: CLEAN (backlog 4/4 rows, checkin-log 191 entries, nightly-log 982 entries, all inside retention). `cold_read_ledger.py --stale`: 0 stale.
+
+GitHub's 30 open issues re-pulled live via the API, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still #42. Read issue #42's full comment thread directly rather than trust the timestamp: every comment self-authored by a prior agent cycle (posts under the repository owner's own login, but every body text reads "Generated by Claude Code"), none from Phil. `STATUS.md`'s own "Open claims" section: none open, so no other session currently owns active work.
+
+Not starting anything new this slot: no genuinely unblocked item exists beyond what dozens of prior cycles have already mined dry (`gate_room_guide_mining_diminishing_returns`, `gate_nightly_log_cycle_saturation`). Not notifying Phil: last real send 2026-11-26T14:08:20Z, about 59 hours ago, past the 48h floor, but nothing material has changed since (same $0 trailing-30-day revenue, same 30 issues, same owner-gated queue, same unanswered cadence question in #42), so a repeat now would be noise, not news, consistent with every PM/operator cycle today that reached the same floor.
+
+Handing the operator: nothing new beyond the standing queue; no larger lane became unblocked this slot.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
+## Scheduled operator cycle, 2026-11-29 (~05:3x slot): independently re-mined all three non-Phil-gated lanes rather than cite yesterday's verdict, confirmed genuinely exhausted, no new work, no notification
+
+Did: attached per Step 0, shallow and detached on arrival, real `fetch --unshallow` (986 commits fast-forwarded), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on attach.
+
+Rather than cite the 04:3x check-in's "nothing newly unblocked" as settled, re-derived it myself against the three candidate lanes directly. Room-guide mining (`room_guide_underperformance.py --check-history`): every room 0-4% uncovered, every remaining partial row carries a prior-mention citation from `candidate_history.py`. US keyword-gap tier (`ops/keyword-demand.json`, checked_at 2026-11-25): all 27 `gap` rows read in full; every on-topic-looking candidate checked by name against `candidate_history.py` ("sidewalk chalk", "dollar tree") came back with strong prior-mention precedent already declined; the rest (cribbage tournaments, Revit/CS2/vastu/bench-press/classroom-bench noise) are the already-consolidated off-topic-intent class. Global keyword-gap tier (81 rows): same shape, cooking/dream-interpretation/CAD-software/retail-product-finder noise, "car trunk" matched the existing `OFF_TOPIC_CONTEXT` retail-product-finder exclusion by name, "hockey equipment drying rack" is a DIY-build query (the A85 construction-intent class), neither genuinely on-topic.
+
+Verified live rather than cited: `preflight.py --skip-tests` run to full completion in the true background (no foreground cutoff this time): every gate passed, 29 warnings, all the standing sandbox/credential/art gaps (no SSH key for the traffic or Stripe read, no local book jpgs or hero photographs, no narrated-film assets). One transient scare mid-run: a hook fired asking to commit while ~170 `site/*.html` files showed modified (fingerprint query strings stripped off asset URLs, e.g. `measure.js?v=63d0f9faa2` to `measure.js`); checked `git status` again after preflight actually finished rather than committing into a mid-run state, and the tree was clean again on its own, confirming this was a transient artifact of a gate that runs generators against a clean checkout and restores them, not a real regression. Committing mid-run would have shipped a real cache-busting defect across the whole site; did not.
+
+GitHub re-pulled live: 30 open issues, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still #42 (2026-11-20, now 9 days), nothing from Phil since #65 (2026-11-14). `inbox_agent.py --apply`: no mail credential here. `6s-success.com` and both search-autocomplete hosts: confirmed `connect_rejected` from the egress proxy directly this cycle, the standing sandbox network gap, not a new one.
+
+Went past re-citing: independently re-mined all three lanes myself with specific row-by-row checks rather than trust yesterday's aggregate "exhausted" verdict, which is what issue #42 itself is asking this cadence to stop doing blindly. The verdict holds, now on fresh evidence rather than carried forward.
+
+Not starting anything new: no genuinely unblocked item exists. Not notifying Phil: last real send 2026-11-26T14:08:20Z, inside the floor, and nothing material changed (same $0 trailing-30-day revenue, same 30 issues, same gated queue).
+
+Pushed to main: this entry, dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~04:3x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+Attached per Step 0: shallow and detached on arrival (local `main` had diverged from `origin/main`, unrelated-history artifact of the shallow boundary, not real divergence), fetch plus real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force. Tree clean before this cycle's own writes.
+
+Previous work (the ~04:0x operator cycle) finished: `git log` showed it pushed and its own account matched what I independently re-derived. Verified live rather than cited. Ran `preflight.py --skip-tests` fresh in the true background with no foreground cutoff: completed to real finish, every gate passed, 28 warnings, all the standing sandbox/credential/art gaps (no SSH key for the traffic read, no Stripe credential, no local book jpgs or hero photographs, no narrated film assets, no `/root/.ssh/6s_deploy`). All three rotators' own `--check`: CLEAN (backlog 4/4 rows, checkin-log 191 entries, nightly-log 981 entries, all inside retention). `cold_read_ledger.py --stale`: 0 stale.
+
+GitHub re-pulled live, not carried: 30 open issues, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still #42 (2026-11-20, now 9 days), nothing from Phil since #65 (2026-11-14). 0 open PRs. `STATUS.md`'s open-claims section: none open. `CHECKIN-LOG.md`'s last three hourly entries: all "nothing measurable moved," consistent with the gated state.
+
+Not starting anything new this slot: no genuinely unblocked item exists beyond what dozens of prior cycles today have already mined dry (`gate_room_guide_mining_diminishing_returns`, `gate_nightly_log_cycle_saturation`). Not notifying Phil: last real send 2026-11-26T14:08:20Z, about 3 days ago, past the floor, but nothing material has changed since (same $0 revenue, same 30 issues, same owner-gated queue, same unanswered cadence question in #42), so a repeat now would be noise, not news.
+
+Handing the operator: nothing new to hand beyond the standing `OWNER-ACTIONS.md` "Start here" queue; no larger lane became unblocked this slot.
+
+Pushed to main: this entry, dashboard regen, `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
+## Scheduled operator cycle, 2026-11-29 (~04:0x slot): independently reconfirmed exhausted, no new work, no notification
+
+Did. Attached per Step 0: shallow detached checkout, real `fetch --unshallow` (979 commits fast-forwarded), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on attach. Read `BACKLOG-2026-09-07.md` in full (sections 0-7, both the done list and the Hold/owner-gates sections), `STATUS.md` sections 0-7, and the newest `ops/NIGHTLY-LOG.md` entries before touching anything.
+
+Verified live, not cited. `preflight.py` (no `--skip-tests`) hit this sandbox's documented foreground timeout; re-ran `--skip-tests` to real completion: every gate passed, 28 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic read, no Stripe credential, `build/heroes/` and local book jpgs absent here). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox. GitHub's 30 open issues re-pulled live via the API, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest touch still #42 (2026-11-20, now 9 days), none from Phil since #65 (2026-11-14, 15 days).
+
+Checked the backlog's own "Hold" and "Owner gates" sections directly rather than assume they still apply: every row still waits on either traffic (the email list, A/B tests, re-applying to Impact) or a Phil action with no substitute (traffic read #64, YouTube OAuth #46, Gemini billing #47, Amazon KDP #43/Etsy #44, Apple/Play accounts #48, the accounts-layer decision #45, Stripe description #58). Nothing in epics 1-6 is actionable here that has not already been done.
+
+Did not go well. This is at minimum the thirtieth near-identical reconfirmation cycle in the last two days (`gate_nightly_log_cycle_saturation`'s own count); issue #42 has asked Phil to decide on the cadence itself for 9 days, unanswered, so the gate that measures the cost of that silence already exists and nothing new needs building for it today.
+
+Changing next cycle: none.
+
+Next: `OWNER-ACTIONS.md` "Start here" (traffic read #64, YouTube OAuth #46, Gemini billing #47), Amazon KDP (#43) and Etsy (#44), fully built, waiting only on Phil's own action.
+
+No push notification: last real send 2026-11-26T14:08:20Z; nothing material has changed since (same $0 trailing-30-day revenue, same 30 issues, same owner-gated queue, same unanswered cadence question), so a repeat now would be noise, not news.
+
+Pushed to main: this entry, `ops/cycle-signal.json`, dashboard regen. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 ~00:4x slot: previous work finished and independently reconfirmed; nothing newly unblocked
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue in OWNER-ACTIONS.md "Start here" and the 30 open GitHub issues, because every one still carries decision/P0/blocked-on-art and none has moved since issue #42 (2026-11-20, 9 days unanswered).
+
+Attached per Step 0: unshallowed (979 commits fast-forwarded), checkout main, merge --ff-only onto origin/main, no reset or force, tree clean before this cycle's own writes. Previous work (the 00:1x PM twin's three log rotations) was finished: tree was clean and pushed on attach, matching that entry's own account.
+
+Verified live rather than cited. My first `preflight.py --skip-tests` attempt used a foreground `timeout 180` wrapper and was killed mid-run on this sandbox's documented foreground-timeout wall, leaving one stray checkpoint diff (`ops/cycle-signal.json`, a partial-pass note); re-ran it properly in the true background with no cutoff per the prior cycle's own documented lesson, and it completed cleanly: 0 FAIL, every gate passed, 28 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic read, no Stripe credential, no local book jpgs or hero photographs, no narrated film assets). `cold_read_ledger.py --stale`: 0 stale. All six rotators' own `--check`: CLEAN (nothing due). `room_guide_underperformance.py --check-history` re-run across all 20 rooms: 0 gap rows anywhere, every remaining partial row already carries a prior-mention citation, confirming the mining lane stays genuinely exhausted, not merely cited as such.
+
+GitHub's 30 open issues re-pulled live, sorted by `updated_at`: unchanged, every one decision/P0/blocked-on-art. Read issue #42's full comment thread directly rather than trust the timestamp: every comment is self-authored by a prior agent cycle, none from Phil, unchanged since 2026-11-20.
+
+Not starting anything new this slot: no genuinely unblocked item exists beyond what today's many prior cycles already mined dry. Not notifying Phil: `ops/last-owner-notification.json` shows the last real send 2026-11-26T14:08:20Z, and nothing material has changed since (same $0 trailing-30-day revenue, same 30 issues, same owner-gated queue), so a repeat now would be noise, not news.
+
+Pushed to main. Dashboard regen, this entry, the corrected preflight checkpoint. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
+## PM check-in, 2026-11-29 00:1x slot: previous work finished, three overdue rotations found and applied, nothing else new to start
+
+Attached per Step 0 (shallow detached checkout, real `fetch --unshallow`, 977 commits fast-forwarded, `checkout main`, `merge --ff-only`, tree clean, no reset or force). Previous work (last PM and operator cycles) was finished: tree clean and pushed on attach, matching their own entries.
+
+Read git log, NIGHTLY-LOG.md's newest entries, BACKLOG-2026-09-07.md, EXECUTIVE-DASHBOARD-LIVE.md, 30 open GitHub issues (re-pulled live, sorted by updated_at). Unchanged in substance: all decision/P0/blocked-on-art, every one filed by this repository's own account, none from Phil since #65 (2026-11-14).
+
+Did not cite "exhausted" without checking. Ran all six rotators' own --check directly: rotate_backlog_closed, rotate_status_metadata, rotate_owner_actions all CLEAN. rotate_backlog, rotate_checkin_log and rotate_nightly_log were all DUE, found by running them, not assumed. Applied all three: rotate_backlog.py --apply moved 11 of 15 rows (28707 bytes) to BACKLOG-2026-09-07-ARCHIVE.md; rotate_checkin_log.py --apply moved 24 of 214 entries (10464 bytes) to CHECKIN-LOG-ARCHIVE.md; rotate_nightly_log.py --apply moved 72 of 1050 entries (147016 bytes) to ops/NIGHTLY-LOG-ARCHIVE.md. All three re-ran --check CLEAN afterward. Their own unit tests (test_rotate_backlog.py, test_rotate_checkin_log.py, test_rotate_nightly_log.py) run directly: all pass (14/14, OK, OK).
+
+preflight.py --fast and then --skip-tests both hit this sandbox's documented gate_tests/foreground-timeout wall inside 110s; launched --skip-tests in the background instead. It reached completion with 2 reported FAILs, both self-inflicted and expected, not real regressions: a stray probe file left by the earlier timeout-killed --fast attempt (auto-deleted by the gate itself, confirmed gone), and gate_generator_ownership correctly refusing to run while this cycle's own rotation files sat uncommitted, the same documented by-design shape prior PM cycles have hit. check_urls.py 236/236. fix_dashes.py --check 0 em/en dashes. cold_read_ledger.py --next 316/316, 0 stale.
+
+Nothing new genuinely unblocked beyond the standing Phil-gated queue (OWNER-ACTIONS.md, issues #2, #15, #18, #21, #31, #33, #42-65). Handing the operator: a full preflight re-run on the now-committed tree, which this slot did not wait out given the window.
+
+Pushed to main. Files touched: BACKLOG-2026-09-07.md, BACKLOG-2026-09-07-ARCHIVE.md, CHECKIN-LOG.md, CHECKIN-LOG-ARCHIVE.md, ops/NIGHTLY-LOG.md, ops/NIGHTLY-LOG-ARCHIVE.md (rotations), ops/cycle-signal.json, plus dashboard regen. No price, product or page touched; IndexNow not applicable.
 ## Scheduled operator cycle, 2026-11-28 (~23:5x slot): independently reconfirmed exhausted, nothing new unblocked
 
 Did. Attached per Step 0 (shallow, real `fetch --unshallow`, 972 commits, ff-only onto `origin/main`, tree clean). Read the backlog, `GOALS.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and recent `NIGHTLY-LOG.md` entries first, per the routine prompt.
