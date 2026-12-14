@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~13:4x slot: full preflight run via the wrapper, both mining lanes and GitHub reconfirmed exhausted, nothing newly unblocked
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, clean fast-forward, no reset or force. Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `GOALS.md`, `CLAUDE.md` and the last several `NIGHTLY-LOG.md` entries before touching anything.
+
+**Verified, not cited.** A first direct `timeout 100 python ops/preflight.py` attempt was killed mid-run at `gate_etsy_pdfs_current` by my own foreground wrapper, the exact "foreground timeout" shape this log has recorded dozens of times; discarded that output rather than trust it, and reran properly through `bash ops/run_preflight.sh --skip-tests`, watched to real completion: 0 FAIL, every gate passed, 31 standing warnings, all previously diagnosed (no SSH/Stripe credential here, 11 of 20 room pages lead on a drawing not a photo, 7 of 88 card heroes rejected, no local hero photographs or narrated films). `git status` after: only `ops/cycle-signal.json` touched, no stray lock or probe files left by the killed first attempt. Re-pulled GitHub's open issues live: 31, unchanged roster, newest touch #69 (2026-12-11), nothing from Phil since `43624a9c1` (2026-11-01, now 43 days). Checked the keyword-demand mining lane directly: both US and global `scored_against_commit` values have only trivial (fingerprint-only) `site/`-touching commits since, so no rescore is owed and the standing zero-yield finding holds. `inbox_agent.py --apply`: no mail credential, unchecked. Checked `ops/last-owner-notification.json`: last push 2026-12-13T15:55Z (the `:40` PM twin's one-way self-disable), about 22h of the 48h floor elapsed, nothing material changed since, so none sent this cycle.
+
+**Went well:** caught my own killed first preflight attempt and reran through the correct wrapper instead of reporting its truncated output as a pass.
+
+**Did not go well:** nothing new; same exhausted, fully owner-gated state as every cycle since 2026-11-14.
+
+**Changing next cycle:** none. No new defect found, so no new preflight gate (Step 10b).
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main: dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~13:1x slot: previous work finished and independently reverified; both mining lanes reconfirmed exhausted; nothing newly unblocked
 
 Previous work finished: attached clean onto origin/main (293 commits fast-forwarded, tree clean). Ran preflight.py --skip-tests live via ops/run_preflight.sh (issue #67's own fix): 0 FAIL, 32 standing warnings, all previously diagnosed.
