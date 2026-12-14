@@ -52,6 +52,16 @@ name: LinkedIn drafts
 # from 5.17h to 7.51h (450.65 min), so the 10:09 UTC fire was landing about
 # 17:39 UTC instead of the 15:19 UTC promise. Re-fit below; the promise
 # itself (15:19 UTC = 08:19 MST) is unchanged, only the compensation.
+#
+# RE-MEASURED 2026-12-14, hourly operator cycle: gate_scheduled_delivery_phase
+# was warning again, 118 minutes past promise. Measured live against the 30
+# scheduled runs since this cron last changed (2026-11-13), not cited: the
+# median lag has grown again, from 7.51h to 9.49h (569.39 min), so the 07:48
+# UTC fire was landing about 17:17 UTC instead of the 15:19 UTC promise.
+# Re-fit below; the promise itself (15:19 UTC = 08:19 MST) is unchanged, only
+# the compensation. LinkedIn is still the largest identifiable source of
+# visitors this site has, so a 2-hour-late distribution email is a real
+# traffic-channel defect, not cosmetic.
 
 # lands-at: 15:19 UTC
 #   Machine readable, and read by gate_scheduled_delivery_phase in
@@ -63,7 +73,7 @@ name: LinkedIn drafts
 
 on:
   schedule:
-    - cron: '48 07 * * *'      # fires 07:48 UTC, LANDS about 15:19 UTC = 08:19 MST (median 7.51h late, re-fit 2026-11-13)
+    - cron: '49 05 * * *'      # fires 05:49 UTC, LANDS about 15:19 UTC = 08:19 MST (median 9.49h late, re-fit 2026-12-14)
   workflow_dispatch:
 
   # A SECOND WAY IN, because the schedule above does not fire as asked.
