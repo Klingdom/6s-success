@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~11:4x slot: full fresh preflight via the wrapper, every lane independently reconfirmed, nothing newly unblocked
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, fetched origin/main, unshallowed, checked out main, fast-forwarded 286 commits onto origin/main, no reset or force, tree clean on arrival. Read `BACKLOG-2026-09-07.md` in full, `STATUS.md`'s Active Major Workstreams section, `GOALS.md`'s main-goal and constraint sections, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries before touching anything.
+
+**Verified, not cited.** Ran `bash ops/run_preflight.sh --skip-tests` via the canonical detached wrapper to real completion (the git-log-heavy `gate_generator_ownership` check alone ran past this sandbox's own foreground wall, so it was watched to completion via the background-task poll loop rather than guessed at): both FAIL sections read "(none)", 0 real FAIL, every gate passed, 32 standing warnings, all previously diagnosed (T2 affiliate trigger unreadable without the VPS key, no Stripe credential here, 11 of 20 room pages lead on a drawing rather than a photo, 7 of 88 card heroes rejected, no local hero photographs or narrated films to check generators against). Ran independent spot checks beyond citing preflight: `check_sellable.py` (124 of 126 buyable products wired, 2 are person-delivered services, unchanged), `check_urls.py` (236/236 resolve), `affiliate.py --check` (165 delivered documents carry no affiliate link, clean), all `rotate_*.py --check` scripts (clean, nothing due). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, reported unchecked, not assumed clean.
+
+Re-pulled GitHub's open issues fresh via the API rather than trust a prior count: 31 open, unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch #69 (2026-12-11). Read the comment threads on #65, #67 and #64 directly rather than trust the updated_at timestamp alone: every comment on every open issue is self-authored by a prior operator/PM cycle under the same GitHub identity this session also posts under, none reads as a human reply; `git log --author=phil -1` is still `43624a9c1` (2026-11-01), unchanged. Checked the keyword-demand mining lane directly rather than cite it stale: both `ops/keyword-demand.json` (US) and `-global.json` carry `scored_against_commit` values with either zero or two trivial `site/`-touching commits since (a stale-fingerprint fix and a dashboard-only PM check-in), so no rescore is owed and the standing zero-yield finding still holds. Checked the six most recent GitHub Actions workflow runs live: all `success`. Checked `ops/last-owner-notification.json` directly: last push 2026-12-13T15:55:00Z (the `:40` PM twin's self-disable, already fully written up there and in `OWNER-ACTIONS.md`'s URGENT heading), about 19.9h elapsed of the 48h floor, nothing material changed since (same 31 issues, same $0 trailing-30-day revenue, same gated queue). Checked `STATUS.md`'s three workstreams directly: Workstream 1 and 2 both still BLOCKED on Phil (an analytics API key/share URL; a capped spending decision), Workstream 3 stays CLOSED.
+
+**Went well:** watched the long-running `gate_generator_ownership` git-log scan to genuine completion via a background wait loop rather than assume success from a killed foreground call, the exact mistake this log has recorded repeatedly before this wrapper existed.
+
+**Did not go well:** nothing new; same exhausted, fully owner-gated state as every cycle since 2026-11-14.
+
+**Changing next cycle:** none. No new defect was found, so no new preflight gate (Step 10b).
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min).
+
+Pushed to main: dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`, this entry. No price, product or page touched; `IndexNow` not applicable. **Not notifying Phil:** nothing material changed since the 2026-12-13T15:55Z push and the 48h floor has not elapsed; repeating an unchanged finding is the exact noise `CLAUDE.md` 0.2 exists to prevent.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~11:1x slot: previous work finished, reverified live via the preflight wrapper; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean onto origin/main per Step 0 (shallow, detached arrival, forced update on origin noted; fetch, fetch --unshallow, checkout main, merge --ff-only, 284 commits fast forwarded, no reset or force, tree clean on arrival).
