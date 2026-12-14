@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-14 ~18:1x slot: previous work finished and reverified live; voided my own false FAIL before trusting it; same exhausted Phil-gated state; nothing newly unblocked
+
+Attached clean onto origin/main (321 commits fast-forwarded, no reset or force), tree clean on arrival. Previous work (the 17:4x hourly cycle) reverified live, not cited: re-pulled all 31 open issues, read the newest four comment by comment, all self-authored by the automation account, no human reply since 2026-11-14 and no Phil commit since 43624a9c1 (2026-11-01, now 43 days). CI green on HEAD. Deploy gap empty (0 commits pending against the confirmed `9fa9279fb` verdict).
+
+Made a real mistake mid-cycle and caught it before shipping: started a second `preflight.py` run before the first one's `timeout 110` wrapper had actually killed it, so two instances ran concurrently and collided inside `gate_etsy_listing_valid` (both render Etsy PDFs into the working tree, check, then restore). That produced a genuine "1 gate(s) failed" result. Per CLAUDE.md 0.4, treated it as void rather than real: confirmed no preflight process was still running and the tree was clean, then ran a single clean pass start to finish. Result: every gate passed, 30 standing warnings, all previously diagnosed (no SSH/Stripe/mail credential here, 11/20 room pages lead on a drawing not a photo, 7/88 card heroes rejected, `build/heroes/` and book `.jpg`s absent so those two generators weren't checked here). Also separately found and reverted a leftover dirty Etsy PDF (`How-to-print-these-cards.pdf`, a pure `CreationDate`/`ModDate` byte diff, 0 content change) from the killed first run, before it could mask a future cycle's own check the same way the gate's own code already warns against.
+
+Checked for newly unblocked work before concluding there was none: nothing outside the standing owner-gated queue. Owner-notification floor not elapsed (last push 2026-12-13T15:55Z), nothing material changed since, so none sent.
+
+Not starting anything new. Handing the operator the same queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-14 ~17:4x slot: full fresh preflight to real completion, GitHub/inbox/CI/deploy/rotation/cold-read lanes all independently reconfirmed exhausted, nothing newly unblocked
 
 **Did:** attached per Step 0 (arrived shallow and detached; `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 319 commits fast-forwarded, no reset or force, tree clean on arrival). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, and the four most recent `ops/NIGHTLY-LOG.md` entries before acting; note for future cycles, the newest entries live near the top of this file (reverse-chronological), the tail holds entries from 2026-11-30, so `tail` alone is misleading for "the last four entries."
