@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~14:4x slot: found and closed a real 4.5-day deploy gap, not reported twice
+
+**Did.** While confirming CI picked up the ~13:4x cycle's own push, checked every recent GitHub Actions run rather than assume green: the last successful `publish-image.yml` run was 2026-12-10T09:02:56Z, yet two genuine `site/**`-touching commits (`14872d4bc`/`587b13dee`, 2026-12-12, the family-room-deck fingerprint fix) had landed since with no `publish-image.yml` run against either sha. Checked the workflow's own path filter directly: both commits match `site/**` with no exclusion, so this is not the filter-rule gap `BLOCKER-001` diagnosed before; it is a real, unexplained GitHub-side trigger miss, same shape, new instance.
+
+**Fixed, per CLAUDE.md 0.2, rather than logged as a finding for later.** Dispatched `publish-image.yml` manually (`workflow_dispatch`, run `49308997659`), watched it to `success`, watched `deploy.yml` fire automatically after it (run `49312251676`, `success`), then re-pulled origin and verified directly: `site/build-id.txt` matches the fresh `ops/deploy-verdict.json` exactly and `git log 9fa9279fb..HEAD -- site/ Dockerfile` is empty, 0 commits pending. Production is caught up. Updated `STATUS.md`'s "Currently Deployed Build" paragraph and `BLOCKER-001` with the real finding rather than another stale carry-forward.
+
+**No new gate added.** This is a one-shot GitHub-side delivery miss with a working manual-dispatch fallback, not a rule any file here controls; nothing to encode. If the same signature (real path match, no run, `workflow_dispatch` fixes it) recurs a third time, that is worth a GitHub issue to Phil about Actions reliability on this repo, not a local gate.
+
+**Separately, the earlier concern that this cycle's own push (`c92d71a14`, pure `ops/dashboard.html`/`state.json`/`NIGHTLY-LOG.md` regen) never triggered `checks.yml` was checked and is not a defect:** every file it touched is explicitly excluded from `checks.yml`'s path filter by design (documented at length in the workflow's own header comment), so no run was correct, not missing.
+
+**Went well:** caught a real production drift that no prior cycle's own verification steps had surfaced, by checking the raw Actions API rather than trusting the dashboard/verdict file's own "current" label.
+
+**Changing next cycle:** none procedural; watch whether this trigger-miss shape recurs.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main: `STATUS.md`, this entry, dashboard regen. No price or product touched; `IndexNow` not applicable (no new page).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~14:1x slot: previous work finished and reverified live; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean onto origin/main, tree clean. Previous work (13:4x operator cycle) reverified live, not cited: preflight.py --skip-tests via run_preflight.sh, 0 FAIL, 31 standing warnings, all previously diagnosed. GitHub's 31 issues unchanged, newest touch #69 (2026-12-11), nothing from Phil since #65 (2026-11-14) or a Phil commit since 2026-11-01. The :40 twin stays disabled from yesterday's self-disable mistake; :10 and the hourly operator untouched. CI green. STATUS.md's open claims section empty.
