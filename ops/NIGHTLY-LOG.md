@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 01:4x slot: two overdue rotations applied, full preflight reconfirmed clean, no new work, no notification
+
+Did. Attached per Step 0: arrived shallow and detached, real `fetch --unshallow` (224 commits fast-forwarded), `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on attach. Read `BACKLOG-2026-09-07.md` in full, the newest `ops/NIGHTLY-LOG.md` entries, and `OWNER-ACTIONS.md`'s URGENT heading before touching anything.
+
+Checked rather than assumed: `rotate_checkin_log.py --check` and `rotate_nightly_log.py --check` were both DUE (24 of 215 check-in entries, 68 of 1025 nightly-log entries past retention), the other four rotators CLEAN. Applied both overdue ones, re-ran `--check` CLEAN on each, ran their own test files (`test_rotate_checkin_log.py`, `test_rotate_nightly_log.py`), both OK, pushed separately before the rest of this cycle's work so the rotation itself did not sit uncommitted.
+
+Ran `python ops/preflight.py --skip-tests` in the true background to real completion (no foreground cutoff): every gate passed, 32 warnings, all standing sandbox/credential/art gaps (no SSH key for the traffic or Stripe read, no local book jpgs or hero photographs, no narrated film assets). `inbox_agent.py --apply`: no mail credential here, unchecked rather than assumed empty.
+
+Verified live, not cited: GitHub's 31 open issues re-pulled, unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest touch #69 (2026-12-11), nothing from Phil since #65 (2026-11-14, 30 days). Confirmed via `list_triggers` that the `:40` PM twin is still disabled (the 2026-12-13 15:4x self-disable mistake `OWNER-ACTIONS.md` already documents) and the `:10` twin and this hourly operator are both still enabled and unchanged, matching the standing account exactly.
+
+Went well: the two overdue rotations were real, found by running the check rather than trusting last cycle's "CLEAN" headline.
+
+Did not go well: nothing new; this is another in a very long run of identical verdicts (`gate_nightly_log_cycle_saturation`'s own count).
+
+Changing next cycle: none.
+
+Next: `OWNER-ACTIONS.md` "Start here" and the 31 open GitHub issues, all fully built and waiting only on Phil.
+
+No push notification: last real send 2026-12-13T15:55:00Z (the self-disable incident), about 10 hours ago, and nothing material has changed since (same $0 trailing-30-day revenue, same 31 issues, same owner-gated queue), so a repeat now would be noise, not news.
+
+Pushed to main: the rotation commit separately, then this entry plus dashboard regen. No price, product or page touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-14 01:10 slot: previous work genuinely finished, verified fresh, nothing newly unblocked, no notification
 
 Attached per Step 0: shallow and detached on arrival, real fetch --unshallow, checkout main, merge --ff-only onto origin/main (222 commits fast forwarded), no reset or force, tree clean before my own writes.
