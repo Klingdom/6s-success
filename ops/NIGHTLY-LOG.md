@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~21:4x slot: reverified by diff against the 20:4x full preflight, same exhausted Phil-gated state, nothing newly unblocked
+
+Attached clean per Step 0 (shallow/detached arrival, fetch, unshallow, checkout main, merge --ff-only onto origin/main, 12 commits fast-forwarded, no reset or force, tree clean on arrival).
+
+Rather than re-run a 15-25 minute preflight for the fourth time this hour, diffed current HEAD against `cd031c701` (the 20:4x cycle's own full live preflight, 0 FAIL, 31 standing warnings): only `CHECKIN-LOG.md`, `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/NIGHTLY-LOG.md`, `ops/dashboard.html`, `ops/last-brief-sent.json`, `ops/state-checkin.json`, `ops/state.json` changed since, all bookkeeping, no source or content touched, so that verdict still holds.
+
+Re-pulled all 31 open GitHub issues live via the API rather than trust yesterday's roster: unchanged, newest touch still #69 (2026-12-11), all `decision`/`P0`/`blocked-on-art`. Read #69's and #67's comments directly: #69 has none, #67's three comments are all self-authored by the automation's own `Klingdom` identity, none from Phil. Last real Phil commit remains `43624a9c1`, 2026-11-01, now 44 days of owner silence. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, reported unchecked, not assumed clean. Checked whether the weekly keyword harvest had produced anything new to mine: `ops/keyword-demand.json`'s own `scored_against_commit` (`7a48fde79`) has 0 `site/`-touching commits after it, so no rescore is owed and the room-guide/cold-read mining lanes' standing zero-yield verdicts still hold. CI (`checks.yml`) green on HEAD via the Actions API.
+
+Owner-notification floor checked directly: `ops/last-owner-notification.json` shows a push sent 2026-12-13T15:55Z, about 30h of the 48h floor elapsed, nothing material changed since (same issue roster, no Phil reply, same exhausted backlog). No push sent this cycle.
+
+Not starting anything new: nothing outside the standing owner-gated queue is unblocked. Handing the operator the same queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 114 built videos), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main: dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~21:1x slot: previous work finished, reverified by diff rather than a redundant full preflight; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean per Step 0 (shallow/detached arrival, fetch, unshallow, checkout main, merge --ff-only onto origin/main, 10 commits fast-forwarded, no reset or force, tree clean on arrival; HEAD confirmed equal to origin/main after). The immediately prior hourly cycle (20:4x) had run preflight.py live to full completion minutes earlier: 0 FAIL, 31 standing warnings. Diffed current HEAD against that verified commit instead of re-running a 15+ minute preflight: only EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, CHECKIN-LOG.md, ops/last-brief-sent.json, ops/state-checkin.json (all bookkeeping) had changed since, no source or content touched.
