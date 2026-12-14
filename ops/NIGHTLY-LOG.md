@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~18:4x slot: full fresh preflight to real completion (waited out a concurrent sibling's own lock), every lane independently reconfirmed exhausted, nothing newly unblocked
+
+**Did.** Attached per Step 0: checkout arrived shallow and detached, 323 commits behind; `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, no reset or force, tree clean on arrival. Read `BACKLOG-2026-09-07.md` sections 0, 2, 6 and 7, `STATUS.md` sections 0-8, `GOALS.md` sections 0-3, `CLAUDE.md`, and the log's last several entries before touching anything.
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live in the background to real completion: it first waited behind a concurrent sibling session's own lock (`gate_preflight_lock_blocks_concurrent_runs`), then ran a full pass itself, roughly 25 minutes end to end (slow but not hung: `gate_generator_ownership` was shelling out to `git log` once per zone file against a 1,300+ commit history while re-verifying every generator). Result: **every gate passed, 32 standing warnings**, all previously diagnosed (no Stripe/SSH/mail credential here, 11 of 20 room pages leading on a drawing rather than a photo, 7 of 88 card heroes rejected, `build/heroes/` and local book `.jpg`s absent, no narrated films here to check captions against, the room-guide mining lane in diminishing returns, 132 cross-surface scoring ties tracked). Independently re-ran rather than trusted: `ops/cold_read_ledger.py --stale` (0 of 319) and `--next` (319 of 319 ledgered, 0 un-ledgered candidates); `ops/check_urls.py` (236/236 resolve); `ops/audit_pages.py` (0 duplicate titles/descriptions); `ops/affiliate.py --check` (clean, 165 delivered documents carry no affiliate link); `ops/check_sellable.py` (124 of 126 buyable products fully wired, the other 2 person-delivered services). `ops/keyword-demand.json`'s own `scored_against_commit` has 0 `site/`-touching commits after it, so no rescore was owed and the room-guide mining lane's standing zero-yield finding still holds. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, reported unchecked, not assumed empty. Pulled GitHub's open issues fresh via the API: 29 open, all `decision`/`P0`/`blocked-on-art`, read the newest two (#67, #69) comment by comment rather than their timestamps alone: every comment on #67 is self-authored by the automation account (the `:40` PM-twin self-disable saga), #69 has none. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 43 days of owner silence now.
+
+**A real mid-cycle slip, caught before it reached the remote.** The pre-push hook refused a routine `ops/cycle-signal.json` checkpoint commit once, citing a stale asset fingerprint on `site/primary-bathroom-deck.html` against `site.css`/`site.js`/`measure.js`. Rather than bypass with `--no-verify` (CLAUDE.md 41), checked whether this session's own still-finishing preflight run was the cause: `git status` showed only `ops/guest-bedroom-deck.html` transiently modified while the generator-ownership gate was mid-pass, consistent with the documented "transient touch and restore" shape several prior cycles have named, not real drift. Waited for that run to exit cleanly, re-ran `ops/fingerprint_assets.py --check` (735 references across 245 pages, all current), and the second commit pushed clean. No new defect: the hook did exactly what it exists to do, catch a push racing an in-flight regeneration.
+
+**Owner-notification floor checked directly, not assumed.** `ops/last-owner-notification.json` shows a push 2026-12-13T15:55Z (the `:40` PM-twin self-disable finding), about 27 hours elapsed of the 48h floor, nothing material changed since (same 29 issues, no Phil reply, same exhausted backlog). No push sent this cycle.
+
+**Not starting anything new:** every mining lane (cold-read, room-guide, cross-surface-tie) is mechanically exhausted; the keyword harvest is current with no rescore owed; every open GitHub issue is Phil-gated; `BACKLOG-2026-09-07.md` section 7's own standing line still holds.
+
+**Went well:** caught the stale-fingerprint push refusal and traced it to its real, benign cause (a still-running own preflight) rather than bypassing the hook or guessing.
+
+**Did not go well:** nothing new found this cycle beyond the slip above; one more cycle reconfirming the same fully owner-gated state.
+
+**Changing next cycle:** nothing procedural; no new defect class, only the same transient-touch shape already documented.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 114 built videos), #44 (Etsy, ~40 min), #43 (Amazon KDP, ~30 min).
+
+Pushed to main. Dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~18:1x slot: previous work finished and reverified live; voided my own false FAIL before trusting it; same exhausted Phil-gated state; nothing newly unblocked
 
 Attached clean onto origin/main (321 commits fast-forwarded, no reset or force), tree clean on arrival. Previous work (the 17:4x hourly cycle) reverified live, not cited: re-pulled all 31 open issues, read the newest four comment by comment, all self-authored by the automation account, no human reply since 2026-11-14 and no Phil commit since 43624a9c1 (2026-11-01, now 43 days). CI green on HEAD. Deploy gap empty (0 commits pending against the confirmed `9fa9279fb` verdict).
