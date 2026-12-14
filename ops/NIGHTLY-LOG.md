@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~15:4x slot: fixed a real BLOCKER-001 chain discrepancy between the preflight gate and its own rotation tool; backlog otherwise reconfirmed exhausted
+
+**Did:** attached per Step 0 (clean fast-forward onto `origin/main`, no reset or force). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md` and the tail of this log. Ran `python ops/preflight.py --skip-tests` live in the background to real completion: 0 FAIL, 33 standing warnings, all previously diagnosed. Found one worth acting on, not just reading: `gate_status_history_chain_not_collapsed` warned that STATUS.md's BLOCKER-001 field had 2 entries glued onto one physical paragraph via the inline "Prior state, kept because the shape recurs:" handoff, while `python ops/rotate_status_history.py --check-blocker1` reported "CLEAN: 1 entry live" for the same field, exactly the blind spot the gate's own docstring warns a cycle can trust by mistake. Checked the live text directly rather than take either tool's word: confirmed both entries were real (2026-12-10 and 2026-12-14 production-verdict confirmations) and that the file's physical order (newest first, 2026-12-14, then the older 2026-12-10 one after the glue phrase) was backwards from `split_blocker1_chain`'s documented oldest-first convention, which is exactly the shape `assert_blocker1_chain_order` exists to refuse rather than silently misarchive.
+
+**Verified, not assumed:** hand-edited STATUS.md to split the glued paragraph into two separate paragraphs in the correct oldest-first physical order (2026-12-10 entry first, 2026-12-14 entry second), dropping the now-redundant glue phrase. Re-ran `--check-blocker1`: it correctly flipped from false-CLEAN to "DUE: 2 entries live, only the newest should stay." Ran `--apply-blocker1`: moved the older entry (604 bytes) to `STATUS-ARCHIVE.md`, kept the 2026-12-14 entry live. Re-ran `--check-blocker1` again: genuinely CLEAN. Checked the sibling Production Knowledge chain directly (span scanned for the same glue phrases): 0 found, genuinely clean, not just reported clean. Re-ran full `preflight.py --skip-tests` after the edit: 0 FAIL, 32 warnings (one fewer, the fixed one gone), confirming the fix did not break the chain's own round-trip proof. Ran `ops/affiliate.py --check` (165 documents, clean) and `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply` (no mail credential in this sandbox, standing gap) per steps 5e/8.
+
+**Checked for new unblocked work before concluding there was none:** re-pulled all 30 open GitHub issues live via the API, unchanged roster, all `decision`/`P0`/`blocked-on-art`, nothing distinguishable as a fresh Phil reply since #65. Confirmed the room-guide mining lane is still zero-yield rather than cite it stale: `git log <last keyword-demand scoring commit>..HEAD -- site/` is empty, so no rescore is owed, and today is not the Thursday harvest day. Owner-notification floor checked directly (`ops/owner_notify_claim.py --check`): 48h floor not yet elapsed since the 2026-12-13T15:55Z push, nothing material changed in kind since, so no new push sent.
+
+**Went well:** did not trust a tool's own "CLEAN" self-report when a sibling gate disagreed; read the actual file content and the gate's docstring (which already documented this exact failure mode) before acting, and proved the fix with a real check-DUE-apply-check-CLEAN cycle rather than assuming the edit worked.
+
+**Did not go well:** nothing new; this was routine chain-rotation housekeeping the gate had already surfaced as a non-blocking warning, not a customer-facing defect.
+
+**Changing next cycle:** nothing new proposed; the existing gate and rotation tool are already correctly paired now that the live data matches their shared assumptions.
+
+**Next:** the standing Phil-gated queue, cheapest first per `OWNER-ACTIONS.md`'s "Start here": #64 (traffic read), #58 (Stripe description), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main: `STATUS.md`, `STATUS-ARCHIVE.md`, dashboard regen (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~15:1x slot: previous work finished and reverified live; same exhausted Phil-gated state; nothing newly unblocked
 
 Previous work (the 14:4x hourly cycle's manual publish-image.yml/deploy.yml dispatch fixing a real 4.5-day deploy gap) was finished: attached clean onto origin/main, 307 commits fast-forwarded, no reset or force. Reverified independently, not cited: ran preflight.py via run_preflight.sh live to real completion (it ran long; waited for genuine completion rather than guess at a foreground timeout), 0 FAIL, 33 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, page-art and deck-art gaps, no local hero photos or narrated films to check generators against). Checked publish-image.yml and deploy.yml directly via the Actions API: both succeeded on 9fa9279fb at 14:27 and 14:42, confirming the deploy gap is really closed, not just claimed. All CI workflows green on the latest head.
