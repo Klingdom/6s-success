@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-14 ~21:1x slot: previous work finished, reverified by diff rather than a redundant full preflight; same exhausted Phil-gated state; nothing newly unblocked
+
+Attached clean per Step 0 (shallow/detached arrival, fetch, unshallow, checkout main, merge --ff-only onto origin/main, 10 commits fast-forwarded, no reset or force, tree clean on arrival; HEAD confirmed equal to origin/main after). The immediately prior hourly cycle (20:4x) had run preflight.py live to full completion minutes earlier: 0 FAIL, 31 standing warnings. Diffed current HEAD against that verified commit instead of re-running a 15+ minute preflight: only EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, CHECKIN-LOG.md, ops/last-brief-sent.json, ops/state-checkin.json (all bookkeeping) had changed since, no source or content touched.
+
+Re-pulled all 31 open GitHub issues live via the API: unchanged roster, all decision/P0/blocked-on-art; last real Phil commit remains 43624a9c1, 2026-11-01, 43 days of owner silence now. Checked the two routines actually enabled (list_triggers): the :10 PM and :43 hourly operator both enabled and running on schedule; the :40 PM twin remains disabled from its own 2026-12-13 self-disable, as already logged, nothing new there. Owner-notification floor checked directly (ops/last-owner-notification.json): last push 2026-12-13T15:55Z, about 29h of the 48h floor elapsed, nothing material changed since, so none sent this cycle.
+
+Not starting anything new: nothing outside the standing owner-gated queue is unblocked; every open issue is Phil-gated. Regenerated the dashboard; it honestly carried forward revenue and the two network-dependent rows because this sandbox could not reach Stripe or the production host, rather than inventing a fresh number.
+
+Handing the operator the same queue, cheapest first: #64, #58, #46, #44, #43. Nothing left mid-flight by this cycle.
+
+Pushed to main: dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-14 ~20:4x slot: full fresh preflight to real completion, every mining lane independently re-verified exhausted, nothing newly unblocked
 
 **Did.** Attached per Step 0 (shallow/detached arrival, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 8 commits fast-forwarded, no reset or force, tree clean on arrival). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `CLAUDE.md`, and the log's recent entries before acting.
