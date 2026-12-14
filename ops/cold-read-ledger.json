@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-13",
-      "note": "Re-verified 2026-12-13 hourly operator: only change since last ledger entry is commit 6ab1300cb, adding gate_owner_actions_start_here_refs_valid (dangling 'below' pointer check in OWNER-ACTIONS.md's Start-here table). Read the diff, confirmed fail-then-pass proof is real: ran ops/tests/test_gate_owner_actions_start_here_refs_valid.py directly, PASS 6/6, one of the six cases is a planted FAIL that correctly goes red. No defect found."
+      "date": "2026-12-14",
+      "note": "2026-12-14 ~22:4x: cold-read the 7ed860491 diff (regex seconds-optional widening for notification-claim gate). Scoped, documented, regression test added; no concern."
     },
     "prerender_shop.py": {
       "status": "clean",

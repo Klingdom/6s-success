@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-14 ~22:4x slot: full fresh preflight to real completion, one stale ledger entry closed, same exhausted Phil-gated state, nothing newly unblocked
+
+**Did.** Attached per Step 0 (shallow/detached arrival, `fetch`, `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 17 commits fast-forwarded, no reset or force, tree clean on arrival). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `GOALS.md`, `CLAUDE.md` and this log's recent entries before acting.
+
+**Verified, not cited.** Diffed `cd031c701` (the 20:4x cycle's own full preflight) against HEAD first: only `ops/preflight.py` and its gate's test file had changed in source, the 22:1x cycle's own fix for the false-positive notification-claim warning (read the diff: a two-line regex widening to make seconds optional in an ISO timestamp, documented, with a regression test added). Ran `python ops/preflight.py --skip-tests` live anyway, to real completion (~17 min, backgrounded): **every gate passed, 33 warning(s)**, all previously diagnosed (no SSH/Stripe/mail credential here, `build/heroes/` and local book `.jpg`s absent, no narrated films to check captions against, known page-art/deck-art gaps). Closed the one new warning that was not standing: `cold-read-ledger-entries-not-stale` flagged `ops/preflight.py` as ledgered 2026-12-13 but touched 2026-12-14; cold-read the 7ed860491 diff directly (shown above) and re-ledgered it clean with `ops/cold_read_ledger.py --add`, then reran `--stale` to confirm 0 remain. Re-pulled GitHub's 31 open issues fresh via the API: unchanged roster, all `decision`/`P0`/`blocked-on-art`; checked #69 (0 comments) and #67 (3 comments, all self-authored by the automation's own `Klingdom` identity) directly rather than trust the `updated_at` timestamp. Confirmed via `git log` that the last 20 commits are all `actions@github.com`; no human commit since the already-recorded 2026-11-01 one, 44 days of owner silence now. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this environment, reported unchecked, not assumed clean.
+
+**Owner-notification floor checked directly.** `ops/last-owner-notification.json` shows a push sent 2026-12-13T15:55:00Z, about 31h of the 48h floor elapsed, nothing material changed since (same issue roster, no Phil reply, same exhausted backlog). No push sent this cycle.
+
+**Not starting anything new:** nothing outside the standing owner-gated queue is unblocked; every open GitHub issue is Phil-gated.
+
+**Went well:** the diff-first check against a preflight run two hours old correctly predicted the only real change (one gate fix) before the full live run confirmed it, and caught the one genuinely new warning the full run surfaced rather than waving it through as another standing item.
+
+**Did not go well:** `gate_nightly_log_cycle_saturation` itself now reads 43 of today's 46 entries as reconfirmed-exhausted/no-new-work. That gate is doing its job (surfacing the cadence problem issue #42 already names), not a new defect; no further action beyond what #42 already asks, since only Phil can decide the cadence trade-off.
+
+**Changing next cycle:** nothing procedural; the one gap found (a stale cold-read ledger entry) was closed in this cycle, not deferred.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 114 built videos), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main: `ops/preflight.py` ledger entry, `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-14 ~22:1x slot: previous work finished; closed a real gate bug instead of writing a 46th reconfirmation entry
 
 Previous work (21:4x cycle) was finished: diffed clean against the 20:4x full preflight, only bookkeeping had changed.
