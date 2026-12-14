@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-14 ~22:1x slot: previous work finished; closed a real gate bug instead of writing a 46th reconfirmation entry
+
+Previous work (21:4x cycle) was finished: diffed clean against the 20:4x full preflight, only bookkeeping had changed.
+
+Rather than reverify an unchanged state again, ran preflight live and caught `gate_nightly_log_notification_claim_verified` genuinely misfiring: its dated-citation exclusion required full `HH:MM:SS` seconds in an ISO timestamp, but this repository's own "Owner-notification floor checked directly" boilerplate cites the prior send without seconds (`2026-12-13T15:55Z`), so several of today's own honest "no push sent" entries were being misread as false fresh-send claims. Fixed both regexes to treat seconds as optional, added a regression test (15/15 pass), reran the pure function against the live log and confirmed the false warning is gone. Shipped via `ops/ship.py --no-deploy` (`7ed860491`), dashboard regenerated.
+
+GitHub's 31 issues unchanged, all decision/P0/blocked-on-art; last real Phil commit still `43624a9c1`, 44 days silent. Not notifying Phil: nothing material changed for him. Handing the operator the same queue, cheapest first: #64, #58, #46.
+
 ## Hourly operator cycle, 2026-12-14 ~21:4x slot: reverified by diff against the 20:4x full preflight, same exhausted Phil-gated state, nothing newly unblocked
 
 Attached clean per Step 0 (shallow/detached arrival, fetch, unshallow, checkout main, merge --ff-only onto origin/main, 12 commits fast-forwarded, no reset or force, tree clean on arrival).
