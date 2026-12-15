@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-15 (~08:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
+
+Attached clean per Step 0: fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 62 commits fast-forwarded, no reset or force, tree clean on arrival. Read GOALS.md/STATUS.md, BACKLOG-2026-09-07.md sections 0/2-6, CLAUDE.md, the real head of NIGHTLY-LOG.md.
+
+Verified live, not cited. `ops/run_preflight.sh --skip-tests` backgrounded and polled to real completion: 0 FAIL, 32 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, 6s-success.com refused by this session's own network policy, no local heroes/films). `inbox_agent.py --apply`: no mail credential, unchecked not assumed clean. `owner_notify_claim.py --check`: last send 2026-12-13T15:55Z, ~41h of the 48h floor, correctly held. `b9_claims.py --status`: zero undiagnosed rooms. 31 open GitHub issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 44 days of owner silence. Re-read BACKLOG-2026-09-07.md section 2's own history check directly: the room-guide mining lane is genuinely zero-yield, all 55 rows already investigated and declined.
+
+Went well: full independent reverification stayed fast, nothing new anywhere in epics 1-5.
+
+Did not go well: 44 consecutive days of owner silence; the owner-gates table (section 6) still lists the same seven items as the whole unlock surface.
+
+Changing next cycle: none; no new defect found.
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 102 videos), #44 (Etsy), #43 (KDP). #45 (accounts layer) remains the largest named revenue gap.
+
+Pushed to main. Dashboard regenerated, this entry. No price/product/page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~08:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 Previous work finished, reverified fresh, not cited. Attached clean: checkout arrived shallow and detached, fetch, fetch --unshallow (this run's unshallow took long enough to cross the foreground limit, backgrounded and polled to real completion rather than assumed), checkout main, merge --ff-only onto origin/main, fast-forwarded cleanly, no reset or force, tree clean on arrival.
