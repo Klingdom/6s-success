@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-15 ~04:4x slot: full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
+
+**Did.** Attached per Step 0: fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 43 commits fast-forwarded, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md, CLAUDE.md, GOALS.md, STATUS.md, and the real head of NIGHTLY-LOG.md.
+
+**Verified, not cited.** `preflight.py --skip-tests` run live to real completion (waited for the actual PID, not the launcher's immediate return): every gate passed, 32 warnings, all standing (no SSH/Stripe/mail credential here, no local book images, no narrated films, T2 unreadable). 31 open GitHub issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since 43624a9c1 (2026-11-01, 44 days silent). Last 15 CI runs all success. `inbox_agent.py --apply`: no mail credential, unchecked. `cold_read_ledger.py --stale`: 0. `b9_claims.py --status`: no undiagnosed rooms, no open claims. `owner_notify_claim.py --check`: ~37h of the 48h floor, correctly held.
+
+**Went well:** caught my own mistake: the first preflight launch backgrounded with a bare `&`, so the wrapper returned immediately; waited for the real PID to exit before trusting the tail, instead of reading a truncated log as finished.
+
+**Did not go well:** nothing new found; another data point for the exhausted, owner-gated state.
+
+**Changing next cycle:** none; no new defect, no new gate.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main. ops/cycle-signal.json, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 ~04:1x slot: cleaned up a self-caused dirty-tree gate failure, reverified clean, same exhausted Phil-gated state
 
 NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
