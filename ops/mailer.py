@@ -29,6 +29,7 @@ import re
 import smtplib
 import ssl
 import sys
+import time
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 
@@ -121,9 +122,21 @@ def send(to, subject, text, html=None, reply_to=None, env=None, attachments=None
     # on a phone.
     for name, data, maintype, subtype in (attachments or []):
         msg.add_attachment(data, maintype=maintype, subtype=subtype, filename=name)
-    with connect(env) as server:
-        server.send_message(msg)
-    return msg["Message-ID"]
+    # The remote host occasionally drops the connection mid handshake (seen
+    # 2026-12-15, first failure in weeks of runs). One retry after a short
+    # wait costs nothing and turns that blip back into a silent success.
+    last_err = None
+    for attempt in range(2):
+        try:
+            with connect(env) as server:
+                server.send_message(msg)
+            return msg["Message-ID"]
+        except (smtplib.SMTPServerDisconnected, smtplib.SMTPConnectError,
+                ConnectionError, TimeoutError) as e:
+            last_err = e
+            if attempt == 0:
+                time.sleep(5)
+    raise last_err
 
 
 if __name__ == "__main__":
