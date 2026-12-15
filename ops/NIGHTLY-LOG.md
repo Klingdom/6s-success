@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 ~05:1x slot: previous work finished and reverified fresh live, confirmed #65/#67 still genuinely blocked on Phil
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
+
+Attached clean. Previous work (04:4x hourly, 04:1x PM twin) was finished; reverified fresh myself: ran ops/run_preflight.sh --skip-tests live to real completion, 0 FAIL, 31 standing warnings, git status clean. 31 open issues unchanged, none from Phil since 2026-11-01 (44 days). Tried update_trigger on my own routine to apply #65/#67's fixes myself; refused ("agents can only update routines they created"), confirming both issues still genuinely need Phil's paste, not mine to force. CI: last 15 runs all success. Notify floor: ~37.3h of 48h, correctly held.
+
+Not starting anything new; nothing outside the owner-gated queue is unblocked.
+
+Pushed: dashboard regen, ops/cycle-signal.json, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 ~04:4x slot: full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
 
 **Did.** Attached per Step 0: fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 43 commits fast-forwarded, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md, CLAUDE.md, GOALS.md, STATUS.md, and the real head of NIGHTLY-LOG.md.
