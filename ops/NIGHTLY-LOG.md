@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~19:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+Previous work (18:4x/18:1x) finished and independently reverified fresh. Attached clean, 117 commits fast-forwarded, tree clean.
+
+ops/run_preflight.sh --skip-tests backgrounded to full completion: every gate passed, 31 standing warnings, all previously diagnosed. Committed one interim checkpoint (ops/cycle-signal.json) mid-wait.
+
+29 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #69, 44 days silent. room_guide_underperformance --check-history fresh: 0 genuine gap rows, every partial still prior-cited. owner_notify_claim --check: elapsed=False, clears ~2026-12-17T15:55Z.
+
+Not starting anything new; nothing genuinely unblocked outside the Phil-gated queue. Not notifying: floor not elapsed.
+
+NEXT FOR THE OPERATOR: hold the queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 (~18:4x slot): full STEP 0-13 pass, same exhausted Phil-gated state, dashboard regen
 
 **Did.** Attached per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only, 113 commits fast-forwarded, no reset or force, tree clean on arrival. Read GOALS.md, BACKLOG-2026-09-07.md (sections 0 through 7 in full, not a summary), BACKLOG-2026-H2.md's superseded-ordering note, CLAUDE.md, OWNER-ACTIONS.md, and the real head of NIGHTLY-LOG.md.
