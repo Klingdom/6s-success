@@ -20054,6 +20054,19 @@ def _sentence_claims_fresh_notification_sent(sentence: str) -> bool:
     stripped = re.sub(r'"[^"]*"', " ", sentence)
     if not re.search(r"\bsent\b", stripped, re.IGNORECASE):
         return False
+    # "push" alone is ambiguous in this repository: it is also this
+    # codebase's own word for a git/CI push (push fallback, push trigger,
+    # push event). Found live 2026-12-15 (PM check-in, ~22:1x slot): "the
+    # documented push fallback fired and actually sent" (about
+    # linkedin-drafts.yml's CI push-trigger fallback) matched "sent" +
+    # "push" in the same sentence and was wrongly read as a claim that a
+    # push NOTIFICATION had just been sent to Phil. Require "notification"
+    # as the noun, or "push" used bare/with an article as the channel's
+    # own name ("sent the push", "sent a push", "sent one push"), not
+    # "push" modifying a CI noun.
+    if re.search(r"\bpush\s+(fallback|trigger|triggers|triggered|event|"
+                 r"to\s+origin)\b", stripped, re.IGNORECASE):
+        return False
     if not re.search(r"\b(push|notification)\b", stripped, re.IGNORECASE):
         return False
     # A full ISO timestamp ("...already sent 2026-11-13T06:20:00Z..." or,

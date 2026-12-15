@@ -178,12 +178,29 @@ def main() -> int:
         fails.append("dated historical reference without seconds wrongly "
                      "fired: %r" % problem)
 
+    # 16. Found live 2026-12-15 (PM check-in, ~22:1x slot): "the documented
+    #     push fallback fired and actually sent" is about a GitHub Actions
+    #     CI push-trigger fallback (linkedin-drafts.yml), not a push
+    #     notification to Phil. It has "sent" and "push" in the same
+    #     sentence but "push" modifies "fallback", a CI noun, not the
+    #     notification channel. Must NOT fire even against a stale sent_at.
+    ci_push_fallback_log = entry(
+        "Checked GitHub's run history directly: the documented push "
+        "fallback fired and actually sent, confirmed by a real "
+        "\"advance rotation\" commit at 15:25Z today, not just a green "
+        "run. Not a defect, the designed fallback working.")
+    problem = preflight.nightly_log_notification_claim_mismatch(
+        ci_push_fallback_log, "2026-11-20T00:00:00Z", NOW)
+    if problem:
+        fails.append("CI push-fallback sentence wrongly read as a push-"
+                     "notification claim: %r" % problem)
+
     if fails:
         print("FAIL:")
         for f in fails:
             print(" -", f)
         return 1
-    print("OK: 15/15 cases")
+    print("OK: 16/16 cases")
     return 0
 
 

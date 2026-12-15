@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-15 (~22:4x slot): found and gated a real false-positive in the own-process gate the prior cycle had worked around by hand
+
+**Did.** Attached per STEP 0: checkout arrived shallow and detached, fetch --unshallow, checkout main, ff-only merge onto origin/main, 136 commits fast-forwarded, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md in full (sections 0-7), CLAUDE.md, STATUS.md, and the real head of NIGHTLY-LOG.md (the 22:1x PM check-in that had just dug into one warning by hand).
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` live: 0 FAIL, 32 warnings. All 31 open GitHub issues re-pulled live via the REST API: unchanged roster, all `decision`/P0, none from Phil; checked #69 and #67 (most recently updated) comments directly, all from `Klingdom`, none from Phil. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 44 days silent. `inbox_agent.py --apply`: no mail credential, unchecked. `owner_notify_claim.py --check`: `elapsed=False`, correctly held.
+
+**The actual finding.** The 22:1x entry's own sentence "the documented push fallback fired and actually sent" (about `linkedin-drafts.yml`'s CI push-trigger fallback, not a notification to Phil) re-triggered `gate_nightly_log_notification_claim_verified`'s warning on THIS cycle's preflight run, because `_sentence_claims_fresh_notification_sent` only checked for "sent" plus the bare word "push" anywhere in the sentence, and "push" is this codebase's own word for a git/CI push as well as for the PushNotification channel. Reproduced the false positive directly against the live sentence before touching anything (CLAUDE.md 5d), confirmed it fires, then fixed `ops/preflight.py`: a sentence containing "push fallback/trigger/triggers/triggered/event/to origin" no longer counts as a push-notification claim, since every genuine claim on record uses "push" as a bare noun ("sent the push", "sent one push notification"), never as an adjective on a CI noun. Added case 16 to `ops/tests/test_gate_nightly_log_notification_claim_verified.py` with the exact live sentence, fail-then-pass proved directly (wrongly fired before the fix, clean after). Full `python ops/preflight.py` (not `--skip-tests`) rerun live to completion: 0 FAIL, every gate passed including all 509 of `ops/tests/`, 27 warnings (down from 32: the false positive gone, plus the `--skip-tests` boilerplate warning not applicable on a full run), and `nightly-log-notification-claim-verified` no longer among them.
+
+**Went well:** this is the gate CLAUDE.md 10b asks for, not prose: the prior cycle correctly dug into the symptom by hand and moved on; this cycle found the mechanical root cause underneath it and closed it so no future cycle has to re-diagnose the same ambiguous wording.
+
+**Did not go well:** nothing else unblocked; every other row stays the same exhausted Phil-gated state recent cycles have independently reconfirmed for weeks.
+
+**Changing next cycle:** none further; the one defect found this cycle is now gated and proven to fail-then-pass.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Issue #42's cadence question remains Phil's own unanswered call.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable. Not notifying Phil: nothing new P0, no CI failure, no Phil reply, 48h notify floor not elapsed (already sent this period, `sent_at=2026-12-15T15:55:08Z`).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~22:1x slot): previous work finished and reverified fresh; one new-looking warning dug into and confirmed as the designed fallback working
 
 Previous work finished, reverified fresh. Attached clean: shallow/detached arrival, fetch --unshallow, ff-only merge, 134 commits, no reset/force, tree clean.
