@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-15 (~21:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
+
+**Did.** Attached per STEP 0: checkout arrived shallow and detached, fetch reported a forced update on origin/main (shallow-boundary artifact, confirmed not a real rewrite by inspecting the diff: only log/state files changed, 132 commits fast-forwarded), fetch --unshallow, checkout main, ff-only merge onto origin/main, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md in full (sections 0 through 7), CLAUDE.md, and the real head of NIGHTLY-LOG.md.
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live to full completion myself (waited out a concurrent instance the lock gate correctly detected, pid 683, rather than kill it or treat the wait as a failure): exit 0, every gate passed, 31 warnings, all previously diagnosed (no SSH key for analytics, no Stripe credential, no local `build/heroes/` or `content/book/` source, known deck/card art gaps, 2 narrated-film and Etsy-fee-page checks correctly reported unchecked rather than assumed clear). Re-pulled all 30 open GitHub issues live via the REST API: unchanged roster, every one `decision`-labelled. Read the actual comment bodies on the two most recently updated (#67, #65) rather than trust the update timestamp alone: every comment is from `Klingdom` (this repository's own automated identity, the same one this session posts as), none from Phil. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 44 days of owner silence. `inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked. Last 10 scheduled-workflow runs: all `success`. `owner_notify_claim.py --check`: `sent_at=2026-12-15T15:55:08Z floor_hours=48 elapsed=False`, correctly held, consistent with the standing 48h floor.
+
+**Went well:** confirmed the forced-update fetch message was the known shallow-clone artifact rather than assuming it and moving on, per STEP 0's own warning.
+
+**Did not go well:** nothing new to close; this is another in the same multi-week run of cycles finding the identical exhausted, Phil-gated state (#42/#65/#67's own repetition concern).
+
+**Changing next cycle:** none; no new defect surfaced, so no new gate was written.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). #42's cadence question is still Phil's own unanswered call.
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable. Not notifying Phil: nothing new, 48h floor not elapsed, already sent this period.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~21:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 Previous work finished, reverified fresh rather than cited. Attached clean: checkout arrived shallow and detached, fetch reported a forced update on origin/main (shallow boundary artifact, not a real rewrite), fetch --unshallow, checkout main, ff-only merge onto origin/main, tree clean, no reset or force.
