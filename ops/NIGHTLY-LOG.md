@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 ~04:1x slot: cleaned up a self-caused dirty-tree gate failure, reverified clean, same exhausted Phil-gated state
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
+
+Attached clean, 43 commits fast-forwarded, no reset or force.
+
+Previous work NOT finished on arrival: my own first preflight attempt timed out mid-regeneration, leaving two deck-gallery HTML files and cycle-signal.json dirty, which then FAILed fingerprints, sitemap-lastmod and generator-ownership. Discarded that debris (a killed process, not real work) and reran preflight.py --skip-tests live to full completion: every gate passed, 30 standing warnings, cycle_signal recorded clean.
+
+31 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #65 (44 days). The :40 twin stays self-disabled since 2026-12-13, Phil's one-click fix, not mine. Notify floor: ~36h of 48h, not elapsed.
+
+Not starting anything new; nothing outside the owner-gated queue is unblocked.
+
+Pushed to main: dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-15 (~03:4x slot, hourly routine): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
 
 **Did.** Attached clean per STEP 0: checkout arrived shallow and detached, fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, fast-forwarded 39 commits, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md in full, CLAUDE.md, and the real recent entries of ops/NIGHTLY-LOG.md and CHECKIN-LOG.md.
