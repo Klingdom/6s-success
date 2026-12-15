@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-15 (~18:4x slot): full STEP 0-13 pass, same exhausted Phil-gated state, dashboard regen
+
+**Did.** Attached per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only, 113 commits fast-forwarded, no reset or force, tree clean on arrival. Read GOALS.md, BACKLOG-2026-09-07.md (sections 0 through 7 in full, not a summary), BACKLOG-2026-H2.md's superseded-ordering note, CLAUDE.md, OWNER-ACTIONS.md, and the real head of NIGHTLY-LOG.md.
+
+**Verified, not cited.** preflight.py --skip-tests run live to full completion (backgrounded past the sandbox's foreground limit, polled to real exit): 0 FAIL, 31 standing warnings, all previously diagnosed (no build/heroes/ or content/book/ local source here, no narrated films to check length against captions, known deck/card art gaps). affiliate.py --check: 165 delivered documents carry no affiliate link, every linked page discloses above the link. inbox_agent.py --apply: no mail credential, standing gap, reported unchecked. room_guide_underperformance.py --check-history run fresh: 0 genuine gap rows across every room, every remaining partial carries a prior-mention citation (issue #42 discipline). cold_read_ledger.py --stale: 0. 31 open GitHub issues re-pulled live: unchanged roster, all decision/P0/blocked-on-art, none from Phil; git log --author=phil still 43624a9c1, 2026-11-01, 44 days silent. CI: last 10 scheduled-workflow runs all success. owner_notify_claim --check: elapsed=False, already sent this floor period (15:55Z). Read BACKLOG-2026-09-07.md sections 2-4 line by line: every item is either archived/Done or explicitly Phil-gated (C5 Gemini billing, C6 YouTube OAuth); no unblocked work exists outside the standing queue.
+
+**Went well:** found and committed one real loose end, a mid-run preflight checkpoint file left uncommitted by a prior cycle's timing, rather than leaving it for the next session to rediscover.
+
+**Did not go well:** this cycle again found nothing genuinely new; every operator-actionable lane stays zero-yield and the gap is Phil's own queue, not a missing check.
+
+**Changing next cycle:** none; no new defect surfaced, so no new gate was written.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main. Dashboard regen, this entry. No price/product/page touched; IndexNow not applicable. Not notifying: nothing new, floor not elapsed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~18:1x slot): previous work finished, reverified fresh, same exhausted Phil-gated state
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
