@@ -1,6 +1,6 @@
 {
- "sent_at": "2026-12-13T15:55:00Z",
+ "sent_at": "2026-12-15T15:55:08Z",
  "channel": "push",
- "topic": "routine-self-disabled-by-mistake",
- "note": "Hourly operator cycle 15:4x UTC 2026-12-13. A concurrent PM check-in (the :40 twin itself) tested and found that a routine's own session can self-disable (the platform's own refusal text on editing a sibling said self-disable may still work), and did so to trig_01JCURkStiuxTMyZDNbVGumL by mistake; immediate self-re-enable attempt was refused, confirming it is one-way from the autonomous side. :10 twin (trig_01KYMpAJo7UHBMtUYmqXj25L) and the :43 hourly operator (trig_011oe2y7KR3AiPxUTd6b9P6c) are untouched. Net effect matches issue #42's own recommended cadence reduction, arrived at by accident rather than Phil's click. One-click fix if he wants :40 back: https://claude.ai/code/routines/trig_01JCURkStiuxTMyZDNbVGumL. Full account in OWNER-ACTIONS.md's URGENT heading and ops/NIGHTLY-LOG.md's 2026-12-13 15:4x entries. Unrelated and unchanged: 31 open GitHub issues, all decision/P0/blocked-on-art, none from Phil since #65 (42 days). $0 revenue this month, $19 lifetime."
+ "topic": "standing-queue-reminder",
+ "note": "31 open GitHub issues, all decision/P0/blocked-on-art, none actioned by Phil since issue #69 (last Phil commit 43624a9c1, 2026-11-01, 44 days silent). Cheapest unblocks: #64 (run traffic read, 2 min), #58 (paste Stripe business description, 2 min), #46 (YouTube OAuth, 5 min -> publishes 102 finished videos), #44 (Etsy shop, 40 min), #43 (Amazon KDP, 30 min). $0 revenue this month, $19 lifetime (1 sale). Preflight clean (0 FAIL, 30 standing warnings), all CI green. No new defect this cycle."
 }
