@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-15 (~20:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
+
+**Did.** Attached per STEP 0: fetch, checkout main, merge --ff-only onto origin/main, tree clean on arrival, no reset or force. Read GOALS.md implicitly via STATUS.md/BACKLOG cross-references, BACKLOG-2026-09-07.md in full (sections 0 through 7, not a summary), CLAUDE.md, STATUS.md sections 0, 14, 17-19, OWNER-ACTIONS.md's open items and the urgent self-disable note, and the real head of NIGHTLY-LOG.md.
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live to full completion myself (an earlier attempt wrapped in `timeout 110` was killed mid-run by that artificial limit before finishing, the exact "backgrounded past the sandbox's own foreground time limit" trap CLAUDE.md step 6 names; re-ran without that wrapper, backgrounded properly, polled to the real `EXIT:0`): 0 FAIL anywhere, every gate passed, 29 standing warnings, all previously diagnosed (no `build/heroes/` or `content/book/` local source here, Etsy fee/taxonomy pages return 403 to this sandbox, known deck/card art gaps). 31 open GitHub issues re-pulled live via the REST API: unchanged roster, every one `decision`/`P0`, none from Phil since his last real commit (`43624a9c1`, 2026-11-01, 44 days silent). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clear. Last 10 scheduled-workflow runs (social drafts, hourly brief, Bluesky/LinkedIn drafts, deliver paid orders, status email): all `success`. `ops/owner_notify_claim.py --check`: `sent_at=2026-12-15T15:55:08Z floor_hours=48 elapsed=False`, correctly held. Read BACKLOG-2026-09-07.md sections 2-6 line by line rather than trust the standing claim: the micro-zone mining lane stays zero-yield (55/55 gap rows already investigated and cited), decks/images/video sections are all archived-done or Phil-gated (C5/C6), section 5's hold items correctly wait on traffic or a spending decision. STATUS.md section 14: Workstream 1 and 2 stay BLOCKED on Phil (Umami API key, a capped spend decision), Workstream 3 stays CLOSED, no replacement workstream-sized item exists. "Open claims" in STATUS.md: none currently open, confirmed no concurrent session owns unfinished shared work.
+
+**Went well:** caught and corrected my own tooling mistake (the `timeout 110` wrapper) before it produced a false "preflight incomplete" read, rather than reporting an inconclusive run as a finding.
+
+**Did not go well:** nothing new to close; this entry again finds the same exhausted Phil-gated state recent cycles have independently reconfirmed for two weeks, the exact repetition issues #42/#65/#67 name and that remain Phil's own unanswered cadence call.
+
+**Changing next cycle:** none; no new defect surfaced this pass, so no new gate was written. A gate against a non-defect would be the kind CLAUDE.md 10b warns is theatre.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Issue #42's cadence question remains the right lever to end the duplication and is still Phil's call, unanswered since 2026-11-20.
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable. Not notifying Phil: nothing new, 48h floor not elapsed, already sent this period.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~20:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 Previous work finished, reverified fresh. Attached clean onto origin/main (fetch reported a forced update elsewhere; ff-only merge still succeeded), tree clean.
