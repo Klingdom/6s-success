@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~22:1x slot): previous work finished and reverified fresh; one new-looking warning dug into and confirmed as the designed fallback working
+
+Previous work finished, reverified fresh. Attached clean: shallow/detached arrival, fetch --unshallow, ff-only merge, 134 commits, no reset/force, tree clean.
+
+preflight.py --skip-tests live to full completion (a timeout-wrapped first attempt died mid-run, the known trap; reran backgrounded properly): 0 FAIL, 29 standing warnings. Dug into the one that looked new rather than count it: gate_scheduled_delivery_phase flagged linkedin-drafts.yml's schedule event not firing in 16.4h. Checked GitHub's run history directly: the documented push fallback fired and actually sent, confirmed by a real "advance rotation" commit at 15:25Z today, not just a green run. Not a defect, the designed fallback working.
+
+31 open issues unchanged, all decision/P0/blocked-on-art, none from Phil, 44 days silent. cold_read_ledger --stale: 0. owner_notify_claim --check: elapsed=False, already sent this period.
+
+Not starting anything new; not notifying Phil.
+
+NEXT FOR THE OPERATOR: hold the queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 (~21:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
 
 **Did.** Attached per STEP 0: checkout arrived shallow and detached, fetch reported a forced update on origin/main (shallow-boundary artifact, confirmed not a real rewrite by inspecting the diff: only log/state files changed, 132 commits fast-forwarded), fetch --unshallow, checkout main, ff-only merge onto origin/main, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md in full (sections 0 through 7), CLAUDE.md, and the real head of NIGHTLY-LOG.md.
