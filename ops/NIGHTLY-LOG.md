@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~14:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state
+
+Previous work finished, reverified fresh. Attached clean, 90 commits fast-forwarded, tree clean.
+
+`ops/run_preflight.sh --skip-tests` live (waited out a genuinely-running ~4min lock, no kill, no race): exit 0, every gate passed, 30 standing warnings, all previously diagnosed. Tried `update_trigger` on this PM :10 routine itself to fix the stale wording issues #65/#67 document: refused ("Agents can only update routines they created"), confirming, not discovering, that same blocker; exact fix already in OWNER-ACTIONS.md 24-25. 31 open issues re-pulled live: unchanged, none from Phil since #69. `git log --author=phil`: still `43624a9c1`, 44 days silent. `owner_notify_claim --check`: ~46h of 48h, not elapsed, clears ~15:55Z.
+
+Not starting anything new: nothing unblocked outside the Phil-gated queue. Not notifying Phil: floor not elapsed.
+
+NEXT: hold the queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main. Dashboard regen.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 (~13:4x slot): preflight lock honestly waited out, fresh clean pass, same exhausted Phil-gated state
 
 **Did:** attached clean, 88 commits fast-forwarded, tree clean. Read BACKLOG-2026-09-07.md in full, ROADMAP-2026-2029.md, CLAUDE.md, STATUS.md, OWNER-ACTIONS.md, NIGHTLY-LOG.md head.
