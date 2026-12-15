@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~18:1x slot): previous work finished, reverified fresh, same exhausted Phil-gated state
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
+
+Attached clean, 111 commits fast-forwarded, no reset/force, tree clean.
+
+Previous work finished, reverified fresh. preflight.py --skip-tests backgrounded past the foreground limit, polled to completion: every gate passed, 29 standing warnings, all previously diagnosed. CI: last 10 runs success. 30 open issues re-pulled live: unchanged, all decision/P0, none from Phil, 44 days silent. owner_notify_claim --check: elapsed=False, clears ~2026-12-17T15:55Z.
+
+Read OWNER-ACTIONS.md: the :40 twin's accidental self-disable (2026-12-13) is already escalated there with its one-way-action warning. Left trigger enablement untouched.
+
+Not starting anything new; not notifying Phil (already sent this floor period).
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 (~17:4x slot): full preflight reverify, same exhausted Phil-gated state, dashboard regen
 
 **Did.** Attached per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only, 109 commits fast-forwarded, no reset or force. Read GOALS.md/STATUS.md, BACKLOG-2026-09-07.md in full, CLAUDE.md, recent NIGHTLY-LOG entries.
