@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~16:1x slot): previous work finished; proved a self-inflicted preflight FAIL was not a real defect
+
+Previous work finished, reverified fresh. Attached clean, 102 commits fast-forwarded, tree clean.
+
+First preflight.py --skip-tests was killed by this sandbox's timeout mid-run, interrupting gate_etsy_pdfs_current's own non-deterministic re-render before its restore ran, leaving 2 files dirty and 2 gates FAILing inconclusively, its own documented failure mode. Restored both with git checkout, reran clean: 0 FAIL, 29 standing warnings. Proved the FAIL was self-inflicted rather than claiming it.
+
+31 issues unchanged, none from Phil since #69, 44 days silent. Backlog sections 2-4 still zero-yield except C6. Notify floor just reset at 15:55Z, not re-elapsed.
+
+Not starting anything new; not notifying again this cycle.
+
+NEXT FOR THE OPERATOR: hold the queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Same cycle, continued: 48h notify floor cleared at 15:55Z, claimed and pushed to Phil
 
 The 15:4x cycle above logged the floor as not-yet-elapsed at 15:52. It cleared two minutes later, still inside the same run. Ran `owner_notify_claim.py --claim` (not just `--check`): no concurrent claim raced it, the write committed and pushed clean (`d8bc793e8`). Sent the push: 31 open issues, oldest unactioned since #69 (44 days), the five cheapest unblocks by name (#64, #58, #46, #44, #43), $0/$19 revenue, preflight/CI clean. This is a scheduled reminder on the 48h cadence, not a new finding; nothing in the underlying state changed from the reverification already logged below.
