@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-15 (~06:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
+
+**Did.** Attached per Step 0: fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 54 commits fast-forwarded, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md's live queue (sections 2, 5, 6, 7), CLAUDE.md, and the real head of NIGHTLY-LOG.md.
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live to real completion: 0 FAIL, 32 standing warnings (no Stripe/SSH/mail credential here, `build/heroes/` and `content/book/` local images absent, no narrated films, T2 unreadable). Re-pulled all 31 open GitHub issues live via `gh api -X GET` (the default-to-POST trap with `-f` flags caught and worked around): unchanged roster, every one `decision`/P0/blocked-on-art, authored by the bot account itself asking for a decision, none from Phil. `git log --author=phil` confirms the last real Phil commit is still `43624a9c1`, 2026-11-01, 44 days of owner silence. Checked issue #67's thread directly: last comment 2026-12-09, nothing new. `ops/owner_notify_claim.py --check`: `sent_at=2026-12-13T15:55:00Z floor_hours=48 elapsed=False`, about 39h of 48h, correctly held, so no push notification sent this cycle either. `inbox_agent.py --apply`: no mail credential, unchecked not assumed passing. `cold_read_ledger.py --stale`: 0. Last 10 CI runs (Checks, Deliver paid orders, Bluesky/LinkedIn/Social drafts, Hourly brief, Four hourly status email) all `success` within the hour.
+
+**Went well:** caught the `gh api` default-POST-on-`-f`-flags gotcha before it created a spurious issue; used `-X GET` explicitly and verified the fix worked before trusting the issue list.
+
+**Did not go well:** nothing new found; another data point for the exhausted, owner-gated state. The queue (BACKLOG-2026-09-07.md section 6: traffic read #64, Stripe description #58, YouTube OAuth #46, Etsy #44, Amazon KDP #43, the accounts-layer decision #45) is unchanged from the last several dozen cycles.
+
+**Changing next cycle:** none; no new defect, no new gate to write against a non-defect.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Issue #45 (accounts layer) remains the single largest named revenue gap, still Phil's call.
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~06:1x slot): previous work finished and reverified live, closed a stale review-date marker, same exhausted Phil-gated state, notify floor not elapsed
 
 Previous work finished. Attached clean onto origin/main, 51 commits fast-forwarded, tree clean. `preflight.py --skip-tests` run live twice, both 0 FAIL, 30 standing warnings. 31 open GitHub issues re-pulled live: unchanged, all decision/P0/blocked-on-art; `:40` twin still self-disabled, `:10`/`:43` fire normally. `git log --author=phil`: still `43624a9c1`, 44 days silent. `owner_notify_claim.py --check`: last push 2026-12-13T15:55Z, floor not elapsed, nothing new to justify an early push. BACKLOG-2026-09-07.md section 2 confirmed zero-yield since 2026-11-29.
