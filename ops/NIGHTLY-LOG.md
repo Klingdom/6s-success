@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~20:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+Previous work finished, reverified fresh. Attached clean onto origin/main (fetch reported a forced update elsewhere; ff-only merge still succeeded), tree clean.
+
+preflight.py --skip-tests live to full completion: every gate passed, 31 standing warnings, all previously diagnosed. Committed the interim cycle-signal.json checkpoint. 31 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil, 44 days silent. CI: last 15 runs success. inbox_agent: no mail credential, unchecked. cold_read_ledger --stale: 0. owner_notify_claim --check: elapsed=False, already sent this floor period.
+
+Not starting anything new: nothing genuinely unblocked outside the Phil-gated queue. Not notifying: nothing new, floor not elapsed.
+
+NEXT FOR THE OPERATOR: hold the queue, cheapest first: #64, #58, #46, #44, #43.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 (~19:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
 
 **Did.** Attached per STEP 0: unshallow, checkout main, merge --ff-only, 121 commits fast-forwarded, no reset/force, tree clean. Read GOALS.md, BACKLOG-2026-09-07.md sections 0-2, CLAUDE.md, STATUS.md, and the real head of NIGHTLY-LOG.md.
