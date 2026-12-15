@@ -958,8 +958,8 @@
     },
     "mailer.py": {
       "status": "clean",
-      "date": "2026-10-14",
-      "note": "third-pass cold read, 2026-10-14 scheduled operator cycle: re-read in full, checked callers (service_orders.py, send_questions.py, status_report.py, send_brief.py). No defect."
+      "date": "2026-12-15",
+      "note": "Re-verified 2026-12-15 after the SMTP-disconnect retry fix (c5176c63c): one retry after 5s on SMTPServerDisconnected/SMTPConnectError/ConnectionError/TimeoutError, raises the last error if both attempts fail, no credential printing, context manager used correctly. Already proven live: the failed 12:01 UTC owner-questions-email job was re-run and completed."
     },
     "mcp/server.py": {
       "status": "clean",

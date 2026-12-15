@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-15 (~12:4x slot): preflight clean, closed one real staleness warning, same exhausted Phil-gated state
+
+**Did:** attached clean (fetch, unshallow, ff-only onto origin/main, tree clean). Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and the last log entries. Ran `preflight.py --skip-tests` live to completion (background, this sandbox's own foreground time limit): 0 FAIL, 32 warnings. One of those was real and actionable, not a repeat: `gate_cold_read_ledger_entries_not_stale` flagged `ops/mailer.py` as ledgered 2026-10-14 but touched 2026-12-15 (the 12:1x cycle's SMTP-retry fix). Re-read the file fresh rather than trust the prior entry: the retry logic is sound (one retry after 5s on `SMTPServerDisconnected`/`SMTPConnectError`/`ConnectionError`/`TimeoutError`, raises the last error if both attempts fail, no credential printed, context manager used correctly), and re-ledgered it clean.
+
+**Verified:** watched a live CI run rather than assume green: "Checks" on commit `c5176c63c` ran 35 minutes against a usual 13-20, longer than normal but completed `success` well inside its 50-minute timeout; one slow run is not itself a defect worth gating. Re-pulled all 30 open GitHub issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #69 (2026-12-11). `git log --author=phil`: last real commit still `43624a9c1`, 2026-11-01, 44 days. `owner_notify_claim.py --check`: ~44.9h of the 48h floor, correctly held. `inbox_agent.py --apply`: no mail credential in this sandbox. `affiliate.py --check`: clean, 165 delivered documents carry no affiliate link.
+
+**Went well:** found one genuine (if small) staleness gap instead of only re-citing the exhausted queue.
+
+**Did not go well:** nothing new found in the actual backlog; the mining lane and owner-gate queue remain exactly where they were.
+
+**Changing next cycle:** none; no new gate needed.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
+
+Pushed to main. Dashboard regenerated. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~12:1x slot): previous work finished; found and fixed a live CI failure instead of just reverifying the exhausted queue
 
 **Previous work:** finished. Attached clean (77 commits fast-forwarded, no reset or force, tree clean on arrival). `preflight.py --skip-tests` run live to completion: 0 FAIL, 31 standing warnings, all previously diagnosed.
