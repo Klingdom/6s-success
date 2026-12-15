@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~23:1x slot): previous work finished and reverified fresh live; closed one genuinely stale cold-read ledger entry
+
+Previous work finished, reverified fresh rather than cited. Attached clean: checkout arrived shallow and detached, fetch reported a forced update on origin/main (the known shallow-boundary artifact, confirmed not a real rewrite), fetch --unshallow, checkout main, ff-only merge onto origin/main, 138 commits fast-forwarded, no reset or force, tree clean on arrival.
+
+Ran `python ops/preflight.py --skip-tests` live to full completion myself: 0 FAIL, every gate passed, 32 warnings, all previously diagnosed (no Stripe/SSH/mail credential here, `build/heroes/` and `content/book/` local source unreachable, known deck/card art gaps, this sandbox could not reach `6s-success.com`). Re-pulled all 31 open GitHub issues live via the REST API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Checked the two most recently updated (#69, #67) directly rather than trust `updated_at`: #69 has no comments at all; #67's last comment (2026-12-09) is this routine's own, confirming it already tried the self-service route on this exact trigger (`trig_01KYMpAJo7UHBMtUYmqXj25L`) and the platform refused it outright, so the owner action is genuinely the only path. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 44 days silent. `owner_notify_claim.py --check`: `elapsed=False`, correctly held.
+
+**The actual finding.** `ops/cold_read_ledger.py --stale` found one real staleness: `ops/preflight.py` was ledgered clean on 2026-12-14, but the prior (22:4x) cycle's own `ba05e55b3` commit touched it afterward (the push-fallback exclusion regex for `gate_nightly_log_notification_claim_verified`). Read that diff directly rather than trust the authoring cycle's own clean claim: scoped to the exact ambiguity found live, word-boundary matched against five named CI nouns, a regression test added with fail-then-pass proved. No defect found; re-ledgered clean at 2026-12-15. `--stale` now reports 0.
+
+Not starting anything new: all 31 open items are decision-labelled and Phil-gated, confirmed not merely asserted; nothing unblocked and task-sized exists outside that queue. Not notifying Phil: no new P0, no CI failure, no Phil reply, 48h notify floor not elapsed.
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Issue #42's cadence question remains Phil's own unanswered call.
+
+Pushed to main. `ops/cold-read-ledger.json`, `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 (~22:4x slot): found and gated a real false-positive in the own-process gate the prior cycle had worked around by hand
 
 **Did.** Attached per STEP 0: checkout arrived shallow and detached, fetch --unshallow, checkout main, ff-only merge onto origin/main, 136 commits fast-forwarded, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md in full (sections 0-7), CLAUDE.md, STATUS.md, and the real head of NIGHTLY-LOG.md (the 22:1x PM check-in that had just dug into one warning by hand).

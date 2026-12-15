@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-14",
-      "note": "2026-12-14 ~22:4x: cold-read the 7ed860491 diff (regex seconds-optional widening for notification-claim gate). Scoped, documented, regression test added; no concern."
+      "date": "2026-12-15",
+      "note": "PM check-in ~23:1x: cold-read the ba05e55b3 diff (push-fallback exclusion regex added to _sentence_claims_fresh_notification_sent, case 16 test added, fail-then-pass proved by the authoring cycle). Scoped to the exact ambiguity found live, word-boundary matched, does not widen beyond the five named CI nouns. No defect found."
     },
     "prerender_shop.py": {
       "status": "clean",
