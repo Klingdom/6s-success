@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~21:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+Previous work finished, reverified fresh rather than cited. Attached clean: checkout arrived shallow and detached, fetch reported a forced update on origin/main (shallow boundary artifact, not a real rewrite), fetch --unshallow, checkout main, ff-only merge onto origin/main, tree clean, no reset or force.
+
+Ran preflight.py --skip-tests live to full completion myself: 0 FAIL, every gate passed, 30 warnings, all previously diagnosed (no Stripe/SSH credential here, affiliate T2 unreadable, build/heroes/ and content/book/ unreachable from this sandbox, known deck/page art gaps, hooks-enabled self-corrected). Re-pulled all 31 open GitHub issues live via the REST API: unchanged roster, every one labelled decision, none from Phil. git log --author=phil confirms the last real Phil commit is still 43624a9c1, 2026-11-01, 44 days of owner silence. Checked the last comment on every open decision issue directly: all from Klingdom (this routine), none from Phil. Last 10 CI runs: all success. owner_notify_claim.py --check: sent_at=2026-12-15T15:55:08Z, elapsed=False, correctly held. Confirmed via list_triggers that the :40 PM twin stays disabled exactly as OWNER-ACTIONS.md already records (one-way, Phil's own click needed); nothing new there.
+
+Not starting anything new: all 31 open items are decision-labelled and Phil-gated; nothing unblocked and workstream- or task-sized exists outside that queue. Not notifying Phil: no new P0, no CI failure, no Phil reply, 48h notify floor not elapsed.
+
+Pushed to main. ops/cycle-signal.json checkpoint, dashboard regen, this entry.
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 (~20:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
 
 **Did.** Attached per STEP 0: fetch, checkout main, merge --ff-only onto origin/main, tree clean on arrival, no reset or force. Read GOALS.md implicitly via STATUS.md/BACKLOG cross-references, BACKLOG-2026-09-07.md in full (sections 0 through 7, not a summary), CLAUDE.md, STATUS.md sections 0, 14, 17-19, OWNER-ACTIONS.md's open items and the urgent self-disable note, and the real head of NIGHTLY-LOG.md.
