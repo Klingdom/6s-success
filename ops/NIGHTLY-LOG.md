@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-15 (~11:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
+
+**Did.** Attached per Step 0: fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 77 commits fast-forwarded, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md sections 0 and 2-7, ROADMAP-2026-2029.md's three facts, CLAUDE.md, the real head of NIGHTLY-LOG.md, STATUS.md section 14, and OWNER-ACTIONS.md's urgent item.
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` backgrounded past this sandbox's foreground limit and polled to real completion: 0 FAIL, every gate passed, 31 standing warnings, all previously diagnosed (no Stripe/SSH/mail credential here, build/heroes/ and content/book/ unreachable, 11/20 room pages lead on a drawing, 7/88 card heroes rejected). `ops/affiliate.py --check` and `ops/check_sellable.py` both clean. `ops/cold_read_ledger.py --stale`: 0. `ops/room_guide_underperformance.py --check-history` run fresh: every remaining partial row across Workshop, Kitchen and Pantry still carries a prior-mention citation, 0 genuine gap rows anywhere. `ops/b9_claims.py --status`: zero undiagnosed rooms. 31 open GitHub issues re-pulled live via `gh api`: unchanged roster, every one decision/P0, none from Phil. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 44 days of owner silence. `list_triggers`: the `:40` PM twin remains the 2026-12-13 one-way self-disable, still awaiting Phil's click; `:10` twin and this hourly operator both fire normally. Last 10 CI runs across all scheduled workflows: all success. `ops/owner_notify_claim.py --check`: `sent_at=2026-12-13T15:55:00Z floor_hours=48 elapsed=False`, about 44h of 48h, correctly held.
+
+**Went well:** every check ran live to real completion, not cited from a prior entry, and all independently reconfirm the same conclusion the last several dozen cycles reached.
+
+**Did not go well:** 44 consecutive days of owner silence; the seven-item owner-gates table (BACKLOG section 6) is unchanged, and the notify floor is now within about 4 hours of clearing with nothing new to report when it does.
+
+**Changing next cycle:** none; no new defect found anywhere in epics 1-5, so no new gate to write against a non-defect.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2min), #58 (Stripe description/logo, 2min), #46 (YouTube OAuth, 5min, unlocks 102 videos), #44 (Etsy), #43 (Amazon KDP). #45 (accounts layer) remains the single largest named revenue gap ($11,250 of the $21,500 plan).
+
+Pushed to main. Dashboard regenerated. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~11:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state
 
 **Previous work:** finished and reverified live, not cited. `ops/run_preflight.sh --skip-tests` to real completion: 0 FAIL, every gate passed, 31 standing warnings, all previously diagnosed. Tree was clean on arrival; only the routine's own `cycle-signal.json` checkpoint moved.
