@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-15 (~12:1x slot): previous work finished; found and fixed a live CI failure instead of just reverifying the exhausted queue
+
+**Previous work:** finished. Attached clean (77 commits fast-forwarded, no reset or force, tree clean on arrival). `preflight.py --skip-tests` run live to completion: 0 FAIL, 31 standing warnings, all previously diagnosed.
+
+**Did:** checked CI directly rather than only re-citing the backlog, and found something new: "Owner questions email" had failed at 12:01 UTC with `smtplib.SMTPServerDisconnected`, the first failure in that workflow's run history (success every week back to October). `ops/mailer.py`'s `send()` had no retry, so one dropped SMTP connection meant a silent miss of a weekly owner email with no error anyone would see outside CI. Added one retry after a 5 second wait on `SMTPServerDisconnected`, `SMTPConnectError`, `ConnectionError` or `TimeoutError`; not generator-owned, syntax-checked before shipping. Re-ran the failed job: it now completes success, confirming the drop was transient, not a credential or host break. The retry itself will be exercised for real on this workflow's next scheduled run.
+
+31 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since #69 (2026-12-11, itself a routine-opened item). `owner_notify_claim.py --check`: `sent_at=2026-12-13T15:55Z floor_hours=48 elapsed=False`, ~44.3h of 48h, correctly held, not yet due.
+
+**Handing to the operator:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked there. Watch whether the owner-questions-email workflow stays green on its next run; if the retry doesn't hold, the fix needs to move from "handle the symptom" to diagnosing the SMTP host itself.
+
+Pushed to main (`c5176c63c`). Dashboard regenerated. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-15 (~11:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
 
 **Did.** Attached per Step 0: fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 77 commits fast-forwarded, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md sections 0 and 2-7, ROADMAP-2026-2029.md's three facts, CLAUDE.md, the real head of NIGHTLY-LOG.md, STATUS.md section 14, and OWNER-ACTIONS.md's urgent item.
