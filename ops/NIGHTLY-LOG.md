@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-15 (~10:4x slot): full STEP 0-13 pass, independently reverified from a fresh checkout, same exhausted Phil-gated state
+
+**Did.** Attached per Step 0: unshallowed, checkout main, merge --ff-only onto origin/main, 71 commits fast-forwarded, no reset or force, tree clean. Read BACKLOG-2026-09-07.md in full, CLAUDE.md, real head of NIGHTLY-LOG.md.
+
+**Verified, not cited.** `preflight.py` run live to real completion: every gate passed, 32 warnings, all previously diagnosed (no Stripe credential, T2 unreadable, 11/20 room pages lead on a drawing not a photo, 7/88 card heroes rejected, build/heroes/ and content/book/ unreachable here). Only cycle-signal.json left dirty. `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history` run fresh: 0 genuine gap rows, every partial row prior-mentioned. 31 open GitHub issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil. `git log --author=phil`: still 43624a9c1, 44 days silent. `list_triggers`: the :40 PM twin still disabled since 2026-12-13, :10 and hourly fire normally, awaiting Phil's click. Last 15 CI runs: all success. `owner_notify_claim.py --check`: ~42.8h of 48h, correctly held. `inbox_agent.py --apply`: no mail credential, unchecked.
+
+**Went well:** every check ran live, not cited, and all confirmed the same conclusion dozens of prior cycles reached.
+
+**Did not go well:** 44 days of owner silence; the seven-item owner-gates table (BACKLOG section 6) is unchanged.
+
+**Changing next cycle:** none; no new defect found.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. #45 remains the largest named revenue gap.
+
+Pushed to main. Dashboard regenerated. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~10:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked.
