@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-15 (~23:4x slot): full reverification, same exhausted Phil-gated state, nothing newly unblocked
+
+**Did.** Attached per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only onto origin/main, clean fast-forward, no reset or force. Read GOALS.md, BACKLOG-2026-09-07.md, CLAUDE.md and the real last entries of ops/NIGHTLY-LOG.md.
+
+**Verified, not cited.** preflight.py --skip-tests run live to full completion (backgrounded past the foreground limit, queued behind a concurrent session's own run on pid 1019 rather than racing it): 0 FAIL, 31 warnings, all previously diagnosed. cold_read_ledger.py --stale: 0. inbox_agent.py --apply: no mail credential, unchecked not assumed clean. owner_notify_claim.py --check: elapsed=False, ~7.8h of the 48h floor. 30 open GitHub issues re-pulled live, unchanged, all decision/P0/blocked-on-art; git log --author=phil still 43624a9c1, 2026-11-01, 44 days silent. Read #67 and #69 directly: both already fully actioned on the repo side, waiting only on Phil's own two-minute paste into live Routines and two NPM panel toggles, neither reachable from any sandbox. CI: all seven scheduled workflows success within the hour.
+
+**Went well:** every check ran live; queued behind the concurrent preflight instead of forcing a duplicate.
+
+**Did not go well:** this cycle substantially duplicates the 23:1x PM check-in from the same hour, the repetition issue #42 names and #67 is trying to fix; #67 still needs Phil's paste.
+
+**Changing next cycle:** none; no new defect, no new gate.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #67, #69, #46, #44, #43. Nothing newly unblocked; not notifying Phil (floor not elapsed, nothing new).
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-15 (~23:1x slot): previous work finished and reverified fresh live; closed one genuinely stale cold-read ledger entry
 
 Previous work finished, reverified fresh rather than cited. Attached clean: checkout arrived shallow and detached, fetch reported a forced update on origin/main (the known shallow-boundary artifact, confirmed not a real rewrite), fetch --unshallow, checkout main, ff-only merge onto origin/main, 138 commits fast-forwarded, no reset or force, tree clean on arrival.
