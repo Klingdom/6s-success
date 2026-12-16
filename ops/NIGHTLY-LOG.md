@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-16 (~22:4x slot): full STEP 0-13 pass, preflight run to real completion rather than cited, same exhausted Phil-gated state
+
+**Did.** Attached clean per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only, 19 commits fast-forwarded, no reset or force. Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the real last four NIGHTLY-LOG.md entries.
+
+**Verified, not cited.** `python ops/preflight.py` (the full gate, not --skip-tests) run live to real completion, backgrounded past this sandbox's own foreground time limit rather than killed and trusted partway through: every gate passed, 0 FAIL, 28 warnings, all previously-named classes (no Stripe/SSH/mail credential here, affiliate T2 not evaluated, no narrated films in this sandbox, 11 of 20 room pages still leading on a diagram instead of a photograph, 7 of 88 card heroes rejected). One line in the run looked like a hang rather than progress for several minutes (`test_audit_catalog.py`, test 9 of 509, stuck at 0 CPU) and was checked rather than assumed stuck: the file's own docstring documents a lock-staleness test bounded by a real `STALE_AFTER`-scale sleep, the subprocess was alive and sleeping, not hung, and it completed normally once that bound passed. Also ran independently this cycle rather than only inside preflight: `check_urls.py` (236/236 sitemap URLs resolve), `audit_pages.py` (241 pages, 0 findings), `check_sellable.py` (124 of 126 buyable products in Stripe with delivery, the other 2 are person-delivered services), `affiliate.py --check` (165 delivered documents carry no affiliate link, every linked page discloses above the links), `cold_read_ledger.py --stale` (0 stale), `room_guide_underperformance.py --check-history` (0 genuine gap rows across all 20 rooms, every remaining partial row still carries a prior-mention citation). `git log 9fa9279fb..HEAD -- site/ Dockerfile` is empty: 0 commits pending against the last confirmed deployed build. Re-pulled all 31 open GitHub issues live via the REST API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil. `ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. `ops/owner_notify_claim.py --check`: last sent 2026-12-15T15:55:08Z, floor_hours=48, elapsed=False.
+
+**Went well:** did not fabricate work against an exhausted mining lane, and did not mistake a legitimately slow test for a hung one without checking its own code first.
+
+**Did not go well:** the full (non-`--skip-tests`) preflight run took long enough that it had to be backgrounded and polled rather than run to completion in a single foreground call; this is the same shape several recent cycles have already hit and worked around the same way, not a new defect.
+
+**Changing next cycle:** nothing new; the standing Phil-gated queue (cheapest first: #64 traffic read, #58 Stripe branding, #46 YouTube OAuth, #44 Etsy, #43 Amazon KDP) is unchanged and this cycle found no genuinely new item below it. Phil's own commit this morning (`bf36e65af`, pausing the hourly-brief status emails) was already actioned by an earlier cycle today; nothing further needed on it.
+
+**Next:** hold the Phil-gated queue; no push notification sent (nothing new, notify floor not elapsed, and Phil explicitly asked today to reduce this exact kind of noise).
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-16 (~22:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, not notifying Phil
 
 Attached clean onto origin/main, ff-only, 15 commits fast forwarded, unshallowed, tree clean on arrival.

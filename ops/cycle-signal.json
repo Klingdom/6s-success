@@ -1,8 +1,8 @@
 {
   "combined_hash": "8ad7769e4f69e3374f6845dc3deff4568d11bf281e019339de9a1f00b7134dee",
-  "git_head": "57577aef60613a0cfb30abed140828e3907df0a5",
-  "note": "partial pass: every gate before gate_tests passed, gate_tests and everything after it not reached this run (cycle_signal checkpoint, not a full preflight pass), git HEAD 57577aef60",
-  "recorded_at": "2026-12-16T22:56:40Z",
+  "git_head": "5ab10dfcf3a13471a60c83a05c04205078fb6164",
+  "note": "auto-recorded by preflight.py's own clean completion, git HEAD 5ab10dfcf3",
+  "recorded_at": "2026-12-16T23:07:14Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "423164008651a5fd9c183c5a131b7a01a9f5e788f709bffa9aa272d5eeb42371",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",
