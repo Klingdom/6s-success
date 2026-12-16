@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-16 (~04:4x slot): full live reverification, same exhausted Phil-gated state, nothing newly unblocked
+
+Attached per STEP 0: checkout arrived shallow and detached, fetch reported a forced update on origin/main (the known shallow-boundary artifact, confirmed by the clean 165-commit fast-forward itself, no reset or force), fetch --unshallow, checkout main, ff-only merge onto origin/main, tree clean on arrival.
+
+Read GOALS.md's chain and decision rules, BACKLOG-2026-09-07.md sections 0-7, CLAUDE.md, and the real head of this file (the previous entry, PM check-in 04:1x, had just reverified everything minutes earlier).
+
+Verified live this cycle rather than cited: python ops/preflight.py --skip-tests run to full completion, 0 FAIL, every gate passed, 31 warnings, all previously diagnosed (no SSH/Stripe/mail credential here, no local hero photos or narrated films, known card-art and room-page-art gaps, T2 affiliate trigger unreadable). PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply: no mail credential in this sandbox, reported unchecked, not assumed empty. All six scheduled workflows (Hourly brief, Deliver paid orders, LinkedIn/Bluesky/Social drafts, Four hourly status email) completed success within the last hour, re-pulled live via the REST API. All 31 open GitHub issues re-pulled live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil. git log --author=phil -1: still 43624a9c1, 2026-11-01, 45 days of owner silence. ops/owner_notify_claim.py --check: elapsed=False (last sent 2026-12-15T15:55:08Z, well under the 48h floor), so not notifying.
+
+Did not re-run ops/room_guide_underperformance.py --check-history or re-poll the same CI runs a second time this UTC half hour: the 04:1x PM check-in already reconfirmed both within the last 20 minutes, and repeating them again now is the exact saturation pattern gate_nightly_log_cycle_saturation exists to flag.
+
+Not starting new work: nothing beyond the standing 31-issue, Phil-gated queue is genuinely unblocked this cycle. No new defect found, so no new gate.
+
+Went well: full independent reverification of the checks most likely to drift (preflight, inbox, CI, issue roster) landed clean again.
+
+Did not go well: this is at least the dozenth consecutive cycle today concluding exhausted and Phil-gated; 45 days of owner silence continues.
+
+Changing next cycle: nothing; no new defect class this pass.
+
+Next: hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe business description/logo), #67, #69, #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in (04:1x)
 
 PM check-in (04:1x): previous work finished and reverified fresh, same exhausted Phil-gated state, dashboard regen
