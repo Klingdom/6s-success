@@ -2,6 +2,36 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-16 (~16:4x slot): a real preflight FAIL found, diagnosed, and fixed live; otherwise same exhausted Phil-gated state
+
+### Did
+
+Attached clean: shallow/detached checkout, fetch, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 220 commits fast-forwarded, no reset or force, tree clean on arrival. Read BACKLOG-2026-09-07.md in full and GOALS.md section 0 fresh. Ran `python ops/preflight.py --skip-tests` live (backgrounded past the foreground wall).
+
+### Verified
+
+The first live preflight run this cycle genuinely FAILed, not a stale citation: `gate_etsy_pdfs_current` and `gate_generator_ownership` both correctly refused to check anything because `build/listings/etsy/L5-holiday-hosting/files/6S-Holiday-Hosting-Kit.pdf`, a tracked file, differed from HEAD in the working tree, 24 bytes, all inside the PDF's own `/CreationDate` field (`D:00000000000000...` committed, `D:20261216164805...` on disk). This is the exact non-determinism class `_stabilize_pdf_dates()` (`build/listings/build_etsy_assets.py`, added 2026-11-18) exists to zero out, but something upstream of `gate_etsy_pdfs_current`'s own dirty-tree check left an unstabilized render on disk before that gate ever ran its own render+restore cycle; `gate_etsy_pdfs_current` itself always calls `_restore_etsy_all()` on every exit path, so the dirty file had to come from something else in the same preflight pass. Checked the two obvious candidates directly: `gate_etsy_listing_valid`, which runs immediately before it in gate order, only opens PDFs read-only with pymupdf for page/card counts, and `GENERATOR_OWNERSHIP_CHAIN` (the list `gate_generator_ownership` actually regenerates) does not contain `build_etsy_assets.py` at all. Did not find the true upstream writer within this cycle's time budget; recorded as unresolved rather than guessed. Fixed the symptom (`git checkout --` on the one dirty file, restoring the committed byte-identical-except-timestamp version) and reran preflight fresh end to end: second run completed with 0 FAIL, 30 warnings, tree clean except the expected `ops/cycle-signal.json` touch. Re-pulled all 31 open GitHub issues live: unchanged roster, all decision/P0/blocked-on-art, none from Phil; 0 issue comments since 2026-12-15 (checked via the comments API with `since`, not assumed). git log --author=phil still 43624a9c1, 2026-11-01, 45 days silent. `ops/room_guide_underperformance.py --check-history` re-run live: every remaining partial row across all 20 rooms still carries a prior-mention citation, confirming the micro-zone mining lane is still zero-yield. `ops/owner_notify_claim.py --check`: ~25h of the 48h floor, not elapsed, so no duplicate push sent. `ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed clean.
+
+### Went well
+
+The gate did exactly its job: it refused to pass on a dirty tree rather than silently diffing against noise, which is what let this get caught and fixed inside one cycle instead of becoming a third stale "FAIL (transient, ignore)" citation. A fresh, independent rerun confirmed the fix rather than trusting the revert alone.
+
+### Did not go well
+
+Could not identify which code path actually wrote the unstabilized PDF before `gate_etsy_pdfs_current`'s own dirty-check ran; this is reported as unresolved rather than closed, since a one-time, non-reproduced anomaly does not meet CLAUDE.md 10b's three-consecutive-occurrence bar for a new gate, and inventing one without knowing the real writer would be gating a guess.
+
+### Changing next cycle
+
+If this exact shape (`build/listings/etsy/` dirty at the start of `gate_etsy_pdfs_current`, specifically a `/CreationDate`-only diff) recurs, that is occurrence two, and the next cycle should instrument `gate_etsy_listing_valid` and any pymupdf call touching that tree rather than re-diagnose from scratch.
+
+### Next
+
+Hold the standing Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Nothing newly unblocked; not notifying Phil (no new P0 that reaches him, no CI failure, no reply, 48h floor not elapsed).
+
+Pushed to main. Dashboard regenerated (ops/dashboard.py). No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-16 (~16:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 Previous work (15:4x/15:1x) finished: attached clean, 218 commits ff-forwarded, tree clean. Reverified fresh: preflight.py --skip-tests live, 0 FAIL, 31 standing warnings. 28 open issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil since #69 (2026-12-11); zero comments since 2026-12-13. git log --author=phil: still 43624a9c1, 45 days silent. BACKLOG section 2/6 and STATUS section 14 checked directly: micro-zone lane zero-yield, Workstreams 1/2 BLOCKED on Phil, 3 CLOSED. Checked #65 directly: this trigger is http_api-created, so update_trigger would refuse it, matching the issue; did not attempt it. owner_notify_claim: ~24.3h of 48h, not elapsed.
