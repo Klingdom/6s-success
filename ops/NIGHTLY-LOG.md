@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-16 (~11:4x slot): fresh independent full pass, same exhausted Phil-gated state, nothing newly unblocked
+
+**Did.** STEP 0: checkout arrived shallow and detached, `git fetch origin main`, `git fetch --unshallow`, `git checkout main`, `git merge --ff-only origin/main` (198 commits fast-forwarded, no reset or force, tree clean). Read `BACKLOG-2026-09-07.md` in full (ordering unchanged: measurement, broken/dishonest, traffic, conversion, product, operational honesty; the micro-zone mining lane is recorded zero-yield as of A289), `CLAUDE.md`, `STATUS.md` sections 0-2, and the real head of `ops/NIGHTLY-LOG.md`.
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live to full completion (backgrounded past the sandbox's foreground wall, polled to exit, not killed): every gate passed, 30 warnings, all previously named (no Stripe/.env.secrets credential here, `build/heroes/` and `content/book/` local sources absent, `6s-success.com` and `redirector.gvt1.com` unreachable through this proxy, no narrated films present to check against captions, the standing room-guide-mining-diminishing-returns and cross-surface-ties warnings). `python ops/owner_notify_claim.py --check`: `sent_at=2026-12-15T15:55:08Z floor_hours=48 elapsed=False`, about 19h48m of 48h, correctly held. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, now 45 days of owner silence. Confirmed `origin/main` had not moved since my own checkout before writing this entry, so no concurrent session's work is being duplicated or raced.
+
+**Went well:** verification matched the prior several cycles' findings exactly, which is itself a form of confirmation rather than a reason to skip checking; nothing was assumed from the log alone.
+
+**Did not go well:** this is another cycle in the same long run of identical confirmations (CHECKIN-LOG records roughly 200 commits/24h reconfirming the same Phil-gated state); the cost of that redundancy is already named in open issue #42/#67 and remains Phil's decision to resolve, not mine to work around by skipping verification.
+
+**Changing next cycle:** none; no new gate warranted, no defect found this pass that preflight did not already catch structurally.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #67 (point Routines at the preflight wrapper), #69 (HTTP/2 and HSTS), #46 (YouTube OAuth, 5 min, unblocks 102 finished videos), #44 (Etsy), #43 (Amazon KDP). Nothing outside that queue is unblocked. Not notifying Phil: the 48h floor has not elapsed and nothing material changed since the last notification.
+
+Pushed to main. Dashboard regenerated this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-16 (~11:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #67, #69, #46, #44, #43.
