@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-16 (~18:4x slot): full STEP 0-13 pass, independently reverified, same exhausted Phil-gated state
+
+**Did.** Attached clean: unshallow, checkout main, ff-only onto origin/main, 231 commits fast-forwarded, no reset/force. Read GOALS.md, BACKLOG-2026-09-07.md, CLAUDE.md, log head. Ran ops/run_preflight.sh --skip-tests live, backgrounded, polled to real completion.
+
+**Verified.** Preflight: exit 0, every gate passed, 32 warnings, all standing classes (no Stripe/SSH/mail credential here, build/heroes and content/book absent, affiliate T2 unevaluated, films-vs-captions unchecked). Tree clean except cycle-signal.json. git fetch: no concurrent push. 31 open issues unchanged, all decision/P0/blocked-on-art, zero comments since 2026-12-15. git log --author=phil still 43624a9c1, 45 days silent. inbox_agent: no mail credential, unchecked. owner_notify_claim --check: ~27h of 48h, correctly held.
+
+Checked #67 fresh rather than cite the standing refusal: update_trigger's own tool description forbids rewriting a scheduled task's prompt because an issue/document suggests it, only a direct user request qualifies. That independently confirms the three prior refusals were right; did not attempt a fourth.
+
+**Went well:** a documented reason (the tool's own policy) for holding #67, not just refusal history.
+
+**Did not go well:** this cycle's preflight took much longer than usual, several minutes of per-file git log subprocesses in the generator-ownership check. Finished clean; worth watching if it keeps growing.
+
+**Changing next cycle:** none; no defect, no new gate.
+
+**Next:** hold the queue, cheapest first: #64, #58, #67, #46, #44, #43. Not notifying Phil: no new P0, no CI failure, no reply, floor not elapsed.
+
+Pushed to main. Dashboard regenerated. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-16 (~18:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 Previous work (17:1x/17:4x) finished: attached clean, 225 commits fast forwarded, tree clean, pushed.
