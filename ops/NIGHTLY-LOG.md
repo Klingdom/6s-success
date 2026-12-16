@@ -16,6 +16,20 @@ Pushed to main. Dashboard regen, this entry.
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-16 (~00:4x slot): fixed a false "MISSED cron fire" in gate_scheduled_delivery_phase
+
+**Did:** `gate_scheduled_delivery_phase` only counted GitHub Actions `event=schedule` runs for linkedin-drafts.yml. Its cron was re-fit 2026-12-14T23:55 UTC and has fired as a real `schedule` event zero times since, so the gate reported "this looks like a MISSED cron fire." Added `check_cron_cadence.delivered_since()`, reading the one thing a real send actually produces, the `"<name>: advance rotation"` commit (the same ground truth `check_push_fallback_ledger_honest` already trusts), and wired it into the gate before it declares a miss.
+
+**Verified:** Checked live, not assumed. `git log` shows "LinkedIn drafts: advance rotation" landed 2026-12-15T15:25:31Z, 6 minutes after the 15:19 UTC promise. `gh api` on that workflow's runs confirms the delivering run was a `push` event at 15:25:14Z; zero `schedule`-event runs exist since the file changed. So the gate was flagging a delivery that actually succeeded, on time, through the fallback that exists for exactly this. Fail-then-pass proved directly: reverted the preflight.py hunk, watched the new test case fail (8 of 10), restored it, watched 10 of 10 pass. `test_check_cron_cadence.py` (12/12) and a syntax check on both touched files also pass. Grepped for every other reference to the touched names: none outside the three files touched. Full `preflight.py` (not `--skip-tests`) re-run live in this same cycle after the fix landed: 0 FAIL, 509 of 509 tests passing, 26 warnings (down one, all previously diagnosed), the delivery-phase warning itself now reads the honest "schedule trigger never fired, but a real send landed... through the push fallback" rather than "MISSED cron fire."
+
+**Went well:** the ground truth already existed in this codebase for an identical reason; no new mechanism, just reusing it where it was missing.
+
+**Did not go well:** this sandbox's own full `preflight.py` (509 tests) takes 20-30 minutes; the first attempt this cycle was foreground-timed-out and had to be backgrounded.
+
+**Changing next cycle:** nothing.
+
+**Next:** hold the standing Phil-gated queue (#64, #69, #67, #58, #46, #44, #43); nothing newly unblocked this cycle.
+
 ## PM check-in, 2026-12-16 (~00:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 Attached clean: checkout arrived shallow and detached, fetch reported a forced update (the known shallow-boundary artifact, confirmed by the fast-forward itself: 143 commits, no reset or force), fetch --unshallow, checkout main, ff-only merge onto origin/main, tree clean on arrival.
@@ -14380,18 +14394,3 @@ Not starting anything new: nothing unblocked and task-sized exists outside the P
 Pushed to main. ops/cycle-signal.json, dashboard regen, this entry.
 
 HANDOFF-FILES: none
-
-
-## Scheduled operator cycle, 2026-12-16 (~00:4x slot): fixed a false "MISSED cron fire" in gate_scheduled_delivery_phase
-
-**Did:** `gate_scheduled_delivery_phase` only counted GitHub Actions `event=schedule` runs for linkedin-drafts.yml. Its cron was re-fit 2026-12-14T23:55 UTC and has fired as a real `schedule` event zero times since, so the gate reported "this looks like a MISSED cron fire." Added `check_cron_cadence.delivered_since()`, reading the one thing a real send actually produces, the `"<name>: advance rotation"` commit (the same ground truth `check_push_fallback_ledger_honest` already trusts), and wired it into the gate before it declares a miss.
-
-**Verified:** Checked live, not assumed. `git log` shows "LinkedIn drafts: advance rotation" landed 2026-12-15T15:25:31Z, 6 minutes after the 15:19 UTC promise. `gh api` on that workflow's runs confirms the delivering run was a `push` event at 15:25:14Z; zero `schedule`-event runs exist since the file changed. So the gate was flagging a delivery that actually succeeded, on time, through the fallback that exists for exactly this. Fail-then-pass proved directly: reverted the preflight.py hunk, watched the new test case fail (8 of 10), restored it, watched 10 of 10 pass. `test_check_cron_cadence.py` (12/12) and a syntax check on both touched files also pass. Grepped for every other reference to the touched names: none outside the three files touched.
-
-**Went well:** the ground truth already existed in this codebase for an identical reason; no new mechanism, just reusing it where it was missing.
-
-**Did not go well:** this sandbox's own full `preflight.py` (509 tests) takes 20-30 minutes; verification here was targeted at the changed surface rather than a full from-scratch rerun before this push.
-
-**Changing next cycle:** nothing.
-
-**Next:** hold the standing Phil-gated queue (#64, #69, #67, #58, #46, #44, #43); nothing newly unblocked this cycle.
