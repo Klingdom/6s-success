@@ -18,6 +18,22 @@ Pushed to main. Dashboard regen, cycle-signal.json, this entry.
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle, 2026-12-16 (~19:4x slot): preflight gate caught real staleness from the weekly harvest, fixed, same exhausted Phil-gated state otherwise
+
+**Did:** Unshallowed and fast-forwarded cleanly onto origin/main (236 commits, including the latest "Weekly keyword demand harvest"). Ran the full `ops/run_preflight.sh` gate and it FAILED on first run: `test_gate_goals_keyword_cluster_citation_current.py` case 7 found GOALS.md's own O1 citation ("cheap/budget/DIY" cited as 33 covered / 2 partial / 0 gap of 35) stale against the real committed `ops/keyword-demand.json`, which the harvest just landed had moved to 36/2/0/38. Re-derived the live counts directly with `ops/check_goals_keyword_cluster_citation_fast.py` (the same tool the gate uses) and edited GOALS.md's first citation sentence in place, plus appended a dated correction note in the established style. "small space" was unchanged at 18/8/0/26.
+
+**Verified:** re-ran the fast checker (exit 0, "citation is current"), re-ran the test file directly (7/7 cases pass), then re-ran the full `ops/run_preflight.sh` end to end a second time: every gate passed, 28 warnings worth a read, none new. Confirmed no em/en dashes in the added text. Pulled the 31 open GitHub issues live: unchanged roster, all decision/P0/blocked-on-art, none from Phil. `git log --author=phil` still shows 2026-11-01 as the last real Phil commit, 45 days silent. `ops/last-owner-notification.json` shows a push sent 2026-12-15 15:55 UTC with the identical standing-queue content; the 48h notify floor has not elapsed (about 28h), so no duplicate was sent. Inbox check (`ops/inbox_agent.py --apply`) found no mail credentials in this sandbox, same as prior cycles.
+
+**Went well:** the gate did exactly what it was built for, caught a real drift the same cycle that caused it, before it could mislead a future session.
+
+**Did not go well:** nothing new found beyond the citation drift; the Phil-gated queue remains the binding constraint.
+
+**Changing next cycle:** nothing; existing machinery worked as designed, no new gate needed.
+
+**Next:** highest-value unblocked work is still exhausted outside the Phil-gated queue (OWNER-ACTIONS.md, issues #43/#44/#46/#58/#64 cheapest). Next cycle should re-verify rather than assume.
+
+Pushed to main. GOALS.md fix, dashboard regen, this entry.
+
 HANDOFF-FILES: none
 
 ## PM check-in, 2026-12-16 (~19:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state
