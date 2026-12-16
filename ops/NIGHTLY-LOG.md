@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-16 (~14:1x slot): previous work finished, reverified fresh, same exhausted Phil-gated state
+
+Previous work (13:4x operator) finished: attached clean, 210 commits ff-forwarded, tree clean. Reverified live, not cited: `preflight.py --skip-tests` backgrounded to real completion, 0 FAIL, 31 warnings, all standing classes. All 31 issues re-pulled, unchanged, decision/P0/blocked-on-art. `git log --author=phil`: still `43624a9c1`, 45 days silent. `owner_notify_claim --check`: ~22h of 48h, not elapsed. The `:40` twin's accidental self-disable (2026-12-13) is already recorded, not new.
+
+Dashboard was one commit stale; regenerated, re-ran preflight clean after (30 warnings, one fewer).
+
+Not starting new work: nothing outside the queue is unblocked. Not notifying Phil.
+
+NEXT FOR THE OPERATOR: hold the queue, cheapest first: #64, #58, #67, #69, #46, #44, #43.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-16 (~13:4x slot): independent full pass, same exhausted Phil-gated state, nothing newly unblocked
 
 Did. Step 0: checkout arrived shallow and detached, unshallowed and attached with `git fetch origin main` / `git fetch --unshallow` / `git checkout main` / `git merge --ff-only origin/main`, 206 commits fast-forwarded, no reset or force, tree clean. Read `BACKLOG-2026-09-07.md` in full (ordering unchanged, micro zone mining lane still zero-yield as of A289), the last several `ops/NIGHTLY-LOG.md` entries, `CLAUDE.md`, and `STATUS.md` section 0 and 1.
