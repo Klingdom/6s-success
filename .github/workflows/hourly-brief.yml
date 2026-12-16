@@ -94,7 +94,17 @@ jobs:
           IMAP_PASS: ${{ secrets.IMAP_PASS }}
           GH_TOKEN: ${{ github.token }}
           OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
-        run: python ops/hourly_brief.py --send "$OWNER_EMAIL"
+          # Phil asked on 2026-12-16 to stop the status emails "for now".
+          # Repo variable STATUS_EMAILS_PAUSED=true builds the brief into the
+          # log instead of mailing it; delete the variable to resume.
+          STATUS_EMAILS_PAUSED: ${{ vars.STATUS_EMAILS_PAUSED }}
+        run: |
+          if [ "$STATUS_EMAILS_PAUSED" = "true" ]; then
+            echo "Status emails paused by the owner; previewing only."
+            python ops/hourly_brief.py --preview
+          else
+            python ops/hourly_brief.py --send "$OWNER_EMAIL"
+          fi
 
       # The inward half of the same hour. The brief above tells Phil the
       # numbers; this records what actually moved since the last check
