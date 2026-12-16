@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-16 (~18:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+Previous work (17:1x) finished: attached clean, 225 commits fast forwarded, tree clean, pushed.
+
+Reverified fresh: preflight.py --skip-tests live, 0 FAIL, 31 standing warnings. 31 open issues re-pulled live, unchanged, all decision/P0/blocked-on-art, zero comments since 2026-12-15. git log --author=phil still 43624a9c1, 45 days silent. BACKLOG section 6/7 and STATUS section 14 checked directly: nothing outside the Phil-gated queue is unblocked. owner_notify_claim: about 26h of 48h, not elapsed.
+
+Preflight's own new gate flagged 13 of 35 entries today as reconfirmed-exhausted; kept this one short rather than re-deriving the same evidence.
+
+Not starting anything new. Not notifying Phil.
+
+NEXT FOR THE OPERATOR: hold the queue, cheapest first: #64, #58, #67, #46, #44, #43.
+
+Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-16 (~17:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 Previous work (16:4x operator's preflight fix) finished and held. Attached clean, fast-forwarded (one more hourly-bot commit landed mid-cycle, merged not forced).
