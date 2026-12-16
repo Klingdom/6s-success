@@ -42,7 +42,7 @@ WF = "linkedin-drafts.yml"
 
 
 def run_gate_for(changed_iso, fetch_runs_result, times=((10, 47),),
-                  landing=(14, 19), due=None):
+                  landing=(14, 19), due=None, delivered_at=None):
     """Call gate_scheduled_delivery_phase with everything but WF stubbed out.
 
     `due`, when given, pins what the gate's own `CC.most_recent_due(times)`
@@ -52,6 +52,10 @@ def run_gate_for(changed_iso, fetch_runs_result, times=((10, 47),),
     deterministic by choosing `changed_iso` alone, because the real most
     recent 10:47 UTC fire is itself somewhere between 0 and 24 hours old
     depending only on what time of day the test happens to run.
+
+    `delivered_at`, when given, stubs `CC.delivered_since` to report a real
+    send at that moment; the default, None, means no evidence of a real
+    send exists, matching every case that predates that check.
     """
     real = {
         "WORKFLOWS": CC.WORKFLOWS,
@@ -60,12 +64,14 @@ def run_gate_for(changed_iso, fetch_runs_result, times=((10, 47),),
         "fetch_runs": CC.fetch_runs,
         "last_changed": CC.last_changed,
         "most_recent_due": CC.most_recent_due,
+        "delivered_since": CC.delivered_since,
     }
     CC.WORKFLOWS = [WF]
     CC.intended_landing = lambda wf: landing
     CC.scheduled_times = lambda wf: list(times)
     CC.fetch_runs = lambda wf, per_page=50: fetch_runs_result
     CC.last_changed = lambda wf: changed_iso
+    CC.delivered_since = lambda wf, since: delivered_at
     if due is not None:
         CC.most_recent_due = lambda times, now=None: due
     preflight.WARN.clear()
@@ -131,6 +137,23 @@ def main() -> int:
         fails.append(f"the raw local-offset hour must not appear in the "
                      f"message, got {msgs4}")
 
+    # Case 6, found live 2026-12-16: the schedule trigger truly never fired,
+    # but the push fallback it exists for already delivered, on time. That
+    # must read as a missed SCHEDULE, never as a missed DELIVERY, and must
+    # not say "MISSED cron fire" the way case 2 correctly does when nothing
+    # was delivered at all.
+    due_6 = now - datetime.timedelta(hours=20)
+    changed_6 = (due_6 - datetime.timedelta(hours=1)).isoformat()
+    delivered_6 = due_6 + datetime.timedelta(minutes=6)
+    msgs6 = run_gate_for(changed_6, [old_run], due=due_6,
+                          delivered_at=delivered_6)
+    if any("MISSED cron fire" in m for m in msgs6):
+        fails.append(f"a real delivered send must never read as a missed "
+                     f"cron fire, got {msgs6}")
+    if not any("6.0 minutes after" in m for m in msgs6):
+        fails.append(f"the real lag between due and delivered must be "
+                     f"reported, got {msgs6}")
+
     # Case 5: most_recent_due itself, the piece both fixes depend on.
     due = CC.most_recent_due([(10, 47)],
                              now=datetime.datetime(2026, 9, 12, 4, 50,
@@ -140,7 +163,7 @@ def main() -> int:
         fails.append(f"most_recent_due should find yesterday's 10:47 UTC "
                      f"when now is 04:50 UTC the next day, got {due}")
 
-    total = 6
+    total = 10
     for f in fails:
         print(f"  FAIL  {f}")
     print(f"  {total - len(fails)} of {total} cases pass")

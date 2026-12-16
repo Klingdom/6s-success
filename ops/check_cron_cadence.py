@@ -428,6 +428,60 @@ def _shallow_boundary_commits() -> set:
     return set(open(shallow_file, encoding='utf-8').read().split())
 
 
+def rotation_commit_name(workflow_file: str) -> str | None:
+    '''The commit-message prefix this workflow's own rotation-advance commit
+    uses, read from its own `name:` field. None if the file is missing or
+    names nothing.
+    '''
+    path = os.path.join(ROOT, '.github', 'workflows', workflow_file)
+    if not os.path.exists(path):
+        return None
+    text = io.open(path, encoding='utf-8').read()
+    m = re.search(r'^name:\s*(.+?)\s*$', text, re.MULTILINE)
+    return m.group(1) if m else None
+
+
+def delivered_since(workflow_file: str,
+                     since: 'datetime.datetime') -> 'datetime.datetime | None':
+    '''When this workflow's own rotation-advance commit first landed at or
+    after `since`, or None if it never has.
+
+    Ground truth for "did a real send happen", independent of which trigger
+    fired it. Found live 2026-12-16: gate_scheduled_delivery_phase counted
+    only `event=schedule` API runs, which read linkedin-drafts.yml's push
+    fallback delivering right on the promised 15:19 UTC landing (confirmed
+    directly: the "LinkedIn drafts: advance rotation" commit landed at
+    15:25 UTC, 6 minutes late) as a missed cron fire, because the schedule
+    trigger genuinely never fired and the check never looked past that. The
+    same "<name>: advance rotation" commit is the one signal
+    check_push_fallback_ledger_honest already trusts as evidence a real
+    send happened, for the identical reason; this reads that same ground
+    truth rather than inventing a second one.
+    '''
+    name = rotation_commit_name(workflow_file)
+    if not name:
+        return None
+    try:
+        out = subprocess.run(
+            ['git', 'log', '--since', since.isoformat(), '--format=%cI|%s'],
+            cwd=ROOT, capture_output=True, text=True, timeout=30)
+    except Exception:                                          # noqa: BLE001
+        return None
+    want = '%s: advance rotation' % name
+    best = None
+    for line in (out.stdout or '').splitlines():
+        iso, _, subject = line.partition('|')
+        if subject.strip() != want:
+            continue
+        try:
+            t = datetime.datetime.fromisoformat(iso)
+        except ValueError:
+            continue
+        if t >= since and (best is None or t < best):
+            best = t
+    return best
+
+
 def last_changed(workflow_file: str) -> str | None:
     '''ISO timestamp of the last commit touching this workflow, or None.
 

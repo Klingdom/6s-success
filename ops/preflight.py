@@ -4925,6 +4925,26 @@ def gate_scheduled_delivery_phase() -> None:
                 overdue_min = (dt.datetime.now(dt.timezone.utc)
                                - due).total_seconds() / 60.0
                 if overdue_min > GRACE_MINUTES and not fresh:
+                    # The schedule trigger not firing is not the same as
+                    # nothing being delivered: these workflows carry a push
+                    # fallback for exactly this reason. Check the one thing
+                    # a real send actually produces before calling it missed.
+                    delivered_at = CC.delivered_since(wf, due)
+                    if delivered_at is not None:
+                        lag_min = (delivered_at - due).total_seconds() / 60.0
+                        warn('delivery-phase',
+                             '%s changed at %s; its schedule trigger never '
+                             'fired (0 scheduled runs since), but a real '
+                             'send landed at %s UTC, %.1f minutes after the '
+                             '%s UTC due moment, through the push fallback '
+                             'that exists for exactly this. Not a missed '
+                             'delivery, a missed schedule trigger: Phil was '
+                             'not affected this time, but the cron itself '
+                             'still needs attention.'
+                             % (wf, changed_display,
+                                delivered_at.strftime('%Y-%m-%d %H:%M'),
+                                lag_min, due.strftime('%H:%M')))
+                        continue
                     warn('delivery-phase',
                          '%s changed at %s and was due to fire at %s UTC, '
                          '%.1f hours ago, with zero scheduled runs recorded '
