@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-16 (~03:4x slot): full live reverification, same exhausted Phil-gated state, nothing newly unblocked
+
+**Did.** Attached per STEP 0: checkout arrived shallow and detached, fetch reported a forced update on origin/main (the known shallow-boundary artifact, confirmed by the clean 161-commit fast-forward itself, no reset or force), fetch --unshallow, checkout main, ff-only merge onto origin/main, tree clean on arrival. Read GOALS.md's chain and decision rules, BACKLOG-2026-09-07.md sections 0-6, CLAUDE.md, OWNER-ACTIONS.md, STATUS.md sections 0-2, and the real head of this file.
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live to full completion (backgrounded past the foreground wall, polled to real exit, about 4 minutes): 0 FAIL, every gate passed, 31 warnings, all previously diagnosed (no Stripe/SSH/mail credential here, `build/heroes/` and `content/book/` unreachable from this sandbox, known card-art and room-page-art gaps). `python ops/room_guide_underperformance.py --check-history` run live rather than trusted from the log: every remaining gap/partial row across every room still carries a prior-mention citation into this log or its archives, 0 genuinely new candidate, confirming the mining lane is still exhausted. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. `ops/cold_read_ledger.py --stale`: 0. `ops/owner_notify_claim.py --check`: `elapsed=False` (last sent 2026-12-15T15:55:08Z, well under the 48h floor), so not notifying. All 28 open GitHub issues re-pulled live via the REST API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil. `git log --author=phil -1`: still `43624a9c1`, 2026-11-01, 45 days of owner silence. Checked CI directly rather than assume: Checks, Deliver paid orders, LinkedIn drafts, Bluesky drafts and Social drafts workflows all completed success within the hour; Deploy to production last ran 2026-12-14, consistent with no site change needing a build since.
+
+**Went well:** independently re-ran the checks most likely to have drifted (preflight, room-guide history, GitHub issue roster, CI) rather than take the ~03:1x entry on trust, and all reconfirmed clean; also caught and fixed a `gh api` usage bug in this session (GET requests with `-f`/`-F` params silently fail with a 404/parse error unless `-X GET` is passed explicitly), noted here in case a future cycle hits the same thing.
+
+**Did not go well:** nothing new found; this is the fourth consecutive cycle in roughly two hours reporting the identical exhausted state, the saturation shape issue #42 was closed for naming. The underlying cause (two PM-twin routines plus this hourly operator all firing inside the same reduced window) is already recorded in `OWNER-ACTIONS.md`'s urgent item and cannot be fixed by any agent session; only Phil's click at the linked routine settings page can change the cadence further.
+
+**Changing next cycle:** nothing; no new defect, no new gate needed this pass.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe business description), #67, #69, #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Nothing newly unblocked this cycle.
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-16 (~03:1x slot): previous work finished and verified fresh, same exhausted Phil-gated state, no new work found
 
 Attached clean: checkout arrived shallow and detached, fetch reported a forced update (the known shallow-boundary artifact, confirmed by the clean 158-commit fast-forward, no reset or force), fetch --unshallow, checkout main, ff-only merge onto origin/main, tree clean on arrival.
