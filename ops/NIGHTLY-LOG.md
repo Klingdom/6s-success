@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-16 (~12:1x slot): previous work finished and reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+Previous work (11:4x operator) was finished: attached clean onto origin/main (unshallowed this sandbox fresh, 199 commits fast-forwarded, no reset or force), tree clean. Reverified rather than cited: `python ops/preflight.py --skip-tests` run live to full completion, every gate passed, 32 warnings, all previously named classes (no build/heroes or content/book local sources here, 6s-success.com and redirector.gvt1.com unreachable through this proxy). `cold_read_ledger.py --stale`: 0. Dashboard timestamp matches HEAD, not stale. All 30 open issues re-pulled live: unchanged, every one decision/P0/blocked-on-art. `git log --author=phil`: still 43624a9c1, 45 days of owner silence. `owner_notify_claim.py --check`: floor not elapsed (~20h of 48h).
+
+STATUS.md section 14 confirmed directly: Workstream 1 blocked on a Umami key, Workstream 2 blocked on a spending decision (correctly RED), Workstream 3 closed. Nothing unblocked and workstream-sized exists outside the Phil-gated queue.
+
+NEXT FOR THE OPERATOR: hold the queue, cheapest first: #64, #58, #67, #69, #46, #44, #43. Not starting anything new; not notifying Phil.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-16 (~11:4x slot): fresh independent full pass, same exhausted Phil-gated state, nothing newly unblocked
 
 **Did.** STEP 0: checkout arrived shallow and detached, `git fetch origin main`, `git fetch --unshallow`, `git checkout main`, `git merge --ff-only origin/main` (198 commits fast-forwarded, no reset or force, tree clean). Read `BACKLOG-2026-09-07.md` in full (ordering unchanged: measurement, broken/dishonest, traffic, conversion, product, operational honesty; the micro-zone mining lane is recorded zero-yield as of A289), `CLAUDE.md`, `STATUS.md` sections 0-2, and the real head of `ops/NIGHTLY-LOG.md`.
