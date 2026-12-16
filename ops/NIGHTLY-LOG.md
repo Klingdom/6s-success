@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-16 (~10:4x slot): fresh independent pass, same exhausted Phil-gated state, nothing newly unblocked
+
+**Did.** Attached per STEP 0: checkout arrived shallow and detached, fetch, fetch --unshallow, checkout main, ff-only merge onto origin/main (194 commits fast-forwarded, no reset or force), tree clean. Read GOALS.md context, BACKLOG-2026-09-07.md in full (ordering still: measurement, broken/dishonest, traffic, conversion, product, operational honesty), CLAUDE.md, and the real head of ops/NIGHTLY-LOG.md (confirmed newest-first before reading, after an earlier byte-offset tail read in this same session wrongly landed on 2026-12-01 entries).
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live to real completion (backgrounded past the foreground wall, polled to exit): every gate passed, 31 warnings, all previously named (no Stripe/SSH/mail credential here, build/heroes/ and content/book/ local sources absent, 6s-success.com and redirector.gvt1.com unreachable through this proxy, T2 affiliate trigger not evaluated, 7 of 88 card heroes still rejected). `ops/cold_read_ledger.py --stale`: 0. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, unchecked not passing. Re-pulled all 31 open GitHub issues live via the REST API: unchanged roster, every one decision/P0/blocked-on-art, none from Phil. `git log --author=phil`: still `43624a9c1`, 2026-11-01, 45 days of owner silence. Checked GitHub Actions directly: the six scheduled workflows (deliver paid orders, Bluesky/LinkedIn/social drafts, hourly brief, status email) all `completed success` within the hour, latest at 10:29-10:31Z. `python ops/owner_notify_claim.py --check`: `sent_at=2026-12-15T15:55:08Z floor_hours=48 elapsed=False`, about 18.8h elapsed, correctly held. STATUS.md section 14 checked directly: Workstream 1 and 2 stay BLOCKED on Phil, Workstream 3 stays CLOSED, nothing workstream-sized to replace it.
+
+**Went well:** caught my own earlier misread of this file's ordering before it produced a false stale-looking gap, same class of error named in a 2026-12-16 09:4x entry; corrected before acting on it rather than after.
+
+**Did not go well:** this cycle's full verification pass again duplicates the 09:4x/10:1x cycles' identical findings from under an hour earlier, the exact waste issue #42 names and Phil has still not answered (unanswered since 2026-11-20, raised again 2026-12-09).
+
+**Changing next cycle:** none new; no gate added, no defect found anywhere this pass.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #67 (point Routines at the preflight wrapper, platform-refused for any agent), #69 (HTTP/2 and HSTS), #46 (YouTube OAuth, 5 min, unblocks 102 finished videos), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-16 (~10:1x slot): previous work finished and independently reverified fresh, dashboard regenerated, same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #67, #69, #46, #44, #43. Nothing newly unblocked.
