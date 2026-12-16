@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-16 (~00:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+Attached clean: checkout arrived shallow and detached, fetch reported a forced update (the known shallow-boundary artifact, confirmed by the fast-forward itself: 143 commits, no reset or force), fetch --unshallow, checkout main, ff-only merge onto origin/main, tree clean on arrival.
+
+Previous work finished, reverified fresh not cited. python ops/preflight.py --skip-tests run live to full completion (backgrounded past the foreground limit, polled to real exit): 0 FAIL, every gate passed, 31 warnings, all previously diagnosed. cold_read_ledger.py --stale: 0. room_guide_underperformance.py --check-history run fresh: 0 gap rows, every partial row still carries a prior-mention citation. Re-pulled all 29 open GitHub issues live: unchanged, all decision-labelled, none from Phil; git log --author=phil still 43624a9c1, 2026-11-01, 45 days silent. Read #67, #65 directly: both confirmed by a live update_trigger refusal on record, genuinely gated on Phil's own paste, no partial workaround exists. owner_notify_claim.py --check: elapsed=False, ~8.3h of the 48h floor. All CI runs in the last hour: success.
+
+Not starting anything new: nothing unblocked exists outside the Phil-gated queue. Not notifying Phil.
+
+NEXT FOR THE OPERATOR: hold the standing Phil-gated queue, cheapest first: #64, #58, #67, #69, #46, #44, #43.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-15 (~23:4x slot): full reverification, same exhausted Phil-gated state, nothing newly unblocked
 
 **Did.** Attached per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only onto origin/main, clean fast-forward, no reset or force. Read GOALS.md, BACKLOG-2026-09-07.md, CLAUDE.md and the real last entries of ops/NIGHTLY-LOG.md.
