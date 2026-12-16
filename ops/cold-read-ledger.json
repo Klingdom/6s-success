@@ -603,8 +603,8 @@
     },
     "check_cron_cadence.py": {
       "status": "clean",
-      "date": "2026-12-03",
-      "note": "Re-read against git history since the 2026-11-18 ledgered date. One commit since (3a890b77f, today): registered status-email.yml in DELIVERY_RECORDS and SCRIPT_THROTTLED_PUSH alongside hourly-brief.yml, same two-line pattern already used for that workflow. Read the full diff: no new logic, pure registration, mirrors the existing entries exactly. No defect."
+      "date": "2026-12-16",
+      "note": "PM check-in ~02:1x: re-ledgered after cf1e71dfa (01:23 UTC) added rotation_commit_name()/delivered_since(), reusing the same '<name>: advance rotation' commit check_push_fallback_ledger_honest already trusts as evidence of a real send, so gate_scheduled_delivery_phase can tell a missed schedule trigger from a missed delivery. Read the added functions directly: pure addition, no change to existing logic, 12/12 own tests plus the new preflight case pass. Fail-then-pass already proved by the authoring cycle; the 01:4x operator's fresh full preflight run independently reconfirmed 509/509, 0 FAIL. No defect found."
     },
     "check_etsy.py": {
       "status": "fixed",
@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-15",
-      "note": "PM check-in ~23:1x: cold-read the ba05e55b3 diff (push-fallback exclusion regex added to _sentence_claims_fresh_notification_sent, case 16 test added, fail-then-pass proved by the authoring cycle). Scoped to the exact ambiguity found live, word-boundary matched, does not widen beyond the five named CI nouns. No defect found."
+      "date": "2026-12-16",
+      "note": "PM check-in ~02:1x: re-ledgered after cf1e71dfa (01:23 UTC) added the delivered_since() push-fallback check to gate_scheduled_delivery_phase before declaring a missed cron fire. Already fail-then-pass proved directly by the authoring cycle (new case 8/10 without the fix, 10/10 with it); the 01:4x operator cycle's own fresh full run independently reconfirmed 509/509 tests, 0 FAIL, no regression, and tried this same re-ledger but was denied by the permission classifier. No new defect found; closing the stale flag on the evidence already on record, not on a fresh cold read."
     },
     "prerender_shop.py": {
       "status": "clean",
