@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-16 (~09:4x slot): fresh independent pass, same exhausted Phil-gated state, nothing newly unblocked
+
+**Did.** Attached per STEP 0: checkout arrived shallow and detached, fetch, fetch --unshallow, checkout main, ff-only merge onto origin/main (189 commits fast-forwarded, no reset or force), tree clean. Read GOALS.md context already held from this file's own history, BACKLOG-2026-09-07.md in full, and the real head of this file (corrected mid-run: an early pass read the tail of the file by byte offset and wrongly treated 2026-12-01 entries as newest; this log is newest-first, confirmed by `git log -1` on the file, so the head is current).
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live (backgrounded past the foreground wall, waited out a concurrent session's own preflight lock on pid 3106 rather than force past it, then polled to real exit): every gate passed, 30 warnings, all standing and previously named (no Stripe/SSH/mail credential here, build/heroes/ and content/book/ local photo sources absent, 6s-success.com and redirector.gvt1.com unreachable through this proxy, T2 affiliate trigger not evaluated, 7 of 88 card heroes still rejected). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, unchecked not passing. `ops/cold_read_ledger.py --stale`: 0. `ops/room_guide_underperformance.py --check-history` run fresh: every remaining partial row across the rooms sampled still carries a prior-mention citation into this log or its archives; 0 genuine gap rows. `ops/affiliate.py --check`: clean, 165 documents carry no affiliate link, every linked page discloses above them. Re-pulled all 31 open GitHub issues live: unchanged roster, every one decision/P0/blocked-on-art; read #67's full thread rather than trust its summary, confirming the platform itself refuses `update_trigger` on a routine this agent did not create ("Agents can only update routines they created"), so the three-Routine paste stays genuinely Phil-only, not re-attempted here. `git log --author=phil`: still `43624a9c1`, 2026-11-01, 45 days of owner silence. Checked GitHub Actions directly: last 10 runs (hourly brief, deliver paid orders, LinkedIn/Bluesky/social drafts, roadmap report) all `completed success` within the hour. `ops/owner_notify_claim.py --check`: `sent_at=2026-12-15T15:55:08Z floor_hours=48 elapsed=False`, about 18h elapsed, correctly held; last push notification already covered the same standing-queue summary, so no duplicate was sent.
+
+**Went well:** caught my own misread of this file's newest-first ordering before it produced a false "15-day gap" finding; waited out the concurrent preflight lock rather than racing it.
+
+**Did not go well:** this cycle's full verification pass again duplicates work several of the last dozen entries already did within the same hour, the exact waste issue #42 names and Phil has still not answered (unanswered since 2026-11-20, raised again 2026-12-09).
+
+**Changing next cycle:** none new; no gate added, no defect found. The repeated-verification waste is a known, named, unresolved process question (#42), not a fresh finding.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #67 (point Routines at the preflight wrapper, 2 min, platform-refused for any agent), #69 (HTTP/2 and HSTS), #46 (YouTube OAuth, 5 min, unblocks 102 finished videos), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main. Dashboard regen, this entry. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-16 (~09:1x slot): previous work finished and reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #67, #69, #46, #44, #43. Nothing newly unblocked.
