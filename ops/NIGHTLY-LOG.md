@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-16 (~05:1x slot): previous work finished and reverified fresh, same exhausted Phil-gated state, dashboard regen
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue, cheapest first: #64, #58, #67, #69, #46, #44, #43. Nothing newly unblocked.
+
+Attached clean, 167 commits ff-forwarded, no reset or force, tree clean on arrival.
+
+Previous work (04:4x operator) finished and pushed. Reverified fresh, not cited: preflight.py --skip-tests live, 0 FAIL, 29 standing warnings. cold_read_ledger --stale: 0, not rechecked last cycle. 31 issues unchanged, all decision/P0/blocked-on-art, none from Phil since 2026-11-14. git log --author=phil: still 43624a9c1, 45 days silent. owner_notify_claim: floor not elapsed. Confirmed the :40 twin stays self-disabled per OWNER-ACTIONS.md's urgent item, Phil's click only.
+
+Not starting new work: nothing beyond the standing queue is unblocked.
+
+Pushed to main. Dashboard regen, this entry.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-16 (~04:4x slot): full live reverification, same exhausted Phil-gated state, nothing newly unblocked
 
 Attached per STEP 0: checkout arrived shallow and detached, fetch reported a forced update on origin/main (the known shallow-boundary artifact, confirmed by the clean 165-commit fast-forward itself, no reset or force), fetch --unshallow, checkout main, ff-only merge onto origin/main, tree clean on arrival.
