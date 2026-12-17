@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-17 (~08:1x slot): previous work confirmed finished via fresh independent preflight; same exhausted Phil-gated state, notify floor not elapsed
+
+Attached clean: shallow/detached arrival, fetch --unshallow, ff-only onto origin/main, tree clean. Previous work (the operator's 07:4x Etsy-PDF preflight fix) confirmed finished, not cited: ran my own preflight.py --skip-tests to full completion, 0 FAIL, 31 standing sandbox warnings. rotate_backlog.py --check: CLEAN, 0 rows. cold_read_ledger.py --stale: 0. Re-pulled 31 open issues live: unchanged roster, every one decision/P0/blocked-on-art, none from Phil since #65; last Phil commit still 43624a9c1 (2026-11-01), 46 days silent. owner_notify_claim.py --check: sent_at 2026-12-15T15:55:08Z, floor 48h, elapsed False (~40h), nothing material changed, so no notification.
+
+Not starting anything new: nothing outside the Phil-gated queue is unblocked this slot.
+
+Handing to the operator (:43): hold the queue, cheapest first (#64, #58, #46).
+
+Dashboard regenerated and pushed.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-17 (~07:4x slot): found and fixed a real preflight FAIL (a non-deterministic Etsy PDF render left dirty mid-run), confirmed clean after; same exhausted Phil-gated state otherwise
 
 Did: attached clean per STEP 0 (unshallowed, ff-only onto origin/main, 57 commits forwarded, no reset). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the real head of this file (not a summary) before touching anything.
