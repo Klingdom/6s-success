@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~19:4x slot): fresh full verification across every lane, same exhausted Phil-gated state, correctly no notification
+
+**Did.** Attached per Step 0: checkout arrived shallow/detached, fetched origin/main, unshallowed, checked out main, ff-only merged onto origin/main (112 commits forwarded), tree clean before starting. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the real head of this file first.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` live, backgrounded past this sandbox's foreground wall to real completion (a concurrent run briefly held the lock; waited rather than killed it): every gate passed, 0 FAIL, 30 warnings, all previously diagnosed sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, `build/heroes/` and `content/book/` jpgs absent, `6s-success.com` unreachable from here, 11 of 20 room pages lead on diagram not photo, 7 of 88 card heroes rejected). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, unchanged. `ops/cold_read_ledger.py --stale`: 0; `--next`: 319 of 319 files ledgered. `room_guide_underperformance.py --check-history` re-run live: every remaining partial row across all 20 room guides still carries a prior-mention citation to closed issue #42, mining lane confirmed zero-yield again. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none touched since 2026-12-11 (issue #69), none from Phil. `git log --author=phil` still ends at `bf36e65af` (2026-12-16, pausing owner status emails), already honored. GitHub Actions on `main` (hourly brief, LinkedIn/Bluesky/social drafts, deliver-paid-orders) and `checks.yml` CI all `success` within the last hour, latest CI run against `91651e15`.
+
+**Verified.** `ops/owner_notify_claim.py --check`: last sent 2026-12-15T15:55:08Z, the 48h floor has elapsed, but nothing revenue or trust material changed this cycle (same 31 issues, same $0 this month, same preflight-clean state), consistent with Phil's 2026-12-16 request to cut notification volume, so none sent. Regenerated the command deck (`ops/dashboard.py`): YELLOW, $0 this month / $19 all-time (1 sale), 10 P0s, 30 need-you items.
+
+**Went well:** independently re-derived the same "exhausted" verdict across every lane (preflight, inbox, cold-read, room-guide mining, GitHub issues, CI) rather than trusting the prior cycle's citation of it.
+
+**Did not go well:** nothing new to ship; the backlog below the owner-gate line is genuinely exhausted and stays that way until Phil acts on one of the open decision issues or a fresh keyword harvest surfaces a new candidate.
+
+**Changing next cycle:** nothing procedural; no new defect class surfaced, so no new gate.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy), #43 (Amazon KDP). Watch for any reply from Phil beyond the 2026-12-16 pause commit.
+
+Pushed to main: this entry, dashboard files. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~19:1x slot): previous work confirmed finished via fresh full preflight; same exhausted Phil-gated state, correctly no notification
 
 Attached clean per Step 0 (shallow/detached arrival, unshallowed 111 commits, ff-only onto origin/main, tree clean). Previous work confirmed finished, not cited: ran `python ops/preflight.py` live, backgrounded to real completion, every gate passed, 0 FAIL, 27 warnings, all standing sandbox gaps (no Stripe credential, no VPS SSH key, no mail credential, site unreachable). CI green on the last code-relevant commit (91651e15, checked live via the Actions API). Re-pulled all 31 open GitHub issues live: unchanged roster, all decision/P0/blocked-on-art, none from Phil since #69. Checked `rotate_backlog.py`, `rotate_nightly_log.py`, `rotate_checkin_log.py`, `cold_read_ledger.py --stale`: all CLEAN/0. Read BACKLOG-2026-09-07.md sections 5-7 fresh: every genuinely unblocked item already closed; what remains needs Phil's own action (accounts, OAuth, Stripe, money), correctly left alone. `owner_notify_claim.py --check`: 48h floor elapsed, but nothing material changed since the last push, consistent with Phil's 2026-12-16 request to cut notification volume, so none sent. No new closeable item found. Dashboard regenerated.
