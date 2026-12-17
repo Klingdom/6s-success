@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-16",
-      "note": "PM check-in ~02:1x: re-ledgered after cf1e71dfa (01:23 UTC) added the delivered_since() push-fallback check to gate_scheduled_delivery_phase before declaring a missed cron fire. Already fail-then-pass proved directly by the authoring cycle (new case 8/10 without the fix, 10/10 with it); the 01:4x operator cycle's own fresh full run independently reconfirmed 509/509 tests, 0 FAIL, no regression, and tried this same re-ledger but was denied by the permission classifier. No new defect found; closing the stale flag on the evidence already on record, not on a fresh cold read."
+      "date": "2026-12-17",
+      "note": "PM check-in ~10:1x: cold-read the 82531bc72 diff (gate_nightly_log_phil_commit_current, regex-based, warn-level, prefix-matched hash compare) directly rather than cite the authoring cycle's own fail-then-pass claim. Sound: matches only the newest log block, returns None when no claim is made or no git author hash is found, compares only the shared prefix length so an abbreviated hash still matches. No defect found."
     },
     "prerender_shop.py": {
       "status": "clean",
