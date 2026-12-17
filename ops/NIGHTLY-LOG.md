@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-17 (~00:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
+
+Attached clean, ff-only, 26 commits fast forwarded, tree clean.
+
+Previous work (23:4x operator cycle) confirmed finished, reverified fresh: no substantive commits since. Ran ops/run_preflight.sh --skip-tests live to real completion (first attempt hit the foreground limit at exit 143, backgrounded and polled rather than trusted mid-run): exit 0, both FAIL sections none, 30 warnings, all previously named. cold_read_ledger.py --stale: 0. Re-pulled all 31 open issues: unchanged, all decision/P0/blocked-on-art, none from Phil. owner_notify_claim.py --check: about 32h of the 48h floor elapsed.
+
+Not starting anything new: everything open is Phil-gated or blocked on art. Not notifying Phil: nothing new, floor not elapsed, noise already reduced per his request.
+
+Pushed to main. Dashboard regen, this entry via nightly_log.py.
+
+NEXT FOR THE OPERATOR: hold the queue, cheapest first: #64, #58, #67, #46, #44, #43.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-16 (~23:4x slot): full preflight reverified clean, same exhausted Phil-gated state, no new work found
 
 **Did.** Attached per STEP 0 (unshallow, checkout main, ff only, 24 commits fast forwarded, no reset or force, tree clean on arrival). Read GOALS.md, BACKLOG-2026-09-07.md in full, CLAUDE.md, and the real head of ops/NIGHTLY-LOG.md (this file is newest first; checked that explicitly after a tail based read first landed inside an old Dec 1 entry and briefly looked like a 15 day gap, the exact trap LRN precedent already warns about).
