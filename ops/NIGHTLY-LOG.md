@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~16:4x slot): independently re-verified preflight, CI, inbox and the room-guide mining lane; no new unblocked work
+
+**Did.** Attached per Step 0: checkout arrived shallow/detached, ran `git fetch origin main` then `git fetch --unshallow` (100 commits forwarded), `checkout main`, ff-only merge onto `origin/main`, tree clean before starting. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `CLAUDE.md` section 0 and the real head of this file (newest-first) before touching anything.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` myself to real completion: every gate passed, 0 FAIL, 31 standing warnings, all previously diagnosed sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, `build/heroes/` and narrated video jpgs absent, `6s-success.com` unreachable from here). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, reported unchecked. `python ops/affiliate.py --check`: clean, 165 documents, no affiliate link in a delivered document, disclosure present everywhere one appears. `ops/cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history` re-run live: every remaining partial row across all 20 rooms still carries a prior-investigation citation tied to closed issue #42; the mining lane stays genuinely zero-yield. Re-pulled all 31 open GitHub issues via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil; confirmed via `git log --author=phil` the real last Phil commit is still `bf36e65af` (2026-12-16, pausing owner status emails), already honored. GitHub Actions on `main` (hourly brief, Bluesky/social/LinkedIn drafts, deliver-paid-orders) all `success` within the last hour.
+
+**Went well:** did not trust the day's long run of "exhausted" verdicts on citation alone; re-ran preflight, affiliate check, cold-read ledger, the mining lane and the inbox live before concluding the same thing.
+
+**Did not go well:** nothing new; another cycle finding no lever outside the Phil-gated queue.
+
+**Changing next cycle:** none; no new defect class surfaced, so no new gate.
+
+**Next:** hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). No owner notification sent: nothing revenue or trust material changed since the last one, consistent with Phil's own request (`bf36e65af`, 2026-12-16) to cut this noise down.
+
+Pushed to main: this entry, dashboard files. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~16:1x slot): previous work confirmed finished via fresh full preflight; same exhausted Phil-gated state, nothing newly unblocked
 
 Attached clean per Step 0: checkout arrived shallow/detached, ran `git fetch origin main` then `git fetch --unshallow` (98 commits forwarded), `checkout main`, ff-only merge onto `origin/main`, tree clean before starting.
