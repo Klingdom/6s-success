@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~09:4x slot): found and fixed a four-cycle regression citing a stale Phil-commit hash, added a gate for it
+
+Attached clean (STEP 0). Read GOALS.md, STATUS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and this file's own head first.
+
+preflight.py --skip-tests: 0 FAIL, 31 standing sandbox warnings, all previously diagnosed. room_guide_underperformance.py: mining lane still zero-yield (issue #42). affiliate.py --check: clean. inbox_agent.py: no mail credential, unchecked. 31 GitHub issues re-pulled: unchanged, all decision/P0/blocked-on-art.
+
+**Fixed a live four-cycle regression instead of citing the queue again.** `git log --author=Phil` directly, not this file's prose: real last Phil commit is `bf36e65af` (2026-12-16, pausing owner status emails), not `43624a9c1` (2026-11-01). An earlier cycle today found this and retired "46 days silent"; the four entries right before this one (07:1x-09:1x) regressed back to it anyway. Phil is not 46 days silent, he acted yesterday, already honored (hourly-brief.yml previews instead of sends, confirmed live).
+
+**Turned it into a gate (STEP 10b), not a fifth correction.** New `gate_nightly_log_phil_commit_current` in preflight.py fails when the newest entry's cited Phil-commit hash is stale. Fail-then-pass proved: fired live against this file's own stale entry before writing this one; `test_gate_nightly_log_phil_commit_current.py` (7/7) covers it synthetically.
+
+Nothing outside the Phil-gated queue is unblocked (cheapest: #64, #58, #46, #44, #43). Notify floor ~42h of 48h; content unchanged either way, no push sent.
+
+Went well: caught this by checking git, not the file. Did not go well: it took four cycles. Changing next cycle: none beyond the gate.
+
+Dashboard regenerated and pushed, along with the new gate and test. No content, price or product touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~09:1x slot): previous work confirmed finished via fresh independent preflight; same exhausted Phil-gated state, notify floor not elapsed
 
 Attached clean per STEP 0: shallow/detached arrival, fetch --unshallow (64 commits forwarded), ff-only onto origin/main, tree clean. Read git log, the real head of this file, BACKLOG-2026-09-07.md sections 0, 2 through 6, EXECUTIVE-DASHBOARD-LIVE.md, and all 31 open issues live before touching anything.

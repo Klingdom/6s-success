@@ -20211,6 +20211,105 @@ def gate_nightly_log_notification_claim_verified() -> None:
         warn("nightly-log-notification-claim-verified", problem)
 
 
+_NIGHTLY_LOG_PHIL_COMMIT_CLAIM_RE = re.compile(
+    r"last\s+(?:real\s+)?Phil\s+commit\s+(?:is|still)?\s*`?([0-9a-f]{7,40})`?",
+    re.IGNORECASE)
+
+
+def nightly_log_phil_commit_mismatch(
+        log_text: str, actual_latest_hash: "str | None") -> "str | None":
+    """Pure logic for gate_nightly_log_phil_commit_current().
+
+    Found live 2026-12-17 (~09:4x slot): the newest ops/NIGHTLY-LOG.md
+    entries at 07:1x, 07:4x, 08:1x and 09:1x each wrote "last real Phil
+    commit still `43624a9c1` (2026-11-01), now 46 days of owner silence",
+    even though Phil had committed `bf36e65af` ("Pause owner status
+    emails at Phil's request") on 2026-12-16 and an earlier cycle the same
+    day (the 06:4x entry, and several between it and 07:1x) had already
+    found that commit and correctly retired the "46 days" framing. Four
+    consecutive entries regressed back to the stale claim anyway, the
+    same "source corrected, sibling entry never told" shape this
+    repository's other nightly-log gates already catch for a notification
+    claim and a missing handoff marker, just not for this one. The
+    mistake is not cosmetic: a stale "N days of owner silence" figure is
+    exactly the kind of overstated urgency that could wrongly justify an
+    owner push notification, the one channel this file's own entries say
+    Phil has just asked to see less of.
+
+    Reads only the newest entry (the log is newest-first, matching the
+    other claim-verification gates' own convention). If that entry does
+    not assert a specific "last Phil commit" hash at all, there is
+    nothing to check. If it does, that hash must be the real most recent
+    Phil-authored commit, not an older one carried forward unchecked.
+
+    Returns a problem string, or None if nothing is wrong.
+    """
+    blocks = [b for b in re.split(r"(?m)^(?=## )", log_text)
+              if b.startswith("## ")]
+    if not blocks:
+        return None
+    newest = blocks[0]
+    m = _NIGHTLY_LOG_PHIL_COMMIT_CLAIM_RE.search(newest)
+    if not m:
+        return None
+    claimed = m.group(1).lower()
+    if not actual_latest_hash:
+        return None
+    actual = actual_latest_hash.lower()
+    length = min(len(claimed), len(actual))
+    if claimed[:length] != actual[:length]:
+        return (
+            "the newest ops/NIGHTLY-LOG.md entry claims the last Phil "
+            "commit is still `%s`, but the real most recent Phil-authored "
+            "commit is `%s`; re-check `git log --author=\"Phil\"` live "
+            "instead of carrying this figure forward" % (claimed, actual))
+    return None
+
+
+def gate_nightly_log_phil_commit_current() -> None:
+    """The newest ops/NIGHTLY-LOG.md entry's "last Phil commit" claim, if
+    it makes one, must name the real most recent Phil-authored commit.
+
+    See nightly_log_phil_commit_mismatch()'s own docstring for the live
+    2026-12-17 case this exists to catch: four consecutive entries in one
+    day cited a Phil commit from 2026-11-01 as current after a fresh one
+    from 2026-12-16 existed and had already been found once.
+
+    A WARNING, matching every sibling nightly-log self-reporting gate
+    here (gate_nightly_log_notification_claim_verified,
+    gate_nightly_log_handoff_marker_present): a stale citation about the
+    operator's own record does not break anything a customer touches, but
+    it is the exact class of drift those gates exist to stop recurring in
+    this file's own operating record, and it can distort the urgency read
+    into an owner-notification decision.
+
+    Proof this can fail:
+    ops/tests/test_gate_nightly_log_phil_commit_current.py calls
+    nightly_log_phil_commit_mismatch() directly with a synthetic newest
+    entry citing a stale hash against a different real hash, asserting it
+    fires, then confirms a matching hash, a differently-worded mention
+    (e.g. "none from Phil since `bf36e65af`"), and no claim at all each
+    produce no warning.
+    """
+    log_path = os.path.join(ROOT, "ops", "NIGHTLY-LOG.md")
+    if not os.path.exists(log_path):
+        return
+    log_text = io.open(log_path, encoding="utf-8").read()
+    actual_latest_hash = None
+    try:
+        out = subprocess.run(
+            ["git", "log", "--author=Phil", "-1", "--format=%H"],
+            cwd=ROOT, capture_output=True, text=True)
+        candidate = out.stdout.strip()
+        if candidate:
+            actual_latest_hash = candidate
+    except Exception:                                          # noqa: BLE001
+        actual_latest_hash = None
+    problem = nightly_log_phil_commit_mismatch(log_text, actual_latest_hash)
+    if problem:
+        warn("nightly-log-phil-commit-current", problem)
+
+
 _NIGHTLY_LOG_NO_OP_HEADER_RE = re.compile(
     r"no new work|no new workstream|reconfirmed (?:fully )?exhausted|"
     r"nothing new to ship|nothing (?:is )?newly unblocked|"
@@ -35108,6 +35207,7 @@ def main() -> int:
     run_gate(gate_status_table_rows_gap_count_current)
     run_gate(gate_b9_claims_current)
     run_gate(gate_nightly_log_notification_claim_verified)
+    run_gate(gate_nightly_log_phil_commit_current)
     run_gate(gate_nightly_log_cycle_saturation)
     run_gate(gate_nightly_log_handoff_marker_present)
     run_gate(gate_cold_read_handoff_not_stale)
