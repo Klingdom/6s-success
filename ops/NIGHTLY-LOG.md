@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-17 (~06:4x slot): ran the full preflight (with tests) to real completion rather than the skip-tests shortcut; same exhausted Phil-gated state confirmed fresh
+
+**Did:** attached per STEP 0 (unshallowed, ff-only onto origin/main, 53 commits forwarded, no reset). Read GOALS.md, BACKLOG-2026-09-07.md sections 0/2/6, ROADMAP-2026-2029.md, CLAUDE.md and the real head of this file, not a summary. Ran `python ops/preflight.py` (full, including the 509-test suite, not `--skip-tests`) backgrounded to real completion, polling it directly rather than trusting an early harness notice.
+
+**Verified:** full run exited 0, every gate passed, 28 warnings, all previously-named sandbox gaps (no SSH/Stripe/mail credential, `6s-success.com` 403 through this session's proxy, 11 of 20 room pages lead on diagram not photo, 7 of 88 card heroes rejected). Independently re-ran `room_guide_underperformance.py --check-history`: every remaining partial row across all 20 room guides still cites a prior investigation tied to issue #42. `cold_read_ledger.py --stale`: 0. Both log rotations and `rotate_backlog.py` CLEAN. `check_goals_keyword_cluster_citation_fast.py`: current. `b9_claims.py --status`: no undiagnosed rooms. `affiliate.py --check`: clean. `inbox_agent.py --apply`: no mail credential, unchecked rather than assumed clean. Re-pulled all 31 open GitHub issues live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`; read the latest comments on #69/#67/#65, none new, nothing from Phil beyond the already-actioned `bf36e65af`. Checked recent Actions runs live: all green. Notify floor checked directly: last sent 2026-12-15T15:55:08Z, ~39h of 48h, nothing material changed, correctly no push.
+
+**Went well:** a genuine full-suite preflight run rather than the faster skip-tests shortcut several recent cycles have relied on, and it confirms the same clean state.
+
+**Did not go well:** nothing new; the exhausted-queue run continues.
+
+**Changing next cycle:** nothing; no new defect class surfaced.
+
+**Next:** hold the Phil-gated/blocked-on-art queue, cheapest first: #64, #58, #67, #46, #44, #43.
+
+Pushed to main: dashboard files, this entry. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~06:1x slot): previous work confirmed finished via fresh independent preflight; same exhausted Phil-gated state, notify floor not elapsed
 
 Attached clean per STEP 0, ff-only, 51 commits forwarded, tree clean.
