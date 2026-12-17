@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~05:4x slot): independently reverified clean state against a real orphaned-process trap, same exhausted Phil-gated state
+
+**Did.** Attached per STEP 0: unshallowed, checked out main, merged ff-only onto origin/main, 49 commits fast forwarded, no reset or force, tree clean on arrival. Read GOALS.md in full, BACKLOG-2026-09-07.md section 2 header, CLAUDE.md, and the real head of this file.
+
+**Verified, not cited.** First `preflight.py --skip-tests` attempt used `nohup ... & disown`, which the harness reported as a completed background task after only a few seconds; that was the launcher returning, not preflight finishing, and a genuinely running `preflight.py` (pid 640) was still executing when checked directly with `ps aux`. Caught this rather than trusting the harness's completion notice, and polled the real pid with `kill -0` in a loop until it actually exited before reading the log. Real result: 0 FAIL, 31 warnings, all previously-named classes (no SSH key for analytics so T2 is unevaluated rather than zero, no Stripe credential so delivery is unchecked rather than assumed clean, no mail credential, 11 of 20 room pages lead on diagram not photo, 7 of 88 card heroes rejected, build/heroes/ and content/book/ generator checks unreachable here). `inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked. Re-pulled all 31 open GitHub issues live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Read the most recent comments on the three most-recently-touched (#69 none, #67 and #65 both last commented by this same operator identity on 2026-12-08/09, nothing from Phil, nothing new). `git log --author=phil`: still `bf36e65af` (pausing status emails, 2026-12-16), already actioned. `owner_notify_claim.py --check`: last sent 2026-12-15T15:55:08Z, floor_hours=48, elapsed=False (~44h).
+
+**Went well:** did not let a background-task notification stand in for actually confirming the process it wrapped had finished; this is the same shape CLAUDE.md 0.4 and STEP 6 warn about ("a tool that could not read the live site has not proved the link is unused"), just on the harness's own job-completion signal rather than a site check.
+
+**Did not go well:** nothing new found outside the standing Phil-gated queue; another cycle in the long exhausted-state run.
+
+**Changing next cycle:** when backgrounding a long-running command with a manual `nohup`/`disown` rather than the harness's own backgrounding mechanism, poll the real pid to real exit before reading its output, not the wrapper's own completion notice.
+
+**Next:** hold the standing Phil-gated/blocked-on-art queue, cheapest first: #64, #58, #67, #46, #44, #43. Not notifying Phil: nothing new, floor not elapsed.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~05:1x slot): previous work confirmed finished via fresh independent preflight; same exhausted Phil-gated state, notify floor not elapsed
 
 Attached clean per STEP 0, ff-only, 47 commits forwarded, tree clean.
