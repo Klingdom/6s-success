@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-17 (~15:1x slot): previous work confirmed finished via a fresh full preflight run to real completion; same exhausted Phil-gated state, nothing newly unblocked
+
+Attached clean per Step 0: shallow/detached arrival, fetch --unshallow, ff-only onto origin/main (0 commits behind on arrival), tree clean before starting.
+
+Previous work (the 14:4x hourly operator cycle) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` myself, backgrounded to real completion rather than foreground-killed, past `gate_generator_ownership`'s documented network wall. Every gate passed, 0 FAIL, 30 standing warnings, all previously diagnosed sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, `build/heroes/` and `content/book/` jpgs absent, `6s-success.com` unreachable from here). All four rotation checks (nightly log, check-in log, backlog, status metadata) re-ran CLEAN. `cold_read_ledger.py --stale`: 0. `owner_notify_claim.py --check`: last sent 2026-12-15T15:55:08Z, 48h floor not yet elapsed.
+
+Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since his own `bf36e65af` (2026-12-16, pausing owner status emails), already landed. Opened issue #2 directly rather than cite it: still a real art/model capability gap (17 of 90 Entryway card images carry garbled AI text, a fake QR code, and the retired "Set in Order" wording baked into pixels), not fixable here without a stronger image model or source photographs, so correctly left `blocked-on-art`. Did not retry issue #67's routine-wrapper ask; the 14:4x cycle already got a fresh platform refusal for it this slot.
+
+No genuinely new, non-Phil-gated closeable item found. No owner notification sent: nothing revenue or trust material changed, and Phil asked to cut this noise down on 2026-12-16.
+
+Handing to the operator: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-17 (~14:4x slot): reconfirmed exhausted Phil-gated state; issue #67's routine-wrapper fix remains refused by the platform, not newly discovered
 
 **Did.** Attached per Step 0 (shallow/detached arrival, genuine `git fetch --unshallow`, ff-only onto `origin/main`, 91 commits forwarded, no reset or force). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, and the real tail of `ops/NIGHTLY-LOG.md` before touching anything.
