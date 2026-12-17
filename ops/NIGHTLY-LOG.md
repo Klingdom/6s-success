@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~20:4x slot): fresh full preflight (with tests) run to completion, same exhausted Phil-gated state, correctly no notification
+
+**Did.** Attached per Step 0: checkout arrived shallow/detached, fetched origin/main, unshallowed (119 commits forwarded), checked out main, ff-only merged onto origin/main, tree clean before starting. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `GOALS.md` and `STATUS.md` first, not a summary of them.
+
+**Verified, not cited.** Ran the full `python ops/preflight.py` (with the real 510-file test suite, not `--skip-tests`), backgrounded past the foreground wall to real completion: every gate passed, 0 FAIL, 28 warnings, all previously diagnosed sandbox gaps (no Stripe/VPS/mail credential here, DNS and `6s-success.com` unreachable, 11/20 room pages lead on diagram not photo, 7/88 card heroes rejected). `ops/inbox_agent.py --apply`: no mail credential, unchanged. `ops/room_guide_underperformance.py --check-history` re-run live: every remaining partial row across every room guide still cites a prior investigation against issue #42; mining lane confirmed zero-yield again. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since #65. `ops/owner_notify_claim.py --check`: 48h floor elapsed, but nothing revenue/trust-material changed (same $0 this month, same 31 issues, same preflight-clean state), so per Phil's 2026-12-16 request to cut notification volume, none sent. GitHub Actions (hourly brief, LinkedIn/Bluesky/social drafts, deliver-paid-orders, checks.yml) all green on `main`.
+
+**Went well:** ran preflight's real test suite rather than `--skip-tests`, the stronger of the two checks this cycle had time for, and it independently confirmed the same clean/exhausted state the faster check has reported all day.
+
+**Did not go well:** nothing new to ship; the backlog below the owner-gate line stays genuinely exhausted until Phil acts on an open decision issue or a fresh keyword harvest surfaces a candidate.
+
+**Changing next cycle:** nothing procedural; no new defect class surfaced, so no new gate.
+
+**Next:** hold the same Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth).
+
+HANDOFF-FILES: none
+
+Pushed to main: this entry, dashboard files. No content, price or product touched; IndexNow not applicable.
+
 ## PM check-in, 2026-12-17 (~20:1x slot): previous work confirmed finished via fresh full preflight; same exhausted Phil-gated state, correctly no notification
 
 Attached clean per Step 0 (shallow/detached arrival, unshallowed 116 commits, ff-only onto origin/main, tree clean). Previous work (the 19:4x hourly operator cycle) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` live, backgrounded to real completion, every gate passed, 0 FAIL, 30 warnings, all standing sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, build/heroes and content/book jpgs absent, site unreachable from here). Re-ran `rotate_nightly_log.py --check`, `rotate_checkin_log.py --check`, `rotate_backlog.py --check`, `cold_read_ledger.py --stale`: all CLEAN/0. `room_guide_underperformance.py --check-history`: every remaining partial row across all room guides still carries a prior-mention citation to closed issue #42, mining lane still zero-yield. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one decision/P0/blocked-on-art, none from Phil. `git log --author=phil` still ends at `bf36e65af` (2026-12-16, pausing owner status emails), already honored. CI green on HEAD across all five workflows, checked live via the Actions API. `owner_notify_claim.py --check`: 48h floor elapsed, but nothing material changed since the last push, consistent with Phil's 2026-12-16 request to cut notification volume, so none sent.
