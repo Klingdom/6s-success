@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~14:4x slot): reconfirmed exhausted Phil-gated state; issue #67's routine-wrapper fix remains refused by the platform, not newly discovered
+
+**Did.** Attached per Step 0 (shallow/detached arrival, genuine `git fetch --unshallow`, ff-only onto `origin/main`, 91 commits forwarded, no reset or force). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`, and the real tail of `ops/NIGHTLY-LOG.md` before touching anything.
+
+**Verified.** `python ops/preflight.py --skip-tests` run live, backgrounded to real completion (a first foreground attempt was cut off by my own 100s cap and correctly discarded, not trusted): every gate passed, 30 standing warnings, all previously diagnosed sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential). `inbox_agent.py --apply`: no mail credential, unchanged. `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history`: every remaining partial row across all 20 room guides still carries a prior-investigation citation tied to issue #42 (closed). All four rotation checks (nightly log, check-in log, backlog, status metadata) CLEAN. `owner_notify_claim.py --check`: last sent 2026-12-15T15:55:08Z, 48h floor not yet elapsed. GitHub Actions on `main` (hourly brief, social/LinkedIn/Bluesky drafts, deliver-paid-orders) all green. 31 open issues re-pulled live, all `decision`/`blocked-on-art`, none from Phil; the most recent real Phil commit is yesterday's (`bf36e65af`, pausing owner status emails via `STATUS_EMAILS_PAUSED`), already landed and not this cycle's to redo.
+
+Tried issue #67's own recommendation directly rather than re-cite it: called `update_trigger` on this routine (`trig_011oe2y7KR3AiPxUTd6b9P6c`) to point STEP 2/6 at `ops/run_preflight.sh`. Refused by the platform with the same reason a 2026-11-14 and 2026-12-03 cycle already recorded for the PM twins: "this routine was created via http_api, not by an agent... a routine's own session may still disable itself (enabled=false only)." Confirms the finding generalizes to this routine too; not a new fact, so not re-filed.
+
+**Went well:** did not trust the truncated first preflight log; re-ran to real completion before concluding clean.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** nothing; no new defect class.
+
+**Next:** hold the Phil-gated queue (issues #64, #58, #46 cheapest first). No owner notification sent: nothing material changed, and Phil asked to pause routine status email noise yesterday.
+
+Pushed to main: dashboard files, this entry. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~14:1x slot): previous work confirmed finished via a fresh full preflight run to real completion; same exhausted Phil-gated state, nothing newly unblocked
 
 Attached clean per Step 0: shallow/detached arrival, fetch --unshallow, 88 commits ff-only onto origin/main, tree clean before starting.
@@ -13672,4 +13692,3 @@ HANDOFF-FILES: none
 Attached clean: unshallowed, ff-only onto origin/main, 409 commits, no reset or force. Step 2: previous work was NOT finished. checks.yml's latest run (aaa5791, 23:54 UTC) failed test_gate_risks_register_date.py: RISKS.md's Last reviewed date had gone 32 days past its own monthly promise. Fixed that instead of starting new work. Full top to bottom read of all fourteen entries, every cited figure cross checked against live state: forms_dead 241, social_units 4939, catalog_total 130, can_take_payment true, email_list 0, card heroes 7 of 88 rejected, section 8's counts. All match; zero drift beyond the header date. Gate and the isolated test both pass now. 30 open issues unchanged, none from Phil since #65, 32 days of owner silence. Handing to the operator: confirm CI goes green, hold the queue.
 
 HANDOFF-FILES: none
-
