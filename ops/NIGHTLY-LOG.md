@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-17 (~21:4x slot): fresh full preflight run to completion after a self-caused race, same exhausted Phil-gated state, correctly no notification
+
+Did: attached per Step 0 (shallow/detached arrival, fetch --unshallow, 123 commits forwarded, ff-only onto origin/main, clean). Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, GOALS.md and the last four NIGHTLY-LOG.md entries first.
+
+Verified, not cited: ran python ops/preflight.py --skip-tests backgrounded to real completion. First pass reported a FAIL on gate_generator_ownership (ops/KEYWORD-DEMAND.md, ops/keyword-demand.json differed from generator output); traced it to a race against my own concurrent python ops/keyword_demand.py --rescore call, not a real defect (0 of 1,162 queries moved, scored_against_commit already matched HEAD). Re-ran preflight fresh after the rescore settled: 0 FAIL, 29 warnings, all standing sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, build/heroes and content/book jpgs absent here). ops/inbox_agent.py --apply: no mail credential, unchanged. ops/room_guide_underperformance.py --check-history: every remaining partial row across every room guide still cites a prior investigation against issue #42; mining lane zero-yield again. python ops/check_affiliate_trigger.py: T2 not evaluated, no SSH key, not a reading of zero. Re-pulled all 31 open GitHub issues live via gh api: unchanged roster, every one decision/P0/blocked-on-art, none from Phil since #69; last real Phil commit is bf36e65a (2026-12-16, pausing owner status emails), already honored by hourly-brief.yml. GitHub Actions (hourly brief, LinkedIn/Bluesky/social drafts, deliver-paid-orders) all green on main.
+
+Went well: caught my own race condition before trusting a false FAIL, and re-verified clean rather than reporting the stale red.
+
+Did not go well: ran two preflight passes and a background keyword rescore concurrently in the same working tree, which produced that false alarm; should serialize generator runs against preflight in future.
+
+Changing next cycle: none; no new defect class, so no new gate.
+
+Next: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). Per Phil's 2026-12-16 request to cut notification volume, and because nothing revenue/trust-material changed since the 2026-12-15T15:55:08Z push (same 31 issues, same $0 this month, same preflight-clean state), no push notification sent this cycle.
+
+Pushed to main: this entry, dashboard files. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~21:1x slot): previous work confirmed finished via fresh full preflight; same exhausted Phil-gated state, correctly no notification
 
 Attached clean per Step 0 (shallow/detached arrival, unshallowed, ff-only onto origin/main, tree clean). Previous work (the 20:1x PM check-in and the hourly check-ins since) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` live, backgrounded to real completion, every gate passed, 0 FAIL, 31 warnings, all standing sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, build/heroes and content/book jpgs absent, site unreachable from here). Re-ran `rotate_nightly_log.py --check` (930 entries, CLEAN), `rotate_checkin_log.py --check` (207 entries, CLEAN), `rotate_backlog.py --check` (CLEAN), `cold_read_ledger.py --stale` (0): all clean. `room_guide_underperformance.py --check-history` re-run live: every remaining partial row still carries a prior-mention citation to closed issue #42, mining lane still zero-yield. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one decision/P0/blocked-on-art, none from Phil. `git log --author=phil` still ends at `bf36e65af` (2026-12-16, pausing owner status emails), already honored. CI green on HEAD across every workflow, checked live via the Actions API (hourly brief, social drafts x3, deliver-paid-orders all success on recent commits). `owner_notify_claim.py --check`: 48h floor elapsed, but nothing material changed since the last push, consistent with Phil's 2026-12-16 request to cut notification volume, so none sent.
