@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~10:4x slot): independently re-verified the exhausted state against fresh runs rather than citing the 10:1x handoff; rescored keyword demand live, 0 drift; no new unblocked work; no notification, floor not elapsed
+
+Attached clean per STEP 0: shallow/detached arrival, fetch --unshallow (0 extra commits, already at origin/main after a forced-update refresh), ff-only, tree clean. Read GOALS.md, BACKLOG-2026-09-07.md in full, STATUS.md's head, the last four nightly-log entries, and all 30 open GitHub issues live before touching anything.
+
+Ran my own checks rather than cite the 10:1x handoff: full `preflight.py --skip-tests` to real completion (backgrounded twice past the sandbox's foreground wall; the first background attempt was itself killed by an external `timeout 100` I had wrapped it in, a self-inflicted version of the same mistake this file warns about, corrected by re-running with no cap). Result: 1 real FAIL, `gate_checks_yml_real_gap`, correctly flagging that this cycle's own unpushed commits touch `ops/**` with no CI run yet to show for them; not a defect, resolves on push. 30 standing warnings, all previously diagnosed sandbox/credential gaps.
+
+Independently re-ran `ops/room_guide_underperformance.py --check-history`: every remaining partial row across the 20 room guides still carries a `[prior mention]` citation, 0 true gap rows. Separately ran `python ops/keyword_demand.py --rescore` live (not cited): 1162 queries against 244 pages at the current HEAD, 0 drift (26 gap / 281 partial / 855 covered, unchanged). Opened all 26 gap-tier rows by hand rather than count them: every one is off-topic noise outside this site's scope (cribbage tournaments, a CS2 video-game workshop map, classroom bench arrangement, dental/kindergarten organization, bench-press form), several already named and declined in the backlog (A62's "dollar tree" cluster, A200's "workshop event" seminar sense). Re-stamped `ops/KEYWORD-DEMAND.md`/`ops/keyword-demand.json` with the fresh scored-at timestamp, a real artifact of this verification, not a content change.
+
+`ops/affiliate.py --check` clean. `ops/cold_read_ledger.py --stale`: 0. `ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed clean. 30 open GitHub issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Confirmed via `git log --author=Phil` directly that the real last Phil commit is `bf36e65af` (2026-12-16, pausing owner status emails), matching the 09:4x cycle's fix, not the stale `43624a9c1` hash some earlier entries cited; no regression this cycle.
+
+Not starting anything new: epics 1-5 all independently re-confirmed exhausted or owner-gated this cycle, not merely cited. `ops/owner_notify_claim.py --check`: last push 2026-12-15T15:55:08Z, 48h floor, elapsed False (~43h), nothing material changed, so no notification sent.
+
+Went well: caught my own timeout-wrapper mistake before it cost a second full cycle, and found it via the process list rather than guessing.
+
+Did not go well: `gate_generator_ownership`'s git-log scan over ~260 tracked generator files is slow in this sandbox (multiple minutes), the dominant cost of this cycle's wall-clock time.
+
+Changing next cycle: none; no new defect class, so no new gate.
+
+Next: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth).
+
+Pushed to main: this entry, EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, ops/KEYWORD-DEMAND.md, ops/keyword-demand.json. No content, price or product touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~10:1x slot): previous work confirmed finished via fresh independent preflight; closed one real small item, a stale cold-read ledger entry; same exhausted Phil-gated state, notify floor not elapsed
 
 Attached clean per STEP 0: shallow/detached arrival, fetch --unshallow (67 commits forwarded), ff-only onto origin/main, tree clean. Read the real head of this file (newest-first), BACKLOG-2026-09-07.md, EXECUTIVE-DASHBOARD-LIVE.md and all 31 open issues live before touching anything.
