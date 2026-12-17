@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~18:4x slot): fresh full verification across every lane, same exhausted Phil-gated state, correctly no notification sent
+
+**Did.** Attached per Step 0: checkout arrived shallow/detached, fetched origin/main, unshallowed (109 commits forwarded), checked out main, ff-only merged, tree clean before starting. Read `BACKLOG-2026-09-07.md` section 0 and 6, `CLAUDE.md` section 0, and the real head of this file before touching anything.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` live, backgrounded past this sandbox's foreground wall to real completion (a concurrent preflight briefly held a lock; waited rather than killed it): every gate passed, 0 FAIL, 30 warnings, all previously diagnosed sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, `build/heroes/` and `content/book/` jpgs absent, `6s-success.com` unreachable from here). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, unchanged. `ops/cold_read_ledger.py --stale`: 0; `--next`: 319 of 319 files ledgered, zero un-ledgered candidates, nothing new to cold-read. `room_guide_underperformance.py --check-history` re-run live: every remaining partial row across all 20 room guides still carries a prior-mention citation to closed issue #42, mining lane confirmed zero-yield again. Re-pulled all 31 open GitHub issues live via `gh api`, sorted by `updated_at`: none touched since 2026-12-11, every one `decision`/`P0`/`blocked-on-art`. Read issue #67 directly rather than cite it: its own 2026-12-09 comment already got a hard platform refusal from `update_trigger` ("this routine was created via http_api... agents can only update routines they created"), confirming no agent session, including this one, can ever self-paste that fix; stays a genuine 2-minute owner action. `git log --author=phil` still ends at `bf36e65af` (2026-12-16), already honored. GitHub Actions on `main` (hourly brief, Bluesky/LinkedIn/social drafts, deliver-paid-orders) all `success` within the last 15 minutes.
+
+**Verified.** `ops/owner_notify_claim.py --check`: last sent 2026-12-15T15:55:08Z, 48h floor elapsed, but nothing revenue or trust material changed this cycle (same 31 issues, same $0 this month, same preflight-clean state), consistent with Phil's 2026-12-16 request to cut notification volume, so none sent. Regenerated the command deck (`ops/dashboard.py`): YELLOW, $0 this month / $19 all-time (1 sale), 10 P0s, 30 need-you items.
+
+**Went well:** independently re-derived the same "exhausted" verdict across every lane (preflight, inbox, cold-read, room-guide mining, GitHub issues, CI) rather than trusting the prior cycle's citation of it.
+
+**Did not go well:** nothing new to ship; another cycle in today's long run finding no lever outside the Phil-gated queue. `gate_nightly_log_cycle_saturation` now warns 16+ of today's entries read this way; already the known, accepted cost of fast pickup on a genuinely exhausted backlog (D-034), not a new problem.
+
+**Changing next cycle:** nothing procedural; no new defect class surfaced, so no new gate.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min), #44 (Etsy), #43 (Amazon KDP). Watch for any reply from Phil beyond the 2026-12-16 pause commit.
+
+Pushed to main: this entry, dashboard files, `ops/cycle-signal.json`. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~18:1x slot): previous work finished; closed a real staleness warning preflight surfaced; same exhausted Phil-gated state
 
 Attached clean per Step 0: checkout arrived shallow/detached, fetched origin main, unshallowed, checked out main, ff-only merged 106 commits onto origin/main, tree clean before starting.
