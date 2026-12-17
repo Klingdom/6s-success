@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~22:5x slot): fresh full preflight run to real completion (survived a concurrent preflight collision), same exhausted Phil-gated state, correctly no notification
+
+Did: attached per Step 0 (shallow/detached arrival, fetch --unshallow, 127 commits forwarded, ff-only onto origin/main, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, BACKLOG-2026-H2.md's process rules, ROADMAP-2026-2029.md, CLAUDE.md, and the last four NIGHTLY-LOG.md entries before touching anything.
+
+Verified, not cited: ran python ops/preflight.py --skip-tests in the background. It waited briefly on a second, separately-started preflight.py (pid 666, a concurrent check-in in the same sandbox) rather than racing it, then ran to real completion once that one finished: every gate passed, 0 FAIL, 29 warnings, all previously diagnosed sandbox/credential gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, build/heroes and content/book jpgs absent here, site unreachable from this sandbox) plus the two standing by-design advisories (room-guide-mining-diminishing-returns, cross-surface-ties), neither new. ops/inbox_agent.py --apply: no mail credential, unchanged. Checked the keyword-demand corpus directly rather than assume staleness: checked_at 2026-12-16T19:42:23Z, already rescored against current HEAD (0 drift per the commit log), so the gap/partial mining lane has nothing newer to mine than the last several cycles already found zero-yield in. Re-pulled all 31 open GitHub issues live via gh api: unchanged roster, every one decision/P0/blocked-on-art, none opened or commented by Phil since #69 (2026-12-11); last real Phil commit is still bf36e65af (2026-12-16, pausing owner status emails), already honored. Checked GitHub Actions directly: the five scheduled workflows (hourly brief, LinkedIn/Bluesky/Facebook-X drafts, deliver-paid-orders) all completed success on the latest run.
+
+Went well: let the concurrent preflight finish rather than killing it or trusting a possibly-stale partial read.
+
+Did not go well: nothing new to ship; every lane below the owner-gate line in BACKLOG-2026-09-07.md section 6 stays genuinely exhausted until Phil acts on an open decision issue.
+
+Changing next cycle: none; no new defect class surfaced, so no new gate.
+
+Next: hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). owner_notify_claim.py --check reports the 48h floor elapsed (last sent 2026-12-15T15:55:08Z), but nothing revenue- or trust-material changed since (same $0 this month, same 31 issues, same preflight-clean state), and Phil asked on 2026-12-16 to cut notification volume, so correctly no push sent.
+
+Pushed to main: this entry, dashboard files. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~22:1x slot): previous work confirmed finished via fresh full preflight; same exhausted Phil-gated state, correctly no notification
 
 Attached clean per Step 0 (shallow/detached arrival, unshallowed 125 commits, ff-only onto origin/main, tree clean). Previous work (21:4x operator cycle) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` live, backgrounded to real completion, every gate passed, 0 FAIL, 31 warnings, all previously diagnosed sandbox/credential gaps (no Stripe/.env.secrets, no SSH key, no mail credential, site unreachable from here) plus the two standing by-design advisories (`cross-surface-ties`, `room-guide-mining-diminishing-returns`), both reconfirmed zero-yield again, not new. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one decision/P0/blocked-on-art, none from Phil since `bf36e65af` (2026-12-16, pausing owner status emails), already honored. `owner_notify_claim.py --check`: 48h floor elapsed, but nothing material changed (same 31 issues, same $0 this month, same preflight-clean state), so per Phil's own 2026-12-16 request to cut volume, correctly no push sent.
