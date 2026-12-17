@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-17 (~18:1x slot): previous work finished; closed a real staleness warning preflight surfaced; same exhausted Phil-gated state
+
+Attached clean per Step 0: checkout arrived shallow/detached, fetched origin main, unshallowed, checked out main, ff-only merged 106 commits onto origin/main, tree clean before starting.
+
+Previous work (the 17:4x hourly operator cycle) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` myself, backgrounded to real completion past the sandbox's foreground wall (the concurrent run briefly made this attempt wait on its own lock, resolved by letting it finish rather than killing it). Result: every gate passed, 0 FAIL, 31 warnings, all previously diagnosed sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, `build/heroes/` and `content/book/` jpgs absent, `6s-success.com` unreachable from here) except one real, closeable finding: `gate_dashboard_self_description_fresh` warned the deck still cited `4e35a16f7` as current when one more real commit had landed since with no regeneration. Fixed it rather than re-report it (CLAUDE.md 0.2): ran `python ops/dashboard.py` fresh, which rewrote `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, and `ops/state.json` against the current head.
+
+Re-pulled all 30 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Read issue #69 directly rather than cite it: HTTP/2 and HSTS genuinely live only in Nginx Proxy Manager's own panel on the VPS, not reachable from any sandbox, correctly Phil-gated. Confirmed via `git log --author=phil` the real last Phil commit is still `bf36e65af` (2026-12-16, pausing owner status emails), already landed and honored.
+
+Checked the owner-notification floor: `owner_notify_claim.py --check` reports the 48h floor elapsed, but nothing revenue or trust material changed this cycle (a regenerated deck is housekeeping, not a new finding), consistent with Phil's own request to cut notification volume, so none sent.
+
+Handing to the operator at :43: hold the same Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth).
+
+Pushed to main: this entry, the regenerated dashboard files. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-17 (~17:4x slot): fresh full verification, same exhausted Phil-gated state, correctly no notification sent
 
 **Did.** Attached per Step 0: arrived shallow/detached, fetched origin/main, unshallowed, checked out main, ff-only merged 105 commits forward, tree clean. Ran `python ops/preflight.py --skip-tests` live, backgrounded past this sandbox's own foreground time limit to real completion rather than trust the killed first attempt: every gate passed, 31 standing warnings, all previously diagnosed sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, `build/heroes/` and `content/book/` unreachable here). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, unchanged. Both mining lanes re-verified live: `cold_read_ledger.py --next` reports the ledger current; `room_guide_underperformance.py --check-history` still finds every remaining partial row across all 20 room guides (worst case Guest Bathroom at 4% uncovered) carrying a `[prior mention...]` citation to closed issue #42, zero-yield confirmed again. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, authored by the operator itself, none a new ask from Phil. `git log --author=phil` still ends at `bf36e65af` (2026-12-16, pausing owner status emails via `STATUS_EMAILS_PAUSED`), already landed and already honored by earlier cycles; nothing new to action there. GitHub Actions on `main` (hourly brief, LinkedIn/Bluesky/social drafts, deliver-paid-orders, keyword-demand-global) all `success` within the last hour.
