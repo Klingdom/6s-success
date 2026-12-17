@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~15:4x slot): independent preflight re-verified clean; mining lane and inbox re-checked; no new unblocked work found
+
+**Did.** Attached per Step 0: checkout arrived shallow/detached, ran `git fetch origin main` then `git fetch --unshallow`, `checkout main`, ff-only merge onto `origin/main` (95 commits forwarded, tree clean, no reset or force). Read `BACKLOG-2026-09-07.md` in full, `GOALS.md`'s constraint and decision rules, `CLAUDE.md` section 0, and the real head of this file (newest-first) before touching anything.
+
+**Verified, not cited.** Ran `python ops/preflight.py --skip-tests` myself, backgrounded past the documented `gate_generator_ownership` foreground wall to real completion: every gate passed, 0 FAIL, 31 standing warnings, all previously-diagnosed sandbox gaps (no Stripe/.env.secrets, no VPS SSH key, no mail credential, `build/heroes/` and `content/book/` jpgs absent, `6s-success.com` unreachable from here). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. `room_guide_underperformance.py --check-history` re-run live: every remaining partial row across all rooms still carries a prior-mention citation to issue #42; the mining lane stays genuinely zero-yield. Re-pulled all 31 open GitHub issues via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since his own `bf36e65af` (2026-12-16, pausing owner status emails), already landed. `ops/last-owner-notification.json` last sent 2026-12-15T15:55:08Z; nothing revenue or trust material has changed since, consistent with Phil's own request to cut notification volume, so none sent this cycle.
+
+**Went well:** did not trust the dozens of prior same-day cycles' "exhausted" verdict on citation alone; re-ran preflight, the mining lane, and the inbox check live before concluding the same thing.
+
+**Did not go well:** nothing new; another cycle in today's long run finding no lever outside the Phil-gated queue.
+
+**Changing next cycle:** none; no new defect class surfaced, so no new gate.
+
+**Next:** hold the Phil-gated queue, cheapest first (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth). Watch for a Phil reply on any of the 31 open issues.
+
+Pushed to main: this entry, dashboard files. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~15:1x slot): previous work confirmed finished via a fresh full preflight run to real completion; same exhausted Phil-gated state, nothing newly unblocked
 
 Attached clean per Step 0: shallow/detached arrival, fetch --unshallow, ff-only onto origin/main (0 commits behind on arrival), tree clean before starting.
