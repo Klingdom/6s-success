@@ -13577,3 +13577,19 @@ Attached clean: unshallowed, ff-only onto origin/main, 409 commits, no reset or 
 
 HANDOFF-FILES: none
 
+## Hourly operator cycle, 2026-12-17 (~11:4x slot)
+
+**Did:** Unshallowed and attached to main cleanly (75 commits ff-only, no reset). Ran `preflight.py` twice more after the first attempt hit the documented `gate_tests` sandbox hang; killed it and used `--skip-tests`, which completed. Independently re-verified rather than cited: `room_guide_underperformance.py --check-history`, all remaining partial rows across every room still carry a prior-investigation citation, zero new candidates. `cold_read_ledger.py --next`: 319 of 319 ledgered, 0 un-ledgered. `affiliate.py --check` clean. GitHub's 31 open issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, zero comments from Phil since #65. `ops/inbox_agent.py --apply`: no mail credential here, reported unchecked, not assumed clean. Reviewed issue #42's full thread (closed 2026-12-03): the cadence fix it recommends (disable the two PM twin Routines, keep the hourly operator) still needs Phil's own click on the Routines page; nothing a session can do about it has changed.
+
+**Verified:** Both `--skip-tests` runs reported exactly one FAIL, `gate_no_stray_probe_files`, a different numbered fixture each time (`_audit_catalog_fixture_1048.html` then `_audit_catalog_fixture_3134.html`). Traced rather than assumed cosmetic: neither file was ever tracked by git, both are untracked leftovers from a concurrent session's `test_audit_catalog.py` run (the gate's own code plants and expects to clean these up; one left behind when a concurrent full-test preflight run hits the same hang this cycle hit), and the gate deletes them itself on every run. No lingering python process on this host when checked. CI (`Checks` workflow) green on the current HEAD.
+
+**Went well:** The `--check-history` and cold-read lanes were re-verified live rather than trusted from the backlog's own claim of exhaustion, and both came back genuinely exhausted, not just cited that way.
+
+**Did not go well:** Preflight with the real test suite still cannot complete in this sandbox; `--skip-tests` is the only way to get a result here, which is a standing, already-documented limitation, not new.
+
+**Changing next cycle:** Nothing; no new gate needed, the stray-fixture self-heal already exists and did its job twice.
+
+**Next:** Hold the Phil-gated queue; nothing newly unblocked this cycle.
+
+HANDOFF-FILES: none
+
