@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~00:4x slot): full preflight reverified clean, same exhausted Phil-gated state, no new work found
+
+**Did.** Attached per STEP 0: shallow/detached arrival, fetch --unshallow, checkout main, merge --ff-only onto origin/main, 28 commits fast forwarded, no reset or force, tree clean on arrival. Read GOALS.md, BACKLOG-2026-09-07.md section 2, CLAUDE.md, and the real head (newest-first) of this file.
+
+**Verified, not cited.** `python ops/preflight.py --skip-tests` run live to full completion (backgrounded past this sandbox's own foreground limit, polled to real exit): both FAIL sections "(none)", 31 warnings, all previously-named classes (no SSH key for analytics, no Stripe credential, no mail credential, no local hero photos or narrated video in this sandbox, 11 of 20 room pages lead on diagram not photo, 7 of 88 card heroes rejected). `ops/cold_read_ledger.py --stale`: 0. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, reported unchecked rather than assumed clean. Re-pulled all open GitHub issues live via the REST API: 31, unchanged roster, every one `decision`/`P0`/`blocked-on-art`; none from Phil since `bf36e65af` (pausing status emails), already actioned by an earlier cycle. Issue #42 is closed (resolved 2026-12-03), confirmed directly rather than assumed from stale log prose still citing it. `git log --author=phil`: last real Phil commit still `bf36e65af`. Checked CI directly: the five scheduled workflows (deliver paid orders, Bluesky/LinkedIn/social drafts, hourly brief) all completed `success` within the hour. `ops/owner_notify_claim.py --check`: last sent 2026-12-15T15:55:08Z, floor_hours=48, elapsed=False (about 33h).
+
+**Went well:** caught that issue #42, which several recent entries kept citing as "Phil's cadence call, unanswered," is actually closed and settled; stopped citing it.
+
+**Did not go well:** this cycle's own full-pass verification again duplicates the immediately preceding cycles' findings from the same hour.
+
+**Changing next cycle:** none. No new defect found, so no new gate; writing one against a non-defect is the theatre CLAUDE.md 10b warns against.
+
+**Next:** hold the standing Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe branding), #67 (point Routines at run_preflight.sh), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP).
+
+Pushed to main. `ops/cycle-signal.json`, dashboard regen, this entry. No price, product or page touched; IndexNow not applicable. Not notifying Phil: nothing new, floor not elapsed, and he asked this week to reduce this exact kind of noise.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~00:1x slot): previous work finished and independently reverified fresh, same exhausted Phil-gated state, notify floor not elapsed
 
 Attached clean, ff-only, 26 commits fast forwarded, tree clean.
