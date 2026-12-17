@@ -112,14 +112,35 @@ def test_untracked_zero_byte_file_not_reported():
 
 
 def test_zero_byte_file_outside_scoped_extensions_not_reported():
-    """A 0-byte tracked file whose extension this gate does not cover (a
-    binary asset, for instance) is out of scope on purpose: EXTS lists only
-    the text formats a kill-mid-write can plausibly truncate through this
-    codebase's own generators, not every tracked file ever."""
-    tmp = _repo({"site/assets/img/placeholder.png": b""})
+    """A 0-byte tracked file whose extension EXTS still does not list (a
+    font file this codebase does not track, for instance) stays out of
+    scope on purpose: EXTS is not "every tracked file ever"."""
+    tmp = _repo({"site/assets/fonts/placeholder.ttf": b""})
     fails = _run_gate(tmp)
     assert fails == [], (
         f"an out-of-scope extension must not be reported, got {fails}")
+
+
+def test_zero_byte_tracked_binary_asset_caught_and_restored():
+    """Widened 2026-12-17, PM check-in: this cycle's own backgrounded
+    preflight run truncated a tracked Etsy listing .png to 0 bytes the
+    same way the 2026-12-05 incident truncated an .html page, and EXTS did
+    not cover it, so this gate said nothing while a thousand-plus tracked
+    .jpg/.webp/.avif/.png/.pdf/.epub files sat unprotected. Caught by hand
+    that time; EXTS now covers the binary asset types site/ and build/
+    actually track, so the same shape restores automatically."""
+    tmp = _repo({"build/listings/etsy/hero.png": b"\x89PNG-real-bytes"})
+    target = os.path.join(tmp, "build", "listings", "etsy", "hero.png")
+    io.open(target, "wb").close()
+    assert os.path.getsize(target) == 0, "setup failed to truncate the file"
+
+    fails = _run_gate(tmp)
+    assert len(fails) == 1 and fails[0][0] == "zero-byte-tracked-file", fails
+    assert "hero.png" in fails[0][1], fails[0][1]
+
+    restored = io.open(target, "rb").read()
+    assert restored == b"\x89PNG-real-bytes", (
+        f"gate must restore the committed bytes, got {restored!r}")
 
 
 def test_zero_byte_file_outside_site_or_build_not_reported():

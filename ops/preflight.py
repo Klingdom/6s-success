@@ -13978,8 +13978,21 @@ def gate_no_zero_byte_tracked_file() -> None:
     Deliberately scoped to size alone, not content: a 0-byte file is never
     a legitimate state for anything this gate's own `EXTS` covers, so this
     needs no case-by-case allowlist the way a content check would.
+
+    Widened 2026-12-17, PM check-in: the same kill-mid-`open()` shape
+    truncated a tracked Etsy listing image, `build/listings/etsy/
+    L4-moving-in/listing-images/6S-Moving-In-Kit-1-first-page.png`, to 0
+    bytes during this cycle's own backgrounded preflight run, and this gate
+    did not catch it because `EXTS` only covered the text-ish formats a
+    site-page generator writes, not the thousand-plus binary assets
+    (`.jpg`, `.webp`, `.avif`, `.png`, `.srt`, `.pdf`, `.woff2`, `.epub`,
+    `.ico`, `.gif`, `.webmanifest`) that `site/` and `build/` also track.
+    Caught by hand this time (`git diff --stat`, restored with `git
+    checkout --`); the point of this gate is to not need a human to notice.
     """
-    EXTS = (".html", ".xml", ".txt", ".json", ".css", ".js", ".csv")
+    EXTS = (".html", ".xml", ".txt", ".json", ".css", ".js", ".csv",
+            ".jpg", ".jpeg", ".webp", ".avif", ".png", ".srt", ".pdf",
+            ".woff2", ".epub", ".ico", ".gif", ".webmanifest")
     tracked = subprocess.run(
         ["git", "ls-files", "site", "build"], cwd=ROOT,
         capture_output=True, text=True).stdout.splitlines()

@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-17 (~13:1x slot): previous work confirmed finished; found and fixed a real gate gap this cycle's own preflight run exposed; closed, not just reported
+
+Attached clean per STEP 0: shallow/detached arrival, forced-update refresh (83 commits), ff-only onto origin/main.
+
+Previous work (12:4x operator) confirmed finished: CI unaffected, issues unchanged. But my own first `preflight.py --skip-tests` run this cycle got killed by my own foreground timeout mid-write and truncated a tracked Etsy listing image, `build/listings/etsy/L4-moving-in/listing-images/6S-Moving-In-Kit-1-first-page.png`, to 0 bytes, exactly the 2026-12-05 kill-mid-write shape `gate_no_zero_byte_tracked_file` exists to catch. That gate did not catch it: its `EXTS` only covered text formats (.html/.json/etc), not the 1000+ tracked `.jpg/.webp/.avif/.png/.pdf/.epub` binary assets under site/ and build/. Per CLAUDE.md 0.2, fixed rather than just logged: restored the file with `git checkout --`, widened `EXTS` to cover those binary types, and updated `ops/tests/test_gate_no_zero_byte_tracked_file.py` (one test asserted .png was correctly out of scope; that's now wrong, replaced with a binary-asset catch-and-restore test, kept a genuinely-unlisted-extension test). Proved fail-then-pass: stashed `preflight.py`, re-ran the test suite, the new test failed against the old `EXTS`; unstashed, it passed. Full preflight re-run clean afterward: every gate passed, 27 warnings, all standing sandbox gaps.
+
+30 open issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil since #69 (2026-12-11, a new low-priority decision issue, not a comment). No notification: `owner_notify_claim.py` 48h floor not elapsed and nothing revenue/trust material changed.
+
+Handing to the operator: hold the Phil-gated queue, cheapest first (#64, #58, #46). Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-17 (~12:4x slot): previous work confirmed finished independently; preflight and mining lanes re-verified fresh; no new unblocked work found
 
 Did: attached clean per Step 0 (shallow/detached arrival, fetch --unshallow, 81 commits fast-forwarded ff-only onto origin/main, tree clean before starting). Read GOALS.md, STATUS.md, BACKLOG-2026-09-07.md and the real head of this file (newest-first) before touching anything.
