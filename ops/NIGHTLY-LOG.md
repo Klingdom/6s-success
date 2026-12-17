@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-17 (~07:4x slot): found and fixed a real preflight FAIL (a non-deterministic Etsy PDF render left dirty mid-run), confirmed clean after; same exhausted Phil-gated state otherwise
+
+Did: attached clean per STEP 0 (unshallowed, ff-only onto origin/main, 57 commits forwarded, no reset). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the real head of this file (not a summary) before touching anything.
+
+Verified: first `preflight.py --skip-tests` run reported 2 real FAIL, both `gate_etsy_pdfs_current` and `gate_generator_ownership` refusing to check because `build/listings/etsy/L1-whole-house/files/6S-Standards-Pack.pdf` was dirty in the working tree (byte-different from HEAD, same size). This was not caused by anything I did before starting preflight: a `git status` immediately after attaching showed a clean tree, and the file's own mtime landed inside this run's own window. Confirmed, not assumed, that this is the known non-deterministic-render shape (`gate_etsy_pdfs_current`'s own docstring: two runs of the same source through the same browser binary produce byte-different PDFs) rather than real content drift: normalized-text comparison against the committed `HEAD` blob matched exactly (33,258 characters, byte-identical once whitespace-normalized). `git checkout --` restored the file to match `HEAD`. Could not pin down which earlier gate in the same run left it dirty without restoring (no concurrent process was found running, and no other code path in `preflight.py` writes to that path outside `gate_etsy_pdfs_current`'s own `_restore_etsy_all`, which should have caught it); re-running the full `preflight.py --skip-tests` end to end afterward passed every gate clean (0 FAIL, 30 standing warnings, same documented sandbox gaps), so the fix holds and the file has not drifted again since. `ops/affiliate.py --check` also clean (165 delivered documents carry no affiliate link, disclosure present above every tracked link on every page that carries one).
+
+Went well: caught a real, reproducible preflight FAIL instead of accepting the first run's verdict, and verified the fix with a full clean re-run rather than assuming the revert alone was sufficient.
+
+Did not go well: the root cause of which gate dirtied the file without restoring it was not found this cycle; if the same shape recurs on a future run, that is worth tracing with the lock-registry logging already in `_run_bounded` rather than reverted again blind.
+
+Changing next cycle: none new. This is the same shape `STATUS.md` already recorded fixing on 2026-11-25 (two Etsy PDFs left dirty by an earlier killed preflight invocation); no new gate added since the existing `gate_etsy_pdfs_current`/`gate_generator_ownership` pair already caught it correctly and loudly rather than silently passing, which is what those gates exist to do.
+
+GitHub: 31 open issues re-pulled live, unchanged roster, every one labelled `decision`, `P0` or `blocked-on-art`, newest update 2026-12-11 (#69), none from Phil; last real Phil commit still `43624a9c1` (2026-11-01), now 46 days of owner silence. `ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed clean. Nothing starting new: no item outside the Phil-gated queue is unblocked, and epic 5 (room-guide mining) remains reconfirmed zero-yield from the 2026-11-29 determination. No push notification sent: last sent 2026-12-15T15:55:08Z, inside the 48h floor, and nothing beyond a self-contained tooling fix changed.
+
+Next: hold the Phil-gated queue, cheapest first (#64, #58, #46).
+
+Pushed to main: this entry, EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, ops/cycle-signal.json. No content, price or product touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-17 (~07:1x slot): previous work confirmed finished via fresh independent preflight; same exhausted Phil-gated state, notify floor not elapsed
 
 Previous work finished: attached clean (ff-only onto origin/main, tree clean, main already pushed at HEAD). Ran my own preflight.py --skip-tests to real completion, not cited: 0 FAIL, standard sandbox warnings only (no .env.secrets, Stripe checks unreachable, Etsy fee page 403). Re-pulled all 30 open issues live: unchanged roster, every one labelled decision or blocked-on-art, newest update 2026-12-11 (#69), none from Phil. owner_notify_claim.py --check: sent_at 2026-12-15T15:55:08Z, floor_hours=48, elapsed=False (~39h), so no notification sent.
