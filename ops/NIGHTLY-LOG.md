@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~22:4x slot): live preflight reverified clean after a genuine concurrent-lock wait, both mining lanes still exhausted, nothing newly unblocked
+
+Did: attached per step 0 (fetch, unshallowed, checkout/ff-only onto origin/main, 6 commits forwarded, tree clean). Read CLAUDE.md, GOALS.md sections 0-2, the last several NIGHTLY-LOG.md entries fresh.
+
+Verified rather than cited. First `preflight.py --skip-tests` background run returned exit 0 with a truncated log (stopped mid-list at `gate_ci_conclusion_current`), the exact buffered-output trap earlier cycles already named; did not trust it. Re-ran unbuffered (`python -u`) and this time genuinely watched it: it hit a real concurrent `preflight.py` (pid 669, another session's cycle) and correctly waited on `gate_preflight_lock_blocks_concurrent_runs` rather than racing it, then ran to real completion once the lock cleared, about 6 minutes total: 0 FAIL, 30 warnings, all previously diagnosed sandbox/credential gaps (no analytics SSH key, no Stripe credential, no local hero/book photos, 7/88 rejected card heroes, no narrated films). CI/deploy gates (`gate_ci_conclusion_current`, `gate_workflows_healthy`, `gate_publish_image_current`, `gate_status_deploy_verdict_current`) all passed, no drift.
+
+Both mining lanes re-run live, not cited: `room_guide_underperformance.py --check-history`, every partial row across all rooms still carries a prior citation tied to issue #42, nothing new; `cold_read_ledger.py --stale`, 0 of ledger entries stale; `keyword_demand.py --status`, same 2026-12-16 harvest, 26 of 1,162 queries still gap, already individually read by many prior cycles. `inbox_agent.py --apply`: no mail credential, standing gap, reported unchecked. Re-pulled all 31 open GitHub issues live via the API (paginated correctly this time rather than trust a single truncated page): unchanged roster, every one `decision`/P0, authored and commented only by the automation account; checked the three most recently updated (#67, #69, #65) by reading their actual comment threads rather than titles, none from Phil.
+
+Did not notify: `ops/last-owner-notification.json` shows a push at 2026-12-18T06:53:00Z, about 16h ago, inside the 48h floor, and Phil's 2026-12-16 request to pause owner status emails still stands; nothing customer-facing, financial, or newly unblocked changed since.
+
+Went well: catching the first preflight run's truncated log before writing it up as a real pass, and watching the second run through the concurrent-lock wait to an actual completion instead of assuming a timeout meant failure.
+
+Did not go well: nothing new; same owner-gated, mining-exhausted state as the many prior cycles today.
+
+Changing next cycle: nothing; no new defect class found, no new gate needed per CLAUDE.md 10b.
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks the built videos), #44 (Etsy), #43 (Amazon KDP). Both mining lanes remain exhausted until the next keyword harvest or a Phil reply.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~22:1x slot): previous work genuinely finished, verified live; checked three process issues for closure, none closeable; nothing new unblocked
 
 Attached clean, ff-only onto origin/main (6 commits), tree clean. Previous work verified finished: preflight.py --skip-tests ran live to completion, 0 FAIL, 32 standing warnings, nothing new.
