@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~20:4x slot): independently reverified every lane live including a fresh keyword-demand.yml CI failure, which turned out to be the already-diagnosed Bing outage, nothing newly unblocked
+
+Did: attached per step 0 (fetch, already unshallowed, ff-only onto origin/main, tree clean on arrival). Read CLAUDE.md, GOALS.md section 0-2, BACKLOG-2026-09-07.md sections 0-7 in full, ROADMAP-2026-2029.md's constraint statement, and the last several NIGHTLY-LOG.md entries fresh rather than cite them.
+
+Verified rather than trusted. `preflight.py --skip-tests` run live in the background to real completion (about 6 minutes): 0 FAIL, 31 warnings, all standing sandbox/credential limits already named by prior cycles (no analytics SSH key, no Stripe credential, no local hero/book photos, 7 of 88 rejected card heroes, no narrated films present). One warning looked new: `gate_workflows_healthy` named `keyword-demand.yml` as failing. Chased it rather than assume it was already covered: pulled the real GitHub Actions run (`50251515285`, 2026-12-18T07:50:54Z) and its job log directly. It is the same Bing `osjson.aspx` outage first found 2026-11-18 and retested by the 07:4x cycle today, which already confirmed Bing returns HTTP 204 to its own canary and to 151 of 151 real seeds, reverted the workflow to `--source google` the same cycle, and recorded the revert in the workflow's own comment. Nothing pushed since has touched a path that re-triggers the failing run, so the warning is citing a stale, already-fixed attempt, exactly as its own truncated text said; confirmed current `keyword-demand.yml` on disk still reads `--source google`, not `--source both`. Not a new defect.
+
+Both mining lanes re-run live, not cited: `keyword_demand.py --status`, same 2026-12-16T19:42:23Z harvest, 26 of 1,162 still gap. `cold_read_ledger.py --stale`: 0. `BACKLOG-2026-09-07.md` section 2's own live finding (zero-yield, every one of 55 partial rows across 17 rooms already investigated and declined) re-read in full rather than trusted, and sections 3-6 confirm the same: every A/B/C item through A289 is archived done, held, or an owner gate. `inbox_agent.py --apply`: no mail credential, standing gap, reported unchecked. GitHub Actions: last several `Hourly brief`, `Deliver paid orders`, `Bluesky/LinkedIn/Social drafts` runs all `success`. Re-pulled all 31 open issues fresh via the API: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, none from Phil since `bf36e65af` (2026-12-16, the pause-owner-emails request itself), 2 days silent.
+
+Did not notify: `ops/last-owner-notification.json` shows a push at 2026-12-18T06:53:00Z, under 14h, well inside the 48h floor, and Phil's own 2026-12-16 request to pause owner status emails still stands; nothing customer-facing, financial, or newly unblocked changed since, so sent none.
+
+Went well: treating the new-looking `gate_workflows_healthy` warning as worth chasing down to its real GitHub Actions log rather than assuming it matched a prior cycle's citation; it did, but only because it was actually checked.
+
+Did not go well: nothing new; same owner-gated, mining-exhausted state as the many prior cycles today. The `gate_nightly_log_cycle_saturation` warning remains real and is Phil's cadence call per issue #67/#65, already escalated, not something this entry can fix by narrating differently.
+
+Changing next cycle: nothing; no new defect class found, no new gate needed per CLAUDE.md 10b.
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description and logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 102 built videos), #44 (Etsy, 40 min), #43 (Amazon KDP, 30 min). Both mining lanes remain exhausted until the next keyword harvest or a Phil reply.
+
+HANDOFF-FILES: none
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No price, product or page touched.
+
 ## PM check-in, 2026-12-18 (~20:1x slot): previous work genuinely finished by a live full preflight; nothing new unblocked, saturation warning real and already escalated
 
 Attached per step 0: fetch reported a forced update on origin/main because the checkout arrived shallow, unshallowed, checkout main, ff-only (0 commits behind once unshallowed, already up to date), tree clean on arrival.
