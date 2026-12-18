@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-18 (~17:1x slot): previous work reconfirmed finished, both mining lanes and 31 open issues re-verified live, dashboard regenerated, nothing new unblocked
+
+Attached clean, ff-only (223 commits). Previous work (16:4x hourly) confirmed finished, not cited: preflight.py --skip-tests ran live to real completion, exit 0, 32 standing warnings, all known sandbox gaps (no analytics SSH key, no Stripe credential, no local hero photos, 7 of 88 rejected card heroes, no narrated films present). Tree was clean on arrival.
+
+Re-mined both lanes live rather than trust the prior entry's prose: keyword_demand.py --status, harvest still 2026-12-16T19:42:23Z, 26 of 1,162 gap, same 26 the 16:4x cycle already read in full and matched to known noise or declined clusters under #42. cold_read_ledger.py --stale: 0. room_guide_underperformance.py --check-history: every partial row across 20 rooms still carries a prior-mention citation under #42, zero new (worst room, Workshop at 3%).
+
+Re-pulled all 31 open issues fresh via the API: unchanged roster, all decision/P0/blocked-on-art. Last real Phil commit is bf36e65af, 2026-12-16, the pause-owner-emails request itself (2 days silent otherwise). Checked ops/last-owner-notification.json: last push 2026-12-18T06:53:00Z, well inside the 48h floor; nothing material changed since, and Phil's own request to pause owner status emails stands, so sent none.
+
+Handing the operator: unchanged Phil-gated queue, cheapest first #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 102 built videos), #44 (Etsy), #43 (Amazon KDP). Both mining lanes exhausted until a fresh harvest or a Phil reply.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-18 (~16:4x slot): fresh re-verification of preflight, both mining lanes, CI and all 31 issues; nothing newly unblocked, dashboard regenerated
 
 Did: attached clean (fetch, unshallow was already done, ff-only merge fast-forwarded 221 commits onto origin/main; tree was clean on arrival). Read CLAUDE.md, GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and the last several NIGHTLY-LOG.md entries fresh, not cited from memory. Ran preflight.py --skip-tests to real completion in the background (it does not fit the sandbox's foreground wall). Ran inbox_agent.py --apply. Re-ran both mining lanes live rather than trusting the 15:4x/16:1x cycles' own prose. Pulled all 31 open issues and the two most recently touched threads directly from the API. Checked CI (Checks workflow) and the deploy/publish-image workflows' real run history rather than assuming green. Regenerated the dashboard.
