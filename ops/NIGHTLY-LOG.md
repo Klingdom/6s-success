@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-18 (~10:4x slot): preflight re-run unbuffered after a piped run sat silent, both mining lanes and 31 open issues independently re-verified live, nothing new unblocked
+
+Did: Attached per step 0 (unshallowed, 193 commits forwarded, clean ff-only). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and the real top-of-file NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` unbuffered to real completion after a piped attempt sat silent 30 minutes and was killed. Independently re-ran both mining lanes: `room_guide_underperformance.py --check-history` (every partial row still carries a prior-mention citation, issue #42, zero new); `cold_read_ledger.py --stale` (0 of 319 stale); `keyword_demand.py --status` (same 2026-12-16 harvest, 26 gap rows, already confirmed off-topic). Re-pulled all 31 open GitHub issues and threads #65/#67 live: unchanged, all `decision`, zero comments from Phil since #69; confirmed last real Phil commit is still `bf36e65af` (2026-12-16). Ran `inbox_agent.py --apply` (no mail credential, standing gap). Checked GitHub Actions: last 15 runs all success. Notification floor (`last-owner-notification.json`): last push 06:53Z, inside 48h, correctly sent none. Regenerated the dashboard.
+
+Verified: preflight's own completion line, not cited: every gate passed, 31 standing warnings, all previously-diagnosed sandbox gaps. Issues, Actions runs and the notify file read live, not carried forward.
+
+Went well: not trusting a piped preflight run that produced zero output; rerun writing straight to a file completed clean in under 4 minutes.
+
+Did not go well: nothing newly unblocked. The cycle-saturation gate correctly flagged today's run of reconfirmed-exhausted entries; that pattern is already covered by open issues #65/#67, still unanswered, so not re-filed.
+
+Changing next cycle: nothing procedural; no new defect class, no new gate needed.
+
+Next: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Both mining lanes remain exhausted until a fresh harvest or a Phil reply.
+
+Pushed to main: dashboard files, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~10:1x slot): previous work reconfirmed finished, both mining lanes and 30 open issues re-verified live, nothing new unblocked
 
 Previous work confirmed finished: preflight.py --skip-tests ran live to real completion in the background, 0 real FAIL, 30 standing warnings, all previously diagnosed sandbox gaps. Re-mined both lanes live, not cited: room_guide_underperformance.py --check-history shows every partial row across all rooms still carries a prior-mention citation under issue #42, zero new. cold_read_ledger.py --stale: 0 of 319 stale. keyword_demand.py --status: same 2026-12-16 harvest already examined, 26 gap rows, all off topic. Re-pulled all 30 open issues and 0 open PRs live: unchanged, every issue is an owner decision (accounts, payments, credentials), none mine to start, none from Phil since #69. Regenerated the dashboard. Nothing new unblocked.
