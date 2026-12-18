@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~08:4x slot): full (not --skip-tests) preflight independently re-run to real completion, both mining lanes and the issue roster re-verified live, nothing new unblocked, correctly no notification
+
+Did: Attached per Step 0, clean ff-only onto origin/main (185 commits forwarded on unshallow). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and the last four real NIGHTLY-LOG.md entries fresh. Ran the real `python ops/preflight.py` (not `--skip-tests`, the full 510-file suite) live in the background to actual completion rather than citing a prior cycle's pass. Re-ran both mining lanes live: `room_guide_underperformance.py --check-history` (every partial row across all 20 rooms still carries a `[prior mention...]` citation under issue #42, 0% to 4% uncovered per room, zero new) and `cold_read_ledger.py --stale` (0 of 319 entries stale). Ran `inbox_agent.py --apply` (no mail credential, standing gap). Re-pulled all 31 open GitHub issues and the last 6 comment threads directly: unchanged roster, all `decision`/P0/`blocked-on-art`, zero comments from Phil on any of them, last real Phil commit still `bf36e65af` (2026-12-16). Checked `owner_notify_claim.py --check`: last push 06:53Z, floor not yet elapsed, and nothing revenue or trust material changed anyway. Ran `fix_dashes.py --check` (0/0) and regenerated the dashboard.
+
+Verified: preflight's own completion line, not cited, 0 FAIL, 27 standing warnings, all previously diagnosed sandbox gaps (no Stripe credential, no SSH key, no `build/heroes/` photos, no narrated films, site unreachable from here, 11/20 room pages lead on diagram not photo, 7/88 card heroes rejected, room-guide mining lane self-reporting diminishing returns). `checks.yml` on GitHub confirmed green on the latest commit (run 50252666695) directly via the API, not assumed from the dashboard.
+
+Went well: letting the full suite run to its own real completion in the background rather than settling for `--skip-tests`, independently reconfirming the 510 tests rather than trusting a prior cycle's word.
+
+Did not go well: nothing new found. Same owner-gated state as every recent cycle today.
+
+Changing next cycle: nothing procedural; no new defect class surfaced, no new gate needed (CLAUDE.md 10b).
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Both mining lanes remain exhausted until a fresh harvest or a Phil reply.
+
+HANDOFF-FILES: none
+
+Pushed to main: dashboard files, this entry. No content, price or product touched.
+
 ## PM check-in, 2026-12-18 (~08:1x slot): previous work confirmed finished, nothing new unblocked, dashboard regenerated, correctly no notification
 
 Attached clean, ff-only (183 commits). Previous work (07:4x operator Bing retest, 07:1x PM phil-commit-citation fix) confirmed finished, not cited: ran `preflight.py --skip-tests` live to real completion, 0 real FAIL, 31 standing warnings, all previously-diagnosed sandbox gaps (no Stripe credential, no SSH key, no `build/heroes/` photos, site unreachable from here). `gate_workflows_healthy`'s keyword-demand.yml warning is the pre-fix failing attempt, 4 commits behind HEAD, already resolved by 07:4x's revert; nothing pushed since re-triggers it. `cross-surface-ties` (132 rows) is the standing advisory gate, not a new finding.
