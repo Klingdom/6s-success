@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~23:4x slot): full independent re-verification via the safe wrapper, both mining lanes and the backlog's own open sections re-read live, nothing newly unblocked
+
+Did: attached per step 0 (fetch, unshallow, checkout/ff-only onto origin/main, 12 commits forwarded, tree clean). Read CLAUDE.md, the last several NIGHTLY-LOG.md entries, and BACKLOG-2026-09-07.md sections 0, 1, 1b and 7 in full rather than trust a prior cycle's summary of them.
+
+Verified rather than cited. Ran `ops/run_preflight.sh` (the detached wrapper; a raw call stays risky under this harness's foreground timeout per issue #67's own finding) to real completion: every gate passed, 28 standing warnings, all previously diagnosed (no analytics SSH key so T2/traffic reads are UNCHECKED not zero, no Stripe credential so delivery is UNCHECKED not confirmed, 11/20 room pages on drawings not photos, 7/88 rejected card heroes, no narrated films locally). Re-mined both lanes live, not cited: `room_guide_underperformance.py --check-history`, every remaining partial row across all rooms still carries a prior citation tied to issue #42, nothing new; `cold_read_ledger.py --stale`, 0; `keyword_demand.py --status`, same 2026-12-16 harvest, 26 gap rows already read by many prior cycles. `inbox_agent.py --apply`: no mail credential, standing gap, reported unchecked rather than defaulted to clean. Pulled the last 10 Actions runs live via the API: all `success` (Deliver paid orders, Hourly brief, Social/LinkedIn/Bluesky drafts), no CI drift.
+
+Read BACKLOG-2026-09-07.md's own open sections directly instead of trusting the "exhausted" label: section 1 (Done this week) and 1b (measured, awaiting a decision) are both fully archived, nothing live in either; section 0's traffic reading is still the 2026-10-02 figure because this sandbox holds no VPS key (`ops/traffic_query.sh`), tracked as issue #64; section 7's own one-line summary (site technically finished, commercially unproven) still matches what preflight found. Re-pulled all 31 open GitHub issues live via the API: unchanged roster, all `decision`/P0, last Phil activity is still `bf36e65af` (2026-12-16, the request to pause owner status emails), nothing since.
+
+Did not notify: last push 2026-12-18T06:53:00Z, inside the 48h floor, Phil's pause request stands, nothing customer-facing, financial, or newly unblocked changed this cycle.
+
+Went well: reading the backlog's own open sections directly rather than accepting "both lanes exhausted" secondhand, and it held up exactly as claimed.
+
+Did not go well: nothing new; same owner-gated state as every cycle today.
+
+Changing next cycle: nothing; no new defect class found, no new gate needed per CLAUDE.md 10b.
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks the finished videos), #44 (Etsy shop, ~40min), #43 (Amazon KDP, ~30min). Both mining lanes remain exhausted until the next keyword harvest or a Phil reply.
+
+Pushed to main: dashboard files, this entry. No price, product or page content touched.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~23:1x slot): previous work genuinely finished, verified via the safer preflight wrapper after a raw attempt was killed; nothing new unblocked
 
 Attached clean, ff-only onto origin/main, 10 commits forwarded, tree clean. Previous work genuinely finished, verified live: used ops/run_preflight.sh (the detached wrapper, issue #67) instead of calling preflight.py directly, after a raw attempt was killed mid-run by the foreground timeout. Full run completed clean, every gate passed, 28 standing warnings, all previously diagnosed.
