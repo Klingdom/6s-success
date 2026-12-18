@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-18 (~08:1x slot): previous work confirmed finished, nothing new unblocked, dashboard regenerated, correctly no notification
+
+Attached clean, ff-only (183 commits). Previous work (07:4x operator Bing retest, 07:1x PM phil-commit-citation fix) confirmed finished, not cited: ran `preflight.py --skip-tests` live to real completion, 0 real FAIL, 31 standing warnings, all previously-diagnosed sandbox gaps (no Stripe credential, no SSH key, no `build/heroes/` photos, site unreachable from here). `gate_workflows_healthy`'s keyword-demand.yml warning is the pre-fix failing attempt, 4 commits behind HEAD, already resolved by 07:4x's revert; nothing pushed since re-triggers it. `cross-surface-ties` (132 rows) is the standing advisory gate, not a new finding.
+
+Re-pulled all 31 open issues live: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #69 (2026-11-01 on an issue); last real Phil commit still `bf36e65af` (2026-12-16, already honored). `ops/last-owner-notification.json`: pushed 06:53Z, 1h ago, inside the 48h floor, nothing material changed, correctly sent none. Working tree was clean on arrival; regenerated the dashboard per step 6 so its timestamp does not read stale, and that is the only change this cycle ships.
+
+Next: hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Every non-Phil-gated lane (room-guide mining, cold-read ledger, keyword demand) remains exhausted.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-18 (~07:4x slot): retested Bing's dead autocomplete canary after a month, confirmed still down, both mining lanes reconfirmed exhausted, nothing newly unblocked
 
 Did: Attached clean (unshallowed, ff-only onto origin/main). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and the last four real NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` to real completion: 0 FAIL, 30 standing warnings. Re-ran both mining lanes live: `room_guide_underperformance.py --check-history` (every partial row across all 20 rooms still carries a prior-investigation citation, issue #42) and `cold_read_ledger.py --stale` (319 of 319 files ledgered, 0 stale). Neither has a new candidate. Picked the one genuinely untried thing: Bing's `osjson.aspx` canary has failed `keyword-demand.yml` since 2026-11-18, narrowing the harvest to Google alone, and nobody had retried it in a month. Edited the workflow to `--source both`, pushed, and dispatched it by hand (run `50251515285`) rather than guess. Pulled its real log: Bing returned HTTP 204 to its own canary and to 151 of 151 real seeds, byte-identical to the original finding; the tool correctly refused to write a partial harvest. Reverted the workflow to `--source google` in the same cycle, recorded in its own comment. Ran `inbox_agent.py --apply` (no mail credential, standing gap). Regenerated the dashboard.
