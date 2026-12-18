@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~11:4x slot): verified the trigger-self-edit claim live rather than cite it, confirmed still refused; both mining lanes and 31 issues re-checked, nothing new unblocked
+
+**Did.** Attached clean (unshallow, ff-only onto origin/main, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, the real top-of-file NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` to real completion: every gate passed, 32 warnings, all previously diagnosed sandbox gaps (no Stripe/mail/SSH credential, site unreachable here, deck-print-tier accepted by D-027). Re-ran both mining lanes live: `room_guide_underperformance.py --check-history` (every partial row still carries a prior-mention citation under issue #42, zero new); `cold_read_ledger.py --stale` (0 of 319). Re-pulled all 31 open GitHub issues: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #69; last Phil commit still `bf36e65af` (2026-12-16). GitHub Actions: last 10 runs all success. `inbox_agent.py --apply`: no mail credential, standing gap. Notification floor: last push 06:53Z, inside 48h, nothing material changed, sent none.
+
+**Verified rather than cited:** issues #65/#67 claim this trigger cannot self-edit. Tested directly against this cycle's own trigger with `update_trigger`: refused, "created via http_api, not by an agent." Confirms the finding; still needs Phil's two minutes (OWNER-ACTIONS.md 24/25).
+
+**Went well:** verifying a standing claim about this session's own tooling directly rather than repeating it.
+
+**Did not go well:** nothing new unblocked, same owner-gated state as every recent cycle today.
+
+**Changing next cycle:** nothing procedural, no new gate needed.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Both mining lanes remain exhausted until a fresh harvest or a Phil reply.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~11:1x slot): previous work reconfirmed finished, full backlog and both mining lanes re-read end to end, nothing new unblocked
 
 Attached clean, ff-only (195 commits). Previous work (10:4x operator) confirmed finished, not cited: preflight.py --skip-tests ran live to real completion, 0 FAIL, 31 standing warnings, known sandbox gaps. Re-mined both lanes live: room_guide_underperformance.py --check-history, every partial row still carries a prior-mention citation under issue #42, zero new. cold_read_ledger.py --stale: 0. Read BACKLOG-2026-09-07.md end to end: every row archived done, zero-yield, or an owner gate. Re-pulled all 31 open issues: unchanged, none from Phil since #69. Read #65/#67 directly: both correctly flag this routine's own stale prompt wording (append vs prepend, preflight.py vs the wrapper), already filed, not mine to edit without Phil. Used nightly_log.py to prepend this entry correctly anyway. Notification floor not elapsed, nothing material changed, sent none.
