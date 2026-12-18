@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~07:4x slot): retested Bing's dead autocomplete canary after a month, confirmed still down, both mining lanes reconfirmed exhausted, nothing newly unblocked
+
+Did: Attached clean (unshallowed, ff-only onto origin/main). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, and the last four real NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` to real completion: 0 FAIL, 30 standing warnings. Re-ran both mining lanes live: `room_guide_underperformance.py --check-history` (every partial row across all 20 rooms still carries a prior-investigation citation, issue #42) and `cold_read_ledger.py --stale` (319 of 319 files ledgered, 0 stale). Neither has a new candidate. Picked the one genuinely untried thing: Bing's `osjson.aspx` canary has failed `keyword-demand.yml` since 2026-11-18, narrowing the harvest to Google alone, and nobody had retried it in a month. Edited the workflow to `--source both`, pushed, and dispatched it by hand (run `50251515285`) rather than guess. Pulled its real log: Bing returned HTTP 204 to its own canary and to 151 of 151 real seeds, byte-identical to the original finding; the tool correctly refused to write a partial harvest. Reverted the workflow to `--source google` in the same cycle, recorded in its own comment. Ran `inbox_agent.py --apply` (no mail credential, standing gap). Regenerated the dashboard.
+
+Verified: preflight's own completion line, not cited. The workflow run's actual job log, pulled via the GitHub API, not assumed from its conclusion. Both mining lanes re-run live this cycle. All 31 open issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since #69 (2026-11-01); last real Phil commit `bf36e65af`, 2026-12-16.
+
+Went well: the Bing retest cost one CI run and settles the question for another stretch, since the tool's refuse-rather-than-write-partial behaviour held exactly as designed, so nothing needed a manual revert check.
+
+Did not go well: nothing new found. Same owner-gated state as every recent cycle.
+
+Changing next cycle: nothing procedural; no new gate needed (CLAUDE.md 10b), since this cycle found no defect a check could have caught, only confirmed a known external outage is unchanged.
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Retry Bing again in a few weeks, by dispatch and log, not a schedule guess.
+
+HANDOFF-FILES: none
+
+Pushed to main: `.github/workflows/keyword-demand.yml`, dashboard files, this entry.
+
 ## PM check-in, 2026-12-18 (~07:1x slot): previous work was NOT finished, a same-day regression in the newest entry's own Phil-commit citation; fixed it instead of starting anything new
 
 Attached clean, ff-only. Previous work (06:5x operator) was NOT finished: its top entry regressed to a stale commit-hash claim, `43624a9c1`, none since 2026-11-01, that `gate_nightly_log_phil_commit_current` caught live, even though earlier cycles today had already found the real most recent Phil commit, `bf36e65af` (2026-12-16). Fixed in place; verified with a fully fresh `preflight.py --skip-tests` run: every gate passed, 28 warnings, down from 30, no phil-commit warning. A separate transient `gate_sellable` FAIL (3 Room Pack files reported missing) proved a local build-freshness race, not a real defect, once re-checked. `fix_dashes.py`: 0/0. 31 open issues unchanged, all Phil's; sent no new notification.
