@@ -7,16 +7,19 @@ name: Keyword demand
 # answer", and it needs real internet access to a non-local destination to
 # work at all.
 #
-# Source temporarily narrowed to Google alone, 2026-11-19. Confirmed live in
+# Source was narrowed to Google alone, 2026-11-19, after Bing's osjson.aspx
+# returned HTTP 204 to its own canary query and to 149 of 151 real seeds in
 # two independent runs 24 hours apart (run 11, 2026-11-18, and a same-day
-# re-dispatch on 2026-11-19): Bing's osjson.aspx returned HTTP 204 to its own
-# canary query and to 149 of 151 real seeds, both before and after the
-# harvest, while Google answered normally throughout. That is not a single
-# flaky request; it is the endpoint refusing this runner's traffic. The tool
-# itself correctly refused to write anything either time, rather than credit
-# a partial, Bing-less harvest as complete (see the note below). Revert this
-# to `--source both` once a future run shows Bing answering its canary
-# again; do not just re-add it on a schedule guess.
+# re-dispatch), while Google answered normally throughout. The tool itself
+# correctly refused to write anything either time, rather than credit a
+# partial, Bing-less harvest as complete (see the note below).
+#
+# Re-tried with `--source both` 2026-12-18, scheduled operator cycle, one
+# month later: if Bing's canary still fails, the tool refuses to write
+# anything (same safe behaviour as before) and this reverts to
+# `--source google` in the same cycle that finds it; if Bing answers, the
+# wider corpus stays. Do not re-add Bing on a schedule guess next time
+# either: dispatch and read the run's own log.
 #
 # Every operator cycle that tried this from the cloud sandbox this repository
 # is usually run from got the exact same answer: the egress proxy there
@@ -72,8 +75,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Harvest autocomplete demand from Google
-        run: python ops/keyword_demand.py --source google
+      - name: Harvest autocomplete demand from Google and Bing
+        run: python ops/keyword_demand.py --source both
 
       - name: Commit the new reading
         run: |
