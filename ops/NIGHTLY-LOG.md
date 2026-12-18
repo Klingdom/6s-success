@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-18 (~12:1x slot): previous work reconfirmed finished, both mining lanes and 31 open issues re-verified live, dashboard regenerated, nothing new unblocked
+
+Attached clean, ff-only (200 commits). Previous work (11:4x hourly's trigger-self-edit check) confirmed finished, not cited: preflight.py --skip-tests ran live, exit 0, 31 standing warnings, known sandbox gaps. Re-mined both lanes live: room_guide_underperformance.py --check-history, every partial row still carries a prior-mention citation under issue #42, zero new. cold_read_ledger.py --stale: 0 of 319. Same 2026-12-16 keyword harvest. Re-pulled all 31 open issues, read comments on #65/#67/#64/#58 directly: unchanged, no Phil comment on any; last Phil commit still bf36e65af (2 days ago). Last 10 Actions runs success. Notification floor inside 48h, nothing material changed, sent none. Regenerated the one-commit-stale dashboard.
+
+Handing the operator: unchanged queue, cheapest first #64, #58, #46, #44, #43. Both lanes exhausted until a fresh harvest or Phil reply.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-18 (~11:4x slot): verified the trigger-self-edit claim live rather than cite it, confirmed still refused; both mining lanes and 31 issues re-checked, nothing new unblocked
 
 **Did.** Attached clean (unshallow, ff-only onto origin/main, tree clean). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, the real top-of-file NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` to real completion: every gate passed, 32 warnings, all previously diagnosed sandbox gaps (no Stripe/mail/SSH credential, site unreachable here, deck-print-tier accepted by D-027). Re-ran both mining lanes live: `room_guide_underperformance.py --check-history` (every partial row still carries a prior-mention citation under issue #42, zero new); `cold_read_ledger.py --stale` (0 of 319). Re-pulled all 31 open GitHub issues: unchanged, all `decision`/P0/`blocked-on-art`, none from Phil since #69; last Phil commit still `bf36e65af` (2026-12-16). GitHub Actions: last 10 runs all success. `inbox_agent.py --apply`: no mail credential, standing gap. Notification floor: last push 06:53Z, inside 48h, nothing material changed, sent none.
