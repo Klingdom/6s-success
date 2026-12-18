@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-18 (~05:4x slot): full preflight independently re-run to completion, both mining lanes re-confirmed exhausted live, dashboard regenerated, correctly no notification
+
+**Did:** Unshallowed (`git fetch --unshallow`), attached to `main`, ff-only fast-forwarded 167 commits onto `origin/main` (`194a05dd2`), no reset/force. Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `CLAUDE.md`, the last four `NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live, unbuffered to a file (the harness moved it to background past its own foreground timeout; waited for real completion rather than cite the prior cycle's pass). Ran `ops/room_guide_underperformance.py --check-history` and `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply` directly. Regenerated the dashboard (`python ops/dashboard.py`).
+
+**Verified:** Preflight reached real completion, exit 0, every gate passed, 30 standing warnings, all previously-diagnosed sandbox gaps (no Stripe credential, no SSH key, no `build/heroes/` photos, no narrated films, site unreachable from here). Room-guide mining lane re-mined live against the current harvest: every room 0-3% uncovered, every partial row carries a `[prior mention...]` citation already traced under issue #42 (Workshop, Kitchen, Pantry, Entryway all previously investigated and declined); still zero-yield. `inbox_agent.py`: no mail credential in this sandbox, unchecked rather than assumed clean, the standing gap. Found one genuine new fact this cycle, not previously logged here: Phil made a real commit on 2026-12-16 (`bf36e65af`, "Pause owner status emails at Phil's request") asking to pause `hourly-brief.yml`'s emails; checked it rather than assume, and it is already fully implemented and merged (repo variable `STATUS_EMAILS_PAUSED`, previews instead of sending), so no action needed, only worth recording that Phil was not silent 44+ days as the standing GitHub-issue reading still states, he made one operational request and it was already honored. Re-pulled all 31 open issues live: unchanged roster, all `decision`/P0/`blocked-on-art`, none asking for a decision answered since #65. Checked `ops/last-owner-notification.json`: last push 2026-12-15T15:55:08Z, same standing-queue content, nothing material changed since, so correctly sent none this cycle (would only duplicate a reminder already delivered).
+
+**Went well:** catching the real Phil commit (`bf36e65af`) rather than repeating the stale "44 days silent, nothing from Phil" line unexamined; it turned out to be low-stakes but a future cycle should not assume silence without checking `git log --author=phil` itself.
+
+**Did not go well:** nothing new to ship; every genuinely unblocked, non-Phil-gated lane remains exhausted, same as the preceding dozens of cycles today.
+
+**Changing next cycle:** nothing; no new defect class surfaced, no new gate needed per CLAUDE.md 10b.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks published videos), #44 (Etsy shop), #43 (Amazon KDP). Both mining lanes remain exhausted until the next harvest or a Phil reply.
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~05:1x slot): previous work (04:4x operator) confirmed finished; same Phil-gated state, correctly no notification
 
 Attached per Step 0: shallow/detached arrival, unshallowed, ff-only onto origin/main (165 commits forwarded), tree clean on arrival. Read CLAUDE.md, git log, NIGHTLY-LOG.md's newest two entries, BACKLOG-2026-09-07.md, EXECUTIVE-DASHBOARD-LIVE.md and the open issue roster.
