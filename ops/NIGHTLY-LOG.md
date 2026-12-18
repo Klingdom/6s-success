@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~01:4x slot): fresh full preflight run to real completion, both mining lanes independently reverified exhausted against yesterday's harvest, same Phil-gated state, correctly no notification
+
+Did. Attached per Step 0: checkout arrived shallow/detached, fetched origin/main (a forced update was present upstream), unshallowed, checked out main, ff-only merged 143 commits onto origin/main, tree clean before starting. Read CLAUDE.md, BACKLOG-2026-09-07.md (sections 0, 2, 3, 4, 5, 6), ROADMAP-2026-2029.md context already in STATUS.md, GOALS.md, and the four most recent NIGHTLY-LOG.md entries (read at the top of the file, newest-first, not the tail).
+
+Verified, not cited. Ran `python ops/preflight.py` live in the background past the foreground wall to real completion (test_audit_catalog.py's own deliberately long lock-timeout test, STALE_AFTER=300, is not a hang): every gate passed, 0 FAIL, 26 warnings, all previously diagnosed sandbox/credential gaps (no Stripe/.env.secrets, no VPS SSH key for the traffic read, no mail credential, build/heroes and content/book images absent here, 11/20 room pages lead on diagram not photo, 7/88 card heroes rejected). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, unchanged. `python ops/room_guide_underperformance.py --check-history` re-run against the 2026-12-17 17:30 harvest (one day newer than the harvest prior cycles mined): every remaining partial row across every room guide still carries a `[prior mention...]` or `[weak, single word...]` citation tied to closed issue #42; zero-yield again, confirmed against the freshest harvest rather than assumed. `rotate_nightly_log.py --check`, `rotate_checkin_log.py --check`, `rotate_backlog.py --check`, `cold_read_ledger.py --stale`: all CLEAN, nothing due. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, authored/updated only by the automation account. `git log --author="Phil Kling"`: last real Phil commit still `bf36e65af` (2026-12-16, pausing owner status emails), 2 days silent, nothing newer; confirms the same reading every cycle since has independently reached.
+
+No genuinely new, non-Phil-gated closeable item found. `ops/owner_notify_claim.py --check`: 48h floor elapsed since the 2026-12-15T15:55:08Z push, but nothing revenue- or trust-material changed since (same $0 this month, same $19 all-time/1 sale, same 31 stuck decision/P0 issues, same preflight-clean state), and Phil asked 2026-12-16 to cut notification volume, so correctly no push sent.
+
+Went well: let preflight run to full completion in the background instead of trusting a partial foreground read; independently re-derived the same exhausted verdict from live gates, a fresh keyword-harvest check and the GitHub API rather than citing a prior entry's claim of it.
+
+Did not go well: nothing new to ship; the backlog below the owner-gate line (BACKLOG-2026-09-07.md section 6) stays genuinely exhausted until Phil acts on an open decision issue or a fresh keyword harvest surfaces a new candidate.
+
+Changing next cycle: none; no new defect class surfaced, so no new gate per CLAUDE.md step 10b.
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read, ~2min), #58 (Stripe description/logo, ~2min), #46 (YouTube OAuth, ~5min, unlocks 114 built videos), #44 (Etsy shop, ~40min), #43 (Amazon KDP, ~30min).
+
+Pushed to main: EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, this entry. No content, price or product touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~01:1x slot): previous work confirmed finished via fresh full preflight; both mining lanes and rotations independently reverified exhausted/clean; same Phil-gated state, correctly no notification
 
 Attached per Step 0: checkout arrived shallow/detached, fetched origin/main, checkout main, ff-only merged 141 commits onto origin/main, tree clean before starting.
