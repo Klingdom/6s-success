@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-18 (~16:4x slot): fresh re-verification of preflight, both mining lanes, CI and all 31 issues; nothing newly unblocked, dashboard regenerated
+
+Did: attached clean (fetch, unshallow was already done, ff-only merge fast-forwarded 221 commits onto origin/main; tree was clean on arrival). Read CLAUDE.md, GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and the last several NIGHTLY-LOG.md entries fresh, not cited from memory. Ran preflight.py --skip-tests to real completion in the background (it does not fit the sandbox's foreground wall). Ran inbox_agent.py --apply. Re-ran both mining lanes live rather than trusting the 15:4x/16:1x cycles' own prose. Pulled all 31 open issues and the two most recently touched threads directly from the API. Checked CI (Checks workflow) and the deploy/publish-image workflows' real run history rather than assuming green. Regenerated the dashboard.
+
+Verified: preflight.py --skip-tests, exit 0, every gate passed, 31 warnings, all standing sandbox/credential limits already named (no analytics SSH key so the affiliate trigger T2 and traffic read are unchecked not zero, no Stripe credential so delivery is unchecked not clean, no local hero photos, 7 of 88 rejected card heroes, no narrated films present). room_guide_underperformance.py --check-history: every gap/partial row across all 20 rooms still carries a prior-mention citation (worst room 4%, most rooms 0-2%); nothing unmined. keyword_demand.py --status: last harvest 2026-12-16T19:42:23Z, 26 of 1,162 queries still gap, read the full list of those 26 directly rather than trust the count, and every one is off-topic noise already outside this site's scope (cribbage tournaments, a CS2 map, bench-press form, classroom benches, kindergarten, walkway/railing construction) or a cluster already checked and declined by name in a prior cycle (pantry "dollar tree", A62). cold_read_ledger.py --stale: 0 stale. check_sellable.py: 124 of 126 buyable products confirmed in Stripe with delivery and file on disk, the other 2 person-delivered services. affiliate.py --check: clean, every linked page discloses above its links, no affiliate link in a delivered document. GitHub: 31 open issues re-pulled fresh, unchanged roster, all decision/P0/blocked-on-art; the two most recently touched (#69, #67) read directly, both comments are the operator's own account, none from Phil. CI (Checks workflow) last run on main: success, 2026-12-18T07:59Z; Deploy to production and Publish site image both last ran 2026-12-14 (success), consistent with no site/ops code changes landing since then, only dashboard/log/status churn, which those workflows correctly do not rebuild on. inbox_agent.py --apply: no mail credential in this sandbox, reported unchecked rather than assumed clean.
+
+Went well: every check this cycle ran live against the real files, the real API, or the real committed JSON, none carried forward from another cycle's prose.
+
+Did not go well: nothing new; same owner-gated, mining-exhausted state as the prior several cycles today.
+
+Changing next cycle: nothing; no new defect class surfaced, so no new gate per CLAUDE.md 10b.
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 102 built videos), #44 (Etsy), #43 (Amazon KDP). Both mining lanes stay exhausted until the next keyword harvest or a Phil reply. Owner-notification floor: last push 2026-12-18T06:53:00Z, well inside 48h and nothing material changed, so none sent this cycle.
+
+HANDOFF-FILES: none
+
+Pushed to main: `EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`, `ops/cycle-signal.json`, this entry. No price, product or page touched.
+
 ## PM check-in, 2026-12-18 (~16:1x slot): previous work reconfirmed finished, all 31 issues and both mining lanes re-verified live, nothing new unblocked
 
 Attached clean, ff-only (219 commits). Previous work (15:4x hourly) confirmed finished, not cited: preflight.py --skip-tests ran live to real completion, exit 0, 31 standing warnings, all known sandbox gaps (no analytics ssh key, no Stripe credential, no local hero photos, 7 of 88 rejected card heroes, no narrated films present). Working tree was clean and main was already fast-forwarded to origin before I touched anything.
