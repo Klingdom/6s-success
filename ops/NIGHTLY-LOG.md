@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-18 (~15:4x slot): fresh re-verification of both mining lanes, preflight, and all 31 open issues; nothing newly unblocked, dashboard regenerated
+
+Did: Attached clean (unshallowed, ff-only, 217 commits fast-forwarded). Read CLAUDE.md, BACKLOG-2026-09-07.md, GOALS.md, ROADMAP-2026-2029.md and the last four NIGHTLY-LOG.md entries fresh. Ran preflight to real completion, ran inbox_agent.py --apply, re-mined both lanes live, re-pulled all 31 open issues and the most recently touched one's own thread, checked for a network path to production (none, standing limit). Regenerated the dashboard.
+
+Verified: preflight.py --skip-tests, 0 FAIL, 32 warnings, all standing sandbox/credential limits already named before (no analytics SSH key, no Stripe credential, no local hero photos, 7/88 rejected card heroes, no narrated films present). room_guide_underperformance.py --check-history: 0 gap rows across 20 rooms, every partial row (worst, Family Room, 16%) carries a prior citation tied to issue #42. cold_read_ledger.py --stale: 0 stale. keyword_demand.py --status: harvest from 2026-12-16, fresh. check_sellable.py: 124 of 126 buyable products confirmed in Stripe with delivery and file on disk, the other 2 person-delivered services. No new Phil comment on any of 31 open decision issues, including the most recently touched (#67, answered by a prior cycle).
+
+Went well: every check run live against real files/issues, nothing cited from an earlier cycle's prose.
+
+Did not go well: nothing new; same owner-gated, mining-exhausted state as most of today's prior cycles.
+
+Changing next cycle: nothing; no new defect class, so no new gate per CLAUDE.md 10b.
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Both mining lanes stay exhausted until the next harvest or a Phil reply.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~15:1x slot): previous work reconfirmed finished, both mining lanes and 31 open issues re-verified live, dashboard regenerated, nothing new unblocked
 
 Attached clean, ff-only (215 commits). Previous work (14:4x hourly) confirmed finished, not cited: `preflight.py --skip-tests` ran live to real completion in the background, exit 0, 31 standing warnings, all known sandbox gaps. Discarded a stray in-flight `cycle-signal.json` checkpoint from a concurrent run before it could be committed by mistake.
