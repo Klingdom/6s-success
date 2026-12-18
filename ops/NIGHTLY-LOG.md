@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~21:4x slot): full preflight re-verified clean, a new-looking CI warning traced to a non-issue, both mining lanes still exhausted
+
+Did: unshallowed, ff-only onto origin/main (4 commits), tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, GOALS.md, last four NIGHTLY-LOG.md entries. Ran preflight.py to full completion (backgrounded past the 510-test suite, not killed early).
+
+Verified: exit clean, every gate passed, 29 standing warnings, all previously diagnosed sandbox/credential gaps (no SSH key, no Stripe credential, no narrated films, no hero photos, 7/88 rejected card heroes). The gate itself enabled core.hooksPath, which had gone unset in this checkout. Both mining lanes re-mined live against the 2026-12-16 harvest, not cited: room_guide_underperformance.py --check-history, 0 gap rows anywhere, every partial row carries a prior citation (issue #42); cold_read_ledger.py --stale, 0 of 317. Checked a new-looking workflows-healthy warning rather than assume it was the same old one: keyword-demand.yml's only failing run is a 2026-12-18 07:5x manual dispatch that hit a genuine Bing 204 block on both canaries, so the harvester correctly refused to write a partial result; the real weekly scheduled harvest (2026-12-16) is unaffected and already the one in use. publish-image.yml and checks.yml both green on current HEAD; no site/Dockerfile commits pending against the recorded deploy verdict. inbox_agent.py --apply: no mail credential, unchecked. 30 open issues unchanged, none from Phil since the 12-16 pause request, already actioned. Last push notification 15h ago, inside the 48h floor, nothing material changed, sent none.
+
+Went well: traced the new warning to its actual log instead of assuming it meant a live defect.
+
+Did not go well: nothing new this cycle.
+
+Changing next cycle: nothing; no new defect class.
+
+Next: hold the Phil-gated queue; both mining lanes remain exhausted.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~21:1x slot): previous work genuinely finished, verified live, nothing new unblocked
 
 Attached clean, ff-only onto `d3a245a7a` (2 commits forwarded), tree clean on arrival. Previous work was finished, not just committed: ran `preflight.py --skip-tests` live, backgrounded past the foreground timeout, to real completion: every gate passed, 31 warnings, all previously diagnosed sandbox/network limits (no VPS SSH key, no Stripe credential, no mail credential, proxy blocks `6s-success.com`). Checked GitHub Actions directly rather than cite the prior cycle: last 10 runs (hourly brief, deliver-paid-orders, LinkedIn/Bluesky/social drafts) all `success`. Re-mined both lanes live: `room_guide_underperformance.py --check-history`, every partial row still cites a prior decline under issue #42; `cold_read_ledger.py --stale`, 0 of 319; `keyword_demand.py --status`, same 2026-12-16 harvest, 26 gap rows, already individually read and confirmed off-topic by many prior cycles today. Re-pulled all 30 open GitHub issues live: unchanged, every one `decision`/P0/`blocked-on-art`, none from Phil. Noted but did not re-raise: `gate_nightly_log_cycle_saturation` warns 30 of 41 entries logged today are reconfirmed-exhausted; this exact cadence question was already escalated and decided in issue #42 (closed 2026-12-03), so it is not a new finding.
