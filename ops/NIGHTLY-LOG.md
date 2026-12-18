@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-18 (~23:1x slot): previous work genuinely finished, verified via the safer preflight wrapper after a raw attempt was killed; nothing new unblocked
+
+Attached clean, ff-only onto origin/main, 10 commits forwarded, tree clean. Previous work genuinely finished, verified live: used ops/run_preflight.sh (the detached wrapper, issue #67) instead of calling preflight.py directly, after a raw attempt was killed mid-run by the foreground timeout. Full run completed clean, every gate passed, 28 standing warnings, all previously diagnosed.
+
+Re-mined both lanes live: room_guide_underperformance.py, every row still cites issue #42. cold_read_ledger.py --stale, 0. keyword_demand.py --status, same 2026-12-16 harvest. 31 open issues unchanged via API, none from Phil since bf36e65af, the pause-emails request. CI last 15 runs all success. No notification sent, inside the 48h floor and Phil's pause stands.
+
+Nothing new unblocked. Regenerated and shipping the dashboard. Handing the operator the unchanged Phil-gated queue.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-18 (~22:4x slot): live preflight reverified clean after a genuine concurrent-lock wait, both mining lanes still exhausted, nothing newly unblocked
 
 Did: attached per step 0 (fetch, unshallowed, checkout/ff-only onto origin/main, 6 commits forwarded, tree clean). Read CLAUDE.md, GOALS.md sections 0-2, the last several NIGHTLY-LOG.md entries fresh.
