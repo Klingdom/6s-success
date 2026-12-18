@@ -1731,6 +1731,24 @@ Changing business ownership credentials or payment destination remains RED.
 
 # 62. Owner Experience
 
+## 62a. Before any owner-facing push or email notification
+
+Run `python ops/owner_notify_claim.py --check` first, every time, whatever
+channel or tool sends the message. A floor having elapsed is permission to
+notify, never an instruction to. Send only when something revenue or trust
+material actually changed since the last one; repeating the same unchanged
+state (same issue roster, same $0 this month, same preflight-clean pass) is
+noise, not information, under CLAUDE.md 0.2 and 0.9.
+
+Found and fixed 2026-12-18, hourly operator cycle: this cycle sent a push
+notification describing the stuck, owner-gated state without checking the
+claim file first, duplicating content the 2026-12-15T15:55:08Z push already
+covered and running against Phil's own explicit 2026-12-16 request (commit
+`bf36e65af`, pausing owner status emails) to cut notification volume, which
+every other cycle since has correctly honored. No undo exists for a
+notification already sent; recorded here so the next cycle checks first
+rather than rediscovering this the same way.
+
 The desired owner experience is:
 
 **Open dashboard.**
