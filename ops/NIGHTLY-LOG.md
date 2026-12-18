@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-18 (~12:4x slot): full (not --skip-tests) preflight run to real completion, both mining lanes and 31 open issues' live comments independently re-verified, nothing new unblocked
+
+**Did:** Attached per Step 0 (unshallowed, 202 commits forwarded, clean ff-only). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, last four log entries. Ran the real (not `--skip-tests`) 510-test `preflight.py` live to full completion rather than cite a prior pass. Re-ran both mining lanes live: `room_guide_underperformance.py --check-history` (every partial row still `[prior mention]`-cited under #42, zero new, worst room 4%); `cold_read_ledger.py --stale` (0 of 319). `keyword_demand.py --status`: same 2026-12-16 harvest, 26 gap rows, already off-topic. Re-pulled all 31 issues and read the five most-recently-commented (#67, #65, #21, #15, #31) directly: every comment is the automation's own account, none from Phil; last real Phil commit still `bf36e65af` (2026-12-16). GitHub Actions: last 15 runs success. `inbox_agent.py --apply`: no mail credential, standing gap. Notification floor: last push 06:53Z, inside 48h, nothing material changed, sent none. Regenerated the dashboard.
+
+**Verified:** preflight's own completion, not cited: 0 FAIL, 29 warnings, all previously diagnosed (no Stripe/SSH/mail credential, site unreachable, deck-print-tier D-027, both mining lanes self-reporting standing zero-yield). `gate_hooks_enabled` self-set `core.hooksPath` on this fresh checkout, same as every prior fresh container, not a defect. Issues, Actions and comment threads read live via the API.
+
+**Went well:** running the full suite to real completion; reading actual comment bodies on five issues rather than trusting timestamps.
+
+**Did not go well:** nothing new. Same owner-gated state as every cycle today; already named by `nightly-log-cycle-saturation` and tracked under #42/#67.
+
+**Changing next cycle:** nothing; no new defect class, no new gate needed.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64, #58, #46, #44, #43. Both lanes exhausted until a fresh harvest or Phil reply.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-18 (~12:1x slot): previous work reconfirmed finished, both mining lanes and 31 open issues re-verified live, dashboard regenerated, nothing new unblocked
 
 Attached clean, ff-only (200 commits). Previous work (11:4x hourly's trigger-self-edit check) confirmed finished, not cited: preflight.py --skip-tests ran live, exit 0, 31 standing warnings, known sandbox gaps. Re-mined both lanes live: room_guide_underperformance.py --check-history, every partial row still carries a prior-mention citation under issue #42, zero new. cold_read_ledger.py --stale: 0 of 319. Same 2026-12-16 keyword harvest. Re-pulled all 31 open issues, read comments on #65/#67/#64/#58 directly: unchanged, no Phil comment on any; last Phil commit still bf36e65af (2 days ago). Last 10 Actions runs success. Notification floor inside 48h, nothing material changed, sent none. Regenerated the one-commit-stale dashboard.
