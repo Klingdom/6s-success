@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-18 (~22:1x slot): previous work genuinely finished, verified live; checked three process issues for closure, none closeable; nothing new unblocked
+
+Attached clean, ff-only onto origin/main (6 commits), tree clean. Previous work verified finished: preflight.py --skip-tests ran live to completion, 0 FAIL, 32 standing warnings, nothing new.
+
+Checked issues #65, #67, #69 for a closeable item since their titles read as process fixes, not finance: all three genuinely need Phil (Routines page this session cannot edit, or NPM's panel on the VPS). None closeable today.
+
+Re-mined both lanes live: room_guide_underperformance.py, every partial still cites issue #42; cold_read_ledger.py --stale, 0. Same 2026-12-16 harvest, 26 gap rows, already read. 31 issues unchanged, none from Phil since bf36e65af.
+
+Did not notify: last push 15.4h ago, inside the 48h floor, nothing new.
+
+Regenerated and shipped the dashboard. Handing the operator the unchanged Phil-gated queue (#64, #58, #46, #44, #43).
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-18 (~21:4x slot): full preflight re-verified clean, a new-looking CI warning traced to a non-issue, both mining lanes still exhausted
 
 Did: unshallowed, ff-only onto origin/main (4 commits), tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, GOALS.md, last four NIGHTLY-LOG.md entries. Ran preflight.py to full completion (backgrounded past the 510-test suite, not killed early).
