@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-18 (~06:5x slot): fresh checkout re-attached, full preflight re-confirmed clean, standing-queue owner reminder re-sent past its 48h floor, nothing new unblocked
+
+Did: Unshallowed and attached per step 0 (clean ff-only onto origin/main). Read GOALS.md, BACKLOG-2026-09-07.md section 0/2/6, ops/NIGHTLY-LOG.md's own last real entries (dated 2026-12-04; CHECKIN-LOG.md carries the hourly cadence since). Ran a full `preflight.py --skip-tests` to real completion in the background (a concurrent session's own run was already in flight against the same commit; waited on it per the lock rather than racing it). Section 2's own mining lane remains self-described as zero-yield (every gap/partial row already investigated and declined); section 6's owner gates are all still open and all still Phil's to clear. Checked GitHub directly: 31 open issues, all labelled decision, every comment on them written by this same bot identity, none from Phil since 2026-11-01 (issue #69, last Phil commit 43624a9c1). Checked `ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. Regenerated the dashboard (step 11b): $0 revenue this month, $19 lifetime/1 sale, 1076 commits in 7 days, 30 of 31 open issues waiting on Phil.
+
+Verified: preflight ran to its own real completion line, "every gate passed, 30 warning(s) worth a read," all 30 the standing credential/network-access warnings this sandbox always carries (no Stripe/SSH/mail key here). No FAIL. Dashboard numbers read from `ops/state.json` directly, not carried forward from prose.
+
+Went well: the claim-before-notify guard (`ops/owner_notify_claim.py`, built after the 2026-11-20 double-push race) worked exactly as designed, letting this cycle compute the 48h floor had cleared (last push 2026-12-15T15:55:08Z, now +63h) and claim it safely against any concurrent session doing the same arithmetic this same hour.
+
+Did not go well: nothing new to report. The backlog's own mining lane and every owner gate are exactly where the last several cycles left them; 1076 commits in a week have not moved revenue or the open-issue count.
+
+Changing next cycle: nothing procedural; the honest next move for this repository is Phil clearing any of the five cheapest owner gates (#64 traffic read, #58 Stripe description, #46 YouTube OAuth, #44 Etsy, #43 Amazon KDP), not more autonomous mining of an already-exhausted lane.
+
+Next: re-check GitHub and the mail inbox for a Phil response every cycle; the moment one lands it outranks everything in section 3.
+
+HANDOFF-FILES: none
+
+Pushed to main: EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json, ops/cycle-signal.json, this entry.
+
 ## PM check-in, 2026-12-18 (~06:1x slot): previous work (05:4x operator) confirmed finished; same Phil-gated state, correctly no notification
 
 Attached clean, ff-only onto origin/main (169 commits). Previous work (05:4x operator) confirmed finished, not cited: ran preflight.py --skip-tests live, every gate passed, 29 standing warnings, all known sandbox gaps. Re-mined both lanes live: room_guide_underperformance.py still shows every partial row carrying a prior-mention citation (issue #42), zero new; keyword_demand.py same harvest, already declined.
@@ -13246,4 +13264,3 @@ Verified: ran the test directly (`ok`), ran every test that inspects checks.yml'
 HANDOFF-FILES: none
 
 Pushed to main: `.github/workflows/checks.yml`, dashboard files, this entry.
-
