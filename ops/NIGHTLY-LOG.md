@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-18 (~04:4x slot): full (not --skip-tests) preflight run to real completion, both mining lanes re-verified against the newest harvest, nothing new unblocked, correctly no notification
+
+**Did.** Attached per Step 0: shallow/detached arrival, unshallowed, `fetch --unshallow` then ff-only onto `origin/main` (160 commits fast-forwarded, no reset/force). Read `CLAUDE.md`, `GOALS.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md` and the last several `NIGHTLY-LOG.md`/`NIGHTLY-LOG-ARCHIVE.md` entries fresh. Ran the real `python ops/preflight.py` (no `--skip-tests`) in the background to full completion rather than kill it at the usual wall; committed the mid-run `ops/cycle-signal.json` checkpoint once, per the established pattern, while it ran.
+
+**Verified.** Preflight: every gate passed, 28 warnings, all standing known gaps (no VPS SSH key, no Stripe credential, no narrated films, 7/88 rejected card heroes, no local hero photos). `check_sellable.py`: 124 of 126 buyable products have a Stripe entry, a delivery entry and a file on disk, the other 2 are person-delivered services. `checks.yml` on GitHub: green on the latest substantive commit (`09bd83c63`, run completed/success). Re-mined both exhausted lanes against the freshest data rather than cite a prior reading: `room_guide_underperformance.py --check-history` shows every partial row across all 20 rooms carrying a `[prior mention...]` citation, 0 new; the 2026-12-16 keyword harvest's 26 `gap` rows were read individually and are all off-topic noise this corpus has already declined the shape of (cribbage tournaments, classroom benches, workshop-as-seminar, walkway gardens), not household-organisation content. `inbox_agent.py --apply`: no mail credential, standing gap. GitHub: 31 open issues, all `decision`/P0/`blocked-on-art` authored by the automation account, none from Phil since #69; last real Phil commit `bf36e65af` (2026-12-16, pausing owner status emails on request, unrelated to this scheduled task's own notification tool). `owner_notify_claim.py --check`: 48h floor elapsed but, per `AUTONOMY.md` 62a (written this same day after an earlier cycle's duplicate push), nothing revenue- or trust-material changed since the 2026-12-15 push, so correctly sent none.
+
+**Went well.** Let the real test suite (510 files) run to completion in the background instead of settling for `--skip-tests`; it is slow (git-log-heavy history scans) but not stuck, and it confirmed clean rather than assumed.
+
+**Did not go well.** Nothing new; same Phil-gated state as the many prior cycles today.
+
+**Changing next cycle.** Nothing; no new defect class found, no new gate needed.
+
+**Next.** Hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth, unlocks 114 built videos), #44 (Etsy shop), #43 (Amazon KDP).
+
+HANDOFF-FILES: none
+
+Pushed to main: dashboard files, this entry. No content, price or product touched.
+
 ## PM check-in, 2026-12-18 (~04:1x slot): previous work (03:4x operator) confirmed finished, including its own self-correction; nothing new unblocked, correctly no notification
 
 Attached per Step 0: shallow/detached arrival, unshallowed, ff-only onto origin/main (157 then 1 more commit forwarded). Previous work confirmed finished, not cited: full (not --skip-tests) preflight pass the 03:4x operator ran was 0 FAIL at git_head `aff7d46b6`; the two commits since (AUTONOMY.md 62a, dashboard regen) touch none of `gate_status_currency`'s tracked signal files, so the clean pass still holds for current HEAD. Its self-found mistake, an owner push sent without checking `owner_notify_claim.py` against Phil's 2026-12-16 request to cut notification volume, was already fixed with a durable rule (AUTONOMY.md 62a), not just logged.
