@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-18 (~15:1x slot): previous work reconfirmed finished, both mining lanes and 31 open issues re-verified live, dashboard regenerated, nothing new unblocked
+
+Attached clean, ff-only (215 commits). Previous work (14:4x hourly) confirmed finished, not cited: `preflight.py --skip-tests` ran live to real completion in the background, exit 0, 31 standing warnings, all known sandbox gaps. Discarded a stray in-flight `cycle-signal.json` checkpoint from a concurrent run before it could be committed by mistake.
+
+Re-mined both lanes live: `room_guide_underperformance.py`, every partial row still prior-mention-cited under #42, zero new. `cold_read_ledger.py --stale`: 0 of 319. Re-pulled all 31 open issues: unchanged, none from Phil since `bf36e65af` (2 days, email pause respected, sent none). Last 10 Actions runs success. Notification floor not elapsed, nothing material changed, sent none. Regenerated the dashboard; diff was a timestamp bump plus an honest unreachable-site caveat, nothing substantive.
+
+Handing the operator: unchanged Phil-gated queue, cheapest first #64, #58, #46, #44, #43. Both lanes exhausted until a fresh harvest or a Phil reply.
+
+HANDOFF-FILES: none
+
 ## 2026-12-18 (~14:4x slot): full preflight and both mining lanes independently re-verified live, Phil's email-pause request confirmed and respected, nothing new unblocked
 
 **Did:** Attached per Step 0 (unshallowed, 213 commits forwarded, clean ff-only onto origin/main at ec8494ad2). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, the real top-of-file NIGHTLY-LOG.md entries. Ran `preflight.py --skip-tests` live to full completion in the background. Independently re-ran both mining lanes rather than cite a prior cycle: `room_guide_underperformance.py --check-history` (every partial row still carries a prior-mention citation under issue #42, zero new, worst room 5%); read all 26 live `gap` rows in `ops/keyword-demand.json` directly (cribbage tournaments, classroom benches, bench press, a CS2 workshop map, kindergarten/dental organization, "dollar tree" retailer noise, "soap making supplies" already declined as a forced match) — every one matches an already-declined noise class; `cold_read_ledger.py --stale`: 0 of 319.
