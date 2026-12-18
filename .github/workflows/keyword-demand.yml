@@ -15,11 +15,12 @@ name: Keyword demand
 # partial, Bing-less harvest as complete (see the note below).
 #
 # Re-tried with `--source both` 2026-12-18, scheduled operator cycle, one
-# month later: if Bing's canary still fails, the tool refuses to write
-# anything (same safe behaviour as before) and this reverts to
-# `--source google` in the same cycle that finds it; if Bing answers, the
-# wider corpus stays. Do not re-add Bing on a schedule guess next time
-# either: dispatch and read the run's own log.
+# month later: manually dispatched run 50251515285 still got HTTP 204 from
+# Bing's canary and from 151 of 151 real seeds, byte-identical to the
+# 2026-11-18/19 finding, so the tool again correctly refused to write
+# anything. Reverted to `--source google` in the same cycle that found it,
+# per the plan above. Next retry should not be on a schedule guess either:
+# dispatch and read the run's own log before touching this file again.
 #
 # Every operator cycle that tried this from the cloud sandbox this repository
 # is usually run from got the exact same answer: the egress proxy there
@@ -75,8 +76,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Harvest autocomplete demand from Google and Bing
-        run: python ops/keyword_demand.py --source both
+      - name: Harvest autocomplete demand from Google
+        run: python ops/keyword_demand.py --source google
 
       - name: Commit the new reading
         run: |
