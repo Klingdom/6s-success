@@ -151,4 +151,25 @@ if [ -n "$CORPUS_CHANGED" ]; then
     fi
 fi
 
+# Refuse a commit that changes a page while a nav link loses, gains, or
+# keeps a wrong aria-current="page" mark.
+#
+# The fourth instance of the same shape as build-id, sitemap, and mcp-corpus
+# above: on 2026-12-19 gate_nav_current (ops/preflight.py) FAILed in CI and
+# blocked both checks.yml and publish-image.yml on a commit that reached
+# main with resources.html's own "Rooms" nav link missing the mark, found
+# only minutes later by CI, after the commit already existed. Nothing local
+# ran at the moment the mistake entered history. wire_aria_current.py
+# --check is a read-only pass over site/**/*.html, no network, and costs
+# well under a second.
+PAGES_CHANGED=$(printf '%s\n' "$FILES" | grep -E '^site/.*\.html$')
+if [ -n "$PAGES_CHANGED" ]; then
+    if ! "$PY" "$HOOK_DIR/../ops/wire_aria_current.py" --check; then
+        echo "  pre-commit: a page's nav does not mark its own position"
+        echo "  correctly. Run: python ops/wire_aria_current.py"
+        echo "  Bypass, only with a real reason: git commit --no-verify"
+        exit 1
+    fi
+fi
+
 exit 0
