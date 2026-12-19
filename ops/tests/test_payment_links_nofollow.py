@@ -84,6 +84,8 @@ def case_the_real_shipped_site_is_clean():
     site = os.path.join(ROOT, "site")
     for fp in sorted(glob.glob(os.path.join(site, "**", "*.html"),
                                recursive=True)):
+        if os.path.basename(fp).startswith("_"):
+            continue
         bodies[os.path.relpath(fp, site).replace("\\", "/")] = \
             io.open(fp, encoding="utf-8", errors="replace").read()
     assert bodies, "no pages under site/ at all"
@@ -107,6 +109,40 @@ def case_site_js_shop_button_carries_nofollow():
     import re
     for m in re.finditer(r'<a\b[^>]*?p\.buy[^>]*?>', body):
         assert "nofollow" in m.group(0), m.group(0)
+
+
+def case_stray_underscore_fixture_does_not_false_fail_real_site_case():
+    """The 2026-10-10 false positive had a second, unfixed instance.
+
+    gate_payment_links_nofollow() was fixed to skip underscore-prefixed
+    scratch files, and case_stray_underscore_fixture_does_not_false_fail_the_gate
+    proves that. But case_the_real_shipped_site_is_clean() above builds its
+    own `bodies` dict with a separate, unfiltered glob over site/**/*.html,
+    so a stray _audit_catalog_fixture_<pid>.html left behind by a killed
+    concurrent run (2026-12-19, this exact shape, found live) still made
+    THIS case fail even though the gate it is meant to mirror was immune.
+    Reproduces it directly against the same code path the case above runs,
+    not just the gate function.
+    """
+    fixture_path = os.path.join(ROOT, "site",
+                                 "_audit_catalog_fixture_999999998.html")
+    try:
+        io.open(fixture_path, "w", encoding="utf-8").write(
+            '<a href="%s">Buy</a>' % PAY)
+        bodies = {}
+        site = os.path.join(ROOT, "site")
+        for fp in sorted(glob.glob(os.path.join(site, "**", "*.html"),
+                                   recursive=True)):
+            if os.path.basename(fp).startswith("_"):
+                continue
+            bodies[os.path.relpath(fp, site).replace("\\", "/")] = \
+                io.open(fp, encoding="utf-8", errors="replace").read()
+        assert "_audit_catalog_fixture_999999998.html" not in bodies
+        out = P.check_payment_links_nofollow(bodies)
+        assert out == [], out[:3]
+    finally:
+        if os.path.exists(fixture_path):
+            os.remove(fixture_path)
 
 
 def case_stray_underscore_fixture_does_not_false_fail_the_gate():

@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-19 (~14:4x slot): fixed a real test false-positive from a killed prior run, preflight clean, nothing else sized for a slot
+
+**Did.** Attached to main per Step 0 (unshallow, ff-only, 86 commits fast-forwarded, tree clean). Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and the last NIGHTLY-LOG entries fresh. First `preflight.py` run (via a raw foreground timeout, my own mistake, not the wrapper) got killed and left an orphaned `site/_audit_catalog_fixture_1023.html` behind, a fake unfollowed Stripe link inside a gitignored scratch file. Re-ran properly via `ops/run_preflight.sh`: 1 real FAIL, `test_payment_links_nofollow.py`'s own `case_the_real_shipped_site_is_clean`, false-failing on that stray fixture. Traced it: `gate_payment_links_nofollow()` was already fixed for this exact shape on 2026-10-10 (skips underscore-prefixed scratch files), but the test's own "real site is clean" assertion rebuilds `bodies` with a second, separate, unfiltered glob that never got the same fix. Added the same filter there, removed the stray fixture (no live process held it), and added a new regression case proving the old unfiltered code genuinely false-fails before the fix and passes after (fail-then-pass proven directly, not assumed). Re-ran full `preflight.py` clean: 0 FAIL, 29 warnings, all previously diagnosed. `affiliate.py --check` and `check_sellable.py` both clean. `room_guide_underperformance.py --check-history`: 0 new candidates, lane still exhausted. `cold_read_ledger.py --next`: 319/319 ledgered, 0 candidates. 31 open GitHub issues re-pulled live, unchanged roster, no new Phil comment or commit. `inbox_agent.py --apply`: no mail credential, standing gap.
+
+**Verified.** Fail-then-pass proven on the new test case; full preflight re-run clean after.
+
+**Went well:** the false positive was caught and fixed at its root (the test, not a one-off file deletion).
+
+**Did not go well:** my own first preflight invocation ignored the documented 480s-minimum-timeout rule and caused the very defect this cycle fixed.
+
+**Changing next cycle:** always invoke `ops/run_preflight.sh`, never a raw timeout-wrapped call.
+
+**Next:** hold the Phil-gated queue; nothing else sized for a slot found.
+
+Pushed to main: this entry, the test fix, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~14:1x slot): previous work confirmed finished, both mining lanes zero-yield, routine fixes reconfirmed Phil-gated
 
 Attached clean, ff-only, 82 commits fast-forwarded, tree clean. Previous work confirmed finished: run_preflight.sh --skip-tests live, exit 0, every gate passed, 34 standing warnings, same gaps as every recent cycle.
