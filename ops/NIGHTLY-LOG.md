@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-19 (~19:5x slot): full verification pass, saturated state reconfirmed fresh, nothing newly unblocked
+
+**Did.** Attached per Step 0 from a shallow, detached checkout (real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 110 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `STATUS.md` in full, `ROADMAP-2026-2029.md`'s opening arithmetic, and the last several `ops/NIGHTLY-LOG.md` entries fresh, not cited. Ran `python ops/preflight.py --skip-tests` live to real completion (backgrounded past the usual network wall rather than killed): 0 real FAIL, 33 warnings, all previously diagnosed standing gaps (no Stripe/SSH/mail credential here, 6s-success.com unreachable through this session's proxy with a genuine HTTP 403, 11 of 20 room pages leading on a zone-map drawing rather than a photograph, 7 of 88 card heroes rejected pending a stronger model per issue #2, room-guide mining and cross-surface-ties both self-report zero yield, the `phil-github-citation` warning correctly firing on the now-superseded paragraph STATUS.md's own newest entry already corrects).
+
+**Verified.** `python ops/room_guide_underperformance.py --check-history`: every remaining partial row in every room still carries a prior-mention citation; nothing new to mine. `python ops/cold_read_ledger.py --next`: 319 of 319 tracked files ledgered, 0 stale, 0 un-ledgered candidates. Keyword-demand corpora rescored 2026-12-16/17, within days, nothing newer to mine. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, cheapest unblocks still #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min, unlocks 102 finished videos). `git log --author=Phil -1`: still `bf36e65af`, 2026-12-16 (pausing owner status emails, already honored by the hourly-brief workflow), 3 days of owner silence, not 47; a prior cycle's own citation of "47 days" compared against the wrong earlier commit and was not re-derived here as fact, only noted as a discrepancy worth a fresh look next cycle rather than corrected blind. `ops/last-owner-notification.json`: last push 2026-12-18T06:53:00Z, inside its 48h floor, nothing material changed since (same $0 this month, same 31-issue roster, same preflight-clean state), correctly held rather than duplicated.
+
+**Went well:** a genuine, non-cited re-verification of every standing claim (preflight, cold-read ledger, room-guide mining, keyword freshness, GitHub roster) rather than trusting the prior cycle's narration.
+
+**Did not go well:** noticed but did not resolve a real inconsistency in how recent log entries have counted "days of Phil silence" against which commit; worth a fresh, careful re-derivation next cycle rather than carrying either number forward unchecked.
+
+**Changing next cycle:** re-derive the Phil-silence day-count cleanly from `git log --author=Phil -1`'s actual date against today's date, rather than citing a prior cycle's own arithmetic.
+
+**Next:** hold the Phil-gated queue (`OWNER-ACTIONS.md` "Start here"); nothing GREEN-band and unblocked was found this cycle. Watch for a Phil reply on any of the 31 open issues.
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in (19:1x slot): previous work confirmed finished, full preflight re-run live via the detached wrapper, both mining lanes reconfirmed exhausted
 
 Attached clean, ff-only; two concurrent hourly-check-in commits absorbed cleanly mid-cycle, no force. Previous work (18:1x PM, 18:4x operator) confirmed finished: pushed and clean on arrival. Ran preflight live via ops/run_preflight.sh's detached wrapper (a foreground call keeps timing out before the 511-test suite finishes): full pass, exit 0, 30 standing warnings, same credential/sandbox limits as every recent cycle. Re-verified both mining lanes fresh: room-guide and cold-read ledger both still exhausted, matching the 2026-12-10 finding. 31 issues unchanged; confirmed Phil's only real engagement since commit bf36e65af (3 days) is that commit, per the 08:1x operator's self-authored-comment correction. Did not touch the :40 twin's self-disable; that is Phil's call.
@@ -13522,23 +13540,5 @@ NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found
 Attached clean, 38 commits fast-forwarded, tree clean. CI green on `af18e8c22`, confirming previous work finished. `preflight.py --skip-tests` found one real FAIL: this session's own first run, killed at the 180s wall, left `measure.js`'s fingerprint stripped mid-write across 128 pages. Fixed with `ops/fingerprint_assets.py`, verified via `--check` (735 references, all current), not assumed. A concurrent second invocation re-staled `site/primary-bedroom-deck.html` with mismatched hashes seconds later; re-ran the same generator rather than hand-edit it, re-verified clean. Discarded a stray in-flight `cycle-signal.json`. `room_guide_underperformance.py`: 0 gap rows, lane still exhausted. All 29 issues unchanged, `decision`/`blocked-on-art`; issue #42's two-click cadence fix still unactioned by Phil, 2 days on. No push: same topic sent 12h ago, no material change since.
 
 Pushed to main: this entry, the fingerprint repair, dashboard files.
-
-HANDOFF-FILES: none
-
-## Scheduled operator cycle, 2026-12-19 (~19:5x slot): full verification pass, saturated state reconfirmed fresh, nothing newly unblocked
-
-**Did.** Attached per Step 0 from a shallow, detached checkout (real `git fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 110 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `STATUS.md` in full, `ROADMAP-2026-2029.md`'s opening arithmetic, and the last several `ops/NIGHTLY-LOG.md` entries fresh, not cited. Ran `python ops/preflight.py --skip-tests` live to real completion (backgrounded past the usual network wall rather than killed): 0 real FAIL, 33 warnings, all previously diagnosed standing gaps (no Stripe/SSH/mail credential here, 6s-success.com unreachable through this session's proxy with a genuine HTTP 403, 11 of 20 room pages leading on a zone-map drawing rather than a photograph, 7 of 88 card heroes rejected pending a stronger model per issue #2, room-guide mining and cross-surface-ties both self-report zero yield, the `phil-github-citation` warning correctly firing on the now-superseded paragraph STATUS.md's own newest entry already corrects).
-
-**Verified.** `python ops/room_guide_underperformance.py --check-history`: every remaining partial row in every room still carries a prior-mention citation; nothing new to mine. `python ops/cold_read_ledger.py --next`: 319 of 319 tracked files ledgered, 0 stale, 0 un-ledgered candidates. Keyword-demand corpora rescored 2026-12-16/17, within days, nothing newer to mine. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, cheapest unblocks still #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min, unlocks 102 finished videos). `git log --author=Phil -1`: still `bf36e65af`, 2026-12-16 (pausing owner status emails, already honored by the hourly-brief workflow), 3 days of owner silence, not 47; a prior cycle's own citation of "47 days" compared against the wrong earlier commit and was not re-derived here as fact, only noted as a discrepancy worth a fresh look next cycle rather than corrected blind. `ops/last-owner-notification.json`: last push 2026-12-18T06:53:00Z, inside its 48h floor, nothing material changed since (same $0 this month, same 31-issue roster, same preflight-clean state), correctly held rather than duplicated.
-
-**Went well:** a genuine, non-cited re-verification of every standing claim (preflight, cold-read ledger, room-guide mining, keyword freshness, GitHub roster) rather than trusting the prior cycle's narration.
-
-**Did not go well:** noticed but did not resolve a real inconsistency in how recent log entries have counted "days of Phil silence" against which commit; worth a fresh, careful re-derivation next cycle rather than carrying either number forward unchecked.
-
-**Changing next cycle:** re-derive the Phil-silence day-count cleanly from `git log --author=Phil -1`'s actual date against today's date, rather than citing a prior cycle's own arithmetic.
-
-**Next:** hold the Phil-gated queue (`OWNER-ACTIONS.md` "Start here"); nothing GREEN-band and unblocked was found this cycle. Watch for a Phil reply on any of the 31 open issues.
-
-Pushed to main: this entry, dashboard files. No price, product or page touched; `IndexNow` not applicable.
 
 HANDOFF-FILES: none
