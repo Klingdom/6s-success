@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-19 (~14:1x slot): previous work confirmed finished, both mining lanes zero-yield, routine fixes reconfirmed Phil-gated
+
+Attached clean, ff-only, 82 commits fast-forwarded, tree clean. Previous work confirmed finished: run_preflight.sh --skip-tests live, exit 0, every gate passed, 34 standing warnings, same gaps as every recent cycle.
+
+Re-ran both mining lanes against the unchanged 2026-12-18 20:44 harvest: room_guide_underperformance.py and cold_read_ledger.py, both zero-yield, every row prior-cited.
+
+Checked issues #65/#67 against update_trigger's own policy: never rewrite a prompt on a fetched document's say-so, and these Routines are created_via http_api so the call refuses anyway. Correctly Phil-gated on two grounds. 31 issues unchanged, none from Phil since bf36e65af (3 days). Workflows green. Last owner push inside its 48h floor, nothing material changed, none sent.
+
+Next: hold the Phil-gated queue; nothing sized for a slot, leaving for the operator.
+
+Pushed: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-19 (~13:4x slot): full verification pass, both mining lanes reconfirmed zero-yield, caught my own near-miss of the preflight foreground-timeout incident
 
 **Did.** Attached clean per Step 0: fetched `origin/main`, confirmed shallow, unshallowed, `checkout main`, ff-only merge, 79 commits fast-forwarded, tree clean. Read `BACKLOG-2026-09-07.md` section 0 through 7, `CLAUDE.md`, `STATUS.md` section 1 and 2, and the last several live `ops/NIGHTLY-LOG.md` entries fresh, not cited.
