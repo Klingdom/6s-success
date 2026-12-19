@@ -2,6 +2,18 @@
 
 > Canonical evidence-backed learning memory for the autonomous 6S Success organization.
 
+## 2026-12-19: a nav-wiring regression reached main and blocked both CI workflows for 20+ minutes before anything local would have caught it
+
+**Observation.** Commit `3bacc01e1` landed on `main` with `site/resources.html`'s own "Rooms" nav link missing `aria-current="page"`, the one page `ops/wire_aria_current.py` is specifically written to mark (its own docstring names this page by name as the one correctly-marked page the rest of the site was wired to match, historically). `gate_nav_current` caught it, but only in CI, 20 minutes after the commit existed, and failed both `checks.yml` and `publish-image.yml`, leaving real content changes unpublished.
+
+**Evidence.** `gh api .../actions/runs/50470679206/jobs` and `.../50470679055/jobs` both named step "Preflight" as the failure on head_sha `3bacc01e1`; the extracted log showed `gate_nav_current` firing on exactly `resources.html`, and two test files (`test_gates.py`, `test_wire_nav_preserves_aria_current.py`) failing for the same reason. Running `python ops/wire_aria_current.py --check` locally confirmed it, and `--check` then `(no --check)` fixed it in one line, proving the gate and the fix both work.
+
+**Confidence.** High: read from the live CI logs and reproduced locally.
+
+**Implication.** `.githooks/pre-commit` already has this exact shape of control three times over, each added after the same mistake: build-id (found 2026-09-?), the sitemap (found 2026-09-20, two red publishes hours apart), and `mcp/content.json` (found 2026-10-04, blocked an image build). Each time, the fix was "add a fourth check locally for the thing CI already catches, after the commit exists." nav-current was the fourth instance of the identical shape and had not yet gotten its own local control, despite `gate_nav_current` existing in `preflight.py` since before this incident.
+
+**Next action.** Added a fourth control to `.githooks/pre-commit`: any commit touching `site/**/*.html` now runs `ops/wire_aria_current.py --check` before it can land. Fail-then-pass proven (planted the fault, regenerated build-id/sitemap so only the new check could fire, watched it refuse, reverted). The pattern is now four controls deep in that hook; if a fifth instance of "CI catches it, locally nothing does" turns up, that is the point to generalize the hook into "run every fast, read-only preflight gate that matches changed paths" rather than hand-adding a fifth near-identical block.
+
 ## 2026-12-19: a GitHub comment authored "Klingdom" can be the operator talking to itself, not Phil
 
 **Observation.** `STATUS.md`'s 2026-12-19 04:4x entry read a comment from issue #67 and #68, both authored by GitHub login `Klingdom`, as evidence of Phil's engagement ("Phil (`Klingdom`) commented on issue #67 twice... and closed issue #68 with a resolving comment"). It was not: every comment cited was this operator's own.

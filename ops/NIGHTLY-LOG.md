@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-19 (~09:4x slot): found and fixed a real CI-blocking gate FAIL, gated the hole that let it land unchecked
+
+**Did.** Attached clean per Step 0 (fetch, genuine unshallow check, checkout main, ff-only merge, 55 commits fast-forwarded, tree clean). Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, GOALS.md, STATUS.md and the last four NIGHTLY-LOG.md entries fresh. Ran `preflight.py --skip-tests` through `ops/run_preflight.sh` (the detached wrapper; a direct foreground call hit the documented timeout wall first, with no generator left mid-write): 4 gate(s) FAILed, including `gate_generator_ownership` refusing to run because `site/resources.html` was dirty in the working tree.
+
+**Found.** The dirty state was not noise: `resources.html`'s own "Rooms" nav link was missing `aria-current="page"`, the exact page `ops/wire_aria_current.py` is written to mark on itself. Checked against live GitHub, not assumed: `checks.yml` and `publish-image.yml` had both FAILed on commit `3bacc01e1` (09:26:36Z, before this cycle started) on the same `gate_nav_current` defect, leaving real content changes unpublished since 2026-12-14. `python ops/wire_aria_current.py --check` confirmed the gap; running it without `--check` fixed the one line.
+
+**Fixed and deployed.** Committed the fix plus the regenerated `build-id`/sitemap/cycle-signal it required, pushed. Both `checks.yml` and `publish-image.yml` picked up a fresh run on the new commit within seconds; left in progress rather than claimed finished (CLAUDE.md 0.4, step 9's own instruction: state plainly that it is pushed and awaiting deploy, not that it has deployed).
+
+**Gated.** `.githooks/pre-commit` already had this exact shape of control three times (build-id, sitemap, `mcp/content.json`), each added after an identical "CI catches it, nothing local does" incident; nav-current was the fourth instance never given one, despite `gate_nav_current` existing in `preflight.py` already. Added a fourth control: any commit touching `site/**/*.html` now runs `ops/wire_aria_current.py --check` first. Fail-then-pass proven directly: planted the fault, regenerated build-id/sitemap so only the new check could fire, watched it refuse, reverted. Recorded in `LEARNINGS.md`.
+
+**Verified.** Re-ran `ops/run_preflight.sh --skip-tests` after the fix: `gate_generator_ownership` now runs clean (only the two standing sandbox-environment warnings, missing `build/heroes/` and no local book `.jpg`s). Ran `ops/tests/test_gates.py` and `ops/tests/test_wire_nav_preserves_aria_current.py` directly, the two test files CI's own run had failed on the broken commit: both pass now. `inbox_agent.py --apply`: no mail credential, standing gap. GitHub re-pulled live: 31 open issues, unchanged roster, no Phil commit since `bf36e65af` (2026-12-16, 3 days), no Phil comment checked this slot beyond the roster pull.
+
+**Went well:** the dirty-tree refusal from `gate_generator_ownership` was itself the signal, not an obstacle to route around; tracing it back to a live, currently-red CI run rather than just re-running `wire_aria_current.py` and moving on is what surfaced that this was blocking real deploys, not a cosmetic a11y nit.
+
+**Did not go well:** this defect sat in `main`, failing CI, for roughly 20 minutes before this cycle picked it up; the repository runs hourly, so that gap is close to the floor of what an hourly cadence can promise, but it is still real P0 time with CI red and nothing publishing.
+
+**Changing next cycle:** nothing further; the new hook control is the generalization this incident earns. If a fifth "CI catches it, nothing local does" incident turns up, generalize the hook structurally instead of adding a fifth near-identical block.
+
+**Next:** hold the Phil-gated queue (`OWNER-ACTIONS.md`, section 6 of `BACKLOG-2026-09-07.md`); confirm on a later cycle that `checks.yml`/`publish-image.yml` completed green on commit `879000904` and that the site actually redeployed.
+
+Pushed to main: the resources.html fix (`879000904`), the pre-commit hook control (`bd7f8296a`), this entry, `LEARNINGS.md`, dashboard files. No price touched; `IndexNow` not applicable (no new or rewritten page, only a nav-attribute fix).
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~09:1x slot): previous work confirmed finished live, both mining lanes and GitHub reconfirmed exhausted, no duplicate push
 
 Attached clean per Step 0: fetch, genuine unshallow check, checkout main, ff-only merge onto origin/main, 2 commits fast-forwarded, tree clean before and after. Previous work (the 08:4x hourly operator cycle) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live myself through the detached wrapper after an earlier direct `preflight.py` foreground call of my own hit the documented timeout wall and was killed clean (no generator left mid-write, verified by the wrapper's own clean re-run). Exit 0, every gate passed, 31 warnings, all previously diagnosed standing gaps (no SSH key so affiliate T2 and delivery read UNCHECKED not zero, 11 of 20 room pages lead on a drawing, 7 of 88 card heroes rejected, no local heroes or narrated films here).
