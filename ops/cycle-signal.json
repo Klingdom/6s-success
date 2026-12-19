@@ -1,14 +1,14 @@
 {
-  "combined_hash": "2f7964e95098649e9c3cad2037f56da90b8e222f5f3c332e97a91a1006f00a2d",
-  "git_head": "df02b98ce737e03a93cd851d9432d874ba370564",
-  "note": "near-full pass via --skip-tests: every gate except gate_tests passed, test suite itself not run this pass, git HEAD df02b98ce7",
-  "recorded_at": "2026-12-19T07:51:34Z",
+  "combined_hash": "6e17c918ed0f8e3e603f05e16f0d1477be8d6c433b8cd9a3f415dc47ed295794",
+  "git_head": "226a1caff361038a2550b513963a51f99254c24a",
+  "note": "near-full pass via --skip-tests: every gate except gate_tests passed, test suite itself not run this pass, git HEAD 226a1caff3",
+  "recorded_at": "2026-12-19T08:08:02Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "423164008651a5fd9c183c5a131b7a01a9f5e788f709bffa9aa272d5eeb42371",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",
     "GOALS.md": "0835cbd11cbbdb8c969d5e5feccda2b9809639b4336121e5fa527807c8c22378",
     "OWNER-ACTIONS.md": "8f758b50387989db6808a469c9a89ca88edcee00a623ecc5dbc01380f4b6b593",
-    "STATUS.md": "ec1561ba92972f1a1d5d3e2f2430451d6a8ad3ecdc58b0d1f2e20b2c4eb2d060",
+    "STATUS.md": "903d2bc7b48401f79574e51eaa2e3677d69f3c045479898807dac1d9c525bbf9",
     "ops/deploy-verdict.json": "e06232eee37ee3d8ef3461f29a600d6f2a8dad3b6d5ee2b4d39d5abb2c472292"
   }
 }
