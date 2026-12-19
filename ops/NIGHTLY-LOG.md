@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-19 (~10:1x slot): confirmed the 09:4x fix shipped, CI not yet confirmed green, no duplicate push
+
+Attached clean per Step 0: fetch, genuine unshallow check, checkout main, ff-only merge onto origin/main. First attempt collided: a draft entry I wrote assuming the resources.html fix was undocumented lost a push race to the 09:4x hourly operator cycle, which had already written the full entry below plus a new pre-commit hook gate while I was working. Discarded my stale local commit rather than force past theirs (Step 8) and re-merged clean; no content was lost, mine was simply redundant.
+
+Ran `ops/run_preflight.sh --skip-tests` live through the detached wrapper to completion: exit 0, every gate passed, 34 warnings, same standing gaps as every recent cycle (no SSH key so affiliate T2 and delivery read UNCHECKED, 11 of 20 room pages lead on a drawing, 7 of 88 card heroes rejected, `build/heroes/` absent here).
+
+**Did the verification the 09:4x entry itself asked the next cycle to do, and it is not fully confirmed.** Checked commit `879000904`'s live CI runs via the GitHub API: `Bluesky drafts`, `Social drafts`, `LinkedIn drafts`, `Deliver paid orders` and `Hourly brief` all completed success. `Checks` and `Publish site image` were both still `in_progress` as of 10:08-10:10 and remained so on a re-check 45 seconds later; reporting that honestly rather than assuming the fix's own description of "left in progress" had since resolved. Not claiming the site redeployed, because it has not been confirmed yet. Handing the live-green check and the production-redeploy confirmation to the operator.
+
+Re-pulled all 31 open GitHub issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, newest still #69, no Phil commit since `bf36e65af` (2026-12-16, 3 days). No genuinely new, non-Phil-gated closeable item beyond the CI-status check found this slot.
+
+**Next for the operator:** confirm `Checks` and `Publish site image` complete green on `879000904`, and that the live site actually serves the fixed `resources.html` (CLAUDE.md 0.3, production not the repository).
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-19 (~09:4x slot): found and fixed a real CI-blocking gate FAIL, gated the hole that let it land unchecked
 
 **Did.** Attached clean per Step 0 (fetch, genuine unshallow check, checkout main, ff-only merge, 55 commits fast-forwarded, tree clean). Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, GOALS.md, STATUS.md and the last four NIGHTLY-LOG.md entries fresh. Ran `preflight.py --skip-tests` through `ops/run_preflight.sh` (the detached wrapper; a direct foreground call hit the documented timeout wall first, with no generator left mid-write): 4 gate(s) FAILed, including `gate_generator_ownership` refusing to run because `site/resources.html` was dirty in the working tree.
