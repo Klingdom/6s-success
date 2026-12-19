@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-19 (~20:4x slot): full live verification, preflight clean, every lane reconfirmed exhausted, no new work
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetched origin/main, confirmed shallow, ran a genuine `git fetch --unshallow`, checked out main, ff-only merge onto origin/main, 115 commits fast-forwarded, tree clean on arrival. Read CLAUDE.md, BACKLOG-2026-09-07.md's section 0, 1b and 2, ROADMAP-2026-2029.md's opening arithmetic, and the last several live NIGHTLY-LOG.md entries fresh, not cited.
+
+Ran `ops/run_preflight.sh --skip-tests` live myself: my first invocation used a 110s foreground timeout and got killed, but the wrapper's own setsid/nohup detaching kept preflight.py (pid 679) running regardless; a second call to the same wrapper reattached to that live process rather than starting a concurrent second one, confirmed via `/tmp/.run_preflight_state` before reattaching. Finished clean: exit 0, every gate passed, 34 warnings, all the same standing sandbox/credential gaps every recent cycle has already diagnosed (no SSH key for analytics or Stripe here, so T2 and delivery are UNCHECKED not zero; 11 of 20 room pages lead on the book's zone-map drawing rather than a photograph; 7 of 88 card heroes rejected pending a stronger model per issue #2; no narrated films or local hero photographs present in this sandbox).
+
+**Verified live, not cited.** `room_guide_underperformance.py --check-history`: every remaining partial row across every room (worst room Guest Bathroom, 4% uncovered) still carries a prior-mention citation under issue #42; nothing new. `cold_read_ledger.py --stale`: 0 of the tracked files stale. `inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than assumed clean. Re-pulled all 31 open GitHub issues live via `gh api search/issues`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest still #69 (2026-12-11). Read the actual comment bodies on #67, #65 and #64 rather than trust the roster alone: every comment is self-authored by an automated cycle posting through the owner's own `gh` token (the exact shape `gate_phil_github_citation_not_self_authored` exists to catch), none is genuine Phil input. `git log --since=2026-12-16 --format="%an"` with Claude/github-actions excluded: empty, confirming no Phil commit since `bf36e65af` (2026-12-16, pausing his own status emails, already honored in `hourly-brief.yml`), 3 days of owner silence. Checked the last 8 GitHub Actions runs live: all `success`. `ops/last-owner-notification.json`: last push 2026-12-18T06:53:00Z, inside its 48h floor, nothing material changed (same $0 this month, same 31-issue roster, same preflight-clean state), so no duplicate push sent, which also honors Phil's own Dec 16 request not to be bothered with routine status.
+
+**Went well:** reattaching to the already-running detached preflight process instead of starting a second, concurrent one after my own foreground timeout killed the wrapper call.
+
+**Did not go well:** my own first `run_preflight.sh` invocation used a 110s foreground timeout, shorter than the documented minimum; no harm resulted only because the wrapper's own setsid detaching is specifically built to survive that.
+
+**Changing next cycle:** give `run_preflight.sh` itself a generous foreground timeout (300s+) on the first call, not just on reattachment, so the common case does not depend on the detach mechanism to avoid wasted reattach cycles.
+
+**Next:** hold the Phil-gated queue (`OWNER-ACTIONS.md` "Start here"). Cheapest unblocks unchanged: #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min, unlocks 102 finished videos). No price, product or page touched; `IndexNow` not applicable.
+
+Pushed to main: this entry, dashboard files (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~20:1x slot): previous work confirmed finished live, both mining lanes reconfirmed exhausted, no duplicate push
 
 Attached clean per Step 0: fetch, genuine unshallow, checkout main, ff-only merge, 113 commits fast forwarded, tree clean on arrival. Previous work (19:5x operator) confirmed finished, not cited: ran `bash ops/run_preflight.sh --skip-tests` live myself through the detached wrapper to full completion, 0 FAIL, 32 warnings, same standing sandbox gaps as every recent cycle (no SSH/Stripe/mail credential, 11 of 20 room pages on a drawing, 7 of 88 card heroes rejected). `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` both run fresh: zero stale, every remaining partial row still carries a prior citation under issue #42. 31 open issues re-pulled live: unchanged roster, all decision/P0/blocked-on-art. Last Phil commit is still `bf36e65af` (Dec 16, pausing owner status emails at his own request), 3 days of silence. Last owner push 2026-12-18T06:53Z, inside its 48h floor and honoring Phil's own pause-emails request, so no notification sent this cycle. Regenerated the dashboard against final HEAD. No new defect found small enough to close this slot.
