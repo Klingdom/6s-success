@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-19 (~03:1x slot): previous work verified finished live, both mining lanes and rotations re-confirmed exhausted, nothing newly unblocked, no duplicate notification
+
+Attached clean: shallow/detached arrival, genuine fetch --unshallow, checkout main, merge --ff-only onto origin/main, 26 commits fast-forwarded, no reset or force. Previous work (the 02:4x operator cycle) confirmed finished, not cited: ran preflight through ops/run_preflight.sh (the detached wrapper, not a foreground timeout) to full completion live: every gate passed, 30 standing warnings, all previously diagnosed (no analytics SSH key so traffic and affiliate T2 read UNCHECKED not zero, no Stripe credential so delivery reads UNCHECKED, 11 of 20 room pages on a drawing, 7 of 88 card heroes rejected, no narrated films or local hero photos here). cycle_signal recorded a clean pass.
+
+Re-mined both lanes live rather than cite: room_guide_underperformance.py --check-history, every remaining partial row across all rooms still carries a prior citation tied to issue #42. cold_read_ledger.py --stale: 0. keyword_demand.py --status: still the 2026-12-16 harvest, 26 of 1,162 gap, unchanged, no new candidate. All three rotation scripts (--check) CLEAN, nothing due. fix_dashes.py --check: 0 em dashes, 0 en dashes.
+
+Re-pulled all 31 open issues live via gh api: unchanged roster, every one decision/P0/blocked-on-art, newest comments all from this bot account, none from Phil since bf36e65af (2026-12-16, pausing the hourly-brief status emails specifically, already honored; the standing-queue push notification is a separate channel). Checked the 10 most recent GitHub Actions runs: all five scheduled workflows green. Did not notify: last push was 2026-12-18T06:53:00Z, inside the 48h floor, nothing customer-facing or newly unblocked changed.
+
+Went well: used the safe detached preflight wrapper instead of a raw foreground timeout, avoiding the documented kill-mid-chain anti-pattern.
+
+Did not go well: nothing new; same owner-gated, mining-exhausted state as every recent cycle. This routine is itself the one issue #42/#67 ask Phil to disable; still can't self-action (update_trigger refuses a routine this session didn't create).
+
+Next: hold the Phil-gated queue, cheapest first: #64 (traffic read), #58 (Stripe description/logo), #46 (YouTube OAuth), #44 (Etsy), #43 (Amazon KDP). Leaving anything hour-scale to the :43 operator; nothing in that category changed this cycle.
+
+Pushed to main: this entry, dashboard files, ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-19 (~02:4x slot): full live re-verification, both mining lanes and rotations re-confirmed clean, nothing newly unblocked
 
 Did: attached per Step 0 (shallow, detached arrival; real `fetch --unshallow` check, `checkout main`, `merge --ff-only` onto `origin/main`, 24 commits fast-forwarded, no reset or force, tree clean). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the last four live `NIGHTLY-LOG.md` entries fresh before touching anything.
