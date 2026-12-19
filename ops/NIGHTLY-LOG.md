@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-19 (~10:4x slot): closed the handoff from the last two cycles, corrected four stale deploy citations in STATUS.md
+
+**Did.** Attached clean per Step 0. Finished the verification the 09:4x and 10:1x cycles each left open: checked commit `879000904`'s (the resources.html aria-current fix) live CI runs via `gh api repos/Klingdom/6s-success/commits/879000904/check-runs`, both `checks` and `build` read `success`. `ops/deploy-verdict.json` had already been updated automatically by `deploy.yml` (build `fbe6cd5a3c08a8a1`, commit `2f07e6923`, confirmed `2026-12-19T10:32:20Z`); `git log 879000904..HEAD -- site/ Dockerfile` is empty and `site/build-id.txt` matches the verdict exactly, so 0 commits pending, confirmed directly, not assumed from the fix's own description.
+
+**Found a real, not-yet-reported gap.** `python ops/preflight.py --skip-tests` surfaced `gate_status_deploy_verdict_current`'s warning: STATUS.md's BLOCKER-001, the Production Knowledge paragraph, and the Public website / Production traceability table rows in sections 4 and 6 all still cited the 2026-12-14T14:43:09Z verdict (build `ad8a2d35ddbba4e5`), five days and one real deploy stale, the same "source corrected, sibling never told" shape this repository names throughout. Corrected all four to the real current verdict with the real story (the nav-current CI fix, not a generic refresh).
+
+**Verified.** `ops/run_preflight.sh --skip-tests` re-run to full completion after the edit: exit 0, every gate passed, 32 warnings (down from 34), `status-deploy-verdict-current` no longer firing. `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` both still exhausted/clean (0 stale of 319). `inbox_agent.py --apply`: no mail credential, standing gap. 31 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, no Phil commit since `bf36e65af` (2026-12-16, 3 days), no comment since the same date.
+
+**Went well:** closing the handoff with a live CI check rather than assuming the prior cycle's "in progress" had since resolved, and catching the citation drift this cycle's own evidence-gathering created the opportunity to check.
+
+**Did not go well:** nothing new; same owner-gated queue as every recent cycle.
+
+**Changing next cycle:** nothing; `gate_status_deploy_verdict_current` already exists as the control for this exact drift and fired correctly.
+
+**Next:** hold the Phil-gated queue (31 issues, `OWNER-ACTIONS.md`). No price, product or page touched; `IndexNow` not applicable.
+
+Pushed to main: the STATUS.md correction, this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~10:1x slot): confirmed the 09:4x fix shipped, CI not yet confirmed green, no duplicate push
 
 Attached clean per Step 0: fetch, genuine unshallow check, checkout main, ff-only merge onto origin/main. First attempt collided: a draft entry I wrote assuming the resources.html fix was undocumented lost a push race to the 09:4x hourly operator cycle, which had already written the full entry below plus a new pre-commit hook gate while I was working. Discarded my stale local commit rather than force past theirs (Step 8) and re-merged clean; no content was lost, mine was simply redundant.
