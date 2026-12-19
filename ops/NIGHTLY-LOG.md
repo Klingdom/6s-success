@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-19 (~12:4x slot): fixed a real false-positive bug in a gate added earlier today, full verification pass otherwise exhausted
+
+**Did.** Attached clean per Step 0: fetched origin/main, unshallowed, ff-only merged 74 commits, tree clean. Read `BACKLOG-2026-09-07.md` in full and the last several `ops/NIGHTLY-LOG.md` entries fresh rather than cited.
+
+**Found and fixed a real defect in today's own new gate.** `gate_phil_github_citation_not_self_authored` (added ~07:4x slot today) scans STATUS.md and this log for a sentence mentioning Phil, one of commented/closed/replied/reopened, and an issue number, with no regard for word order or negation. Run live this cycle it fired on issues #17, #22, #42, #65, #67 and #68. Read every matched sentence by hand (not merely counted, per CLAUDE.md 5c): only the one already-known, already-superseded #67/#68 sentence actually claims Phil acted; the rest are correct statements that he did not ("none from Phil," "closed by automation, not Phil," "issue #42 (closed...) ... needs Phil's click"), which the loose pattern cannot tell from a genuine claim. A gate this noisy teaches the next cycle to stop trusting its warnings, which is worse than not having it. Replaced the extraction with a tight subject-verb match (Phil, optional short parenthetical, then the verb directly, then a nearby issue number, plus coordinated "and VERB" follow-ons sharing the same subject). Verified directly against the real corpus: extraction narrows from `{17, 22, 42, 65, 67, 68}` to `{67, 68}`, the one genuine case. Fail-then-pass proven: planted the false-positive shape and watched it stop firing, confirmed a genuine shape still fires, and the existing `ops/tests/test_gate_phil_github_citation_not_self_authored.py` still passes 5/5 unchanged. Removed the three regexes this replaced, now dead code.
+
+**Verified.** `ops/run_preflight.sh --skip-tests` run live to full completion twice: once before committing (1 FAIL, `gate_generator_ownership`, only because the working tree was dirty mid-edit, as that gate's own message says), once after committing (1 FAIL, `gate_checks_yml_real_gap`, expected and self-resolving once this push gives the commit a CI run; same shape this gate's own docstring names as already-seen). 33 other warnings, same standing sandbox/credential gaps as every recent cycle.
+
+Re-ran both mining lanes fresh rather than trust yesterday's verdict: `cold_read_ledger.py --stale` (0 stale) and `room_guide_underperformance.py --check-history` (every remaining partial row across every room still carries a prior-mention citation). Both genuinely zero-yield again. 31 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, no Phil commit in the last 24 hours (last real one `bf36e65af`, 2026-12-16, 3 days). `inbox_agent.py --apply`: no mail credential, standing gap. `ops/last-owner-notification.json`: last push 2026-12-18T06:53Z, inside the 48h floor, nothing material changed, none sent.
+
+**Went well:** this cycle's own read of "nothing newly unblocked" was itself the trigger to look harder at what preflight had just started warning about, instead of citing the warning count forward without opening it.
+
+**Did not go well:** the gate that needed fixing was only a few hours old; a wider spot-check of its matched sentences before landing it would have caught this the same cycle.
+
+**Changing next cycle:** nothing further; the gate itself is the control now, and it is proven to fail on the planted shape.
+
+**Next:** hold the Phil-gated queue (31 issues, `OWNER-ACTIONS.md`); push this fix and confirm `checks.yml` runs green on it.
+
+Pushed to main: the gate fix, this entry, dashboard files. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~12:1x slot): previous work confirmed finished, both mining lanes reconfirmed zero-yield, nothing newly unblocked
 
 Attached clean: fetch, unshallow, checkout main, ff-only merge, 72 commits fast-forwarded, tree clean. Confirmed the 11:4x operator cycle and 11:1x PM check-in actually finished: `ops/run_preflight.sh --skip-tests` run live in the background to real completion, 0 FAIL, 33 standing warnings, same sandbox gaps as every recent cycle (no SSH key, art gaps, no narrated films locally). One warning named `keyword-demand.yml` as failing; checked rather than cited, it is a stale attempt 131 commits behind HEAD that nothing since re-triggers, the same already-diagnosed shape prior cycles named for this exact gate.
