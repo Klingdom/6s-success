@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-19 (~11:1x slot): previous work confirmed finished, then caught and reverted my own self-inflicted gate failure before shipping it
+
+Attached clean, 67 commits fast-forwarded. Confirmed the 10:4x cycle's handoff finished: `28f421c2f`'s `checks.yml` went green. 31 issues unchanged, all owner-gated.
+
+**My mistake.** Ran `preflight.py` under a 180s foreground `timeout` instead of `run_preflight.sh`, exactly what that wrapper exists to prevent. Got killed mid-gate, leaving two article pages genuinely stale (fingerprint/landmark/nav-current). Fixing them by hand while a second preflight process was still live corrupted both pages further, stripping their PWA/MEASURE blocks.
+
+**Caught it.** `git stash` reverted both files to HEAD, re-verified three ways clean: the original FAILs were my own damage, not a standing defect. Ran one uninterrupted `run_preflight.sh`: every gate passed, 33 known warnings, clean cycle_signal.
+
+**Next:** hold the Phil-gated queue; nothing new sized for a slot.
+
+Pushed: this entry, `ops/cycle-signal.json`. No site/price/content byte changed.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-19 (~10:4x slot): closed the handoff from the last two cycles, corrected four stale deploy citations in STATUS.md
 
 **Did.** Attached clean per Step 0. Finished the verification the 09:4x and 10:1x cycles each left open: checked commit `879000904`'s (the resources.html aria-current fix) live CI runs via `gh api repos/Klingdom/6s-success/commits/879000904/check-runs`, both `checks` and `build` read `success`. `ops/deploy-verdict.json` had already been updated automatically by `deploy.yml` (build `fbe6cd5a3c08a8a1`, commit `2f07e6923`, confirmed `2026-12-19T10:32:20Z`); `git log 879000904..HEAD -- site/ Dockerfile` is empty and `site/build-id.txt` matches the verdict exactly, so 0 commits pending, confirmed directly, not assumed from the fix's own description.
