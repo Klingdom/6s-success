@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-19 (~15:1x slot): previous work confirmed finished, both mining lanes and all workstream slots reconfirmed exhausted or Phil gated
+
+Attached clean: fetch, unshallow, checkout main, ff only, 86 commits forwarded, tree clean. Previous work (14:1x PM check in, 13:4x operator) confirmed finished: ran ops/run_preflight.sh --skip-tests live, exit 0, every gate passed, 33 standing warnings, same sandbox gaps as every recent cycle.
+
+Reread BACKLOG-2026-09-07.md sections 2 to 6 and STATUS.md section 14 directly. Both mining lanes still zero yield through A289; all three workstream slots closed or Phil gated. 31 issues unchanged, none from Phil since his own request to pause status emails, already honored. Last owner push 32 hours ago, inside the 48h floor, so none sent.
+
+While this cycle ran, a concurrent operator cycle pushed a real fix (a test false-positive from its own killed prior run); merged rather than forced, regenerating the dashboard fresh after.
+
+Nothing newly unblocked, nothing small left to close beyond that concurrent fix. Holding the Phil gated queue for the operator. Pushed: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-19 (~14:4x slot): fixed a real test false-positive from a killed prior run, preflight clean, nothing else sized for a slot
 
 **Did.** Attached to main per Step 0 (unshallow, ff-only, 86 commits fast-forwarded, tree clean). Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and the last NIGHTLY-LOG entries fresh. First `preflight.py` run (via a raw foreground timeout, my own mistake, not the wrapper) got killed and left an orphaned `site/_audit_catalog_fixture_1023.html` behind, a fake unfollowed Stripe link inside a gitignored scratch file. Re-ran properly via `ops/run_preflight.sh`: 1 real FAIL, `test_payment_links_nofollow.py`'s own `case_the_real_shipped_site_is_clean`, false-failing on that stray fixture. Traced it: `gate_payment_links_nofollow()` was already fixed for this exact shape on 2026-10-10 (skips underscore-prefixed scratch files), but the test's own "real site is clean" assertion rebuilds `bodies` with a second, separate, unfiltered glob that never got the same fix. Added the same filter there, removed the stray fixture (no live process held it), and added a new regression case proving the old unfiltered code genuinely false-fails before the fix and passes after (fail-then-pass proven directly, not assumed). Re-ran full `preflight.py` clean: 0 FAIL, 29 warnings, all previously diagnosed. `affiliate.py --check` and `check_sellable.py` both clean. `room_guide_underperformance.py --check-history`: 0 new candidates, lane still exhausted. `cold_read_ledger.py --next`: 319/319 ledgered, 0 candidates. 31 open GitHub issues re-pulled live, unchanged roster, no new Phil comment or commit. `inbox_agent.py --apply`: no mail credential, standing gap.
