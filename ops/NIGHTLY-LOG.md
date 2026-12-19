@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-19 (~11:4x slot): full verification pass, every lane reconfirmed exhausted against fresh data, no FAIL
+
+**Did.** Attached clean per Step 0: fetched origin/main, confirmed the checkout was shallow, ran `git fetch --unshallow`, checked out main, ff-only merged 70 commits with no conflict. Read `BACKLOG-2026-09-07.md` in full (295 lines, not a summary), `CLAUDE.md`, and the last four `NIGHTLY-LOG.md` entries fresh.
+
+Ran `ops/run_preflight.sh --skip-tests` through the detached wrapper, not a foreground timeout, to real completion: exit 0, every gate passed, 34 warnings, the same standing sandbox gaps as every recent cycle (no SSH key so affiliate T2 and delivery read UNCHECKED not zero, 11 of 20 room pages lead on a drawing, 7 of 88 card heroes rejected, no local heroes/book photos to check the asset generators against). `inbox_agent.py --apply`: no mail credential, standing gap.
+
+**Verified against the freshest data, not cited.** `ops/keyword-demand.json` and `ops/keyword-demand-global.json` both refreshed 2026-12-18 20:44, after A289's last genuine closure (2026-12-10). Ran `room_guide_underperformance.py --check-history` live against that fresh harvest anyway rather than assume it would repeat: every remaining partial row across all 20 rooms still carries a prior-mention citation (worst room, Primary Bathroom, 7%; most rooms 0-4%). `cold_read_ledger.py --stale`: 0. `RISKS.md` section 8 re-read: still exactly three CRITICAL/OPEN (RISK-0007 backup/restore, RISK-0011 product masters outside the repo, RISK-0013 discovery), all with mitigations already in flight and no new evidence this cycle.
+
+**Verified.** `ops/deploy-verdict.json` reads current (build `fbe6cd5a3c08a8a1`, checked 10:32:20Z, matches `site/build-id.txt`). 31 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, no Phil commit or genuine (non-footer) comment since `bf36e65af` (2026-12-16, 3 days). Noted for context, not escalated: that same commit paused the owner's status emails at his own request; this routine's own notification channel is separate and unaffected.
+
+**Went well:** checking the room-guide lane against data one cycle newer than its last real close, instead of trusting the "exhausted" verdict forward. It still held.
+
+**Did not go well:** nothing new; same owner-gated queue as every recent cycle.
+
+**Changing next cycle:** nothing; no new defect class surfaced, so no new gate.
+
+**Next:** hold the Phil-gated queue (31 issues, `OWNER-ACTIONS.md`). Watch for a Phil reply.
+
+Pushed to main: this entry, dashboard files, `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~11:1x slot): previous work confirmed finished, then caught and reverted my own self-inflicted gate failure before shipping it
 
 Attached clean, 67 commits fast-forwarded. Confirmed the 10:4x cycle's handoff finished: `28f421c2f`'s `checks.yml` went green. 31 issues unchanged, all owner-gated.
