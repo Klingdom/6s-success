@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-19 (~04:4x slot): fixed a real 10-day-stale claim in STATUS.md, everything else reconfirmed exhausted, no duplicate notification
+
+**Did.** Attached per Step 0: shallow/detached arrival, real `fetch --unshallow` check, `checkout main`, `merge --ff-only` onto `origin/main`, 32 commits fast-forwarded, no reset or force, tree clean. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and `GOALS.md` fresh. Ran preflight through `ops/run_preflight.sh` (the detached wrapper, not a foreground call that can be killed mid-chain): took about 9 minutes end to end (full 510-test suite this time, not skipped), exit 0, every gate passed, 27 warnings, all previously diagnosed credential/network gaps (no SSH key for analytics so traffic/affiliate T2 reads UNCHECKED not zero, no Stripe credential, 7 of 88 card heroes rejected, no narrated films or local hero photos in this sandbox). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap.
+
+**Found and fixed.** `STATUS.md` section 1 held exactly one live entry (dated 2026-12-09, the rest archived by the 2026-12-09 rotation) and that entry's own claim, "none from Phil since #65 (now 38+ days)," was already false the week it was written. Checked directly via `gh api`, not assumed: Phil (`Klingdom`) commented on issue #67 twice on 2026-12-08 plus once more on 2026-12-09, and closed issue #68 with a resolving comment on 2026-12-10, all after #65. More materially, Phil's real commit `bf36e65af` (2026-12-16, "Pause owner status emails at Phil's request") was never reflected in this file at all. `gate_status_currency` did not catch either gap because it diffs git commits against STATUS.md's own citation, and a GitHub issue comment is not a commit; that is a genuine blind spot in the gate, named in the new entry rather than silently worked around, but this is the first time this exact shape has been found, so no new gate yet, per CLAUDE.md step 10b's own three-strikes rule. Added a current, 2026-12-19-dated correcting entry to the top of the section with the real facts and re-verified against live GitHub state before writing it.
+
+**Verified.** `ops/fix_dashes.py --check STATUS.md`: 0 em dashes, 0 en dashes. `ops/cold_read_ledger.py --stale`: 0. No price, product or page touched, so `stripe_catalog.py`, `check_sellable.py --deep` and `indexnow.py` are not applicable. Re-pulled all 31 open GitHub issues live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, no Phil comment since 2026-12-10 (9 days), no Phil commit since `bf36e65af` (3 days, already fully honored in `hourly-brief.yml`). Dashboard regenerated against the final HEAD: YELLOW, $0 of $20,000 this month (carried forward, Stripe unreachable here), $19 all time, 1 sale, P0 10, need-you 30, commits7d 951.
+
+**Went well:** reading the single live STATUS.md entry cold instead of trusting its own "current" framing, and catching that its headline claim had quietly gone stale for ten days without any gate noticing, because the gate that exists checks a different kind of staleness than the one that actually happened.
+
+**Did not go well:** the underlying queue is unchanged; every genuinely unblocked, non-Phil-gated lane (room-guide mining, cold-read ledger) remains exhausted, same as every recent cycle.
+
+**Changing next cycle:** nothing yet; this is the first occurrence of this specific defect shape (a non-commit, GitHub-side Phil activity going unreflected in STATUS.md), so no new gate per CLAUDE.md's three-strikes rule. If a second instance turns up, gate it.
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe description/logo, 2 min), #46 (YouTube OAuth, 5 min, unlocks 102 finished videos), #44 (Etsy, 40 min), #43 (Amazon KDP, 30 min). Did not notify: `ops/last-owner-notification.json` shows a push at 2026-12-18T06:53:00Z, inside the 48h floor, and nothing customer-facing, financial, or newly unblocked changed since; a stale citation fixed in an internal operating document is not itself news for Phil.
+
+Pushed to main: this entry, the `STATUS.md` fix, dashboard files, `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~04:1x slot): previous work confirmed finished live, regenerated a one-commit-stale dashboard, nothing newly unblocked
 
 Attached clean: shallow/detached arrival, real fetch --unshallow check, checkout main, merge --ff-only onto origin/main, 30 commits fast-forwarded, no reset or force. Previous work (the 03:4x operator cycle) confirmed finished: tree was clean, main pushed.
