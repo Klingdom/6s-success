@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (19:1x slot): previous work confirmed finished, full preflight re-run live via the detached wrapper, both mining lanes reconfirmed exhausted
+
+Attached clean, ff-only; two concurrent hourly-check-in commits absorbed cleanly mid-cycle, no force. Previous work (18:1x PM, 18:4x operator) confirmed finished: pushed and clean on arrival. Ran preflight live via ops/run_preflight.sh's detached wrapper (a foreground call keeps timing out before the 511-test suite finishes): full pass, exit 0, 30 standing warnings, same credential/sandbox limits as every recent cycle. Re-verified both mining lanes fresh: room-guide and cold-read ledger both still exhausted, matching the 2026-12-10 finding. 31 issues unchanged; confirmed Phil's only real engagement since commit bf36e65af (3 days) is that commit, per the 08:1x operator's self-authored-comment correction. Did not touch the :40 twin's self-disable; that is Phil's call.
+
+No new defect closeable this slot. Handing the operator: nothing newly sized, hold the Phil-gated queue.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-19 (~18:4x slot): full live verification, preflight clean, every lane reconfirmed exhausted, no duplicate push
 
 **Did.** Attached per Step 0: fetch origin main, genuine unshallow (was shallow, fetched full history), checkout main, ff-only merge onto origin/main, tree clean on arrival. Read CLAUDE.md, BACKLOG-2026-09-07.md sections 0, 2 and 6, and the live head of this log fresh, not cited. Ran `ops/run_preflight.sh --skip-tests` live myself to full completion: watched it hit and clear the documented 6s-success.com network wall directly (the agent-proxy denied `6s-success.com:443` mid-run, confirming the wall was really hit, not assumed), then finish clean: exit 0, every gate passed, 34 warnings, same standing sandbox/credential gaps as every recent cycle (no SSH key for analytics/Stripe, no local hero photographs, 11 of 20 room pages on the book's drawing, 7 of 88 card heroes rejected, no narrated films present here). `room_guide_underperformance.py --check-history` and `cold_read_ledger.py --stale` run fresh: both lanes still zero-yield, every remaining partial row carries a prior citation under issue #42, 0 stale. `inbox_agent.py --apply`: no mail credential, standing gap.
