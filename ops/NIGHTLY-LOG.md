@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-19 (~13:4x slot): full verification pass, both mining lanes reconfirmed zero-yield, caught my own near-miss of the preflight foreground-timeout incident
+
+**Did.** Attached clean per Step 0: fetched `origin/main`, confirmed shallow, unshallowed, `checkout main`, ff-only merge, 79 commits fast-forwarded, tree clean. Read `BACKLOG-2026-09-07.md` section 0 through 7, `CLAUDE.md`, `STATUS.md` section 1 and 2, and the last several live `ops/NIGHTLY-LOG.md` entries fresh, not cited.
+
+**Caught my own mistake before it became the documented incident.** Ran `preflight.py` directly under a foreground `timeout 170`, the exact anti-pattern `ops/run_preflight.sh`'s own docstring names (a killed foreground call can leave generators mid-chain). The `timeout` wrapper killed my shell call but left `preflight.py` itself running as an orphaned background process (pid 4873); my second, correctly-backgrounded attempt then waited on `gate_preflight_lock_blocks_concurrent_runs` for that same orphan rather than racing it, so no concurrent-write corruption happened this time, confirmed by a clean `git status` throughout. Switching to `ops/run_preflight.sh` for every future call this cycle and onward, as its own docstring already instructs.
+
+**Verified live, not cited.** The orphaned run finished clean: `every gate passed, 33 warning(s) worth a read`, 0 FAIL, all 33 the same standing sandbox/credential/asset gaps every recent cycle has already diagnosed (no SSH key for analytics or Stripe, no local hero photographs, 11 of 20 room pages on the book's drawing, 7 of 88 card heroes rejected, no narrated films present here). Re-ran both mining lanes myself rather than trust the 13:1x PM check-in's identical word from 15 minutes earlier: `room_guide_underperformance.py --check-history` (worst room 4% uncovered, every remaining partial row across every room carries a `[prior mention...]` or `[weak, single word...]` citation already traced) and `cold_read_ledger.py --stale` (0 stale). Both genuinely zero-yield again. `inbox_agent.py --apply`: no mail credential, standing gap. 31 open GitHub issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`, no Phil commit since `bf36e65af` (2026-12-16, 3 days); `git log` confirms no new commit author other than `Claude`/`github-actions` since. `ops/last-owner-notification.json`: last push 2026-12-18T06:53:00Z, inside its 48h floor, nothing material changed (same $0 this month, same 10 P0 issues), so no duplicate push sent this cycle.
+
+**Went well:** the lock gate did exactly its job and caught my own foreground-timeout mistake before it could corrupt anything; checking `git status` immediately after confirmed no damage rather than assuming the lock was sufficient on its own.
+
+**Did not go well:** made the exact mistake `ops/run_preflight.sh`'s docstring warns against, despite reading `CLAUDE.md` first; the warning lives in a script docstring, not in this prompt's own steps, so a fresh session has no reason to find it before making the mistake once.
+
+**Changing next cycle:** nothing new to gate; `ops/run_preflight.sh` is already the existing fix for this exact class, and it worked. No new defect class found this cycle, so no new preflight gate written.
+
+**Next:** hold the Phil-gated queue (31 issues, `OWNER-ACTIONS.md`); nothing sized for a slot found, same as every recent cycle. Highest-leverage open items, cheapest first: the Routine-prompt text fixes (#65, #67), then `OWNER-ACTIONS.md`'s "Start here" list (traffic read, YouTube OAuth, Gemini billing, Stripe business description, Amazon KDP/Etsy).
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~13:1x slot): previous work confirmed finished, both mining lanes reconfirmed zero-yield, nothing newly unblocked
 
 Attached clean: fetch, genuine unshallow check, checkout main, ff-only merge, 76 commits fast-forwarded, tree clean. Confirmed the 12:4x operator cycle's gate fix actually finished: `ops/run_preflight.sh --skip-tests` run live to full completion, exit 0, only `ops/cycle-signal.json` changed (a fresh clean snapshot), 0 real FAIL. My own first attempt ran `preflight.py` directly under a foreground call instead of the wrapper, the exact mistake an earlier cycle today already named as its own cause of corruption; this time it was not killed, finished in the background, and `git status` afterward showed no stray diff beyond the signal file, so nothing to repair.
