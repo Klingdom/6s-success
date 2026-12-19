@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-19 (~12:1x slot): previous work confirmed finished, both mining lanes reconfirmed zero-yield, nothing newly unblocked
+
+Attached clean: fetch, unshallow, checkout main, ff-only merge, 72 commits fast-forwarded, tree clean. Confirmed the 11:4x operator cycle and 11:1x PM check-in actually finished: `ops/run_preflight.sh --skip-tests` run live in the background to real completion, 0 FAIL, 33 standing warnings, same sandbox gaps as every recent cycle (no SSH key, art gaps, no narrated films locally). One warning named `keyword-demand.yml` as failing; checked rather than cited, it is a stale attempt 131 commits behind HEAD that nothing since re-triggers, the same already-diagnosed shape prior cycles named for this exact gate.
+
+Re-ran both mining lanes fresh rather than trust yesterday's verdict: `cold_read_ledger.py --stale` (0 of 317+ stale) and `room_guide_underperformance.py --check-history` (every remaining partial row across every room still carries a prior-mention citation, issue #42). Both genuinely zero-yield again, not merely cited. 31 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, last Phil commit still `bf36e65af` (2026-12-16, 3 days), none actionable by this routine. `ops/last-owner-notification.json` shows last push 2026-12-18T06:53Z, inside the floor, nothing material changed; sent none.
+
+**Next:** hold the Phil-gated queue (31 issues, `OWNER-ACTIONS.md`); nothing sized for a slot this time either.
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-19 (~11:4x slot): full verification pass, every lane reconfirmed exhausted against fresh data, no FAIL
 
 **Did.** Attached clean per Step 0: fetched origin/main, confirmed the checkout was shallow, ran `git fetch --unshallow`, checked out main, ff-only merged 70 commits with no conflict. Read `BACKLOG-2026-09-07.md` in full (295 lines, not a summary), `CLAUDE.md`, and the last four `NIGHTLY-LOG.md` entries fresh.
