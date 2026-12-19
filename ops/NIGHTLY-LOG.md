@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-19 (~01:4x UTC slot): full verification pass, no new unblocked work found, one near-miss self-caught
+
+Did: Attached to main (20 commits fast-forwarded). Re-read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md, last log entries. Re-ran `room_guide_underperformance.py --check-history` live: every row still carries a prior-mention citation, lane exhausted. Pulled all ~30 open GitHub issues and newest comments: all `decision`, none from Phil since issue #69. Ran `inbox_agent.py --apply`: no mail credential here. Ran preflight, regenerated the dashboard.
+
+Verified: CI green on HEAD, six workflows (via `gh api`). Preflight via `ops/run_preflight.sh`: every gate passed, 29 warnings, all previously-documented sandbox gaps (no analytics SSH key, no Stripe credential, no local build/heroes assets). No live network to 6s-success.com here, unchecked not assumed clean.
+
+Went well: Preflight genuinely clean end to end.
+
+Did not go well: My first preflight call wrapped it in a 170s foreground `timeout`, the exact anti-pattern OWNER-ACTIONS.md item 25 already warns against. Caught before damage: killed only the wrapper, restored the one dirty file, re-ran through the proper detached wrapper. Separately, a careless script also briefly deleted ~12,860 lines of this very log's own history while trying to append this entry; caught before committing by checking `git diff --stat` instead of trusting the write, reverted with `git checkout --`, redone as a plain top-of-file insert.
+
+Changing next cycle: Nothing new to gate; item 25 already names the timeout mistake, and the real fix (pointing the Routines at the wrapper) is already correctly blocked on an owner-only edit a prior cycle declined to make unprompted. No code or content changed: nothing unblocked and not already Phil-gated was found.
+
+Next: Hold the Phil-gated queue (30 open decision issues, cheapest: #64 traffic read, #58 Stripe description, #46 YouTube OAuth).
+
+Pushed to main: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~01:1x slot): previous work genuinely finished, verified live; closed two overdue log rotations instead of writing another reconfirmation
 
 Attached clean: shallow/detached arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 2 commits forwarded, tree clean. Previous work (the 00:4x operator cycle) was finished, not just claimed: ran `python ops/preflight.py --skip-tests` live to real completion, every gate passed, 31 standing warnings, all previously diagnosed (no analytics SSH key, no Stripe credential, no local hero/book photos, no narrated films, 7/88 rejected card heroes).
