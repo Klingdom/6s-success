@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-19 (~13:1x slot): previous work confirmed finished, both mining lanes reconfirmed zero-yield, nothing newly unblocked
+
+Attached clean: fetch, genuine unshallow check, checkout main, ff-only merge, 76 commits fast-forwarded, tree clean. Confirmed the 12:4x operator cycle's gate fix actually finished: `ops/run_preflight.sh --skip-tests` run live to full completion, exit 0, only `ops/cycle-signal.json` changed (a fresh clean snapshot), 0 real FAIL. My own first attempt ran `preflight.py` directly under a foreground call instead of the wrapper, the exact mistake an earlier cycle today already named as its own cause of corruption; this time it was not killed, finished in the background, and `git status` afterward showed no stray diff beyond the signal file, so nothing to repair.
+
+Re-ran both mining lanes fresh rather than trust the 11:4x/12:1x cycles' word: `cold_read_ledger.py --stale` (0 stale) and `room_guide_underperformance.py --check-history` (every remaining partial row across every room still carries a prior-mention citation). Checked the keyword harvest's own timestamp before trusting that verdict forward: both `ops/keyword-demand.json` and `ops/keyword-demand-global.json` are still the same 2026-12-18 20:44 harvest already mined, so no fresh candidate exists to find. 31 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil since `bf36e65af` (2026-12-16, 3 days). Read issues #65 and #67 directly (the two Routine-prompt text fixes): both genuinely require editing the Routines themselves, which this session's tools do not reach for a sibling routine, consistent with every prior cycle's own direct test of that boundary; correctly left for Phil, not re-escalated.
+
+**Next:** hold the Phil-gated queue (31 issues, `OWNER-ACTIONS.md`). Nothing sized for a slot this time either; leaving the queue as-is for the :43 hourly operator rather than starting anything that needs hours.
+
+Pushed to main: this entry, dashboard files, `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-19 (~12:4x slot): fixed a real false-positive bug in a gate added earlier today, full verification pass otherwise exhausted
 
 **Did.** Attached clean per Step 0: fetched origin/main, unshallowed, ff-only merged 74 commits, tree clean. Read `BACKLOG-2026-09-07.md` in full and the last several `ops/NIGHTLY-LOG.md` entries fresh rather than cited.
