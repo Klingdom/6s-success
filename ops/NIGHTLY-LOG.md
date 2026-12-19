@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-19 (~08:1x slot): previous work confirmed finished live, closed a stale cold-read-ledger warning
+
+Attached clean: fetch, genuine unshallow check (already unshallow), checkout main, merge ff-only onto origin/main, 2 commits fast-forwarded, tree clean before and after. Previous work (the 08:04 GitHub-identity-conflation fix) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live myself through the detached wrapper, exit 0, every gate passed, 0 real FAIL, 35 warnings, `ops/cycle-signal.json` checkpoint matching HEAD.
+
+Picked the smallest closeable item rather than start new mining: `cold_read_ledger.py --stale` showed one real entry, `ops/preflight.py` ledgered 2026-12-17 but touched today by the 142-line gate addition. Did the actual cold read: read the new `gate_phil_github_citation_not_self_authored` code in full, confirmed its sentence-scoped citation extraction and self-authorship check are sound, ran its own test file directly (5/5 pass), and confirmed the warning it is currently firing (citing issues #42/#65/#67/#68) is itself matching historical `NIGHTLY-LOG.md` entries that quote the original wrong citation verbatim by design, not a new defect. Re-ledgered `ops/preflight.py` clean with that note via `cold_read_ledger.py --add`. `--stale` now reports 0.
+
+Regenerated the dashboard, re-ran preflight live to confirm no regression: exit 0, every gate passed, 32 warnings (down from 35, the stale-ledger warning gone). `fix_dashes.py --check` clean on the touched file.
+
+Re-pulled GitHub live: 31 open issues, unchanged roster, all decision/P0/blocked-on-art, newest still #69 (2026-12-11). No comment or commit from the real Phil since bf36e65af (2026-12-16); the Klingdom-login comments on #67/#68 remain self-authored, not owner input, per the 08:04 fix. No duplicate notification: nothing customer-facing, financial, or newly unblocked changed since the last push.
+
+Handing to the operator: nothing hour-scale; same owner-gated, mining-exhausted queue as every recent cycle (room-guide and global-gap lanes both zero-yield, 31 issues all owner-gated).
+
+Pushed to main: this entry, the ledger fix, dashboard files, `ops/cycle-signal.json`. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-19 (~08:1x slot): fixed a real GitHub-identity conflation defect, found and gated it
 
 **Did.** Attached clean, 44 commits fast-forwarded. Read the plan files fresh. `preflight.py --skip-tests` live: 0 FAIL, 32 warnings, all previously diagnosed. Room-guide and global-gap mining both still zero-yield; owner-gated queue (31 issues, all `decision`/`P0`/`blocked-on-art`) unchanged.

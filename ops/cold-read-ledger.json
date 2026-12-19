@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-17",
-      "note": "PM check-in ~10:1x: cold-read the 82531bc72 diff (gate_nightly_log_phil_commit_current, regex-based, warn-level, prefix-matched hash compare) directly rather than cite the authoring cycle's own fail-then-pass claim. Sound: matches only the newest log block, returns None when no claim is made or no git author hash is found, compares only the shared prefix length so an abbreviated hash still matches. No defect found."
+      "date": "2026-12-19",
+      "note": "PM check-in ~08:1x: re-ledgered after today's 08:04 commit added gate_phil_github_citation_not_self_authored (142 new lines). Read the new code in full: extracts Phil-plus-issue-number citations sentence-scoped from STATUS.md/NIGHTLY-LOG.md, fetches each cited issue's comments live via gh api, warns only when every fetched comment carries the Claude Code footer (self-authored, not owner input). Confirmed its own live warning this cycle correctly fires on historical NIGHTLY-LOG.md entries that quote the original wrong citation verbatim, by design (the docstring states over-matching costs an extra lookup, not a false pass); this is expected, permanent-until-rotation noise, not a new defect. ops/tests/test_gate_phil_github_citation_not_self_authored.py run directly: 5/5 cases pass. No defect found."
     },
     "prerender_shop.py": {
       "status": "clean",
