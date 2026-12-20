@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (fired 2026-12-20 10:43 UTC): full live verification, every lane reconfirmed exhausted, no duplicate push
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetch origin main, genuine unshallow, checkout main, ff-only merge onto origin/main, 174 commits fast-forwarded, tree clean, no reset or force. Read CLAUDE.md, BACKLOG-2026-09-07.md's section 0 (traffic constraint) and section 6 (owner gates), ROADMAP-2026-2029.md's constraint statement, STATUS.md, and the real newest-first head of this log (not its archived tail), fresh this cycle.
+
+**Verified.** `ops/run_preflight.sh --skip-tests` run live to full completion: exit 0, every gate passed, 34 warnings, all previously named standing classes (no SSH key so the affiliate trigger and delivery are UNCHECKED not zero, 11 of 20 room pages lead on the book's drawing rather than a photo, 7 of 88 card heroes rejected, `build/heroes/` and book art absent in this sandbox). `ops/inbox_agent.py --apply`: no mail credential, standing gap, nothing to action. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`, `P0`, or `blocked-on-art`, newest still #69 (2026-12-11). Confirmed Phil's identity and last activity directly rather than by a stale git-author string: his commits carry `Phil Kling <philklingmbb@gmail.com>`, not the GitHub login `Klingdom`; last Phil commit is `bf36e65af` (2026-12-16, his own request to pause owner status emails), 4 days of owner silence, no later comment on any open issue. Last 5 GitHub Actions runs on current HEAD (`cf3eaee87`): all `success`. `ops/last-owner-notification.json`: last push 2026-12-18T06:53Z on the same standing-queue topic; nothing material has changed since, and Phil's 2026-12-16 request stands to pause routine owner status updates, so no push sent this cycle.
+
+**Went well.** Independent re-verification matched every claim already on record; nothing stale found.
+
+**Did not go well.** Nothing new; another reconfirmed-exhausted cycle in the run `gate_nightly_log_cycle_saturation` already exists to name, itself the cost issue #42/#65/#67 describe with a one-step fix already handed to Phil in `OWNER-ACTIONS.md`.
+
+**Changing next cycle.** Nothing; no new defect class found, so no new gate.
+
+**Next.** Hold the Phil-gated queue: #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min, unlocks 102 finished videos), #43/#44 (Amazon KDP/Etsy), #45 (accounts layer decision), #67 (point the Routines at `ops/run_preflight.sh`, needs Phil since agents can only edit Routines they created).
+
+Pushed to main: this entry, dashboard files (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`). No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~10:1x slot): previous work confirmed finished, full live preflight reconfirmed clean, no new work found, no push sent
 
 Attached from a shallow, detached checkout per Step 0: fetch origin main, genuine unshallow check, checkout main, ff-only merge onto origin/main, 172 commits fast-forwarded, no reset or force, tree clean on arrival. Previous work (the 09:43 hourly cycle) confirmed finished: pushed and visible before I started.
