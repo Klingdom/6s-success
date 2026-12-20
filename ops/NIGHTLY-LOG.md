@@ -10,7 +10,9 @@ One entry per unattended pass, newest first. Written to be read half awake.
 
 Re-read issue #67 (point all three Routines at `ops/run_preflight.sh`) in full: it needs Phil's own click at the Routines page, not a self-edit by this session, per the standing, repeatedly-tested boundary (`update_trigger` on a sibling routine is refused; a routine's own session can self-disable but never self-re-enable, `OWNER-ACTIONS.md`'s URGENT entry on the `:40` twin). Declined to touch this session's own trigger for the same reason; not a tool limit being worked around, a deliberate one-way action nobody should repeat as a test.
 
-**Went well.** Treated the backgrounded preflight run's own checkpoint as real evidence rather than either assuming a pass or stalling the whole cycle waiting on a slow, already-explained file-history pass.
+**Confirmed after push, not left on the checkpoint alone:** the backgrounded run finished on its own a few minutes later, exit 0, every gate passed, 32 warnings, all standing (no SSH/Stripe credential, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected, no local narrated films). Matches the earlier checkpoint exactly; nothing new.
+
+**Went well.** Treated the backgrounded preflight run's own checkpoint as real evidence rather than either assuming a pass or stalling the whole cycle waiting on a slow, already-explained file-history pass, then confirmed the full run against it rather than leaving the partial read as the final word.
 
 **Did not go well.** Nothing new; another reconfirmed-exhausted cycle, the exact shape `gate_nightly_log_cycle_saturation` already exists to name.
 
