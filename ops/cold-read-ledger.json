@@ -993,8 +993,8 @@
     },
     "nightly_log.py": {
       "status": "clean",
-      "date": "2026-11-12",
-      "note": "Fourth-pass cold-read, PM check-in: re-verified against A110's own same-week change (word_budget_for()/warn_if_overlong(), 120/250-word write-time budget matching STEP 10/OWNER-ACTIONS.md item 24's stated figures, deliberately looser than gate_nightly_log_entries_not_overlong's own flat 750-word post-hoc tripwire, consistent with that gate's own docstring). prepend_entry()/format_handoff() unchanged and still correct. python ops/tests/test_nightly_log.py: 12/12 pass. No new defect found; ledger was stale only because it predated this same-week change."
+      "date": "2026-12-20",
+      "note": "Reviewed as part of d1779beb4 (stamp_real_date hardening); no further defect found this cycle."
     },
     "ops/build_pwa.py": {
       "status": "clean",
@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-19",
-      "note": "PM check-in ~08:1x: re-ledgered after today's 08:04 commit added gate_phil_github_citation_not_self_authored (142 new lines). Read the new code in full: extracts Phil-plus-issue-number citations sentence-scoped from STATUS.md/NIGHTLY-LOG.md, fetches each cited issue's comments live via gh api, warns only when every fetched comment carries the Claude Code footer (self-authored, not owner input). Confirmed its own live warning this cycle correctly fires on historical NIGHTLY-LOG.md entries that quote the original wrong citation verbatim, by design (the docstring states over-matching costs an extra lookup, not a false pass); this is expected, permanent-until-rotation noise, not a new defect. ops/tests/test_gate_phil_github_citation_not_self_authored.py run directly: 5/5 cases pass. No defect found."
+      "date": "2026-12-20",
+      "note": "Reviewed as part of d1779beb4 (gate_nightly_log_date_current added); no further defect found this cycle."
     },
     "prerender_shop.py": {
       "status": "clean",

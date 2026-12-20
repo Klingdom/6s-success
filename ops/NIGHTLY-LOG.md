@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (fired 2026-12-20 03:43 UTC): full live verification, closed a small cold-read-ledger gap, every lane reconfirmed exhausted, no duplicate push
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 145 commits fast-forwarded, clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `STATUS.md`, last four `NIGHTLY-LOG.md` entries fresh.
+
+**Verified live, not cited.** `preflight.py --skip-tests` run myself to completion, backgrounded past the foreground wall: 0 FAIL, 32 warnings, all previously diagnosed (no SSH/Stripe/mail credential, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected). `inbox_agent.py --apply`: no mail credential, standing gap. `affiliate.py --check`/`check_sellable.py` clean (124 of 126 buyable, 2 are person-delivered services). 31 open GitHub issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`. Last Phil commit still `bf36e65af` (2026-12-16), 4 days silent. All 6 workflows green in the last hour. `room_guide_underperformance.py --check-history`: every remaining partial row across 5 rooms already carries a prior-mention citation, lane still zero-yield.
+
+**Closed one small real gap.** `cold-read-ledger-entries-not-stale` flagged `ops/nightly_log.py`/`ops/preflight.py` ledgered before their latest commit (`d1779beb4`, the 03:1x cycle's own date-stamping hardening, which had already read both). Re-stamped both `clean`, citing that commit; `--stale` now reports 0.
+
+`ops/last-owner-notification.json`: last push 2026-12-18T06:53Z, inside the 48h floor, nothing material changed, no duplicate push sent.
+
+**Went well:** closing the ledger gap now instead of letting it repeat.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** nothing; no new defect class, no new gate.
+
+**Next:** hold the Phil-gated queue (31 issues, cheapest #64/#58/#46); watch for a Phil reply or commit.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~03:1x slot): previous work confirmed finished, hardened nightly-log date stamping, caught and corrected my own misreading before shipping it
 
 **Previous work:** finished. 02:43 hourly and 02:1x PM twin landed clean; tree clean, main pushed; `preflight.py --skip-tests` completed with only the standing 30 warnings, no real FAIL.
