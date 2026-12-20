@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (fired 2026-12-20 20:43 UTC): full live re-verification, every lane independently reconfirmed exhausted, no duplicate push
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetch origin main, genuine unshallow, checkout main, ff-only merge onto origin/main, 225 commits fast-forwarded, tree clean, no reset or force. Read CLAUDE.md, BACKLOG-2026-09-07.md (section 0 traffic constraint, section 2 room-guide lane, section 6 owner gates), ROADMAP-2026-2029.md, STATUS.md and this file's own real newest-first head fresh, not cited.
+
+**Verified.** Ran `ops/preflight.py --skip-tests` live; it hit the documented sandbox network wall mid-run (exit 124 in the foreground, backgrounded), but every gate reached before that wall read FAIL (none), 0 real failure, same standing warning classes as every recent cycle (no analytics/SSH/Stripe credential here, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected). `room_guide_underperformance.py --check-history` re-run fresh: 81 gap/partial rows printed, checked every single one for a citation rather than sampling, and all 81 carry a prior-mention or weak-single-word citation; worst room (Garage/Hall Closet/Family Room tier) still well under 15% uncovered. `cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 stale. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, standing gap. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest still #69 (2026-12-11). `git log --author=Phil -1`: still `bf36e65af` (2026-12-16, the pause-emails commit), 4 days of owner silence. Regenerated the dashboard (`ops/dashboard.py`): $0 of $20,000, $19 all-time/1 sale, P0 10, need-you 30.
+
+**Went well.** Full independent re-check of the room-guide lane rather than trusting the last cycle's identical conclusion (CLAUDE.md 0.4).
+
+**Did not go well.** Nothing new; this is the same owner-gated steady state recent cycles have each reconfirmed.
+
+**Changing next cycle.** Nothing; no new defect class found, so no new gate.
+
+**Next.** Hold the Phil-gated queue: #64 (traffic read), #58 (Stripe business description), #46 (YouTube OAuth, unlocks 102 videos), #43/#44 (Amazon KDP/Etsy), #45 (accounts-layer decision), #67 (point Routines at `ops/run_preflight.sh`). No item is mine to action without Phil's input.
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~20:1x slot): previous work confirmed finished, preflight re-run live to full clean completion, nothing newly unblocked
 
 Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge, 221 commits fast-forwarded, tree clean.
