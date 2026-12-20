@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-20 (~22:1x slot): previous work confirmed finished live, nothing newly unblocked, no duplicate push
+
+Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 6 commits fast-forwarded, tree clean. Previous work (21:43 hourly cycle) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live myself to full completion, 0 FAIL, 33 standing warnings, same classes as every recent cycle. `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history` re-run fresh: every remaining partial row still carries a prior-mention citation (issue #42), keyword harvest still dated 2026-12-17, nothing newer to mine. 31 open issues unchanged, all `decision`/P0/`blocked-on-art`. `git log --author=Phil -1`: still `bf36e65af` (2026-12-16), 4 days of owner silence. Last owner notification 2026-12-18, past its 48h floor, but nothing material changed, so no duplicate push.
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing sized for a slot found, same as the prior several cycles.
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (fired 2026-12-20 21:43 UTC): full live re-verification via the safe preflight wrapper, every lane independently reconfirmed exhausted, no duplicate push
 
 **Did.** Attached per Step 0 from a shallow, detached checkout: fetch origin main, genuine unshallow, checkout main, ff-only merge onto origin/main, 2 commits fast-forwarded, tree clean, no reset or force. Read CLAUDE.md, BACKLOG-2026-09-07.md (section 0 traffic constraint, section 2 room-guide lane, section 6 owner gates), ROADMAP-2026-2029.md, STATUS.md and this file's own real newest-first head fresh, not cited.
