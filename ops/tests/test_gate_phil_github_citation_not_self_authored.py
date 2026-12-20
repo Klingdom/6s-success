@@ -76,12 +76,40 @@ def main() -> int:
         fails.append("a commit-only citation wrongly read as an issue "
                      "citation: %r" % problem)
 
+    # 6. A quoted citation of a STALE, already-corrected sentence, the
+    #    exact NIGHTLY-LOG.md shape found live 2026-12-20: a correction
+    #    entry quotes the literal bad sentence it fixed as evidence of the
+    #    fix. Must NOT fire on the quoted text, even against all-footer
+    #    comments.
+    quoted = ('Reworded the stale sentence that read "Phil (`Klingdom`) '
+               'commented on issue #67 twice on 2026-12-08 and once more on '
+               '2026-12-09, and closed issue #68 with a resolving comment '
+               'on 2026-12-10," because it was never a real Phil action.')
+    problem = preflight.phil_github_comment_citation_mismatch(
+        quoted, {67: ["anything" + FOOTER], 68: ["anything" + FOOTER]})
+    if problem:
+        fails.append("a quoted, already-corrected citation wrongly fired: "
+                      "%r" % problem)
+
+    # 7. The same live citation as case 1, but this time it is NOT quoted:
+    #    a genuinely live, unquoted claim next to quoted text elsewhere in
+    #    the document must still fire. Guards against the quote exclusion
+    #    swallowing real citations too.
+    mixed = quoted + (' Separately, Phil (Klingdom) commented on issue #67 '
+                       'again today, 2026-12-20, approving the printer '
+                       'purchase.')
+    problem = preflight.phil_github_comment_citation_mismatch(
+        mixed, {67: ["anything" + FOOTER], 68: ["anything" + FOOTER]})
+    if not problem or "#67" not in problem:
+        fails.append("an unquoted live citation alongside a quoted stale "
+                      "one failed to fire: %r" % problem)
+
     if fails:
         print("FAIL:")
         for f in fails:
             print(" -", f)
         return 1
-    print("OK: 5/5 cases")
+    print("OK: 7/7 cases")
     return 0
 
 
