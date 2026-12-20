@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (fired 2026-12-20 ~22:4x slot): fixed a real false-positive gate, a self-citation loop in this file's own history
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 9 commits fast-forwarded, tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, GOALS.md and this file's newest-first head fresh. Ran `preflight.py --skip-tests` live to completion.
+
+**Verified.** Found a real warning, not cosmetic: `gate_phil_github_citation_not_self_authored` kept firing on this file's own earlier entry (2026-12-19) that fixed the original false Phil-engagement citation, because that entry, being append-only, necessarily quotes the exact stale sentence as evidence of the fix. The gate's quote detection ran per sentence, and the quoted text's own ellipsis ("twice... and closed") tripped the sentence splitter mid-quote, so the quote was never recognized and the gate warned on its own fix forever. Rewrote `_extract_phil_issue_citations` in `ops/preflight.py` to compute quote spans once over the whole document and map matches back to real offsets. Proved fail-then-pass directly: before, the live check returned `{67}`; after, `{}`. Added two test cases (a quoted, already-corrected citation must not fire; a genuinely live, unquoted one elsewhere in the same document still must). Full test file 7/7. Re-ran `preflight.py --skip-tests`: the warning is gone, 32 remaining, all standing credential/sandbox gaps. Regenerated the dashboard. Checked GitHub (31 open issues, unchanged roster, all `decision`/`P0`/`blocked-on-art`, none from Phil) and `git log --author=Phil` (still `bf36e65af`, 2026-12-16, 4 days). No mail credential; `inbox_agent.py --apply` confirms nothing to action.
+
+**Went well.** Treating a perpetually-firing gate warning as a real defect to trace rather than a standing cosmetic item, consistent with CLAUDE.md 0.4.
+
+**Did not go well.** Nothing else sized for this slot; the Phil-gated queue is unchanged.
+
+**Changing next cycle.** Nothing further; the fix is proven live, not theoretical.
+
+**Next.** Hold the Phil-gated queue (#64 traffic read, #58 Stripe business description, #46 YouTube OAuth, #43/#44 Amazon KDP/Etsy, #45 accounts-layer decision, #67 Routine wrapper, #15 Listmonk identity). No item is mine to action without Phil's input.
+
+Pushed to main: this entry, `ops/preflight.py`, `ops/tests/test_gate_phil_github_citation_not_self_authored.py`, dashboard files. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~22:1x slot): previous work confirmed finished live, nothing newly unblocked, no duplicate push
 
 Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 6 commits fast-forwarded, tree clean. Previous work (21:43 hourly cycle) confirmed finished, not cited: ran `ops/run_preflight.sh --skip-tests` live myself to full completion, 0 FAIL, 33 standing warnings, same classes as every recent cycle. `cold_read_ledger.py --stale`: 0. `room_guide_underperformance.py --check-history` re-run fresh: every remaining partial row still carries a prior-mention citation (issue #42), keyword harvest still dated 2026-12-17, nothing newer to mine. 31 open issues unchanged, all `decision`/P0/`blocked-on-art`. `git log --author=Phil -1`: still `bf36e65af` (2026-12-16), 4 days of owner silence. Last owner notification 2026-12-18, past its 48h floor, but nothing material changed, so no duplicate push.
