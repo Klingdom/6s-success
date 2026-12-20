@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-20 (~03:1x slot): previous work confirmed finished, hardened nightly-log date stamping, caught and corrected my own misreading before shipping it
+
+**Previous work:** finished. 02:43 hourly and 02:1x PM twin landed clean; tree clean, main pushed; `preflight.py --skip-tests` completed with only the standing 30 warnings, no real FAIL.
+
+**Did.** Hardened `nightly_log.py`/`preflight.py`: entry headings carry a hand-typed date nothing checked against the clock. Added `stamp_real_date()`, which overwrites any date token in `--title` with the real UTC date on every generator write, plus `gate_nightly_log_date_current` (WARNING) for a hand-edit bypass. New test, 6/6 passing.
+
+**Caught myself first:** misread `tail` on this newest-first file as 15 days mislabeled; it was just the oldest not-yet-archived, correctly-dated tail. No live incident existed; rewrote docstrings honestly, not as a fabricated find.
+
+**Operator:** nothing new; all 29 issues stay Phil-gated.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-20 (~02:4x slot, fired 2026-12-20 02:43 UTC): full live verification, every lane reconfirmed exhausted, no duplicate push
 
 **Did.** Attached per Step 0 from a shallow, detached checkout: fetched origin/main (forced update), genuine `git fetch --unshallow`, checked out main, ff-only merge onto origin/main, 141 commits fast-forwarded, tree clean on arrival. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md` section 1, `GOALS.md` headings, and the last several live `NIGHTLY-LOG.md` entries fresh.

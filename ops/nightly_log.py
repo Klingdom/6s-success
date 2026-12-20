@@ -37,8 +37,10 @@ handoff unambiguously because the generator demands it, not because a
 human remembered to phrase it in a way a regex could still recognise.
 """
 import argparse
+import datetime as dt
 import io
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,6 +48,31 @@ LOG_PATH = os.path.join(ROOT, "ops", "NIGHTLY-LOG.md")
 
 HEADER_FIRST_LINE = "# Nightly log"
 HEADER_THIRD_PREFIX = "One entry per unattended pass"
+
+_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def stamp_real_date(title: str) -> str:
+    """Replace any YYYY-MM-DD in title with today's real UTC date.
+
+    Added 2026-12-20 as a preventive measure, not a fix for a live
+    defect: no mislabeled entry was actually found in ops/NIGHTLY-LOG.md
+    when this was written (a `tail` read of the file, which is
+    newest-first, surfaces its oldest not-yet-archived entries and can
+    look like a run of stale dates at a glance; that misreading is the
+    exact thing gate_nightly_log_ordering()'s own docstring already
+    documents happening once for append order, and it is why this
+    docstring does not cite a specific incident here). The title text is
+    the one thing a cycle supplies from memory instead of fact, so this
+    trusts the generator's clock over the caller's string: a date-shaped
+    token in the title, if present, is overwritten with the real date
+    regardless of what was passed in. A title with no date-shaped token
+    is left alone (some entries never included one).
+    """
+    real = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    if _DATE_RE.search(title):
+        return _DATE_RE.sub(real, title, count=1)
+    return title
 
 
 def prepend_entry(path: str, title: str, body: str) -> str:
@@ -152,9 +179,14 @@ def main() -> int:
     if not body.strip():
         print("Refusing to prepend an empty entry body.", file=sys.stderr)
         return 1
+    title = stamp_real_date(args.title)
+    if title != args.title:
+        print("Corrected the date in --title from %r to %r (see "
+              "stamp_real_date's docstring)." % (args.title, title),
+              file=sys.stderr)
     body = body.rstrip("\n") + "\n\n" + format_handoff(args.handoff) + "\n"
-    warn_if_overlong(args.title, body)
-    new_text = prepend_entry(LOG_PATH, args.title, body)
+    warn_if_overlong(title, body)
+    new_text = prepend_entry(LOG_PATH, title, body)
     # Write-then-rename so a crash mid-write cannot truncate the real log.
     tmp_path = LOG_PATH + ".tmp"
     io.open(tmp_path, "w", encoding="utf-8").write(new_text)

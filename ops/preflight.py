@@ -20696,6 +20696,71 @@ def gate_nightly_log_handoff_marker_present() -> None:
              "stays unambiguous.")
 
 
+def newest_nightly_log_entry_date_stale(log_text: str,
+                                         now: dt.datetime) -> str | None:
+    """Pure logic: if the newest ops/NIGHTLY-LOG.md entry carries a
+    YYYY-MM-DD token in its heading, it must be within one day of `now`
+    (UTC). Returns a problem string, or None if fine or no date present.
+
+    Added 2026-12-20 as a preventive measure, not a fix for a live
+    defect: no mislabeled newest entry was actually found when this was
+    written. ops/nightly_log.py's stamp_real_date() now overwrites any
+    date-shaped token in a title with the real UTC date on every write
+    through the generator, which makes a hand-typed wrong date
+    impossible going forward; this gate is the cheap second check for
+    the case something still bypasses the generator and hand-edits the
+    file, the same way gate_nightly_log_handoff_marker_present catches
+    a bypass of --handoff.
+    """
+    match = re.search(r"(?m)^## .*?(\d{4}-\d{2}-\d{2})", log_text)
+    if not match:
+        return None
+    try:
+        heading_date = dt.date.fromisoformat(match.group(1))
+    except ValueError:
+        return None
+    today = now.date()
+    if abs((heading_date - today).days) > 1:
+        return (
+            "ops/NIGHTLY-LOG.md's newest entry is dated %s but the "
+            "real date is %s, off by %d day(s). Write new entries "
+            "through `python ops/nightly_log.py`, whose "
+            "stamp_real_date() overwrites a wrong date automatically; "
+            "if this fired, something hand-edited the file instead." % (
+                heading_date.isoformat(), today.isoformat(),
+                abs((heading_date - today).days)))
+    return None
+
+
+def gate_nightly_log_date_current() -> None:
+    """The newest ops/NIGHTLY-LOG.md entry's heading date must match the
+    real date, not a date copied from the previous entry.
+
+    See newest_nightly_log_entry_date_stale()'s own docstring: this is a
+    preventive gate added 2026-12-20, not a fix for a confirmed live
+    occurrence.
+
+    A WARNING, matching every sibling nightly-log hygiene gate above: a
+    wrong date in a log heading misleads a future reader about when
+    something happened, but does not by itself ship anything broken to
+    a customer.
+
+    Proof this can fail:
+    ops/tests/test_gate_nightly_log_date_current.py calls
+    newest_nightly_log_entry_date_stale() directly with a synthetic
+    newest entry dated 15 days before `now` and asserts a problem
+    string, then with one dated today and asserts None.
+    """
+    log_path = os.path.join(ROOT, "ops", "NIGHTLY-LOG.md")
+    if not os.path.exists(log_path):
+        return
+    log_text = io.open(log_path, encoding="utf-8").read()
+    now = dt.datetime.now(dt.timezone.utc)
+    problem = newest_nightly_log_entry_date_stale(log_text, now)
+    if problem:
+        warn("nightly-log-date-current", problem)
+
+
 def cold_read_handoff_stale_files(log_text: str, ledger: dict,
                                    max_entries: int = 4) -> list[str]:
     """Pure logic: returns the basenames of any ops/*.py, site/assets/js/*.js
@@ -35391,6 +35456,7 @@ def main() -> int:
     run_gate(gate_phil_github_citation_not_self_authored)
     run_gate(gate_nightly_log_cycle_saturation)
     run_gate(gate_nightly_log_handoff_marker_present)
+    run_gate(gate_nightly_log_date_current)
     run_gate(gate_cold_read_handoff_not_stale)
     run_gate(gate_cold_read_ledger_entries_not_stale)
     run_gate(gate_cold_read_lanes_complete)
