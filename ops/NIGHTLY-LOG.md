@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (~06:4x slot): fixed a self-inflicted preflight timeout, every lane reconfirmed exhausted
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetch, unshallow, checkout main, ff-only merge onto origin/main, 158 commits fast-forwarded, tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, and the real newest-first head of NIGHTLY-LOG.md, not its oldest unarchived tail (a misreading trap an earlier cycle today already flagged). Ran preflight via the documented safe wrapper, ops/run_preflight.sh --skip-tests, after my own first direct call, wrapped in a 170s foreground timeout, killed it (exit 143). Checked inbox_agent.py --apply (no mail credential), GitHub (31 open issues, all decision/P0/blocked-on-art), last 5 Actions runs (all success). Regenerated and pushed the dashboard.
+
+**Verified.** preflight: 0 FAIL, 33 warnings, all previously diagnosed credential/network/sandbox gaps (Stripe, DNS, VPS SSH, mail, no local heroes/). gate_hooks_enabled self-corrected core.hooksPath here. No new defect class. 31 issues re-pulled live, unchanged, none from Phil since bf36e65af (2026-12-16, his own pause-notifications request).
+
+**Went well:** caught my own mistake (a bare timeout wrapper killing preflight) and switched to the documented safe wrapper instead of reporting a false FAIL.
+
+**Did not go well:** wasted several minutes on the exact timeout trap this log has warned about for months.
+
+**Changing next cycle:** default straight to ops/run_preflight.sh --skip-tests; never wrap preflight.py in a bare shell timeout.
+
+**Next:** hold the Phil-gated queue; nothing sized for a slot found, same as every recent cycle. Cheapest unblocks unchanged: #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min). No price, product or page touched; IndexNow not applicable. Phil's pause-notifications request honored, no push sent.
+
+Pushed to main: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~06:1x slot): previous work confirmed finished with a full live preflight pass, nothing newly unblocked, no duplicate push
 
 Previous work finished: attached clean (155 commits ff-forwarded), tree clean, main pushed at `59b246859`.
