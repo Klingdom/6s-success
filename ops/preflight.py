@@ -20349,6 +20349,31 @@ _PHIL_CITATION_RE = re.compile(
 _PHIL_COORD_VERB_RE = re.compile(
     r",?\s+and\s+" + _PHIL_VERB_RE + r"\b[^.!?]{0,40}?issue\s*#(\d+)",
     re.IGNORECASE)
+_DOUBLE_QUOTED_SPAN_RE = re.compile(r'"[^"]*"')
+
+
+def _spans_inside_quotes(doc_text: str) -> "list[tuple[int, int]]":
+    """Character spans of every '"..."'-quoted substring in doc_text."""
+    return [(qm.start(), qm.end())
+            for qm in _DOUBLE_QUOTED_SPAN_RE.finditer(doc_text)]
+
+
+def _wholly_inside_a_span(start: int, end: int,
+                           spans: "list[tuple[int, int]]") -> bool:
+    return any(s <= start and end <= e for s, e in spans)
+
+
+def _sentence_spans(doc_text: str) -> "list[tuple[int, int]]":
+    """(start, end) offsets into doc_text for each re.split(r"(?<=[.!?])\\s+",
+    ...) sentence, without actually slicing doc_text, so a match's position
+    inside a sentence can be mapped back to a real document offset."""
+    spans = []
+    start = 0
+    for m in re.finditer(r"(?<=[.!?])\s+", doc_text):
+        spans.append((start, m.start()))
+        start = m.end()
+    spans.append((start, len(doc_text)))
+    return spans
 
 
 def _extract_phil_issue_citations(doc_text: str) -> "set[int]":
@@ -20367,15 +20392,40 @@ def _extract_phil_issue_citations(doc_text: str) -> "set[int]":
     same sentence ("Phil... commented on issue #67... and closed issue
     #68..."), which the tight anchor on its own would miss after consuming
     the first match.
+
+    Found live 2026-12-20: a match wholly inside a double-quoted span is a
+    citation of the WORDS, not a live claim about who did what. NIGHTLY-LOG.md
+    is append-only, so the entry that fixed STATUS.md's original false
+    citation (2026-12-19 ~07:4x slot) necessarily quotes the exact stale
+    sentence it replaced as evidence of the fix ("Phil (`Klingdom`) commented
+    on issue #67 twice... and closed issue #68,"), and that quotation kept
+    re-triggering this gate forever after the real citation was already
+    corrected, because the regex has no notion of quotation. Quote spans are
+    computed once over the WHOLE document, not per split-sentence: the
+    quoted sentence above contains an ellipsis ("twice... and closed"),
+    which the sentence splitter's own `[.!?]` boundary treats as a second
+    sentence break, so a per-sentence quote scan would see the quote's
+    opening half and closing half as two different, each-unterminated
+    sentences and never notice it was quoted at all. A citation is skipped
+    when the whole matched span (the "Phil ... verb ... issue #N" text) sits
+    inside one document-level '"..."' pair; an unquoted citation anywhere
+    else still fires normally.
     """
     citations: "set[int]" = set()
-    for sentence in re.split(r"(?<=[.!?])\s+", doc_text):
+    quoted_spans = _spans_inside_quotes(doc_text)
+    for s_start, s_end in _sentence_spans(doc_text):
+        sentence = doc_text[s_start:s_end]
         m = _PHIL_CITATION_RE.search(sentence)
         if not m:
             continue
-        citations.add(int(m.group(1)))
+        if not _wholly_inside_a_span(
+                s_start + m.start(), s_start + m.end(), quoted_spans):
+            citations.add(int(m.group(1)))
         for cm in _PHIL_COORD_VERB_RE.finditer(sentence[m.end():]):
-            citations.add(int(cm.group(1)))
+            cm_start = s_start + m.end() + cm.start()
+            cm_end = s_start + m.end() + cm.end()
+            if not _wholly_inside_a_span(cm_start, cm_end, quoted_spans):
+                citations.add(int(cm.group(1)))
     return citations
 
 
