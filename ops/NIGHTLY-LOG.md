@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-20 (~02:4x slot, fired 2026-12-20 02:43 UTC): full live verification, every lane reconfirmed exhausted, no duplicate push
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetched origin/main (forced update), genuine `git fetch --unshallow`, checked out main, ff-only merge onto origin/main, 141 commits fast-forwarded, tree clean on arrival. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `STATUS.md` section 1, `GOALS.md` headings, and the last several live `NIGHTLY-LOG.md` entries fresh.
+
+**Verified live, not cited.** Ran `python ops/preflight.py --skip-tests` myself backgrounded past the foreground wall: 0 FAIL, 33 warnings, all previously diagnosed (no SSH/Stripe/mail credential here, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected, T2/delivery/generator-ownership checks UNCHECKED for lack of local assets or credentials, not read as zero). `inbox_agent.py --apply`: no mail credential, standing gap. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Read issue #67's own comment thread directly rather than trust the citation: confirmed again (independently, not re-citing the 2026-12-09 attempt) that this operator cannot self-service the Routine-prompt fix even from inside the routine that fired this very run, per the platform's own refusal ("agents can only update routines they created via create_trigger"); #67 stays a genuine 2-minute Phil action. `git log --author=Phil -1`: still `bf36e65af` (2026-12-16), 4 days of owner silence. All 20 GitHub Actions runs in the last 90 minutes: every one `completed`/`success`. `ops/last-owner-notification.json`: last push 2026-12-18T06:53Z, ~44h elapsed, still inside the 48h floor, and nothing material changed (same $0 this month, same issue roster), so no duplicate push sent this cycle.
+
+**Went well:** verifying the #67 self-service refusal fresh instead of only citing the earlier cycle's identical finding.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** nothing; no new defect class found, so no new preflight gate written.
+
+**Next:** hold the Phil-gated queue (31 issues, cheapest #64 traffic read, #58 Stripe business description, #46 YouTube OAuth); watch for a Phil reply or commit.
+
+Pushed to main: this entry, dashboard files (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~02:1x slot): previous work confirmed finished via a fresh full preflight run, nothing newly unblocked, no duplicate push
 
 Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main (139 commits fast-forwarded), tree clean on arrival. Previous work (01:43 operator cycle) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` myself, backgrounded past the foreground wall it hits at `gate_generator_ownership`'s per-file git-log cost (about 3m10s total this run): 0 FAIL, 31 warnings, all previously diagnosed (no SSH/Stripe/mail credential here, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected). Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. Checked all 20 GitHub Actions workflow runs in the last hour: every one completed/success. Re-read `BACKLOG-2026-09-07.md` sections 2-6 and `OWNER-ACTIONS.md` directly rather than trust a prior summary: both lanes (room-guide mining, cold-read ledger) still hold at zero-yield, every remaining row already investigated and declined; every open item is a Phil decision or genuinely owner-gated.
