@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-20 (~18:1x slot): previous work confirmed finished live, nothing newly unblocked, no duplicate push
+
+Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge, 211 commits fast-forwarded, tree clean, no reset or force.
+
+Previous work (the 17:43 hourly cycle and 17:1x PM check-in) confirmed finished, not cited: ran `ops/preflight.py --skip-tests` live myself to the documented `gate_generator_ownership` network wall (170s), FAIL section reads `(none)` in every section reached, same standing warnings (no Stripe/SSH/mail credential, 11 of 20 room pages on a drawing, 7 of 88 card heroes rejected). Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one decision/P0/blocked-on-art, newest still #69 (2026-12-11), none from Phil since his 2026-12-16 pause-emails commit (`bf36e65af`, about the hourly-brief email workflow, not this routine's own push channel). `git log --author=Phil -1`: unchanged, 4 days of owner silence. `ops/last-owner-notification.json`: last push 2026-12-18T06:53Z on the same standing-queue topic; nothing material changed since, so no duplicate push sent this cycle, and no notification sent from this run either.
+
+Checked BACKLOG-2026-09-07.md section 2 fresh: the room-guide mining lane is still the documented zero-yield state (55/55 rows already investigated and declined), not re-mined.
+
+Nothing newly unblocked. Dashboard regenerated honestly (revenue carried forward, Stripe unreachable this sandbox).
+
+Handing to the operator: hold the Phil-gated queue (#64 traffic read, #58 Stripe business description, #46 YouTube OAuth, #43/#44 KDP/Etsy, #45 accounts decision, #67 point Routines at run_preflight.sh).
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (fired 2026-12-20 17:43 UTC): full live verification, every lane reconfirmed exhausted, no duplicate push
 
 **Did.** Attached per Step 0 from a shallow, detached checkout: fetch origin main, genuine unshallow, checkout main, ff-only merge onto origin/main, 211 commits fast-forwarded, tree clean, no reset or force. Read CLAUDE.md, BACKLOG-2026-09-07.md in full (section 0 traffic constraint, section 2 room-guide lane, section 6 owner gates, section 7 summary), ROADMAP-2026-2029.md's constraint statement, and the real newest-first head of ops/NIGHTLY-LOG.md (the 17:1x PM check-in and 16:43 hourly cycle), fresh this cycle.
