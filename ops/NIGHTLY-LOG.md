@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (fired 2026-12-20 09:43 UTC): full live verification, every lane reconfirmed exhausted, no duplicate push
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetch origin main, genuine unshallow, checkout main, ff-only merge, 170 commits fast-forwarded, tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md and ROADMAP-2026-2029.md's constraint statement, and the real head of ops/NIGHTLY-LOG.md, fresh this cycle.
+
+**Verified.** ops/run_preflight.sh --skip-tests run live to full completion: every gate passed, 34 warnings, all previously named classes (no SSH key so the affiliate trigger is UNCHECKED, no Stripe credential so delivery is UNCHECKED, 11/20 room pages lead on a drawing not a photo, 7/88 card heroes rejected). Re-pulled all 31 open GitHub issues live: unchanged roster, all decision/P0/blocked-on-art, newest still #69, none from Phil. Last Phil commit still bf36e65af, 2026-12-16, 4 days silent. inbox_agent.py --apply: no mail credential, standing gap. Dashboard regenerated: YELLOW, $0/$20,000 this month, $19 all-time/1 sale, P0 10.
+
+**Went well.** Independent re-verification matched every claim already on record; no stale citation found.
+
+**Did not go well.** Nothing new found this slot; another reconfirmed-exhausted cycle, the pattern gate_nightly_log_cycle_saturation already names.
+
+**Changing next cycle.** Nothing; no new defect class.
+
+**Next.** Hold the Phil-gated queue: #64, #58, #46, #43/#44, #45. No price, product or page touched. No push sent: nothing material changed since 2026-12-18T06:53Z and Phil asked 2026-12-16 to pause owner status updates.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~09:1x slot): previous work confirmed finished, every lane reconfirmed exhausted, no duplicate push
 
 Attached clean, ff-only, 2 commits fast-forwarded, tree clean. Previous work (08:43 hourly cycle) confirmed finished, pushed on arrival.
