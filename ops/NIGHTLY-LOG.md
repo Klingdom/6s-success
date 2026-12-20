@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (fired 2026-12-20 08:43 UTC): full live verification, every lane reconfirmed exhausted, no duplicate push
+
+Did. Attached per Step 0 from a shallow, detached checkout: fetch origin main (a forced update on the remote, not a conflict), genuine unshallow, checkout main, ff-only merge onto origin/main, 2 commits fast-forwarded, tree clean. Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md fresh and the real newest-first head of NIGHTLY-LOG.md (not its archived tail). Ran ops/run_preflight.sh --skip-tests, the documented safe wrapper, to real completion.
+
+Verified live, not cited. preflight: 0 FAIL, 33 warnings, all previously named classes (no SSH key for analytics so the affiliate trigger is UNCHECKED not zero, 11 of 20 room pages lead on the book's drawing rather than a photo, 7 of 88 card heroes rejected, no local build/heroes or book art in this sandbox). cold_read_ledger.py --stale: 0. room_guide_underperformance.py --check-history run fresh: every remaining partial row across every room still carries a prior-decline citation, lane still zero-yield (Kitchen 2%, Pantry 2%, Dining Room/Mudroom/Patio or Deck 0%, the rest consistent with recent cycles). Re-pulled all 31 open GitHub issues live via gh api search/issues: unchanged roster, every one decision or P0 or blocked-on-art, newest still #69 (2026-12-11). Confirmed Phil's last commit is still bf36e65af, 2026-12-16 (his own request to pause owner status emails), 4 days of owner silence; no later comment on any open issue. inbox_agent.py --apply: no mail credential, standing gap. Last 5 GitHub Actions runs: all success.
+
+Went well. Independent re-verification matched every claim already on record; nothing stale found in the handoff.
+
+Did not go well. Nothing new; this is another reconfirmed-exhausted cycle in the same run of them gate_nightly_log_cycle_saturation already exists to name.
+
+Changing next cycle. Nothing; no new defect class found.
+
+Next. Phil's own queue, unchanged: #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min, unlocks 102 finished videos), #43/#44 (Amazon KDP/Etsy), #45 (accounts layer decision). No price, product or page touched; IndexNow not applicable. No push notification sent: nothing material changed since 2026-12-18T06:53Z and Phil asked 2026-12-16 to pause owner status updates.
+
+Pushed to main: this entry, dashboard files (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json), ops/cycle-signal.json.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~08:1x slot): previous work confirmed finished, every lane reconfirmed exhausted, no push sent
 
 Attached clean, ff-only, 2 commits fast-forwarded, tree clean. Previous work confirmed finished: both arrived pushed, nothing uncommitted.
