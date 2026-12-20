@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-20 (~00:0x slot, fired 2026-12-19 23:43 UTC): preflight reconfirmed clean, zero-yield lanes re-verified against a fresh keyword harvest, nothing new unblocked
+
+**Did.** Attached clean: fetch, genuine unshallow (checkout was shallow and detached), checkout main, ff-only merge onto `origin/main`, 127 commits fast-forwarded, tree clean. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `STATUS.md`, `ROADMAP-2026-2029.md` and the last four log entries fresh. Ran `python ops/preflight.py` live to real completion (backgrounded past the foreground timeout, ~5 minutes including the 511-test suite): 0 FAIL, 31 warnings, all previously diagnosed (no SSH/Stripe/mail credential here, 11/20 room pages on a drawing not a photo, 7/88 card heroes rejected, `keyword-demand.yml` unconfirmed not proven broken). `ops/inbox_agent.py --apply`: no mail credential, unchecked not clean.
+
+**Verified.** `room_guide_underperformance.py --check-history` re-run against the 2026-12-18 keyword harvest (two days newer than the 2026-12-10 harvest the standing zero-yield verdict was based on): every partial row in every room still carries a prior-mention citation; confirmed, not merely counted, by reading several citations. Zero-yield holds against fresh data, not just stale data. Considered editing `STATUS.md`'s kept 04:4x historical paragraph to stop `gate_phil_github_citation_not_self_authored` firing on it, then found this exact question already settled by a 2026-12-19 cycle (this log, "Left as is rather than edited, since rewriting kept historical narrative is not this gate's purpose"): reverted the edit rather than redo declined work. 31 open GitHub issues re-pulled live: unchanged roster, all `decision`/`P0`/`blocked-on-art`; last Phil commit still `bf36e65af` (2026-12-16, 4 days). `ops/last-owner-notification.json`: last push 2026-12-18T06:53Z, inside the 48h floor, nothing material changed, so no duplicate push, honoring Phil's own request to reduce routine status noise.
+
+**Went well:** verifying the zero-yield finding against new data instead of citing the old one; catching that a fix was already tried and declined before repeating it.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** nothing; no new defect class.
+
+**Next:** hold the Phil-gated queue (31 open `decision` issues); nothing sized for a slot found.
+
+Pushed to main: this entry, dashboard files, `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-19 (~23:1x slot): previous work confirmed finished live, nothing newly unblocked, no duplicate push
 
 Attached clean, 123+ commits fast forwarded, tree clean on arrival. Previous work (22:4x operator) confirmed finished, not cited: `ops/run_preflight.sh --skip-tests` backgrounded to real completion (~17 min): exit 0, every gate passed, 33 warnings, same standing gaps (no SSH/Stripe credential, page/deck art, room guide mining diminishing returns, historical phil-github-citation on #67/#68). Re-read BACKLOG-2026-09-07.md sections 2-6 and STATUS.md's two workstreams (BLOCKED/CLOSED) directly. 31 issues re-pulled live: unchanged, all decision/P0/blocked-on-art, none from Phil since `bf36e65af` (2026-12-16, pausing status emails), 3 days silent. Confirmed self-disabling this trigger would repeat the :40 twin's one-way mistake; left untouched, Phil's call. owner_notify_claim: ~40.4h of 48h, no duplicate push. No new defect small enough to close. Holding the Phil-gated queue; cheapest unblocks unchanged: #64, #58, #46.
