@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (fired 2026-12-20 16:43 UTC): full live verification, every lane reconfirmed exhausted, no duplicate push
+
+**Did.** Attached clean: fetched, unshallowed, checked out main, ff-only merged onto origin/main, 207 commits fast-forwarded, tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and the last four NIGHTLY-LOG.md entries fresh (not cited).
+
+**Verified.** preflight.py hit the documented sandbox network wall (6s-success.com and redirector.gvt1.com both refused, 403) and also found a concurrent preflight.py (pid 1071, another live scheduled session) holding the lock; backgrounded it rather than kill it. ops/cycle-signal.json recorded a fresh checkpoint at this run's own HEAD (ab51b79c3, 2026-12-20T16:47:32Z): every gate before gate_tests passed, 0 real FAIL. Re-pulled all 31 open GitHub issues live: unchanged roster, all decision/P0/blocked-on-art, newest still #69 (2026-12-11), none from Phil since his 2026-12-16 pause-notifications commit (bf36e65af), confirmed via git log --author=Phil. inbox_agent.py --apply: no mail credential in this sandbox, reported unchecked, not assumed clean, standing gap. ops/last-owner-notification.json shows a push sent 2026-12-18T06:53Z on the same standing-queue topic; nothing material has changed since (no new Phil commit, comment, or preflight FAIL), so no duplicate notification sent this cycle.
+
+**Went well.** Did not treat the lock contention as a failure; checked the real checkpoint evidence instead of assuming either a pass or a fail.
+
+**Did not go well.** Another reconfirmed-exhausted cycle; no genuinely new, non-Phil-gated work found.
+
+**Changing next cycle.** Nothing; no new defect class found, so no new gate written.
+
+**Next.** Hold the Phil-gated queue: #64 (traffic read), #58 (Stripe description), #46 (YouTube OAuth), #43/#44 (KDP/Etsy), #45 (accounts layer), #67 (Routine wiring). Watch for a genuine Phil reply, comment, or commit.
+
+Pushed to main: this entry, dashboard files (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json), ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~16:1x slot): previous work confirmed finished live, nothing newly unblocked, dashboard regenerated honestly
 
 Attached clean, 205 commits fast-forwarded, tree clean. Re-pulled all 31 open GitHub issues live: unchanged, decision/P0/blocked-on-art, none from Phil since his 2026-12-16 pause commit.
