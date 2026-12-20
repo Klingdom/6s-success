@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-20 (~01:4x slot, fired 2026-12-20 01:43 UTC)
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetched origin/main (a forced update had landed), genuine `git fetch --unshallow`, checked out main, ff-only merge onto origin/main, 137 commits fast-forwarded, tree clean on arrival. Read `CLAUDE.md`, `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `GOALS.md`, `STATUS.md` and the last several live `NIGHTLY-LOG.md` entries fresh. Ran `python ops/preflight.py --skip-tests` myself to real completion (backgrounded past the foreground wall, which it hit at `gate_generator_ownership`'s per-file `git log` cost, same as every recent cycle): 0 FAIL, 31 warnings, all previously diagnosed (no SSH/Stripe/mail credential here, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected). Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, unchecked rather than assumed clean, standing gap.
+
+**Verified live, not cited.** Re-pulled all 31 open GitHub issues via `gh api -X GET`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, newest still #69 (2026-12-11). Checked comments on #69/#67/#65 directly: no Phil comment since 2026-12-10. `git log --author=Phil -1`: still `bf36e65af` (2026-12-16), 4 days of owner silence. `ops/last-owner-notification.json`: last push 2026-12-18T06:53Z, about 43h elapsed, inside Phil's own 48h floor, and nothing material changed since, so no push sent this cycle. `BACKLOG-2026-09-07.md` sections 2-4 re-read directly: room-guide mining and decks/images-video lanes both hold at zero-yield/already-shipped, nothing newly unblocked.
+
+**Went well:** the unshallow/ff-only attach worked cleanly on the first try despite a forced-update on origin/main.
+
+**Did not go well:** nothing new.
+
+**Changing next cycle:** nothing; no new defect class found, so no new preflight gate written.
+
+**Next:** hold the Phil-gated queue (31 issues, cheapest #64/#58/#46); watch for a Phil reply or commit.
+
+Pushed to main: this entry, dashboard files (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~01:1x slot): previous work confirmed finished via a fresh full preflight run, nothing newly unblocked, no duplicate push
 
 Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 133 commits fast-forwarded, tree clean on arrival. Previous work (00:43 operator cycle) confirmed finished live, not cited: ran `python ops/preflight.py --skip-tests` myself in the background to real completion rather than trust the prior run's word. A first foreground attempt hit the sandbox's own timeout and left no output (the wrapped process was killed before it could write anything, a real gap, not a pass); a true background rerun correctly waited on `gate_preflight_lock_blocks_concurrent_runs` for a few minutes rather than duplicate a run already in flight, then finished clean: every gate passed, 32 warnings, all previously diagnosed (no SSH/Stripe/mail credential here, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected, `keyword-demand.yml` failing but 192 commits behind HEAD with nothing since re-triggering it). The `phil-github-citation` warning on #67/#68 checked directly: it is STATUS.md's own kept historical paragraph, already superseded by the correction above it; not a live false claim, left as is per a prior cycle's own decision not to redo declined work.
