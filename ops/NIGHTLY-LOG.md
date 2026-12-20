@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-20 (~21:1x slot): previous work confirmed finished live, nothing newly unblocked, nothing closed this slot
+
+Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, tree clean, no reset or force.
+
+Previous work (20:43 hourly cycle, 20:1x PM check-in) confirmed finished, not cited: both pushed on arrival, working tree clean, no uncommitted drift. Ran `ops/preflight.py --skip-tests` live myself in the background rather than trust the prior run's word: killed at the documented foreground wall, resumed and completed with exit 0, 0 real FAIL, same standing warning classes (no SSH key for analytics so the affiliate trigger and delivery are UNCHECKED, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected, no narrated films in this sandbox). `room_guide_underperformance.py --check-history` re-run fresh: every printed partial row still carries a prior-mention citation (Hall Closet, Workshop, Kitchen, Pantry all at 2-3% uncovered, no fresh candidate). `cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 stale. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. `git log --author=Phil -1`: still `bf36e65af` (2026-12-16), 4 days of owner silence. `ops/fix_dashes.py --check`: clean, 0 em/en dashes. `ops/owner_notify_claim.py --check`: last push 2026-12-18T06:53Z, past its 48h floor, but nothing material changed since (same roster, no new Phil commit, no preflight FAIL, no sale), so no duplicate notification sent.
+
+Did not find anything small enough to close this slot that the last several dozen cycles had not already closed or correctly declined. Regenerated the dashboard against current HEAD (`ops/dashboard.py`): YELLOW, $0 of $20,000, P0 10, need-you 30.
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; the full list is unchanged (#64 traffic read, #58 Stripe business description, #46 YouTube OAuth, #43/#44 KDP/Etsy, #45 accounts-layer decision, #67 Routines pointed at run_preflight.sh). No item is mine to action without Phil's input.
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (fired 2026-12-20 20:43 UTC): full live re-verification, every lane independently reconfirmed exhausted, no duplicate push
 
 **Did.** Attached per Step 0 from a shallow, detached checkout: fetch origin main, genuine unshallow, checkout main, ff-only merge onto origin/main, 225 commits fast-forwarded, tree clean, no reset or force. Read CLAUDE.md, BACKLOG-2026-09-07.md (section 0 traffic constraint, section 2 room-guide lane, section 6 owner gates), ROADMAP-2026-2029.md, STATUS.md and this file's own real newest-first head fresh, not cited.
