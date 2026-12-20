@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-20 (~07:1x slot): previous work confirmed finished with a full live preflight pass, every lane reconfirmed exhausted, no duplicate push
+
+Attached clean from a shallow, detached checkout per Step 0: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 160 commits fast-forwarded, tree clean. Previous work (the 06:4x operator's self-inflicted timeout fix) confirmed finished: pushed and visible on arrival, nothing re-broken.
+
+Verified live, not cited: ops/run_preflight.sh --skip-tests (the safe wrapper, backgrounded past the documented foreground wall) ran to real completion, exit 0, every gate passed, 33 warnings, same standing sandbox limits as always (no SSH key for analytics so the affiliate trigger and delivery are UNCHECKED not zero, 11 of 20 room pages lead on the book's drawing rather than a photo, 7 of 88 card heroes rejected). room_guide_underperformance.py --check-history run fresh: every remaining partial row across every room with any (worst 4%) still carries a prior-mention citation, lane still zero-yield. cold_read_ledger.py --stale: 0. Last 15 GitHub Actions runs: all success. Re-pulled all 31 open issues live via gh api: unchanged roster, all decision/P0/blocked-on-art, newest still #69 (2026-12-11); no Phil commit since bf36e65af (2026-12-16, pausing his own status emails), 4 days of owner silence. Every open issue needs Phil's own account, payment or decision; none mine to action.
+
+No new defect found small enough to close this slot that a prior cycle had not already closed. No duplicate push sent: nothing material changed since the last one (2026-12-18T06:53Z), and Phil's own 2026-12-16 request stands to pause owner status updates.
+
+Pushed to main: this entry, dashboard files (EXECUTIVE-DASHBOARD-LIVE.md, ops/dashboard.html, ops/state.json).
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (~06:4x slot): fixed a self-inflicted preflight timeout, every lane reconfirmed exhausted
 
 **Did.** Attached per Step 0 from a shallow, detached checkout: fetch, unshallow, checkout main, ff-only merge onto origin/main, 158 commits fast-forwarded, tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, and the real newest-first head of NIGHTLY-LOG.md, not its oldest unarchived tail (a misreading trap an earlier cycle today already flagged). Ran preflight via the documented safe wrapper, ops/run_preflight.sh --skip-tests, after my own first direct call, wrapped in a 170s foreground timeout, killed it (exit 143). Checked inbox_agent.py --apply (no mail credential), GitHub (31 open issues, all decision/P0/blocked-on-art), last 5 Actions runs (all success). Regenerated and pushed the dashboard.
