@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (fired 2026-12-20 21:43 UTC): full live re-verification via the safe preflight wrapper, every lane independently reconfirmed exhausted, no duplicate push
+
+**Did.** Attached per Step 0 from a shallow, detached checkout: fetch origin main, genuine unshallow, checkout main, ff-only merge onto origin/main, 2 commits fast-forwarded, tree clean, no reset or force. Read CLAUDE.md, BACKLOG-2026-09-07.md (section 0 traffic constraint, section 2 room-guide lane, section 6 owner gates), ROADMAP-2026-2029.md, STATUS.md and this file's own real newest-first head fresh, not cited.
+
+**Verified.** The first `preflight.py --skip-tests` attempt was killed at the documented foreground wall (exit 143) with its buffered stdout empty, so this time ran it through `ops/run_preflight.sh` (issue #67's own recommended wrapper, detached/nohup, immune to a caller's foreground timeout) to genuine completion: every gate passed, 33 warnings, same standing classes (no SSH key for analytics so the affiliate trigger and delivery are UNCHECKED not zero, 11 of 20 room pages on a drawing not a photo, 7 of 88 card heroes rejected, no narrated films or source photographs in this sandbox). `ops/affiliate.py --check` and `ops/check_sellable.py` both run separately and clean (124 of 126 buyable products fully wired in Stripe with a delivery entry; the other 2, CN-INHOME/CN-VIRTUAL, are person-delivered services, not attachments). `room_guide_underperformance.py --check-history` re-run fresh: every printed partial row (Guest Bathroom, Entryway, Workshop, Kitchen, Pantry, all 2-4% uncovered) carries a prior-mention citation already traced in an earlier cycle. `cold_read_ledger.py --stale`: 0. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, standing gap, nothing to action.
+
+**Checked two specific open items in depth rather than cite their status.** Issue #67 (point all three Routines at `ops/run_preflight.sh`): read its full thread; a 2026-12-09 comment already proved live that no agent session, including the routine's own, can edit a sibling routine created via the web UI ("created via http_api, not by an agent... a routine's own session may still disable itself"), so this remains a genuine two-minute Phil action, not a gap in what was tried. Issue #15 (shared Listmonk sending identity breaks confirmation links for both brands): confirmed still open, still Phil-gated, no new information. Re-pulled all 31 open GitHub issues live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. `git log --author=Phil -1`: still `bf36e65af` (2026-12-16, the pause-emails commit), 4 days of owner silence. `ops/deploy-verdict.json`/STATUS.md `BLOCKER-001`: production confirmed current as of 2026-12-19T10:32:20Z, 0 commits pending against HEAD.
+
+**No new defect found and no price, product or page touched**, so `ops/stripe_catalog.py`, `check_sellable.py --deep` and `ops/indexnow.py` are not applicable beyond the plain check above. Regenerated the dashboard (`ops/dashboard.py`): YELLOW, $0 of $20,000 this month, $19 all-time/1 sale, P0 10, need-you 30, commits7d 830. `ops/last-owner-notification.json`: last push 2026-12-18T06:53Z, past its 48h floor, but nothing material changed since (same issue roster, no new Phil commit beyond the already-logged pause-emails one, no preflight FAIL, no sale), so no duplicate notification sent this cycle.
+
+**Went well.** Using the gate-safe wrapper instead of re-running the foreground command a second time blind, after the first attempt's buffered output gave a false "killed with nothing learned" signal.
+
+**Did not go well.** Nothing new; same owner-gated steady state every recent cycle has independently reconfirmed.
+
+**Changing next cycle.** Nothing; no new defect class found, so no new preflight gate written.
+
+**Next.** Hold the Phil-gated queue: #64 (traffic read), #58 (Stripe business description), #46 (YouTube OAuth, unlocks 102 videos), #43/#44 (Amazon KDP/Etsy), #45 (accounts-layer decision), #67 (point Routines at `ops/run_preflight.sh`), #15 (Listmonk identity). No item is mine to action without Phil's input.
+
+Pushed to main: this entry, dashboard files. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-20 (~21:1x slot): previous work confirmed finished live, nothing newly unblocked, nothing closed this slot
 
 Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, tree clean, no reset or force.
