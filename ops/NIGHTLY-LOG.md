@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-20 (~20:1x slot): previous work confirmed finished, preflight re-run live to full clean completion, nothing newly unblocked
+
+Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge, 221 commits fast-forwarded, tree clean.
+
+Previous work (19:1x PM check-in, 19:17 hourly record) confirmed finished, not cited: pushed on arrival, checkpoint's six tracked signal files hash-match exactly since 18:54.
+
+Ran `ops/preflight.py --skip-tests` live to real completion in a true background process, past the documented network wall: every gate passed, 34 warnings, all standing classes, 0 real FAIL. Fresh checkpoint recorded at this HEAD.
+
+Re-pulled all 31 open issues: unchanged roster, all decision/P0, none from Phil since his 2026-12-16 pause-emails commit. Nothing material changed, so no duplicate owner notification sent.
+
+Nothing newly unblocked; everything open is Phil-gated.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (fired 2026-12-20 19:43 UTC): fixed a real, self-named standing gate warning rather than reconfirm exhaustion a sixth time
 
 **Did.** Attached per Step 0 from a shallow, detached checkout: fetch origin main, genuine unshallow, checkout main, ff-only merge onto origin/main, 221 commits fast-forwarded, tree clean, no reset or force. Read CLAUDE.md, BACKLOG-2026-09-07.md (section 0 traffic constraint, section 2 room-guide lane, section 6 owner gates), ROADMAP-2026-2029.md, STATUS.md and the real newest-first head of this file fresh, not cited.
