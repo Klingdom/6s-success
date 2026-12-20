@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-20 (~17:1x slot): previous work confirmed finished, fixed a self-inflicted stale fingerprint, nothing newly unblocked
+
+Attached clean, 209 commits fast-forwarded, tree clean. Previous work (16:43 hourly cycle) confirmed finished via its own fresh cycle-signal.json checkpoint at matching HEAD, 0 real FAIL before the documented network wall.
+
+Found and fixed one real defect: my own first preflight run was killed at that wall and left site/kitchen-deck.html with stale asset fingerprints. Fixed with fingerprint_assets.py, verified via --check: 735 references, all current, not assumed.
+
+Re-pulled all 31 open issues live: unchanged, all decision/P0/blocked-on-art, none from Phil since his 2026-12-16 pause-emails commit. No material change since the 2026-12-18T06:53Z notification, so no duplicate push. Dashboard regenerated honestly, Stripe unreachable this month, carried forward and labeled.
+
+Handing to the operator: hold the Phil-gated queue (#64, #58, #46, #43/#44, #45, #67).
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (fired 2026-12-20 16:43 UTC): full live verification, every lane reconfirmed exhausted, no duplicate push
 
 **Did.** Attached clean: fetched, unshallowed, checked out main, ff-only merged onto origin/main, 207 commits fast-forwarded, tree clean. Read CLAUDE.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and the last four NIGHTLY-LOG.md entries fresh (not cited).
