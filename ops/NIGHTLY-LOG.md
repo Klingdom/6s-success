@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-21 (~00:1x slot): previous work confirmed finished, fixed a real false-positive gate, nothing newly unblocked
+
+Attached clean from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 19 commits fast-forwarded, tree clean. Previous work (23:4x/23:5x cycles) confirmed finished, not cited: the newest entry's own "no PushNotification sent" claim matches ops/last-owner-notification.json (2026-12-18T06:53Z, unchanged). Ran preflight.py --skip-tests live via the detached wrapper to full completion: 32 warnings, one of which was new and real, not cosmetic: gate_nightly_log_notification_claim_verified fired on the correctly-worded 23:4x entry, reading "Phil's own 2026-12-16 request... which a fresh routine push would directly contradict" as a claim that this cycle pushed Phil directly. Traced it: the detector checked three trigger words (a contact verb, "phil", "directly") for bare presence anywhere in the sentence with no ordering, so "phil" appearing upstream of an unrelated later "push...directly" false-matched. Replaced the three independent checks with one ordered regex requiring the verb to precede "phil" which precedes "directly", proved fail-then-pass (before: fired; after: clean), added test case 17 to ops/tests/test_gate_nightly_log_notification_claim_verified.py, full file 17/17. Re-ran preflight: the warning is gone, 28 remain (the generator-ownership FAIL seen mid-fix was only the expected dirty-tree guard, not a real gate failure). Re-pulled all 31 open GitHub issues live: unchanged roster, all decision/P0/blocked-on-art, newest still #69 (2026-12-11), none from Phil. git log --author=Phil -1: still bf36e65af, 2026-12-16 (5 days of owner silence, the pause-status-emails request that already governs this cycle's own notification decision below). room_guide_underperformance.py --check-history and cold_read_ledger.py --stale both re-checked live: still exhausted, same as every recent cycle.
+
+No PushNotification sent this cycle: nothing material changed in the issue roster, revenue, or Phil's instructions since the last push (2026-12-18T06:53Z), and Phil's 2026-12-16 request to stop the timed status emails governs the push channel the same way.
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing else sized for a slot found. The gate fix above is the only new work this cycle produced.
+
+Pushed to main: this entry, ops/preflight.py, ops/tests/test_gate_nightly_log_notification_claim_verified.py, dashboard files, ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-20 (~23:4x slot): full live reverification, every reachable lane confirmed exhausted, no notification sent given Phil's own email pause
 
 **Did.** Attached per Step 0: fetched origin/main, confirmed shallow, unshallowed, checked out main, ff-only merged 16 commits, tree clean. Read BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md and CLAUDE.md fresh. Ran `ops/run_preflight.sh --skip-tests` (the detached wrapper, not a foreground kill): every gate passed, 32 warnings, all standing sandbox/credential limits (no SSH key for analytics so T2 and delivery are UNCHECKED not zero, 11 of 20 room pages lead on the book's drawing, 7 of 88 card heroes rejected, no narrated films or source photographs present here). Ran `inbox_agent.py --apply` live: no mail credential, standing gap, nothing to action. Ran `cold_read_ledger.py --stale` live: 0. Ran `room_guide_underperformance.py --check-history` live: every remaining partial row (worst room 2%) still carries a prior citation already traced.

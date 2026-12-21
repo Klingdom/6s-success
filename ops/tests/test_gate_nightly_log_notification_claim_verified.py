@@ -195,12 +195,29 @@ def main() -> int:
         fails.append("CI push-fallback sentence wrongly read as a push-"
                      "notification claim: %r" % problem)
 
+    # 17. The real 2026-12-21 shape: a correctly-worded "no notification
+    #     sent" entry explains that a fresh push would contradict Phil's
+    #     own request, and that reasoning has "phil" (from "Phil's own
+    #     request"), the bare noun "push", and "directly" all present but
+    #     with no verb acting on Phil and in the wrong order. Must NOT
+    #     fire, even against a wildly stale sent_at.
+    phil_upstream_log = entry(
+        "Decision: no PushNotification sent this cycle. Nothing material "
+        "changed since, and Phil's own 2026-12-16 request reads as "
+        "\"stop telling me the same thing on a timer,\" which a fresh "
+        "routine push would directly contradict.")
+    problem = preflight.nightly_log_notification_claim_mismatch(
+        phil_upstream_log, "2026-11-01T00:00:00Z", NOW)
+    if problem:
+        fails.append("'phil' upstream of an unrelated later 'push ... "
+                     "directly' wrongly fired: %r" % problem)
+
     if fails:
         print("FAIL:")
         for f in fails:
             print(" -", f)
         return 1
-    print("OK: 16/16 cases")
+    print("OK: 17/17 cases")
     return 0
 
 

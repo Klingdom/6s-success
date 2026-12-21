@@ -20001,9 +20001,10 @@ _NOTIFICATION_SENT_NEGATION_RE = re.compile(
 )
 
 
-_PHIL_DIRECT_CONTACT_VERB_RE = re.compile(
+_PHIL_DIRECT_CONTACT_CLAIM_RE = re.compile(
     r"\b(notif(?:y|ied|ying|ies)|escalat(?:e|ed|ing|es)|"
-    r"flagg(?:ed|ing)|push(?:ed|ing)?)\b",
+    r"flagg(?:ed|ing)|push(?:ed|ing)?)\b"
+    r"[^.!?]{0,80}?\bphil\b[^.!?]{0,40}?\bdirectly\b",
     re.IGNORECASE,
 )
 
@@ -20031,16 +20032,27 @@ def _sentence_claims_phil_notified_directly(sentence: str) -> bool:
     `ops/last-owner-notification.json` nor GitHub issue #42 gained any
     new entry that cycle.
 
+    Found live 2026-12-21 (PM check-in, ~00:1x slot): the three trigger
+    words (a contact verb, "phil", "directly") were each checked only for
+    bare presence anywhere in the sentence, with no requirement that the
+    verb actually govern Phil. A correctly-worded "no notification sent"
+    entry's own reasoning, "...a fresh routine push would directly
+    contradict [Phil's 2026-12-16 request]", has "phil" (from "Phil's own
+    request"), the bare noun "push", and "directly" all present, in the
+    wrong order and with no verb acting on Phil at all, and was misread
+    as a claim that this cycle pushed Phil directly. The three
+    independent existence checks are now one ordered regex requiring the
+    contact verb to precede "phil", which in turn precedes "directly",
+    matching the real phrasing this is meant to catch ("notified Phil
+    directly", "escalated ... to Phil directly") and no longer matching
+    "phil" appearing upstream of an unrelated, later "push ... directly".
+
     Same exclusions as the sibling function: quoted/reported speech,
     full ISO-timestamp citations of a past send, and an explicit negation
     near the verb ("did not notify Phil directly").
     """
     stripped = re.sub(r'"[^"]*"', " ", sentence)
-    if not re.search(r"\bphil\b", stripped, re.IGNORECASE):
-        return False
-    if not re.search(r"\bdirectly\b", stripped, re.IGNORECASE):
-        return False
-    if not _PHIL_DIRECT_CONTACT_VERB_RE.search(stripped):
+    if not _PHIL_DIRECT_CONTACT_CLAIM_RE.search(stripped):
         return False
     if re.search(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z", stripped):
         return False
