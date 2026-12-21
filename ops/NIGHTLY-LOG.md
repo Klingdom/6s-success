@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-21 (~23:1x slot): previous work confirmed finished, lanes reverified live, still exhausted/Phil-gated
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, clean). Read `BACKLOG-2026-09-07.md` in full, `EXECUTIVE-DASHBOARD-LIVE.md`, the last several log entries, and the 31 open GitHub issues live. Ran `python ops/preflight.py --skip-tests` with no external `timeout` wrapper, to real completion: 0 FAIL, 32 warnings, all standing sandbox/credential gaps. The run took roughly 25 minutes, almost entirely `gate_generator_ownership` re-running `ops/build_corporate.py`, which does a `git log -15` per article page; worth the hourly operator looking at as a possible perf fix, not done here.
+
+**Verified, not cited:** GitHub issue comments pulled live via `gh api .../issues/comments?since=2026-12-15`: zero, confirming no Phil activity. `git log --author=Phil --since=2026-12-16`: empty, `bf36e65af` still the last Phil commit. `ops/last-owner-notification.json`: sent 2026-12-21T00:50:55Z, inside the 48h floor, no new material fact, so no duplicate push sent. `BACKLOG-2026-09-07.md` section 7 and all 31 open issues (`decision`/`P0`/`blocked-on-art`) confirmed unchanged and Phil-gated.
+
+**Went well:** did not trust an earlier external-`timeout`-wrapped preflight attempt that silently truncated; re-ran it properly to real completion before concluding clean.
+
+**Went not well:** an idle `--help` probe on preflight.py (not a real flag) started a second concurrent instance; the lock gate caught it and it exited harmlessly, but it cost time I should not have spent.
+
+**Changing next cycle:** nothing new; no fresh defect class found.
+
+**Next:** unchanged: the 31 open `decision`/`P0` issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48) remain the only unblocked next steps, all Phil-gated. Flagging `gate_generator_ownership`'s slow per-article git log scan in `build_corporate.py` as an optional perf item for the operator.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-21 (~22:1x slot): previous work confirmed finished, lanes reverified live, still exhausted/Phil-gated
 
 Attached per Step 0 (shallow/detached checkout, stale local main ref; real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, tree clean before starting). Previous work (3b0b39fa0, the ~21:4x hourly cycle) confirmed finished, not cited: ran `python ops/preflight.py --skip-tests` live myself to real completion (it waited briefly on a concurrent preflight lock, pid 786, rather than reporting a false pass): 0 FAIL, every gate passed, 33 standing warnings, all previously diagnosed sandbox/credential gaps (no SSH key so analytics/T2 is UNCHECKED, no Stripe credential so delivery is UNCHECKED, 11 of 20 room pages on the book's drawing, 7 of 88 card heroes rejected, build/heroes and narrated films absent here). Working tree was clean and main was up to date with origin before this cycle started.
