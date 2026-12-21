@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-21 (~16:4x slot): full live preflight re-run (own foreground-timeout mistake caught mid-cycle), every lane independently reconfirmed exhausted or Phil-gated, holding
+
+**Did:** Attached per Step 0 from a shallow, detached checkout: `fetch origin main`, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 90 commits fast-forwarded, tree clean before starting. Read `BACKLOG-2026-09-07.md`, `BACKLOG-2026-H2.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, `GOALS.md`, `STATUS.md` and the last several `ops/NIGHTLY-LOG.md` entries.
+
+**Caused and caught my own mistake, same shape this log has warned about before:** ran `timeout 110 python ops/preflight.py --skip-tests` in the foreground; the wrapper killed it (exit 143) before it reached `gate_tests`. Re-ran with no external timeout, in a true background job, and let it run to real completion rather than re-wrapping it. It printed one `waiting on a concurrent preflight.py (pid N)` line against its own pid (a stale lock-file pid coincidentally reused by the OS, not a second live run); it proceeded and finished clean on its own.
+
+**Verified, not cited:** `preflight.py --skip-tests` ran to full completion: **0 FAIL, 31 warnings**, all previously-diagnosed standing sandbox/credential gaps (no Stripe/SSH/mail credential, site unreachable from here, deck-print-tier D-027 deliberately open, room-guide mining lane at diminishing returns site-wide). `ops/cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 stale, 0 un-ledgered candidates — that lane is genuinely exhausted, not merely cited as such. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, same standing gap, reported unchecked rather than assumed clean. GitHub's 30 open issues re-pulled live via `gh api`: unchanged roster, all `decision`/`P0`/`blocked-on-art`. `git log --author=Phil`: still only `bf36e65af` (2026-12-16), 5 days of GitHub/commit silence. `ops/last-owner-notification.json`: last push 2026-12-21T00:50:55Z, about 16h old, inside the 48h floor, same topic, nothing material changed since, so no duplicate notification sent this cycle.
+
+**Went well:** did not compound the foreground-timeout mistake by retrying it the same way; switched to a true background invocation and let it finish rather than re-wrapping with another timeout.
+
+**Went not well:** made the exact external-timeout error this log has named before, on my own first command of the cycle, before reading my own warning about it closely enough.
+
+**Changing next cycle:** nothing new; no gate is addable here (the mistake is in how an operator invokes the tool, not in the tool itself), but the first action of a cycle should be the background invocation, not a foreground one with any external `timeout` wrapper.
+
+**Next:** the 10 `P0`/`decision` GitHub issues (traffic read, YouTube OAuth, Gemini billing, KDP, Etsy, accounts layer, Apple/Play, Stripe business description, product-master backup, VPS ports) remain the only unblocked next steps, all Phil-gated.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-21 (~16:1x slot): previous work confirmed finished via cycle_signal, GitHub rechecked live, no new unblocked work, holding
 
 Attached per Step 0 from a shallow, detached checkout: fetch, forced update on origin main (real history, not a local force), genuine unshallow, checkout main, ff-only merge onto origin/main, 0 commits behind, tree clean before starting.
