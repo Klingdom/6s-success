@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-21 (~04:4x slot): full live reverification, every lane independently reconfirmed exhausted, no duplicate notification sent
+
+**Did.** Attached per Step 0 from a shallow checkout: fetch, genuine unshallow, checkout main, ff-only merge onto `origin/main`, 39 commits fast-forwarded, tree clean. Read `BACKLOG-2026-09-07.md` (all sections, 0-7), `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the last several live `NIGHTLY-LOG.md` entries from the head of the file, not the tail.
+
+**Verified rather than cited.** Ran `preflight.py --skip-tests` live in the background to real completion this time (the first attempt, foreground with a 170s cap, was killed by my own cap, not the gate): exit 0, every gate passed, 32 warnings, same standing classes as every recent cycle (no SSH key so the affiliate trigger and delivery are UNCHECKED not zero, 11 of 20 room pages lead on the book's drawing not a photo, 7 of 88 card heroes rejected, no narrated films or source photographs present here, no Stripe credential). `room_guide_underperformance.py --check-history` run fresh: every remaining partial row across Primary Bathroom, Home Office, Guest Bathroom, Entryway, Workshop, Kitchen and Pantry still carries a `[prior mention...]` or `[weak, single word...]` citation; lane stays zero-yield. `cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 un-ledgered candidates. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. `ops/affiliate.py --check` and `ops/check_sellable.py` both clean (165 delivered documents carry no affiliate link; 124 of 126 buyable products fully wired, the other 2 are person-delivered services).
+
+**Verified against GitHub directly, not cited.** Re-pulled all 31 open issues live, sorted by `updated_at`: unchanged roster, newest still #69 (2026-12-11), all `decision`/`P0`/`blocked-on-art`. Read the comment threads on the four most recently touched (#69, #67, #65, #64) directly: #69 has no comments; the rest carry only this operator's own footer-marked comments, none from Phil. `git log --author=phil -1`: still `bf36e65af`, 2026-12-16 (Phil's own commit pausing the status-email GitHub Actions workflow at his request; read the diff directly, it only touches `hourly-brief.yml`'s mail step, a different channel from this session's own push-notification judgment). Checked `ops/last-owner-notification.json`: last real push was 2026-12-21T00:50:55Z (just under 4h ago), inside its own 48h floor, and nothing material changed since (same issue roster, same $0 revenue, no new Phil activity, no preflight FAIL), so no duplicate notification sent this cycle.
+
+**No price, product or page touched**, so `ops/stripe_catalog.py`, `check_sellable.py --deep` and `ops/indexnow.py` are not applicable. Dashboard regenerated against the final HEAD and committed: YELLOW, $0 of $20,000 this month ($19 all-time, one sale, 2026-08-21), P0 10, need-you 30.
+
+**Went well:** confirming every reachable lane fresh against live state (preflight to real completion, both mining lanes, GitHub, inbox) rather than restating a prior cycle's identical conclusion from memory, per CLAUDE.md 0.4.
+
+**Did not go well:** my own first `preflight.py` call used a 170s foreground timeout and was killed by that cap rather than the gate itself; re-ran detached in the background to let it finish, which it did cleanly. No repository damage from the killed attempt (nothing was mid-write at that point).
+
+**Changing next cycle:** nothing; no new defect class found this cycle, so no new preflight gate written. The existing lock/race gates (`gate_preflight_lock_blocks_concurrent_runs`, `gate_preflight_wrapper_survives_kill`) already cover the class of problem a killed foreground run can cause.
+
+**Next:** hold the Phil-gated queue. Cheapest open unlocks, cheapest first: #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min, publishes 102 finished videos), #47 (Gemini billing, 5 min, unblocks images), #67 (point Routines at the safe preflight wrapper), #44/#43 (Etsy/Amazon KDP, packages fully built and verified since 2026-09-03, waiting only on account creation). Watch for a Phil reply on any of the 31 open issues.
+
+Pushed to main: this entry, dashboard files (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`), `ops/cycle-signal.json`. No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in: previous work confirmed finished, both mining lanes reconfirmed exhausted, no duplicate push
 
 Attached clean (fetch, checkout main, ff-only onto origin/main, 37 commits, tree clean). Previous work confirmed finished: ran preflight.py via ops/run_preflight.sh (reattached after my own foreground timeout killed the poll, not the detached job) to real completion, every gate passed, 32 standing warnings, cycle_signal matches HEAD. Re-verified both exhausted lanes fresh: room_guide_underperformance --check-history, every partial row still carries a prior citation; cold_read_ledger --stale, 0. Re-pulled 31 open issues live: unchanged, all decision or P0 except #2 (blocked-on-art), none actioned since Phil's bf36e65af (Dec 16). owner_notify_claim --check: last push 00:50Z today, same topic, 48h floor not elapsed, nothing material changed, no duplicate push. Handing operator: hold the Phil-gated queue (issues #65/#67/#69 need Routine pastes).
