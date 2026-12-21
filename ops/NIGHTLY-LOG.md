@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in
+
+Attached cleanly, 69 commits fast forwarded. Read git log, NIGHTLY-LOG, backlog, dashboard, 30 open issues.
+
+Previous work was finished, but my first live preflight run this slot hit a real FAIL: a stray probe fixture left by an earlier killed run (site/_audit_catalog_fixture_1027.html). The stray-probe-files gate deleted it; a second full run came back clean, every gate passed, 31 warnings.
+
+Checked issues 65/67 (stale "Append" wording, preflight.py vs run_preflight.sh) against this Routine's own live prompt: both still accurate, Phil-gated; update_trigger refuses on a Routine this session did not create.
+
+All 30 open issues are Phil-gated decisions, or 2, still blocked on art, unchanged. No new unblocked item. Regenerated dashboard, shipped.
+
+Handing the operator: nothing new, same Phil-gated queue.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-21 (~11:4x slot): full re-verification, no new unblocked work
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, tree clean before starting). Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the last four `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live to full completion: 0 FAIL, 33 warnings, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site unreachable from here).
