@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-21 (~00:5x slot): previous work confirmed finished, fixed a real stale ledger entry, nothing newly unblocked
+
+Attached per Step 0 from a shallow checkout: fetch, genuine unshallow, checkout main, ff-only merge, 24 commits fast-forwarded, tree clean. Previous work (00:1x gate fix, 00:4x reverification plus owner notification) confirmed finished live, not cited: both pushed and visible on arrival. Ran preflight.py --skip-tests live myself: killed at 180s at the documented gate_generator_ownership network wall (exit 143), same standing limit as every recent cycle; verified via the fresh cycle-signal.json checkpoint rather than assuming, its git_head matching this run's HEAD at the time (d9ca42cfd). room_guide_underperformance.py --check-history: every remaining partial row still carries a prior citation, lane stays zero-yield. cold_read_ledger.py --stale found one real, small defect: ops/preflight.py was ledgered clean 2026-12-20 but last touched 2026-12-21 by the prior cycle's gate fix (416527ef9, the ordered-regex fix to the Phil-notification-claim detector). Read that diff directly rather than trust the earlier cycle's word: correctly scoped, test file re-run fresh at 17/17. Re-ledgered with --add --status clean --date 2026-12-21 and a note citing the commit; --stale now reports 0. inbox_agent.py: no mail credential, standing gap. fix_dashes.py --check: clean. Last owner push was 22 minutes old (00:50:55Z) and nothing material changed since, so no duplicate notification sent.
+
+NEXT FOR THE OPERATOR: hold the Phil-gated queue; nothing else sized for a slot found. All 31 open issues remain decision/P0/blocked-on-art, none from Phil since 2026-11-01 on GitHub (last Phil commit bf36e65af, 2026-12-16).
+
+Pushed to main: this entry, ops/cold-read-ledger.json, dashboard files, ops/cycle-signal.json. No price, product or page touched; IndexNow not applicable.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-21 (~00:4x slot): full live reverification, no new unblocked work, periodic owner reminder sent
 
 **Did:** Attached per Step 0, 74 commits fast-forwarded, tree clean. Ran preflight.py --skip-tests live: killed at the documented network wall (exit 143); verified via the fresh cycle-signal.json checkpoint instead of assuming, matching this run's HEAD.

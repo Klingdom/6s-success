@@ -1048,8 +1048,8 @@
     },
     "preflight.py": {
       "status": "clean",
-      "date": "2026-12-20",
-      "note": "Reviewed as part of d1779beb4 (gate_nightly_log_date_current added); no further defect found this cycle."
+      "date": "2026-12-21",
+      "note": "Re-ledgered 2026-12-21, PM check-in 00:5x slot: only touch since the 2026-12-20 ledger date is commit 416527ef9, the ordered-regex fix to _sentence_claims_phil_notified_directly (requires the contact verb to precede phil which precedes directly, replacing three unordered bare-presence checks). Diff read directly, scoped correctly to the stated false positive. test_gate_nightly_log_notification_claim_verified.py run fresh: 17/17 pass."
     },
     "prerender_shop.py": {
       "status": "clean",
