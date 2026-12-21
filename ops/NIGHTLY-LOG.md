@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-21 (~09:1x slot): previous work confirmed finished, closed an overdue CHECKIN-LOG rotation, no new unblocked work
+
+Previous work (08:4x operator) confirmed finished, not cited: diffed the six signal files against the 09:03:17Z checkpoint, zero change; then ran python ops/preflight.py live after my own change below: 0 FAIL, every gate passed, 33 standing warnings. Re-pulled 31 open GitHub issues live, unchanged; git log --author=phil -1 still bf36e65af (2026-12-16), 5 days silent.
+
+Closed a real gap: ops/rotate_checkin_log.py --check found CHECKIN-LOG.md genuinely DUE (48 of 241 entries past its 8-day window), not clean as assumed. Ran --apply, 48 entries moved to CHECKIN-LOG-ARCHIVE.md, now 193 entries/84291 bytes, --check confirms CLEAN. Preflight still 0 FAIL after.
+
+Confirmed, not touched: the :40 PM twin stays self-disabled since 2026-12-13, a one-way action already escalated; did not retry update_trigger on it or this trigger, matching the repeatedly-confirmed refusal on http_api-created routines.
+
+Next for the operator: same Phil-gated queue, cheapest first (#64, #58, #46, #47, #44/#43). No new unblocked item.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-21 (~08:4x slot): full live reverification, every lane independently reconfirmed exhausted, no duplicate notification sent
 
 **Did:** Attached per Step 0 from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 55 commits fast-forwarded, tree clean before starting. Read BACKLOG-2026-09-07.md (sections 0, 2-7), ROADMAP-2026-2029.md's constraint framing, CLAUDE.md, GOALS.md's current baseline, and the last several live NIGHTLY-LOG.md entries from the head, not the tail.
