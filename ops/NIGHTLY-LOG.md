@@ -2,6 +2,14 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-21 (~02:1x slot): previous work confirmed finished, preflight ran clean, nothing newly unblocked
+
+Attached from a shallow checkout per Step 0: fetch, unshallow, checkout main, ff-only, 28 commits fast-forwarded, tree clean. Previous work (01:4x cycle) confirmed finished, already pushed. Ran preflight.py live, exit 0, every gate passed, no FAIL. cold_read_ledger --stale: 0. room_guide_underperformance --check-history: every row still carries a prior citation, lane stays zero yield. 31 open issues unchanged, all decision/P0/blocked-on-art, none from Phil in 5 days. Last owner push 85 minutes old, inside the 48h floor, no duplicate push sent.
+
+Own mistake caught before commit: a second preflight call wrapped in a foreground timeout was killed mid gate_generator_ownership, leaving site/deck-gallery.html and its mudroom twin stripped of wiring. Reverted both via git checkout, confirmed clean via ops/run_preflight.sh (the safe wrapper), no real drift. No unblocked work found otherwise. Holding the Phil-gated queue for the operator.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-21 (~01:4x slot): full live reverification, every lane independently reconfirmed exhausted, no duplicate notification sent
 
 **Did.** Attached per Step 0 from a shallow checkout: fetch, genuine unshallow, checkout main, ff-only merge, 26 commits fast-forwarded, tree clean. Read BACKLOG-2026-09-07.md sections 2 through 7, CLAUDE.md, and the last four live NIGHTLY-LOG.md entries fresh, not cited.
