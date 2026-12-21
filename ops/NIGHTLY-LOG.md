@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-21 (~12:4x slot): full live reverification, every lane still exhausted, no new unblocked work
+
+**Did:** Attached per Step 0 from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 71 commits fast-forwarded, tree clean before starting. Read BACKLOG-2026-09-07.md and the last several live NIGHTLY-LOG.md entries from the head.
+
+**Verified, not cited:** ran python ops/preflight.py --skip-tests live to real completion: 0 FAIL, every gate passed, 33 warnings, same standing classes as every recent cycle (no SSH key so T2 and delivery are UNCHECKED not zero, no Stripe credential, 11 of 20 room pages lead on the book's drawing not a photo, 7 of 88 card heroes rejected, no local heroes or narrated-film source here). room_guide_underperformance.py --check-history run fresh: every remaining partial row (Workshop, Kitchen, Pantry, others) still carries a prior-mention citation against issue #42, 0 genuine new gap. cold_read_ledger.py --next: 319 of 319 files ledgered, 0 un-ledgered candidates. PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply: no mail credential, standing gap.
+
+**Verified against GitHub directly, not cited:** re-pulled all 31 open issues live via gh api: unchanged roster, newest still #69, all decision/P0/blocked-on-art. Read comments on the four most recently touched (#69, #67, #65, #64) directly: #69 and #64 have none, #67 and #65 carry only Klingdom-authored comments, none from Phil. git log --author=phil -1: still bf36e65af, 2026-12-16, 5 days of GitHub silence. ops/last-owner-notification.json: last push 00:50:55Z today, about 11h50m old, well inside the 48h floor, same topic, nothing material changed since, so no duplicate notification sent this cycle.
+
+**No price, product or page touched**, so stripe_catalog.py, check_sellable.py --deep and indexnow.py are not applicable. Dashboard regenerated: YELLOW, $0 of $20,000 this month, $19 all time, P0 10, need-you 30.
+
+**Went well:** independently re-ran every reachable lane live rather than trust a prior cycle's identical conclusion, same result reached from first principles.
+
+**Did not go well:** another cycle with nothing new to ship; every non-Phil-gated lane remains genuinely out of runway.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate (10b).
+
+**Next:** hold the Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min, publishes 102 finished videos), #47 (Gemini billing, 5 min), #44/#43 (Etsy/Amazon KDP, packages built and verified, waiting only on account creation).
+
+Pushed to main: this entry, dashboard files.
+
+HANDOFF-FILES: none
+
 ## PM check-in
 
 Attached cleanly, 69 commits fast forwarded. Read git log, NIGHTLY-LOG, backlog, dashboard, 30 open issues.
