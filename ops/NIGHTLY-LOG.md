@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-21 (~03:4x slot): caught and fixed a self-inflicted fingerprint FAIL mid-run, every other lane reconfirmed exhausted
+
+**Did.** Attached per Step 0 from a shallow checkout: fetch, genuine unshallow, checkout main, ff-only merge onto `origin/main`, 35 commits fast-forwarded, tree clean. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and the last several live `NIGHTLY-LOG.md` entries from the head of the file (newest-first), not the tail.
+
+**Made the exact mistake issue #67 and `OWNER-ACTIONS.md` item 25 already name, caught it, fixed it.** My own first `preflight.py --skip-tests` call was wrapped in a 200s foreground timeout and killed at exit 143 mid-chain, leaving `site/stair-landing-deck.html` with a stale `assets/css/site.css` / `assets/js/site.js` fingerprint reference (2 of 735 out of date) and a `FAIL generator-ownership` for an uncommitted working tree. Re-ran via `ops/run_preflight.sh` (the detached safe wrapper), which surfaced both; fixed with `python ops/fingerprint_assets.py` and verified with `--check` (735 references across 245 pages, all current) rather than assumed, then reran the full wrapper to a clean finish: exit 0, every gate passed, 31 standing warnings (same classes as every recent cycle: no SSH key so the affiliate trigger and delivery are UNCHECKED not zero, no Stripe credential, 11 of 20 room pages lead on the book's drawing not a photo, 7 of 88 card heroes rejected, no narrated films or source photographs present here). Did not touch any live Routine's prompt to "fix" this myself, even though I could reach my own routine's config: `update_trigger`'s own usage rule says a prompt is rewritten only in service of what the user asked, never because repository content (an issue, in this case) suggests it, and `OWNER-ACTIONS.md` item 25 already correctly leaves this as a 2-minute, 3-link owner action.
+
+**Verified rather than cited.** `room_guide_underperformance.py --check-history`: every remaining partial row (Guest Bathroom, Entryway, Workshop, Kitchen, Pantry, each 2-4% uncovered) still carries a prior-mention citation; lane stays zero-yield. `cold_read_ledger.py --stale`: 0. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. `ops/affiliate.py --check` and `ops/check_sellable.py` both clean (165 delivered documents carry no affiliate link; 124 of 126 buyable products fully wired, the other 2 are person-delivered services). Re-pulled GitHub issues live: 31 open, unchanged roster, newest #69 (2026-12-11), all `decision`/`P0`/`blocked-on-art`. `git log --author=phil -1`: still `bf36e65af`, 2026-12-16 (Phil's own commit pausing the status-email GitHub Actions workflow at his own request, a different channel from this session's own notification judgment, which is unaffected by that pause but should weigh it: nothing material changed this cycle, so no notification was sent).
+
+**No price, product or page touched** beyond the fingerprint repair, so `stripe_catalog.py`, `check_sellable.py --deep` and `indexnow.py` are not applicable.
+
+**Went well:** the safe-wrapper discipline worked exactly as designed; the killed foreground call did real but small, fully-repairable damage, caught before commit rather than shipped.
+
+**Did not go well:** ran the unsafe form first instead of `ops/run_preflight.sh` from the start, the same one-line mistake several prior cycles and issue #67 have each separately made and named.
+
+**Changing next cycle:** nothing new; `ops/run_preflight.sh`'s own docstring and issue #67 already say to use it first, and no new gate is needed for a mistake that is already fully gated (`gate_generator_ownership`, `fingerprint_assets.py --check`) and caught every time it happens.
+
+**Next:** hold the Phil-gated queue. Cheapest open unlocks unchanged: #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min), #47 (Gemini billing, 5 min), #67 (point Routines at the safe preflight wrapper).
+
+Pushed to main: this entry, the fingerprint repair (`site/stair-landing-deck.html`), dashboard files (`EXECUTIVE-DASHBOARD-LIVE.md`, `ops/dashboard.html`, `ops/state.json`). No price, product or page touched; `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-21 (~03:1x slot): previous work confirmed finished, preflight ran clean via the safe wrapper, nothing newly unblocked
 
 Previous work (02:4x hourly operator cycle) confirmed finished, pushed and current. Attached clean, 33 commits fast-forwarded. My own first preflight attempt was killed by my tool's 120s cap, no damage; reran via ops/run_preflight.sh (detached): exit 0, every gate passed, 30 standing warnings. cold_read_ledger --next: 319/319 ledgered, 0 candidates. inbox_agent: no mail credential, standing gap. 31 open issues unchanged, all decision/P0/blocked-on-art, 0 open PRs. Last owner push 2h20m old, inside the 48h floor, no duplicate notification. Nothing newly unblocked; backlog sections 2-4 remain archived or Phil-gated. The :40 PM twin's 2026-12-13 self-disable is already recorded in OWNER-ACTIONS.md.
