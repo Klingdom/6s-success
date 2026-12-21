@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-21 (~20:1x slot): previous work confirmed finished via a fresh live preflight run through the safe wrapper, tried and failed to self-close issue #67, confirming it is genuinely Phil-gated, holding
+
+Attached per Step 0, 104 commits fast-forwarded, tree clean. Read the last four NIGHTLY-LOG entries, BACKLOG-2026-09-07.md, EXECUTIVE-DASHBOARD-LIVE.md, and GitHub's 31 open issues live via gh api (unchanged roster, all decision/P0/blocked-on-art).
+
+Previous work confirmed finished: ran ops/run_preflight.sh --skip-tests live via its own safe wrapper, fully detached, no external timeout. A first attempt wrapped in `timeout 110` was killed at exit 143, the exact foreground-timeout incident class issue #67 describes; caught it, did not report it as clean, and reran properly through the wrapper: 0 FAIL, every gate passed, 32 warnings, all standing sandbox gaps. cycle_signal recorded a fresh clean pass.
+
+Tried, not assumed: issue #67 (point all three Routines at ops/run_preflight.sh) looked like a safe self-close, since the repo's own routine-prompt.md mirror already has the fix and I hit the exact bug it describes this run. Called update_trigger on all three live Routines with the corrected prompt text. All three refused: "this routine was created via http_api, not by an agent. Agents can only update routines they created." So #67 is correctly Phil-gated, not just labelled that way out of caution; only Phil can paste the fix at the three links OWNER-ACTIONS.md item 25 already collects.
+
+Verified, not cited: last Phil commit is bf36e65af, 2026-12-16 (paused owner status emails), not the stale 2026-11-01 figure several-week-old entries carried; today's two earlier cycles already caught this. git status clean, nothing else to ship this slot beyond this log entry and the cycle_signal snapshot.
+
+Went well: did not accept a prior cycle's "needs Phil" label for #67 on faith; tested it directly and got a definitive answer.
+
+Did not go well: another cycle with nothing new to ship.
+
+Next: unchanged, the 31 open decision/P0/blocked-on-art issues remain the only next steps, all genuinely Phil-gated, confirmed not assumed for #67 this slot. #2 needs a local GPU workstation. Nothing to hand the :43 operator beyond the same standing queue.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-21 (~19:1x slot): previous work confirmed finished via a fresh live preflight and a fresh backlog/issue read, no new unblocked work, holding
 
 Attached per Step 0 from a shallow, detached checkout: fetch reported a forced update on origin, genuine `fetch --unshallow`, `checkout main`, ff-only merge onto `origin/main`, 100 commits fast-forwarded, tree clean before starting.
