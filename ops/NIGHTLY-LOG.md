@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in: previous work confirmed finished, both mining lanes reconfirmed exhausted, no duplicate push
+
+Attached clean (fetch, checkout main, ff-only onto origin/main, 37 commits, tree clean). Previous work confirmed finished: ran preflight.py via ops/run_preflight.sh (reattached after my own foreground timeout killed the poll, not the detached job) to real completion, every gate passed, 32 standing warnings, cycle_signal matches HEAD. Re-verified both exhausted lanes fresh: room_guide_underperformance --check-history, every partial row still carries a prior citation; cold_read_ledger --stale, 0. Re-pulled 31 open issues live: unchanged, all decision or P0 except #2 (blocked-on-art), none actioned since Phil's bf36e65af (Dec 16). owner_notify_claim --check: last push 00:50Z today, same topic, 48h floor not elapsed, nothing material changed, no duplicate push. Handing operator: hold the Phil-gated queue (issues #65/#67/#69 need Routine pastes).
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-21 (~03:4x slot): caught and fixed a self-inflicted fingerprint FAIL mid-run, every other lane reconfirmed exhausted
 
 **Did.** Attached per Step 0 from a shallow checkout: fetch, genuine unshallow, checkout main, ff-only merge onto `origin/main`, 35 commits fast-forwarded, tree clean. Read `BACKLOG-2026-09-07.md`, `ROADMAP-2026-2029.md`, `CLAUDE.md` and the last several live `NIGHTLY-LOG.md` entries from the head of the file (newest-first), not the tail.
