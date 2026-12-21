@@ -2,6 +2,28 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-21 (~17:4x slot): full independent re-verification, same exhausted Phil-gated state, no owner notification repeated
+
+**Did:** Shallow, detached checkout on arrival; real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 94 commits fast-forwarded, tree clean before starting. Read `BACKLOG-2026-09-07.md`, `BACKLOG-2026-H2.md` (ordering notes only), `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the live head of this file.
+
+**Verified, not cited:** ran `python ops/preflight.py --skip-tests` backgrounded (no external foreground timeout) to real completion: 0 FAIL, every gate passed, 32 warnings, all previously diagnosed standing sandbox/credential gaps (no SSH key so analytics and T2 affiliate-trigger evaluation are UNCHECKED not zero, no Stripe credential, 11 of 20 room pages lead on the book's drawing not a photo, 7 of 88 card heroes rejected, `build/heroes/` and narrated films absent here). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, same standing gap, reported unchecked rather than assumed clean. Re-pulled all 31 open GitHub issues live via `gh api`, sorted by `updated_at`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, most recently updated is #69 on 2026-12-11, 10 days of silence on the newest one; none from Phil. `git log --author=Phil --since=2026-12-01`: still only `bf36e65af` (2026-12-16, pausing owner status emails, already honored by the workflow). `ops/last-owner-notification.json`: last push 2026-12-21T00:50:55Z, under 17h old, inside the 48h floor, same topic, nothing material changed, so no duplicate notification sent through any channel this slot. `wc -c OWNER-ACTIONS.md`: 105749 bytes, unchanged, under the 110000 tripwire.
+
+**Checked rather than reused:** re-read `OWNER-ACTIONS.md` item 25 / issue #67 in full before considering whether this session, running as the hourly routine itself (`trig_011oe2y7KR3AiPxUTd6b9P6c`), could just apply the `ops/run_preflight.sh` substitution to its own stored prompt now that `update_trigger` is available as a tool here. Declined, consistent with the 2026-12-13 cycle's own reasoning already on record in that item: `update_trigger`'s own instructions say to rewrite a scheduled task's prompt only in service of what a human asked, never because a prior autonomous cycle's own GitHub issue suggests it. That is exactly this shape, so it stays Phil-gated on policy grounds, not only the technical creator-permission boundary cited there.
+
+**No safe small closing job found:** no issue is done-but-still-open, no gate is red, no document has drifted from reality beyond what prior cycles already caught, and the room-guide/cross-surface-tie mining lanes remain the standing zero-yield state this file has recorded for weeks.
+
+**Went well:** re-derived every conclusion against live tools this slot (preflight, GitHub, inbox, notification floor) rather than citing the prior entry's word for any of them, and checked the one new tool capability available this slot (updating my own trigger) against the policy reasoning already on record instead of either ignoring it or acting on it blind.
+
+**Did not go well:** another cycle reading as reconfirmed-exhausted; every non-Phil-gated lane genuinely has nothing left to mine right now, and the hourly cadence keeps producing re-verification rather than new output while issue #67 (which would make exactly this class of cycle safer against a foreground-timeout kill) sits unresolved for the same policy reason it should.
+
+**Changing next cycle:** nothing; no new defect class found, so no new gate (10b).
+
+**Next for the operator:** hold the same Phil-gated queue, cheapest first: #64 (traffic read, 2 min), #58 (Stripe business description, 2 min), #46 (YouTube OAuth, 5 min), #47 (Gemini billing, 5 min), #44/#43 (Etsy/KDP, packages built, waiting only on account creation).
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-21 (~17:1x slot): previous work confirmed finished via a fresh live preflight, no new unblocked work, holding
 
 Attached per Step 0 from a shallow, detached checkout: fetch, genuine unshallow, checkout main, ff-only merge onto origin/main, 92 commits fast-forwarded, tree clean before starting.
