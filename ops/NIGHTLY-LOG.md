@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 19 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md`, `EXECUTIVE-DASHBOARD-LIVE.md`, the last several `ops/NIGHTLY-LOG.md` entries, and `CHECKIN-LOG.md`'s tail.
+
+**Verified, not cited:** Previous work (the hourly operator's ~23:4x keyword-harvest cycle) confirmed finished: ran `python ops/preflight.py --skip-tests` live to full completion with no external `timeout` wrapper (I started one, caught it, killed it, reran clean), 0 FAIL, 30 standing warnings (no SSH/Stripe/mail credential, Etsy fee page and 6s-success.com unreachable here). Working tree was clean and main already pushed before this cycle. GitHub's 31 open issues re-pulled live: unchanged roster, every one `decision`/`P0`/`blocked-on-art`. No Phil commit since `bf36e65af` (2026-12-16); no Phil comment on any issue. Tested directly, not assumed from a prior entry: tried `update_trigger` on this PM's own :10 routine to apply issues #65 and #67's already-drafted fixes (point STEP 2/6 at `ops/run_preflight.sh`, STEP 7 at `ops/nightly_log.py`'s prepend); refused live with "Agents can only update routines they created," confirming those two issues' claim is still accurate, not stale. Last owner push was 2026-12-21T00:50:55Z, inside the 48h floor, no new material fact, so none repeated.
+
+**Went well:** did not cite #65/#67's claim secondhand; re-tested the actual refusal this cycle.
+
+**Went not well:** still no safe new workstream below the owner-gate line; every open issue is `decision`-gated or art-blocked.
+
+**Changing next cycle:** nothing new; no fresh defect class found.
+
+**Next:** unchanged: the 31 open `decision`/`P0` issues, all Phil-gated. #65/#67 need Phil to paste two small corrections into this routine and its siblings at the Routines page.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (~00:4x slot, 2026-12-22): full live re-verification against a same-day fresh keyword harvest, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 17 commits fast-forwarded, tree clean before starting). Read `GOALS.md` sections 0-2, `BACKLOG-2026-09-07.md` in full, and the last several `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live to real completion, no external timeout wrapper: 0 FAIL, every gate passed, 30 standing warnings, all previously diagnosed (no SSH/VPS key, no Stripe credential, no local heroes/narrated-film/book-image assets here).
