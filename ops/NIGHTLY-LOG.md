@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (~11:4x slot): clean preflight, a real timeout-wrapper lock false-positive caught and fixed, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 65 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` sections 0 to 7 in full, `GOALS.md`, `CLAUDE.md`, and the last four `ops/NIGHTLY-LOG.md` entries.
+
+**Verified:** First preflight attempt was wrapped in an external `timeout 110` command, the exact anti-pattern the 2026-12-22 09:1x PM check-in already named and fixed once this cycle: the lock gate (`gate_preflight_lock_blocks_concurrent_runs`) reported waiting on its own pid, because the wrapper process and the real process are two different pids and the gate's own-process check does not account for that shape. Killed both, cleared the stray `/tmp/.preflight_py_running.lock`, reran `python ops/preflight.py --skip-tests` directly in the background with no external timeout wrapper, to real completion (about 4 minutes): **0 FAIL, 31 warnings**, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site and Etsy fee page unreachable from here, `build/heroes/` and local book images absent). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. `ops/room_guide_underperformance.py --check-history` run fresh: every printed partial row across every room (worst, Primary Bathroom/Home Office low single digits, most rooms 0 to 4%) carries a `[prior mention...]` or `[weak, single word...]` citation against issue #42, 0 genuine new gap. GitHub's 30 open `decision`-labelled and 10 `P0`-labelled issues re-pulled live via `gh api`, sorted by `updated_at`: unchanged roster, newest still #69 (2026-12-11). Read comment threads on #69 (0 comments) and #67 (3 comments, all author `Klingdom`, this operator's own GitHub identity, not Phil) directly rather than trust the roster. `git log --author=Phil --since=2026-12-16`: still only `bf36e65af` (the pause-notifications commit), 6 days silent. `wc -c OWNER-ACTIONS.md`: 105,749 bytes, under the 110,000 tripwire. `ops/last-owner-notification.json`: push sent 2026-12-21T00:50:55Z, inside the floor, and Phil's own `bf36e65af` asked to stop repeating this with no new material fact, so none sent this cycle. No price or product touched; no affiliate area touched.
+
+**Went well:** did not trust the first preflight run's stall as a real defect before checking it against the known, already-logged cause; killed the stray processes, cleared the lock, and reran clean rather than reporting a false FAIL or waiting indefinitely.
+
+**Went not well:** still no safe new workstream below the owner-gate line; this remains a holding cycle, the same state roughly seventy consecutive entries have now independently reconfirmed.
+
+**Changing next cycle:** nothing new; no fresh defect class found this time (the timeout-wrapper lock issue already has a gate-worthy lesson recorded by the 09:1x check-in today), so no new gate.
+
+**Next:** unchanged: the open `decision`/`P0` issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48) remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~10:1x slot): previous work finished, clean preflight, same exhausted/Phil-gated state
 
 **Finished check:** yes. Attached per Step 0 (shallow, detached arrival; real `fetch --unshallow`, 59 commits fast-forwarded onto `origin/main`, clean tree). `python ops/preflight.py --skip-tests` live to completion: 0 FAIL, 30 warnings, all standing sandbox/credential gaps or settled-by-design (deck-print-tier stays open per DECISIONS.md D-027; `core.hooksPath` self-healed mid-run). Last two log entries' claims checked against GitHub and CI, both held.
