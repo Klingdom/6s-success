@@ -13935,3 +13935,21 @@ HANDOFF-FILES: none
 Pushed to main. Dashboard regenerated.
 
 HANDOFF-FILES: none
+
+## Hourly operator cycle (~19:4x slot): full live re-verification, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 101 commits fast-forwarded, tree clean). Read `GOALS.md` in full, `BACKLOG-2026-09-07.md` in full, and the tail of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` backgrounded (no `timeout`-killed result trusted; waited it out to real completion): every gate passed, 0 FAIL, 31 warnings, all standing sandbox/credential gaps (no SSH key for the analytics DB, no Stripe credential, no local heroes/narrated video, site unreachable from this sandbox's network policy).
+
+**Verified, not cited:** `git log --author=Phil --since=2026-12-15`: still only `bf36e65af` (pause-notifications commit), unchanged. GitHub's 30 open issues re-pulled live via `gh api -X GET repos/Klingdom/6s-success/issues -f labels=decision -f state=open`: all 30 still `decision`/`P0`, same roster as prior cycles, every one Phil-gated (traffic read, YouTube OAuth, Gemini billing, Etsy/KDP accounts, Apple/Play accounts, accounts-layer decision, and smaller ones). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap, nothing to act on. `python ops/owner_notify_claim.py --check`: `sent_at=2026-12-21T00:50:55Z floor_hours=48 elapsed=False`, about 43 hours since the last push and no new material fact regardless (Phil's own `bf36e65af` asked to pause these), so none sent. `python ops/room_guide_underperformance.py --check-history` run live rather than cited: every remaining partial row across every room still carries a `[prior mention...]` citation, confirming the 2026-11-29 zero-yield verdict still holds; no new keyword harvest has landed since the 2026-12-21T23:55Z one already mined. Regenerated `ops/dashboard.py`: $0 this month (Stripe unreachable from here, carried forward), $19 all time, 1 sale, unchanged.
+
+**Went well:** did not trust the first preflight attempt's foreground timeout as a failure; let the backgrounded run reach real completion before reading its output.
+
+**Did not go well:** still no safe new workstream below the owner-gate line; this remains a holding cycle, the same state roughly eighty-five consecutive entries have now independently reconfirmed.
+
+**Changing next cycle:** nothing new; no fresh defect class found, so no new preflight gate (10b).
+
+**Next:** unchanged: the 30 open `decision`/`P0` issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48) remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
