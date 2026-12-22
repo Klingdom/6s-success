@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (23:1x slot): foreground preflight timeout caught and rerun clean, same Phil-gated state
+
+Previous work (~22:4x operator cycle) confirmed finished, pushed at `ca32b6ec3`. 115 commits fast-forwarded, tree clean on attach.
+
+Caught my own near-repeat of the killed-timeout defect: a foreground `timeout 110` around `preflight.py --skip-tests` killed it (exit 143). `git status` showed only `cycle-signal.json` touched. Reverted, reran backgrounded with no wrapper (confirmed via `wchan` it was polling, not hung): every gate passed, 30 warnings, standing gaps only.
+
+Verified: 31 open issues unchanged, all decision/P0, last Phil commit still `bf36e65af` (asked to pause status pushes 2026-12-16). 0 open PRs. Backlog sections 2-4: all GREEN rows archived, C5/C6 remain Phil-only. Notification floor not elapsed, none sent.
+
+Next: hold; same Phil-gated roster (#64, #58, #46, #47, #44, #43, #45).
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in (21:1x slot): foreground preflight timeout caught and rerun clean, same Phil-gated state
 
 **Did:** Fast-forwarded 107 commits onto origin/main. Read log, backlog, dashboard, 31 open issues live.
