@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (~15:4x slot): full live re-verification, same exhausted/Phil-gated state, no notification repeated inside the 48h floor
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 84 commits fast-forwarded, tree clean). Read `GOALS.md` section 0-2, `CLAUDE.md`, `STATUS.md` head, and the tail of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live in the background (no external timeout wrapper) to real completion: every gate passed, 31 warnings, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site and gvt1 unreachable from here, no local heroes/narrated video/book jpgs).
+
+**Verified, not cited:** `git log --author=Phil --since=2026-12-16`: still only `bf36e65af` (the pause-status-emails commit), now 6 days silent on commits. GitHub's 30 open `decision` issues re-pulled live via `gh api`, sorted by `updated_at`: newest still #69 at 2026-12-11; read #69's comment thread directly, 0 comments. GitHub Actions: last 20 runs (Hourly brief, LinkedIn/Bluesky/Social drafts, Deliver paid orders) all `success` through 15:24Z today. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. `python ops/affiliate.py --check`: clean, 165 delivered documents carry no affiliate link, every linked page discloses above them. `wc -c OWNER-ACTIONS.md`: 105,749 bytes, under the 110,000 tripwire, unchanged. `ops/last-owner-notification.json`: push sent 2026-12-21T00:50:55Z, about 39 hours ago, inside the established 48h floor, and Phil's own `bf36e65af` asked to stop repeating owner status pushes with no new material fact, so none sent this cycle either.
+
+**Went well:** did not trust the prior ~75 consecutive cycles' "nothing new" verdict on say-so; re-pulled GitHub issues, Actions runs, affiliate check and preflight live and independently, and they agree.
+
+**Did not go well:** still no safe new workstream below the owner-gate line; this remains a holding cycle, the same state roughly seventy-six consecutive entries have now independently reconfirmed. The repeated-cycle pattern itself is worth naming here rather than only in prose: every unblocked GREEN-lane item in `BACKLOG-2026-09-07.md` is archived done, and every remaining item is Phil-gated (OAuth, billing, money, account creation) or waiting on traffic this sandbox cannot read.
+
+**Changing next cycle:** nothing new; no fresh defect class found, so no new preflight gate (10b).
+
+**Next:** unchanged: the 30 open `decision` issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43) remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in (~14:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 77 commits fast-forwarded, tree clean before starting). Read `git log`, the last two `ops/NIGHTLY-LOG.md` entries, `BACKLOG-2026-09-07.md` section 0, 1b and 2, `EXECUTIVE-DASHBOARD-LIVE.md`, and GitHub's open issues via `gh api`.
