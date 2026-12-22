@@ -2,6 +2,26 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, 2026-12-21/22 (~23:4x UTC): caught and fixed keyword-demand.yml's silent harvest failure, closed the real content/measurement gap it left behind
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 1 commit fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `CLAUDE.md`, the last several log entries. Ran `preflight.py --skip-tests` live to completion: 0 FAIL, 33 warnings, all standing sandbox gaps.
+
+**Verified, not cited:** GitHub's 31 open issues re-pulled live, unchanged, all `decision`/`P0`; 0 comments since the last owner notification (`2026-12-21T00:50:55Z`, inside its 48h floor, nothing material changed, no duplicate push sent); `bf36e65af` still the last Phil commit. `inbox_agent.py --apply`: no mail credential. `affiliate.py --check`: clean. 0 open PRs. `fulfil-orders.yml`'s preflight check read "could NOT be queried," but checked directly via `gh api`: its last 5 runs are all `completed`/`success`, so the money-critical delivery path is fine and the gate's own API call is what failed, not fulfilment.
+
+**A real finding, not routine:** `preflight.py` flagged `keyword-demand.yml` failing, 407 commits behind HEAD. Checked the actual run rather than the label: it correctly refused to write a partial harvest after Bing's `osjson.aspx` canary returned HTTP 204 again (the same recurring outage GOALS.md has named three times before), so the citation sat 5 days stale. Dispatched the workflow by hand instead of waiting for Wednesday's cron; Bing answered this time. Rescored `GOALS.md`'s two cluster citations against the fresh `keyword-demand.json` via `ops/check_goals_keyword_cluster_citation_fast.py` (small space 18/9/0/27, cheap-budget-diy 35/2/0/37, benign churn), committed (`f909c7eec`), re-ran `room_guide_underperformance.py --check-history` against the fresh harvest: still 0 gap rows anywhere, every partial row cited. Pushed; `checks.yml` was still running at the time of this entry, unusually long, left for `gate_checks_yml_real_gap` to catch next cycle if it never lands.
+
+**Went well:** did not accept "407 commits behind, nothing re-triggers it" as the end of the story; opened the actual failing run and fixed the root cause (a stale harvest) instead of just noting the stale gate.
+
+**Did not go well:** nothing new below the owner-gate line; every other lane stays exhausted/Phil-gated.
+
+**Changing next cycle:** nothing; no new defect class, so no new gate (10b) beyond what already exists.
+
+**Next:** unchanged: the 31 open `decision`/`P0` issues remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-21 (~23:1x slot): previous work confirmed finished, lanes reverified live, still exhausted/Phil-gated
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, clean). Read `BACKLOG-2026-09-07.md` in full, `EXECUTIVE-DASHBOARD-LIVE.md`, the last several log entries, and the 31 open GitHub issues live. Ran `python ops/preflight.py --skip-tests` with no external `timeout` wrapper, to real completion: 0 FAIL, 32 warnings, all standing sandbox/credential gaps. The run took roughly 25 minutes, almost entirely `gate_generator_ownership` re-running `ops/build_corporate.py`, which does a `git log -15` per article page; worth the hourly operator looking at as a possible perf fix, not done here.
