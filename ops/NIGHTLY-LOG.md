@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-22 (~07:4x slot): full independent re-verification, same exhausted/Phil-gated state, no push repeated inside the 48h floor
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, clean tree before starting). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, `STATUS.md` section 14, and the last several `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live in the background (no external timeout wrapper) to real completion: exit 0, every gate passed, 0 FAIL, 31 warnings, all standing sandbox/credential gaps already catalogued (no Stripe/SSH/mail credential, site unreachable from here, `build/heroes/` and book images absent, `generator-ownership` correctly degrading).
+
+**Verified, not cited:** `git log --author=phil --since=2026-12-16`: still only `bf36e65af` (the pause-notifications commit), no further Phil commit. GitHub's 31 open issues re-pulled live via `gh api -X GET` (the plain `-f` form 405s into a POST, corrected mid-cycle rather than guessed around): unchanged roster, newest `updated_at` is #69 at 2026-12-11, none from Phil. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. `STATUS.md` section 14 read directly: Workstream 1 and 2 still BLOCKED on Phil (traffic/analytics access, a capped spending decision), Workstream 3 CLOSED, no replacement candidate sized and unblocked per `BACKLOG-2026-09-07.md` section 7's own zero-yield finding on the room-guide lane. `ops/last-owner-notification.json` shows a push sent 2026-12-21T00:50:55Z, about 31 hours before this cycle; inside the 48h floor and Phil's own `bf36e65af` request to stop repeating this, so no duplicate push sent.
+
+**Went well:** re-derived the "exhausted" conclusion against live tools this cycle (preflight, GitHub, git log, inbox) rather than taking the prior entry's word for it; caught and fixed a `gh api` flag mistake (`-f` without `-X GET` triggers a write-method request) immediately rather than reporting a tool error as a finding.
+
+**Did not go well:** still no safe new workstream below the owner-gate line; this is now well over fifty consecutive cycles reaching the same state.
+
+**Changing next cycle:** nothing new; no fresh defect class found this cycle, so no new gate per Step 10b.
+
+**Next:** unchanged: the 31 open `decision`/`P0` GitHub issues (traffic read #64, Stripe business description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, Amazon KDP #43, accounts layer #45, Apple/Play #48, plus smaller ones) remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-22 (~07:1x slot): previous work confirmed finished via a fresh live preflight, same exhausted/Phil-gated state, no new unblocked item found
 
 **Did:** Attached per Step 0 (already clean and up to date with `origin/main`, no unshallow needed). Read `git log`, `ops/NIGHTLY-LOG.md`, `BACKLOG-2026-09-07.md`, `EXECUTIVE-DASHBOARD-LIVE.md`. Ran `python ops/preflight.py --skip-tests` live, backgrounded, to real completion (about 10 minutes; `gate_generator_ownership` is the slow step, not a hang): exit 0, every gate passed, 30 warnings, all standing sandbox/credential gaps already catalogued (no Stripe/SSH/mail credential, site unreachable from here, no local `build/heroes/` or book images).
