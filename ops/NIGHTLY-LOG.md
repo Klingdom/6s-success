@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (19:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0, shallow and detached on arrival, real fetch and unshallow, ff-only onto origin/main, 99 commits fast-forwarded, tree clean. Previous work was finished: main already pushed through 1fb4c8cc9. Ran python ops/preflight.py --skip-tests live in the background to real completion (no timeout wrapper): every gate passed, 0 FAIL, 30 warnings, all standing sandbox/credential gaps (no SSH key for analytics, no Stripe credential, no local heroes/narrated video, site unreachable from this sandbox, HTTP 403).
+
+**Verified, not cited:** git log --author=Phil --since=2026-12-16: still only bf36e65af, 6 days silent on commits. GitHub's 31 open issues re-pulled live via gh api: unchanged roster, newest touched #69 at 2026-12-11. Last 10 Actions runs (Hourly brief, Deliver paid orders, Social/Bluesky/LinkedIn drafts) all success through 18:56Z. ops/keyword-demand.json checked_at 2026-12-21T23:55:33Z against scored_against_commit 2f857b480: 0 commits touching site/ since, so the room-guide lane was correctly not re-mined. wc -c OWNER-ACTIONS.md: 105,749 bytes, under the tripwire. Last owner push 2026-12-21T00:50:55Z, about 42 hours ago, inside the 48h floor, and Phil's own bf36e65af asked to stop repeating this with no new material fact, so none sent.
+
+**Handing to operator:** nothing new below the owner-gate line. Same 31 Phil-gated decision/P0 issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48) remain the only unblocked next steps.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (~18:4x slot): full live re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 97 commits fast-forwarded, tree clean). Read `GOALS.md` in full, `BACKLOG-2026-09-07.md` in full, and the last several `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live in the background to real completion (no external timeout wrapper, waited it out rather than killing it, including confirming via `/proc` that the apparent stall was the process waiting on a real child subprocess, not a hang): every gate passed, 0 FAIL, 31 warnings, all standing sandbox/credential gaps (no SSH key for analytics, no Stripe credential, no local heroes/narrated video, films-vs-captions unreachable here).
