@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (~18:4x slot): full live re-verification, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 97 commits fast-forwarded, tree clean). Read `GOALS.md` in full, `BACKLOG-2026-09-07.md` in full, and the last several `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live in the background to real completion (no external timeout wrapper, waited it out rather than killing it, including confirming via `/proc` that the apparent stall was the process waiting on a real child subprocess, not a hang): every gate passed, 0 FAIL, 31 warnings, all standing sandbox/credential gaps (no SSH key for analytics, no Stripe credential, no local heroes/narrated video, films-vs-captions unreachable here).
+
+**Verified, not cited:** `git log --author=Phil --since=2026-12-16`: still only `bf36e65af` (the pause-notifications commit), 6 days silent on commits. GitHub's 31 open `decision`/`P0` issues re-pulled live via `gh api` (single-page query with properly quoted `&`, not `--paginate`): newest still #69 at 2026-12-11, none touched since. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. `ops/room_guide_underperformance.py --check-history` run fresh: every printed partial row across every room (worst Primary Bathroom/Home Office/Guest Bathroom at 4%) carries a `[prior mention...]` or `[weak, single word...]` citation against issue #42, 0 genuine new gap. `ops/keyword-demand.json` `checked_at` 2026-12-21T23:55:33Z (about 19 hours old, not stale) and `scored_against_commit` `2f857b480`: 0 commits touching `site/` since, so no rescore was needed and none was skipped. `wc -c OWNER-ACTIONS.md`: 105,749 bytes, under the 110,000 tripwire. Last 10 GitHub Actions runs (Hourly brief, LinkedIn/Bluesky/Social drafts, Deliver paid orders) all `success` through 18:19Z today. `python ops/owner_notify_claim.py --check`: `sent_at=2026-12-21T00:50:55Z floor_hours=48 elapsed=False`, about 42 hours since the last push; floor not yet cleared and no new material fact exists regardless (Phil's own `bf36e65af` asked to stop repeating the standing status), so none sent this cycle. `CHECKIN-LOG.md`'s last three hourly entries all read "Nothing measurable moved."
+
+**Went well:** did not mistake a slow-but-live preflight run for a hang; checked `/proc/<pid>/wchan` and the child-process tree before considering any corrective action, and it resolved on its own with a clean result.
+
+**Did not go well:** still no safe new workstream below the owner-gate line; this remains a holding cycle, the same state roughly eighty-five consecutive entries have now independently reconfirmed.
+
+**Changing next cycle:** nothing new; no fresh defect class found, so no new preflight gate (10b).
+
+**Next:** unchanged: the 31 open `decision`/`P0` issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48) remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in (18:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0, 95 commits fast-forwarded, tree clean. Ran `preflight.py --skip-tests` live in the background to real completion (not cited from memory): every gate passed, 30 warnings, all standing sandbox/credential gaps (no SSH/Stripe/mail credential, site unreachable from here, no local heroes/narrated video). Previous work finished; main was already pushed through `5431c5614`.
