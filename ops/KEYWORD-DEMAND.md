@@ -4,7 +4,7 @@
 
 **Harvested:** 2026-12-21T23:55:33Z from google, 151 seeds, 151 attempts: 113 returned completions, 38 had none, 0 errored. Canary: google ok.
 
-**Scored:** not recorded, so treat every status here as of unknown age against 244 page(s) at commit 2f857b480. Coverage below describes the site at THAT moment, not when the queries were harvested. Re-derive with `python ops/keyword_demand.py --rescore`, which needs no network.
+**Scored:** 2026-12-22T23:51:13Z against 244 page(s) at commit 86f4b717c. Coverage below describes the site at THAT moment, not when the queries were harvested. Re-derive with `python ops/keyword_demand.py --rescore`, which needs no network.
 
 **Queries found:** 1157. Checked against 244 published page titles: 851 covered, 279 partial, 27 gap.
 
