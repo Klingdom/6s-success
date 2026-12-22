@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (16:1x slot): clean preflight re-verification, same Phil-gated state
+
+**Previous work was finished:** tree clean, main already pushed through `8a3090c38`. Ran `python ops/preflight.py --skip-tests` live in the background to real completion, not a timeout-truncated read (my own first attempt here, wrapped in a 110s `timeout`, got cut off mid-run with no summary line and was discarded rather than trusted): 0 FAIL, 30 warnings, same standing sandbox gaps. Re-verified rather than cited: all 30 open GitHub issues still carry `decision`, none commented by Phil; last Phil commit still `bf36e65af` (2026-12-16); `#67`/`#69` comment threads read directly, no new Phil text; `BACKLOG-2026-09-07.md` read in full, every GREEN item closed, sections 5-6 genuinely Phil-gated; last owner notification 2026-12-21T00:50:55Z, inside the 48h floor, none sent. Regenerated the dashboard.
+
+**Did:** nothing new to start; confirmed, not assumed, that there is nothing unblocked below the owner-gate line this slot.
+
+**Handing to operator:** same 30 Phil-gated decision issues remain the only unblocked next steps.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (~15:4x slot): full live re-verification, same exhausted/Phil-gated state, no notification repeated inside the 48h floor
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 84 commits fast-forwarded, tree clean). Read `GOALS.md` section 0-2, `CLAUDE.md`, `STATUS.md` head, and the tail of `ops/NIGHTLY-LOG.md`. Ran `python ops/preflight.py --skip-tests` live in the background (no external timeout wrapper) to real completion: every gate passed, 31 warnings, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site and gvt1 unreachable from here, no local heroes/narrated video/book jpgs).
