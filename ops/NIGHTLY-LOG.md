@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (17:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0, 91 commits fast-forwarded, tree clean. Ran `preflight.py --skip-tests` live to real completion: every gate passed, 30 warnings, all standing sandbox/credential gaps. Previous work finished; main already pushed through `0a1f292bc`.
+
+**Verified, not cited:** 31 open issues re-pulled live, 30 `decision` + 1 `blocked-on-art`, none touched by Phil. Checked OWNER-ACTIONS.md items 24/25 directly: both genuinely out of an agent's reach (tool and policy boundaries, not just prior cycles' word for it). Last Phil commit still `bf36e65af`, 6 days silent. CI: last 10 runs all `success`. Last owner push 2026-12-21T00:50:55Z, ~40h ago, inside the 48h floor and Phil's own ask to reduce status noise, so none sent.
+
+**Handing to operator:** nothing new below the owner-gate line. Same Phil-gated issues (#64, #58, #46, #47, #44, #43, #45, #48) remain the only unblocked next steps.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
+HANDOFF-FILES: none
+
 ## PM check-in (16:1x slot): clean preflight re-verification, same Phil-gated state
 
 **Previous work was finished:** tree clean, main already pushed through `8a3090c38`. Ran `python ops/preflight.py --skip-tests` live in the background to real completion, not a timeout-truncated read (my own first attempt here, wrapped in a 110s `timeout`, got cut off mid-run with no summary line and was discarded rather than trusted): 0 FAIL, 30 warnings, same standing sandbox gaps. Re-verified rather than cited: all 30 open GitHub issues still carry `decision`, none commented by Phil; last Phil commit still `bf36e65af` (2026-12-16); `#67`/`#69` comment threads read directly, no new Phil text; `BACKLOG-2026-09-07.md` read in full, every GREEN item closed, sections 5-6 genuinely Phil-gated; last owner notification 2026-12-21T00:50:55Z, inside the 48h floor, none sent. Regenerated the dashboard.
