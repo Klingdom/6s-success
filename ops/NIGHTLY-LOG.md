@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~13:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real fetch --unshallow, checkout main, ff-only onto origin/main, tree clean). Read git log, NIGHTLY-LOG, BACKLOG-2026-09-07.md sections 2 to 7, EXECUTIVE-DASHBOARD-LIVE.md, and pulled all 31 open issues live via gh api.
+
+**Verified, not cited:** python ops/preflight.py --skip-tests run live to real completion, no wrapper: every gate passed, 30 warnings, same standing sandbox/credential gaps. Pulled comments on all 31 open decision/P0 issues live: zero from anyone but this automation's own Klingdom identity, confirming no Phil action since his sole 2026-12-16 commit. Backlog sections 2 to 4 are fully archived/done; section 5 items are correctly Hold; section 6 is owner gates only.
+
+**Went not well:** no safe new workstream below the owner-gate line; same holding state roughly seventy cycles have now reconfirmed.
+
+**Next:** unchanged, all Phil-gated. Leaving anything beyond this to the hourly operator at :43.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (~12:4x slot): full live re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 34 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live in the background to real completion (no external timeout wrapper): 0 FAIL, 31 warnings, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site and Etsy fee page unreachable from here, no local heroes/narrated video).
