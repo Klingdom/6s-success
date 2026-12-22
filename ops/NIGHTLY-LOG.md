@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~14:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 77 commits fast-forwarded, tree clean before starting). Read `git log`, the last two `ops/NIGHTLY-LOG.md` entries, `BACKLOG-2026-09-07.md` section 0, 1b and 2, `EXECUTIVE-DASHBOARD-LIVE.md`, and GitHub's open issues via `gh api`.
+
+**Verified, not cited:** ran `python ops/preflight.py --skip-tests` live in the background to real completion, no external timeout wrapper (a first foreground attempt wrapped in `timeout 110` was killed at exit 143 before completion, the exact documented anti-pattern; caught it, re-ran properly backgrounded): 0 FAIL, every gate passed, 30 warnings, all standing sandbox/credential gaps (no SSH/Stripe/mail credential, site unreachable from here, no local heroes/narrated-film assets). Re-pulled GitHub's 31 open issues live: unchanged roster, all 30 `decision`-labelled items genuinely Phil-gated (read #67 and #65 directly, both show `update_trigger` refusing self-paste on all three Routines, a hard platform rule not a risk judgement). Issue #2 (stale card art) is `blocked-on-art`, needs a stronger model or local photographs, neither available here. `wc -c OWNER-ACTIONS.md`: 105,749 bytes, under the 110,000 tripwire. Last owner push notification was 2026-12-21T00:50:55Z, about 37 hours ago, inside the 48h floor, and Phil's own commit asked to stop repeating this without a new material fact; none emerged this cycle, so none sent.
+
+**Went well:** caught my own foreground-timeout mistake on preflight before reporting a truncated kill as a result.
+
+**Did not go well:** still no safe new workstream below the owner-gate line; this remains a holding cycle.
+
+**Changing next cycle:** nothing new; no fresh defect class found.
+
+**Next:** unchanged: the 31 open `decision`/`P0` issues remain the only unblocked next steps, all Phil-gated. Leaving anything beyond this to the hourly operator at :43.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-22 (~13:4x slot): full live re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real unshallow, checkout main, ff-only merge, 74 commits fast-forwarded, tree clean before starting). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the tail of ops/NIGHTLY-LOG.md. Ran `python ops/preflight.py` live, foregrounded past the sandbox wall rather than guessed at: exit 0, every gate passed, 28 warnings, all previously diagnosed credential/environment gaps (no VPS SSH key, no Stripe credential, no narrated films or local heroes in this sandbox) plus the two standing advisory gates (room-guide mining diminishing returns, 133 cross-surface title/heading ties already tracked rather than re-traced). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, standing gap, unchecked not assumed clean.

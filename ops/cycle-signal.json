@@ -1,8 +1,8 @@
 {
   "combined_hash": "0bdd94da12f44353ff450f1c05a2244c93b007f43c1765d3b030d2c9aa85363d",
-  "git_head": "4578d3c38a71b3c565bc1324a5453cd46790d944",
-  "note": "auto-recorded by preflight.py's own clean completion, git HEAD 4578d3c38a",
-  "recorded_at": "2026-12-22T13:55:29Z",
+  "git_head": "b457977b87b012ed0e6ffc5f15b9ab053dacb31c",
+  "note": "near-full pass via --skip-tests: every gate except gate_tests passed, test suite itself not run this pass, git HEAD b457977b87",
+  "recorded_at": "2026-12-22T14:18:44Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "423164008651a5fd9c183c5a131b7a01a9f5e788f709bffa9aa272d5eeb42371",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",
