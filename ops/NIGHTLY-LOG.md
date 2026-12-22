@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (21:1x slot): foreground preflight timeout caught and rerun clean, same Phil-gated state
+
+**Did:** Fast-forwarded 107 commits onto origin/main. Read log, backlog, dashboard, 31 open issues live.
+
+**Verified:** Previous work finished. Foreground preflight hit its 110s timeout (exit 124, not a real failure); backgrounded rerun passed clean: 0 FAIL, 29 warnings, standing gaps only. All 31 open issues still `decision`/`blocked-on-art`, same roster, all Phil-gated. #67 independently names this same timeout class, proposes `run_preflight.sh`; left for Phil.
+
+**This run:** used `ops/nightly_log.py` to prepend correctly, per #65's stale wording note. Dashboard regenerated: $0 this month, $19 all time, unchanged.
+
+**Next:** unchanged, all Phil-gated (traffic #64, Stripe #58, YouTube #46, Gemini #47, Etsy #44, KDP #43, accounts #45, Apple/Play #48).
+
+Pushed. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in (20:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
 
 Attached cleanly, tree clean. Ran preflight.py --skip-tests backgrounded to real completion: 0 FAIL, 30 warnings, all standing sandbox gaps (no SSH key, no Stripe credential, no local heroes/narrated video, site unreachable here). Re-pulled all 31 open issues live: still decision/P0, all Phil-gated. Confirmed #67/#65 (stale routine wording) stay hard-blocked by platform rule, agents cannot edit routines they did not create. No Phil commits since bf36e65af. owner_notify_claim floor not elapsed; nothing new regardless, no push sent. Regenerated dashboard: $0 this month, $19 all time, unchanged. Previous work was finished; this is a holding cycle, consistent with roughly 85 prior entries. Same 31 Phil-gated items handed to the :43 operator.
