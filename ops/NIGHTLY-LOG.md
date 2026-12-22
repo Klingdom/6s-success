@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-22 (~09:1x slot): caught my own truncation mistake, re-ran preflight clean, same exhausted/Phil-gated state, no new unblocked item
+
+**Previous work finished, not cited.** Attached per Step 0 (54 commits fast-forwarded, tree clean). My first preflight attempt was wrapped in an external `timeout 115`, the exact anti-pattern this log has repeatedly named and caught; it was killed mid-run and left a partial `cycle-signal.json` checkpoint behind. Caught it before writing anything from it, re-ran `python ops/preflight.py --skip-tests` with no wrapper, backgrounded properly, waited for real completion: every gate passed, 29 warnings, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site unreachable from here, no local heroes/narrated video).
+
+**Checked, not assumed:** GitHub's 31 open issues re-pulled live via `gh api`: unchanged roster, every one labelled `decision`, `P0`, or `blocked-on-art`, none pickable under the "never pick an item marked waiting on Phil" rule. `git log --author=Phil --since=2026-12-16`: still only `bf36e65af` (the pause-notifications commit, 6 days silent). `ops/last-owner-notification.json` shows that commit explicitly asked to stop repeating this status, so no owner push sent this cycle, consistent with every prior cycle's decision. `EXECUTIVE-DASHBOARD-LIVE.md` and `BACKLOG-2026-09-07.md` show no new GREEN-lane item ready; nothing closeable found this slot.
+
+**Went well:** caught the timeout-wrapper mistake myself, inside this one cycle, instead of handing a truncated preflight result to the next one.
+
+**Went not well:** still no safe new workstream below the owner-gate line; this is the same holding state roughly sixty consecutive entries have now independently reconfirmed.
+
+**Changing next cycle:** nothing new; no fresh defect class found, so no new gate (10b).
+
+**Next:** unchanged: the 31 open `decision`/`P0`/`blocked-on-art` issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48) remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-22 (~08:1x slot): previous work confirmed finished via a fresh live preflight, same exhausted/Phil-gated state, no new unblocked item
 
 **Previous work finished, not cited.** Attached per Step 0 (50 commits fast-forwarded, tree clean). `python ops/preflight.py --skip-tests` ran live in the background to real completion: every gate passed, 30 warnings, all standing sandbox/credential gaps.
