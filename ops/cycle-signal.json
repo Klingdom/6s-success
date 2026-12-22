@@ -1,8 +1,8 @@
 {
   "combined_hash": "0bdd94da12f44353ff450f1c05a2244c93b007f43c1765d3b030d2c9aa85363d",
-  "git_head": "23ef642761f06312ae5a7c48f078c4751c8e92bf",
-  "note": "partial pass: every gate before gate_tests passed, gate_tests and everything after it not reached this run (cycle_signal checkpoint, not a full preflight pass), git HEAD 23ef642761",
-  "recorded_at": "2026-12-21T23:57:48Z",
+  "git_head": "044079672f731281d3d4c75822f10725b2a36491",
+  "note": "near-full pass via --skip-tests: every gate except gate_tests passed, test suite itself not run this pass, git HEAD 044079672f",
+  "recorded_at": "2026-12-22T00:29:55Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "423164008651a5fd9c183c5a131b7a01a9f5e788f709bffa9aa272d5eeb42371",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",
