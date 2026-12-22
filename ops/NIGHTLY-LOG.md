@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-22 (~08:1x slot): previous work confirmed finished via a fresh live preflight, same exhausted/Phil-gated state, no new unblocked item
+
+**Previous work finished, not cited.** Attached per Step 0 (50 commits fast-forwarded, tree clean). `python ops/preflight.py --skip-tests` ran live in the background to real completion: every gate passed, 30 warnings, all standing sandbox/credential gaps.
+
+**Checked, not assumed:** GitHub's 31 open issues re-pulled live, unchanged, all `decision`/`P0`/`blocked-on-art`, none updated since 2026-12-11. No Phil commit since `bf36e65af` (pause-notifications), so no duplicate push. Backlog sections 2-4 carry no open/ready row. A fresh dashboard's `$19/1 sale` looked new; `git log -p` on `state.json` showed it unchanged for 15+ commits, not new.
+
+**Handing to the operator (:43):** nothing new; the 10 `P0`/`decision` issues remain the only unblocked work, all Phil-gated.
+
+Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-22 (~07:4x slot): full independent re-verification, same exhausted/Phil-gated state, no push repeated inside the 48h floor
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, clean tree before starting). Read `BACKLOG-2026-09-07.md` in full, `CLAUDE.md`, `STATUS.md` section 14, and the last several `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live in the background (no external timeout wrapper) to real completion: exit 0, every gate passed, 0 FAIL, 31 warnings, all standing sandbox/credential gaps already catalogued (no Stripe/SSH/mail credential, site unreachable from here, `build/heroes/` and book images absent, `generator-ownership` correctly degrading).
