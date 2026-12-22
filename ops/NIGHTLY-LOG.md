@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (18:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0, 95 commits fast-forwarded, tree clean. Ran `preflight.py --skip-tests` live in the background to real completion (not cited from memory): every gate passed, 30 warnings, all standing sandbox/credential gaps (no SSH/Stripe/mail credential, site unreachable from here, no local heroes/narrated video). Previous work finished; main was already pushed through `5431c5614`.
+
+**Verified, not cited:** 31 open GitHub issues re-pulled live via `gh api` (single page, not `--paginate`, to avoid the known concatenated-JSON failure): 30 `decision` + 1 `blocked-on-art` (#2, needs a stronger image model or real photographs, not a retry, not reachable from this sandbox). `git log --author=Phil --since=2026-12-16`: still only `bf36e65af`, 6 days silent on commits, and that commit itself asked to stop repeating standing-status pushes. CI: last 10 Actions runs all `success` through 17:55Z. `ops/keyword-demand.json` `checked_at` unchanged at 2026-12-21T23:55:33Z, so the room-guide lane (55/55 rows already cited against issue #42) was correctly not re-mined against stale data. `OWNER-ACTIONS.md` at 105,749 bytes, under the tripwire. Last owner push 2026-12-21T00:50:55Z, ~41h ago; inside the 48h floor and no new material fact exists regardless, so none sent.
+
+**Handing to operator:** nothing new below the owner-gate line. Same 31 Phil-gated issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48) remain the only unblocked next steps.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## PM check-in (17:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0, 91 commits fast-forwarded, tree clean. Ran `preflight.py --skip-tests` live to real completion: every gate passed, 30 warnings, all standing sandbox/credential gaps. Previous work finished; main already pushed through `0a1f292bc`.
