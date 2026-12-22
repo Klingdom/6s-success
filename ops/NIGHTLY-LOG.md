@@ -13782,3 +13782,21 @@ HANDOFF-FILES: none
 Pushed to main. Dashboard regenerated.
 
 HANDOFF-FILES: none
+
+## Hourly operator cycle (~14:4x slot): clean preflight re-verification, enabled local git hooks, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 80 commits fast-forwarded, tree clean). Read `GOALS.md` and the tail of `ops/NIGHTLY-LOG.md` in full, `BACKLOG-2026-09-07.md` sections 0 through 7 in full. Ran `python ops/preflight.py --skip-tests` live to real completion (no external timeout wrapper, waited out the full run rather than killing it early): every gate passed, 31 warnings, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site and analytics unreachable from here, no local heroes/narrated video). Noticed `gate_hooks_enabled` warning that `core.hooksPath` was unset in this checkout; set it (`git config core.hooksPath .githooks`, local to this session's clone, not a tracked change) so pre-commit/pre-push actually run for the rest of this cycle.
+
+**Verified, not cited:** `git log --author=Phil --since=2026-12-16`: still only `bf36e65af` (the pause-notifications commit), 6 days silent on commits. GitHub's 30 open `decision` issues re-pulled live via `gh api` (single-page query, not the broken multi-page `--paginate` shape that concatenates JSON arrays and fails to parse, which I hit and fixed by dropping `--paginate` for this small a count): newest still #69 at 2026-12-11, none touched since. `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential, standing gap. `ops/room_guide_underperformance.py --check-history` run fresh, not cited: every printed partial row across every room (worst 4%, most rooms 0%) carries a `[prior mention...]` or `[weak, single word...]` citation against issue #42, 0 genuine new gap, matching the 2026-11-29 zero-yield verdict `BACKLOG-2026-09-07.md` section 2 already records. `ops/state.json`'s `affiliate_trigger`: still carried forward from 2026-10-03, T2 not evaluated this cycle either (no ssh key at `/root/.ssh/6s_deploy`, analytics unreachable from this sandbox). `ops/keyword-demand.json` `checked_at` 2026-12-21T23:55:33Z, under 15 hours old, not stale. `ops/last-owner-notification.json`: push sent 2026-12-21T00:50:55Z, inside the 48h floor, and Phil's own `bf36e65af` asked to stop repeating this with no new material fact, so none sent this cycle. Regenerated `ops/dashboard.py`: $0 this month (carried forward, Stripe unreachable from here), $19 all time, 1 sale, unchanged.
+
+**Went well:** did not trust the prior cycle's "zero-yield" verdict on the room-guide lane as a citation; re-ran `--check-history` fresh and it agrees. Caught my own `gh api --paginate` mistake (concatenated JSON arrays do not parse as one JSON document) before reporting a wrong issue count, and fixed it by querying a single page instead.
+
+**Did not go well:** still no safe new workstream below the owner-gate line; this remains a holding cycle, the same state roughly seventy consecutive entries have now independently reconfirmed.
+
+**Changing next cycle:** nothing new; no fresh defect class found, so no new preflight gate. `core.hooksPath` is a per-checkout git config, not a repository file, so it cannot be "shipped" as a fix and every fresh sandbox clone will show the same warning again; that is expected, not a regression.
+
+**Next:** unchanged: the 30 open `decision`/`P0` issues (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48) remain the only unblocked next steps, all Phil-gated.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
