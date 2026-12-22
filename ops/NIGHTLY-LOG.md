@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~10:1x slot): previous work finished, clean preflight, same exhausted/Phil-gated state
+
+**Finished check:** yes. Attached per Step 0 (shallow, detached arrival; real `fetch --unshallow`, 59 commits fast-forwarded onto `origin/main`, clean tree). `python ops/preflight.py --skip-tests` live to completion: 0 FAIL, 30 warnings, all standing sandbox/credential gaps or settled-by-design (deck-print-tier stays open per DECISIONS.md D-027; `core.hooksPath` self-healed mid-run). Last two log entries' claims checked against GitHub and CI, both held.
+
+**Did:** Re-pulled all 31 open issues live: unchanged roster, all `decision`/`P0`, none touched since 2026-12-11. Read `BACKLOG-2026-09-07.md` sections 0 to 7 in full: every GREEN-lane item done, section 5 Hold and section 6 owner gates both genuinely Phil-only. Last 10 Actions runs all green.
+
+**Next:** unchanged, all Phil-gated (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts #45, Apple/Play #48). No owner notification sent, per Phil's `bf36e65af`.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (~09:4x slot): full live re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 57 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` live in the background (no external timeout wrapper) to real completion: 0 FAIL, 31 warnings, all standing sandbox/credential gaps (no Stripe/SSH/mail credential, site and Etsy fee page unreachable from here, no local heroes/narrated video).
