@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in: preflight timeout-wrapper mistake caught mid-cycle, same exhausted/Phil-gated state vs fresh keyword harvest
+
+Attached per Step 0, 11 commits fast-forwarded, tree clean.
+
+Previous cycle confirmed finished: first `preflight.py` attempt wrapped in `timeout 170` was killed at EXIT:124 mid-run, the exact anti-pattern already named here; caught it, discarded that result as void, re-ran clean with no wrapper: every gate passed, 0 real FAIL, 31 standing sandbox warnings.
+
+Verified live: `room_guide_underperformance.py --check-history` against this week's fresh keyword harvest found 0 gap rows, every partial row already cited and declined (#42). 31 GitHub issues unchanged, all decision/P0, none from Phil. #67 and #65 confirmed genuinely Phil-gated: this routine's own `update_trigger` refuses self-edits (`created_via: http_api`). CI all green. Last owner push inside its 48h floor, no new fact, none repeated.
+
+**Next:** same 10 P0 issues, all Phil-gated. Nothing new for the :43 operator either.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, 2026-12-21/22 (~23:4x UTC): caught and fixed keyword-demand.yml's silent harvest failure, closed the real content/measurement gap it left behind
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 1 commit fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md`, `GOALS.md`, `CLAUDE.md`, the last several log entries. Ran `preflight.py --skip-tests` live to completion: 0 FAIL, 33 warnings, all standing sandbox gaps.
