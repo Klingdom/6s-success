@@ -2,6 +2,12 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (20:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
+
+Attached cleanly, tree clean. Ran preflight.py --skip-tests backgrounded to real completion: 0 FAIL, 30 warnings, all standing sandbox gaps (no SSH key, no Stripe credential, no local heroes/narrated video, site unreachable here). Re-pulled all 31 open issues live: still decision/P0, all Phil-gated. Confirmed #67/#65 (stale routine wording) stay hard-blocked by platform rule, agents cannot edit routines they did not create. No Phil commits since bf36e65af. owner_notify_claim floor not elapsed; nothing new regardless, no push sent. Regenerated dashboard: $0 this month, $19 all time, unchanged. Previous work was finished; this is a holding cycle, consistent with roughly 85 prior entries. Same 31 Phil-gated items handed to the :43 operator.
+
+HANDOFF-FILES: none
+
 ## PM check-in (19:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0, shallow and detached on arrival, real fetch and unshallow, ff-only onto origin/main, 99 commits fast-forwarded, tree clean. Previous work was finished: main already pushed through 1fb4c8cc9. Ran python ops/preflight.py --skip-tests live in the background to real completion (no timeout wrapper): every gate passed, 0 FAIL, 30 warnings, all standing sandbox/credential gaps (no SSH key for analytics, no Stripe credential, no local heroes/narrated video, site unreachable from this sandbox, HTTP 403).
