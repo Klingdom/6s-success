@@ -2,6 +2,25 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-22 (~13:4x slot): full live re-verification, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real unshallow, checkout main, ff-only merge, 74 commits fast-forwarded, tree clean before starting). Read GOALS.md, BACKLOG-2026-09-07.md, ROADMAP-2026-2029.md, CLAUDE.md and the tail of ops/NIGHTLY-LOG.md. Ran `python ops/preflight.py` live, foregrounded past the sandbox wall rather than guessed at: exit 0, every gate passed, 28 warnings, all previously diagnosed credential/environment gaps (no VPS SSH key, no Stripe credential, no narrated films or local heroes in this sandbox) plus the two standing advisory gates (room-guide mining diminishing returns, 133 cross-surface title/heading ties already tracked rather than re-traced). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, standing gap, unchecked not assumed clean.
+
+**Verified, not cited:** pulled all 31 open GitHub issues live via `gh api`; unchanged roster, all `decision`/`P0`/`blocked-on-art`, none touched since the last cycle's own read. `python ops/cold_read_ledger.py --next`: 319 of 319 files ledgered, 0 stale, 0 un-ledgered candidates. Checked GitHub Actions directly rather than trust a stale green: the two workflows that failed most recently in this account's history, "Checks" (2026-12-19T09:26:36Z) and "Publish site image" (same timestamp), have both since recovered to success on every run after (confirmed by pulling each workflow's last 5 runs), so there is no live CI break to fix. Bluesky, LinkedIn, social-drafts and hourly-brief workflows are all green on their latest runs; keyword-demand.yml's one recent failure (2026-12-18, Bing canary) was already followed by a clean run on 2026-12-21 per GOALS.md's own correction.
+
+**Went well:** the repository holds a fully clean, fully verified state with zero live defects to fix and zero un-mined candidates, which is itself evidence the preflight/gate investment of the last many cycles is doing its job rather than something to apologize for.
+
+**Did not go well:** nothing new. Traffic reading is still the 2026-10-02 carry-forward (issue #64); no sandboxed session has held the VPS key since. No Phil commit or genuine (non-self-authored) GitHub activity since `bf36e65af` (2026-12-16).
+
+**Changing next cycle:** nothing; holding the same posture until a harvest, an owner reply, or new traffic data gives this cycle something to act on.
+
+**Next:** unchanged: the 31 open `decision`/`P0` issues remain the only unblocked next steps, all Phil-gated (traffic #64, Stripe description #58, YouTube OAuth #46, Gemini billing #47, Etsy #44, KDP #43, accounts layer #45, Apple/Play #48). Leaving anything beyond this holding pattern to the next scheduled cycle.
+
+Pushed to main. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
+
 ## PM check-in (~13:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real fetch --unshallow, checkout main, ff-only onto origin/main, tree clean). Read git log, NIGHTLY-LOG, BACKLOG-2026-09-07.md sections 2 to 7, EXECUTIVE-DASHBOARD-LIVE.md, and pulled all 31 open issues live via gh api.
