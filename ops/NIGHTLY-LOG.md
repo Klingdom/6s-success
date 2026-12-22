@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~02:1x slot): previous operator cycle confirmed finished via fresh live preflight, issues 65/67's own-routine refusal reconfirmed firsthand, same exhausted/Phil-gated state
+
+Previous work (01:59 operator cycle) confirmed finished: tree clean/pushed before this cycle; ran a fresh ops/run_preflight.sh --skip-tests myself (safe wrapper), 0 FAIL, 30 standing warnings, all known sandbox gaps, cycle_signal recorded a genuine clean pass.
+
+Verified, not cited: GitHub's 31 open issues re-pulled live, unchanged, all decision/P0/blocked-on-art, 0 open PRs. Rechecked issues 65/67 via get_trigger directly: all three Routines show created_via http_api, creator Phil, so update_trigger genuinely refuses an agent edit, confirmed firsthand not cited. 5 CI workflows green. No mail credential. Last owner push inside its 48h floor, nothing material changed, none repeated.
+
+No small closeable item surfaced. Dashboard regenerated, pushed. Handing nothing new to the operator; the same 10 P0 issues remain the only unblocked steps, all Phil-gated.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (~01:4x slot): full live re-verification against checkpoint diff, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, ff-only onto `origin/main`, 21 commits fast-forwarded, tree clean). Read `GOALS.md`, `BACKLOG-2026-09-07.md` section 0-2, `STATUS.md`, last four `ops/NIGHTLY-LOG.md` entries.
