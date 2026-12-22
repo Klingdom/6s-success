@@ -1,6 +1,6 @@
 # 6S Success: Live Executive Dashboard
 
-> Generated 2026-12-22 00:30 by `ops/dashboard.py`. Every figure is measured, not typed.
+> Generated 2026-12-22 00:35 by `ops/dashboard.py`. Every figure is measured, not typed.
 > Do not hand-edit. Re-run the script instead.
 
 ## The 60-second read
@@ -30,7 +30,7 @@ The site can take money for 129 of 130 catalog items, each a live Stripe Payment
 | Closed to date | 38 |
 | Commits (7 days) | 802 of 19769 total |
 | Working tree | uncommitted or unpushed work |
-| Last commit | `044079672` Merge origin/main: resolve NIGHTLY-LOG.md by keeping both co |
+| Last commit | `87ec4f91c` PM check-in: caught own preflight timeout-wrapper mistake mi |
 
 ## Product readiness
 
