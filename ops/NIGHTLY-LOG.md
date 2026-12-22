@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle (~01:4x slot): full live re-verification against checkpoint diff, same exhausted/Phil-gated state
+
+**Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, ff-only onto `origin/main`, 21 commits fast-forwarded, tree clean). Read `GOALS.md`, `BACKLOG-2026-09-07.md` section 0-2, `STATUS.md`, last four `ops/NIGHTLY-LOG.md` entries.
+
+**Verified, not cited:** `preflight.py --skip-tests` run live, backgrounded, to completion: 0 FAIL, 31 standing warnings, all previously-diagnosed sandbox gaps. Diffed the fresh `cycle-signal.json` checkpoint's six named files against current HEAD myself before trusting it: zero diff, so it still applies. GitHub's 31 issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`. Read issue #67's 3 comments directly: all `Klingdom` (this repo's own automation login), none from Phil. `git log --author=Phil --since=2026-12-16`: empty, still `bf36e65af` (6 days silent). All 5 scheduled CI workflows green on latest run. `inbox_agent.py --apply`: no mail credential. Last owner push 2026-12-21T00:50:55Z, inside the 48h floor, nothing material changed, none repeated. Checked two advisory warnings (`cross-surface-ties`, `room-guide-mining-diminishing-returns`) before treating either as new: both are already-gated tracking numbers, not fresh findings.
+
+**Went well:** trusted the checkpoint only after diffing its own named files myself, not secondhand.
+
+**Went not well:** another cycle with nothing new to ship; every non-Phil-gated lane out of runway.
+
+**Changing next cycle:** nothing; no new defect class found (10b).
+
+**Next:** unchanged: 31 open `decision`/`P0` issues (traffic #64, Stripe description #58, product-master backup #49, VPS ports #50, accounts #45, Etsy #44, KDP #43, YouTube OAuth #46, Gemini billing #47, Apple/Play #48), all Phil-gated.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 19 commits fast-forwarded, tree clean before starting). Read `BACKLOG-2026-09-07.md`, `EXECUTIVE-DASHBOARD-LIVE.md`, the last several `ops/NIGHTLY-LOG.md` entries, and `CHECKIN-LOG.md`'s tail.
