@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (~12:1x slot): clean preflight re-verification, same exhausted/Phil-gated state
+
+**Finished:** yes. Attached cleanly (67 commits fast-forwarded), tree clean, main matches origin.
+
+**Did:** Re-ran `ops/preflight.py --skip-tests` live to completion: 0 FAIL, 30 warnings, all standing sandbox gaps (no SSH/Stripe/mail credential, site unreachable here). Re-pulled the 31 open GitHub issues live: unchanged, all `decision`/`P0`/`blocked-on-art`, newest touched 2026-12-11. Confirmed #65 and #67 are genuinely Phil-gated (this session cannot edit Routines it did not create). No Phil commit since `bf36e65af` (2026-12-16). CI: last 5 runs all green. Last owner push was 2026-12-21T00:50:55Z, inside the 48h floor and Phil's own request to stop repeating, so none sent.
+
+**Handing to operator:** nothing new; same exhausted, Phil-gated queue. No unblocked work exists below the owner-gate line this cycle.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle (~11:4x slot): clean preflight, a real timeout-wrapper lock false-positive caught and fixed, same exhausted/Phil-gated state
 
 **Did:** Attached per Step 0 (shallow and detached on arrival; real `fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 65 commits fast-forwarded, tree clean). Read `BACKLOG-2026-09-07.md` sections 0 to 7 in full, `GOALS.md`, `CLAUDE.md`, and the last four `ops/NIGHTLY-LOG.md` entries.
