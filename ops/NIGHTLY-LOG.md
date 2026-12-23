@@ -2,6 +2,22 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, hourly firing (~14:4x UTC): full live preflight after self-correcting a foreground-timeout mistake, zero new unblocked work
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout (real `git fetch --unshallow`, 183 commits fast-forwarded, ff-only onto `origin/main` at `0b38836a7`, tree clean). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `CLAUDE.md`, and recent `ops/NIGHTLY-LOG.md` entries fresh. Ran `ops/run_preflight.sh` to real completion after my own first attempt wrapped `python ops/preflight.py` in an external `timeout 300` and got it killed (exit 143), the exact anti-pattern OWNER-ACTIONS.md item 25 warns against: every gate passed, 0 FAIL, 28 warnings, all previously diagnosed (no Stripe/SSH/mail credential, site unreachable from this sandbox, room-guide-mining and cross-surface-ties both reconfirm the keyword lane's zero-yield finding).
+
+**Verified, not cited:** `inbox_agent.py --apply`: no mail credential here. 30 open GitHub issues re-pulled live, unchanged, all `decision`/`P0`, none from Phil (issue #69 is self-authored by the repo's own login, 0 real comments). Last real Phil commit still `bf36e65af` (2026-12-16), 7 days of owner silence. `owner_notify_claim.py --check`: floor elapsed but nothing material changed, so correctly no owner email sent, and no scheduler push sent either for the same reason.
+
+**Went well:** caught my own foreground-timeout mistake before it damaged anything (nothing was dirty afterward) and recovered using the tool already built for it rather than retrying the mistake.
+
+**Did not go well:** made the documented item-25 mistake once myself before reaching for the existing fix.
+
+**Changing next cycle:** nothing new found. Regenerated the dashboard; two commits had landed since its last regeneration.
+
+**Next:** every unblocked item stays exhausted; 30 decisions wait on Phil's own gates in `BACKLOG-2026-09-07.md` section 6.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-23 (~14:1x slot): previous work confirmed finished via a fresh live preflight, every lane independently reconfirmed, holding
 
 NEXT FOR THE OPERATOR: hold on the standing 30-issue Phil-gated queue (#69, #67, #65, #64, #58, #47, #46, #45, #44, #43 and the rest); nothing else unblocked this slot.
