@@ -198,8 +198,8 @@
     },
     "build_etsy_assets.py": {
       "status": "clean",
-      "date": "2026-11-18",
-      "note": "Cold-read 2026-11-18, scheduled operator cycle: reviewed the 11:1x PM check-in's own PDF date-stabilization patch (_stabilize_pdf_dates). The regex /CreationDate|ModDate (D:<14 digits><tz offset>) is matched and the 14-digit run zeroed in place, byte-length-preserving (confirmed: replacement is also exactly 14 chars). Logic is sound: called once per successful render, after the existing size-sanity check, so it never patches a truncated/failed render. Matches its own stated rationale and the gate's own 7/7 test pass."
+      "date": "2026-12-23",
+      "note": "Re-cold-read 2026-12-23, PM check-in (07:1x slot): the ledger's own --stale check correctly flagged this file as touched (8f1a22d85, same-day 06:1x PM check-in) after its 2026-11-18 ledger date. Reviewed that diff directly: _stabilize_pdf_dates() gained two regexes (_PDF_CHROME_VERSION, _PDF_SKIA_VERSION) zeroing the Chrome/Skia version digits Chrome's own m158-to-m159 auto-update had started leaking into the 7 committed Etsy PDFs, byte-length-preserved the same way the 2026-11-18 date fix already was. That cycle proved it with two independent regenerations coming out byte-for-byte identical, and a fresh preflight run this cycle (07:1x) confirms gate_generator_ownership and every other gate still pass, 0 FAIL, 31 warnings. Re-ledgering rather than leaving the stale flag standing."
     },
     "build_family_room_deck.py": {
       "status": "clean",
