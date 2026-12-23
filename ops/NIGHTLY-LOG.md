@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-23 (~13:4x slot): full live re-verification, zero new yield, confirmed rather than cited
+
+**Did:** Attached per Step 0 onto a shallow, detached checkout: real `git fetch`/`--unshallow`/`checkout main`/ff-only onto `origin/main` (177 commits fast-forwarded from `c7778ff94` to `bccf0cb40`, tree clean before this cycle touched anything; noted `origin/main` reported a forced update on fetch, but the ff-only merge from local `c7778ff94` succeeded cleanly with no rewritten history, so nothing to investigate there). Read `GOALS.md`, `BACKLOG-2026-09-07.md` (sections 2 through 7 in full, not sampled), `STATUS.md`, `OWNER-ACTIONS.md`, and the newest `NIGHTLY-LOG.md` entries. Ran `python ops/preflight.py --skip-tests` directly once, by mistake, under a 110s foreground `timeout` wrapper, which cut it off near the very end with no final summary line (the exact documented anti-pattern this file has recorded dozens of times); treated that run as unchecked rather than FAIL per CLAUDE.md 0.4, discarded it, and reran clean via the canonical `ops/run_preflight.sh --skip-tests`, detached and polled rather than foreground-timed. Ran `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`. Re-pulled all 31 open GitHub issues live via `gh api search/issues`, sorted by `updated_at` descending.
+
+**Verified:** `ops/run_preflight.sh` result: every gate passed, 0 FAIL, 30 warnings, all matching the standing documented sandbox/credential gaps (no Stripe credential so `.env.secrets`-dependent gates are unchecked not clean, no DNS resolution, `6s-success.com` unreachable from here so deploy freshness is unmeasured not confirmed, `build/heroes/` and `content/book/` local assets absent, `core.hooksPath` was unset and the gate re-enabled it itself). Inbox agent: no mail credentials in this environment, unchecked, not assumed clean. GitHub: newest-updated open issue is #69 (2026-12-11), unchanged from the 12:4x/13:1x cycles earlier today; no comment, close, or reopen from Phil since the already-recorded silence window, and `git log --author=Phil -1` is still `bf36e65af` (2026-12-16). `ops/last-owner-notification.json` shows the standing-queue push was last sent 2026-12-21; nothing has changed in the roster or the gates since, so no repeat push was sent this cycle (Phil's own commit `bf36e65af` already asked to reduce status-email noise; a second notification about an unchanged standing queue would work against that, not for it).
+
+**Went well:** Caught my own foreground-timeout mistake before writing its truncated output anywhere as a result, and reran it the documented safe way rather than trusting a cut-off pass.
+
+**Did not go well:** Nothing newly unblocked; every actionable lane remains either done, zero-yield, or Phil-gated, same as every recent cycle.
+
+**Changing next cycle:** Nothing new to gate here; the standing fix (reducing the duplicate PM-twin cadence) still needs Phil's own click at the link `OWNER-ACTIONS.md` already names.
+
+**Next:** Hold the standing 31-issue owner-gated queue; cheapest unlocks unchanged (#64 traffic read, #58 Stripe description/logo, #46 YouTube OAuth, #47 Gemini billing, #43/#44 KDP/Etsy, #45 accounts-layer decision).
+
+Regenerated the dashboard. Pushed to main. No price, product, or page touched; not customer-facing, `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-23 (~13:1x slot): previous work confirmed finished via a fresh live preflight, roster unchanged, holding
 
 NEXT FOR THE OPERATOR: hold on the standing 31-issue Phil-gated queue (#69, #67, #64, #58, #47, #46, #45, #44, #43 and the rest); nothing else unblocked this slot.
