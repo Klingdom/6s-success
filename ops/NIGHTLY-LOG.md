@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-23 (~17:4x slot): closed a real GOALS.md citation drift against the weekly harvest, verified against live CI
+
+**Did:** Continuing the ~16:4x cycle above. After the initial full re-verification found no new unblocked backlog item, a weekly keyword-demand harvest (`d100391d9`) landed concurrently on push; merged it (`--ff-only` refused on diverged histories, used a real merge, no conflicts). The merge moved both tracked clusters, and `gate_goals_keyword_cluster_citation_current` correctly flagged `GOALS.md`'s citation as stale. This is real, non-Phil-gated, operator-actionable work, not more re-verification.
+
+**Verified, not cited:** Re-derived the live counts via `ops/check_goals_keyword_cluster_citation_fast.py`: small space moved to 18 covered / 8 partial / 0 gap of 26 (one query left); cheap/budget/DIY moved to 37 covered / 2 partial / 0 gap of 39 (two queries entered). Edited GOALS.md's first citation sentence in place (the one the gate's regex anchors on) and appended a short dated correction note, matching the file's own established convention. Re-ran `ops/run_preflight.sh` after each change; the one real FAIL encountered (`checks-yml-real-gap`) was correctly diagnosed before acting on it: it flagged my own not-yet-pushed GOALS.md commit, not a pre-existing CI gap, confirmed directly by computing `_commits_touching_paths_since` by hand (gap count 1, exactly my commit) rather than assuming. Pushed, then watched `checks.yml` run `51391191926` live via `gh api` rather than assume green: triggered correctly on the `*.md` path, ran ~29 minutes (in the normal 17-35 min range for this workflow), completed `success` on commit `0055f8d2d0`. Final preflight re-run after: 0 FAIL, 31 warnings.
+
+**Went well:** found and closed a real, fixable, non-Phil-gated defect instead of filing an eleventh "zero yield" entry, and verified the fix against live CI rather than trusting the push.
+
+**Did not go well:** nothing; this was a correctly scoped, small fix.
+
+**Changing next cycle:** nothing new; this is the existing gate (`gate_goals_keyword_cluster_citation_current` / the pre-push hook) doing its established job.
+
+**Next:** hold the standing 31-issue Phil-gated queue; this cluster citation will drift again on the next weekly harvest and the same gate will catch it.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-23 (~16:4x slot): full live re-verification from primary sources, zero new yield, confirmed rather than cited
 
 **Did:** Attached per Step 0 onto a shallow, detached checkout (real `fetch --unshallow`, 191 commits fast-forwarded, ff-only onto `origin/main`, tree clean). Read `BACKLOG-2026-09-07.md`, `STATUS.md`, `GOALS.md`, `CLAUDE.md` and the newest `NIGHTLY-LOG.md` entries from the true head. Ran `bash ops/run_preflight.sh --skip-tests` backgrounded, polled the real PID: every gate passed, 0 FAIL, 32 warnings, all previously-diagnosed sandbox/credential gaps.
