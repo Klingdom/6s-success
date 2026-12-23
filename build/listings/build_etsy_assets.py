@@ -328,11 +328,18 @@ def render(browser, src_rel, dest):
 
 _PDF_DATE = re.compile(
     rb"(/(?:Creation|Mod)Date \(D:)(\d{14})([+-]\d{2}'\d{2}'\))")
+_PDF_CHROME_VERSION = re.compile(rb"(HeadlessChrome/)(\d+(?:\.\d+){3})")
+_PDF_SKIA_VERSION = re.compile(rb"(Skia/PDF m)(\d+)")
+
+
+def _zero_version_digits(match):
+    return match.group(1) + re.sub(rb"\d", b"0", match.group(2))
 
 
 def _stabilize_pdf_dates(dest) -> None:
     """Zero out the wall-clock CreationDate/ModDate Chrome's PDF writer
-    stamps on every render.
+    stamps on every render, and the Chrome/Skia version numbers it also
+    embeds.
 
     Found 2026-11-18: gate_generator_ownership and gate_etsy_pdfs_current
     both diff this script's output byte-for-byte against what is committed,
@@ -347,6 +354,17 @@ def _stabilize_pdf_dates(dest) -> None:
     discarded the diff with `git checkout --`; this closes it at the source
     instead, so there is nothing left to discard.
 
+    Found again 2026-12-23: the date fix alone was not enough. This
+    sandbox's headless Chrome auto-updated from m158 to m159 since the
+    2026-11-18 fix, and Chrome stamps its own version into two more fields
+    on every render: `/Creator (Mozilla/5.0 ... HeadlessChrome/159.0.0.0
+    Safari/537.36)` and `/Producer (Skia/PDF m159)`. All 7 of this script's
+    committed PDFs came out exactly 2 bytes different from HEAD (confirmed
+    byte-for-byte, nothing else moved), both diffs a single digit in one of
+    these two fields. The same gate failure will recur every time this
+    sandbox's Chrome build updates unless the version digits are zeroed the
+    same way the date digits already are.
+
     Patches the raw bytes rather than re-saving through pymupdf: a first
     attempt did that and traded one non-determinism for another, pymupdf's
     own saveIncr()/save() each stamp a fresh random /ID on every write
@@ -354,10 +372,15 @@ def _stabilize_pdf_dates(dest) -> None:
     file never carried an /ID before either tool touched it. The date
     string's digit run is always exactly 14 characters
     ("D:YYYYMMDDHHMMSS"), so zeroing the digits in place changes nothing
-    about file length or any byte offset elsewhere in the PDF.
+    about file length or any byte offset elsewhere in the PDF. Same
+    constraint for the version numbers: each digit is replaced with a zero
+    digit one-for-one, never removed or added, so the digit run's length,
+    and every byte offset after it, stays exactly as it was.
     """
     data = Path(dest).read_bytes()
     patched = _PDF_DATE.sub(rb"\g<1>00000000000000\g<3>", data)
+    patched = _PDF_CHROME_VERSION.sub(_zero_version_digits, patched)
+    patched = _PDF_SKIA_VERSION.sub(_zero_version_digits, patched)
     if patched != data:
         Path(dest).write_bytes(patched)
 

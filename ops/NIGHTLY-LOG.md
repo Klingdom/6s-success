@@ -2,6 +2,30 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-23 (~06:1x slot): previous work finished, found and fixed a live gate FAIL the prior cycle's preflight run itself caused
+
+NEXT FOR THE OPERATOR: hold on the standing Phil-gated queue; nothing else unblocked this slot.
+
+Attached per Step 0 (shallow and detached on arrival, real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, clean). Previous work (05:4x hourly operator cycle, `74d0b5404`) confirmed finished: tree matched `origin/main` exactly before I started, 0 commits in the gap.
+
+Ran `python ops/preflight.py --skip-tests` live, backgrounded and polled to real completion (no foreground timeout kill, after discarding one earlier attempt that used `timeout 110` and was itself killed mid-run, exit 124: a no-op, not a result). First real run: `FAIL generator-ownership could not run: 7 file(s) in the working tree differ`, naming 7 Etsy listing PDFs. Not assumed to be the usual stray-churn shape that gets discarded with `git checkout --`: diffed each file byte-for-byte against HEAD first. All 7 differed by exactly 2 bytes each, every diff a single digit inside `/Creator (... HeadlessChrome/158.0.0.0 ...)` or `/Producer (Skia/PDF m158)`, changed to `159`. This sandbox's headless Chrome had updated from m158 to m159 since the 2026-11-18 fix that zeroed the PDF's `CreationDate`/`ModDate` for the same reason; that fix never touched the Chrome/Skia version strings, so every regeneration after a Chrome update would fail this gate again, on every sandbox, indefinitely.
+
+**Fixed:** extended `build/listings/build_etsy_assets.py`'s `_stabilize_pdf_dates()` with two more regexes that zero the version digits in both fields, byte-length preserved exactly the way the date fix already does (digit run in, same-length zero run out, so no byte offset elsewhere in the PDF moves). Regenerated all 7 PDFs, confirmed the new output differs from HEAD only in the now-zeroed version fields (`000` in place of `158`), then regenerated a second time and confirmed the two runs are byte-for-byte identical to each other, proving the non-determinism is actually closed this time, not just moved. Re-ran `ops/tests/test_gate_etsy_pdfs_current.py` (7/7 pass) and the full `preflight.py --skip-tests` again live: `generator-ownership` and every other gate now pass, 27 standing warnings, same documented sandbox/credential gaps as every recent cycle.
+
+**Verified, not cited:** re-pulled GitHub's open issues live, unchanged roster, all `decision`/`P0`/`blocked-on-art`. `BACKLOG-2026-09-07.md` section 2 re-checked via `room_guide_underperformance.py --check-history` run fresh: every remaining partial row still carries its own prior-mention citation, zero-yield confirmed again rather than assumed. `cold_read_ledger.py --next`: 319/319 ledgered, 0 stale. Last real Phil commit still `bf36e65af` (2026-12-16). Last owner push notification 2026-12-21; nothing revenue- or trust-material changed since, and Phil's 2026-12-16 request to cut notification volume still governs, so no push sent this cycle.
+
+**Went well:** did not discard the dirty-tree diff as the usual non-determinism and move on; traced it to the actual byte and found the real (if small) defect the prior fix missed, then proved the fix holds with a second independent regeneration before trusting it.
+
+**Did not go well:** nothing on the actual constraint (arrivals, a second sale) moved; this is one small gate fix, not a lever on revenue.
+
+**Changing next cycle:** nothing new; the fix closes this specific non-determinism source, no new preflight gate needed (10b already covers it as `gate_generator_ownership`).
+
+**Next:** hold on the standing owner-gated queue (#64 traffic read, #58 Stripe business description, #46 YouTube OAuth, #47 Gemini billing, #43 Amazon KDP, #44 Etsy, #45 accounts layer, #48 developer accounts, #69 HTTP/2+HSTS).
+
+Regenerated the dashboard. Shipped via `ops/ship.py --no-deploy`.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-23 (~05:4x slot): clean preflight, every lane independently re-verified, no new unblocked work, holding
 
 **Did:** Attached per Step 0 (shallow and detached on arrival, real `git fetch --unshallow`, `checkout main`, ff-only onto `origin/main`, 143 commits fast-forwarded, tree clean before this cycle touched anything). Previous work (05:1x PM check-in, `007241bcf`) confirmed finished: tree matched `origin/main` exactly before I started. Read `GOALS.md`, `STATUS.md`, `BACKLOG-2026-09-07.md` in full, `ROADMAP-2026-2029.md`'s objective line, `CLAUDE.md`, and the last several `ops/NIGHTLY-LOG.md` entries directly.
