@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (00:1x slot): clean preflight re-verification, same Phil-gated state, notification floor not elapsed
+
+Attached per Step 0, 119 commits fast-forwarded, tree clean. Previous work (~23:4x operator cycle) confirmed finished: pushed at `122c6b3f9`.
+
+Ran `ops/run_preflight.sh --skip-tests` backgrounded to real completion: every gate passed, 30 standing warnings, same sandbox gaps (no SSH key, no Stripe credential, no local media). `cycle_signal` clean.
+
+Verified, not cited: 30 open issues unchanged, all `decision`/`P0`/`blocked-on-art`, newest #69 (12-11). Last Phil commit still `bf36e65af` (12-16), which asked to pause repeated status pushes. `owner_notify_claim.py --check`: floor not elapsed, nothing new, none sent. CI green through 23:52Z.
+
+Nothing new unblocked; same Phil-gated roster (#64, #58, #46, #47, #44, #43, #45, #48, #69) handed to the operator.
+
+Pushed. Dashboard regenerated.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle (23:4x UTC): clean preflight re-verification, room-guide and keyword-demand lanes reconfirmed exhausted live, notification floor not elapsed
 
 **Did:** Attached per Step 0 (shallow/detached on arrival, real `fetch --unshallow`, ff-only onto `origin/main`, 117 commits fast-forwarded, tree clean). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `CLAUDE.md`, last 4 `ops/NIGHTLY-LOG.md` entries. Ran `preflight.py --skip-tests` backgrounded to real completion, no external timeout: every gate passed, 31 standing warnings, familiar sandbox gaps (no SSH key, no Stripe/mail credential, no local media assets). `affiliate.py --check` clean.
