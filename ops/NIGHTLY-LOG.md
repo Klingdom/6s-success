@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-23 (~17:1x slot): previous work confirmed finished via a fresh live preflight, every lane re-verified live, holding
+
+NEXT FOR THE OPERATOR: hold on the standing 31-issue Phil-gated queue (#69, #67, #65, #64, #58, #47, #46, #45, #44, #43 and the rest); nothing else unblocked this slot.
+
+Attached per Step 0 (arrived shallow and detached, real `git fetch --unshallow`, 192 commits fast-forwarded, `checkout main`, ff-only onto `origin/main`, tree clean before this cycle touched anything; the fetch itself reported a forced update on the `origin/main` remote-tracking ref, consistent with an upstream rebase on the remote side, not a local rewrite, and the ff-only merge succeeded cleanly with no conflict). Previous work (the ~16:1x PM check-in, `3f2119b3b`) confirmed finished, not cited: tree matched `origin/main` exactly before this cycle touched anything.
+
+Ran `bash ops/run_preflight.sh --skip-tests` live, backgrounded, polled the real PID to exit rather than foreground-timed: every gate passed, 0 FAIL, 35 warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes/narrated films here). Re-pulled all 31 open GitHub issues live via `gh api`, sorted by `updated_at`: unchanged roster, newest touch still issue #69 (2026-12-11), every one `decision`/`P0`/`blocked-on-art`, none from Phil. `git log --author="Phil"` still tops out at `bf36e65af` (2026-12-16, pausing owner status emails at his own request), 0 Phil commits in the last 24h (49 Claude, 52 github-actions). Read `BACKLOG-2026-09-07.md` section 2 directly, not sampled: still zero unstruck/unblocked rows, last closed A289 on 2026-12-10, nothing since. Ran every standalone `ops/rotate_*.py --check` script (23 of them) individually: all clean, nothing due.
+
+Did not send an owner notification: nothing material changed since the 2026-12-21 push, and Phil's own commit `bf36e65af` asked to stop the cadence of reporting an unchanged standing queue.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-23 (~16:1x slot): previous work confirmed finished via a fresh live preflight, all 31 issues and backlog section 2 re-read live, holding
 
 NEXT FOR THE OPERATOR: hold on the standing 31-issue Phil-gated queue (#69, #67, #65, #64, #58, #47, #46, #45, #44, #43 and the rest); nothing else unblocked this slot.
