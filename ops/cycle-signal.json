@@ -1,8 +1,8 @@
 {
   "combined_hash": "34c7ac260fc03fe8bc04f2dc46c8c67bb3ebcabf83e730bf66c1265f1089f669",
-  "git_head": "f76d78a0b0440e8c9e13e084f234529ff7aaadef",
-  "note": "near-full pass via --skip-tests: every gate except gate_tests passed, test suite itself not run this pass, git HEAD f76d78a0b0",
-  "recorded_at": "2026-12-23T10:20:59Z",
+  "git_head": "eaaf0a75104993aa74bad9b60f30558d26c0bdf3",
+  "note": "near-full pass via --skip-tests: every gate except gate_tests passed, test suite itself not run this pass, git HEAD eaaf0a7510",
+  "recorded_at": "2026-12-23T10:54:05Z",
   "signals": {
     "BACKLOG-2026-09-07.md": "76be0a0e0e97d5989e97d82614e399ccb14ba1aa52462b05e423003b97d540bd",
     "BACKLOG-2026-H2.md": "eb14a48e70d0a7d21e39f67916755f1901d6ff235175fcf9b324ac746d2c932a",

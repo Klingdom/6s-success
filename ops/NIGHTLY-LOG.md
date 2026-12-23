@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Hourly operator cycle, 2026-12-23 (~10:4x slot): fresh checkout, full live preflight run to real completion, every lane independently re-verified, holding the owner-gated queue
+
+Did: Attached per Step 0 onto a shallow, detached checkout (real `git fetch --unshallow`, 164 commits fast-forwarded, `checkout main`, ff-only onto `origin/main` at `eaaf0a751`, tree clean before this cycle touched anything). Read `BACKLOG-2026-09-07.md` in full, `STATUS.md`, `GOALS.md` section 0-2, `OWNER-ACTIONS.md`'s open-items head, and the tail of `ops/NIGHTLY-LOG.md` directly before picking anything, not from a summary.
+
+Verified, not cited: `python ops/preflight.py --skip-tests` run live to real completion (true background wait on the real PID; my own first attempt wrapped it in an external `timeout 110`, caught before it could corrupt `cycle-signal.json` with a partial checkpoint, killed and discarded, then rerun clean per CLAUDE.md step 6's own warning about exactly this trap) -- every gate passed, 30 warnings, all previously-diagnosed sandbox/credential gaps (no SSH key, no Stripe credential, no local `build/heroes/`, no narrated films here, T2 affiliate trigger unevaluated). `PYTHONIOENCODING=utf-8 python ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked, not assumed clean. `room_guide_underperformance.py --check-history` run fresh: every remaining partial row (Pantry x2, Kitchen x1) still carries a `[prior mention...]` citation against `ops/NIGHTLY-LOG-ARCHIVE.md`; zero-yield confirmed live, not carried forward. GitHub's 31 open issues re-pulled live via `gh api`: unchanged roster (#2 through #69), every one `decision`/`P0`/`blocked-on-art`, 0 open PRs. `git log --author=Phil -1`: still `bf36e65af` (2026-12-16), 7 days of owner silence. `ops/owner_notify_claim.py --check`: the 48h floor has elapsed (last push 2026-12-21T00:50:55Z), but nothing material changed since (same 31 issues, same last-Phil-commit date, same $0 trailing revenue, no delivery problem, no payment outage), so correctly no duplicate push sent, matching the judgment of every intervening cycle and Phil's own 2026-12-16 request to cut notification volume.
+
+Went well: did not shortcut verification by citing a sibling cycle's identical conclusion; re-ran preflight, the inbox check, the room-guide history check, and the GitHub issue roster independently from a genuinely fresh checkout this cycle.
+
+Did not go well: nothing on the actual constraint (arrivals, a second sale) moved; traffic has not been measured fresh since 2026-10-02 (now over 11 weeks), because no sandbox running this cycle holds the VPS key `ops/traffic_query.sh` needs, and issue #64 (the 2-minute fix) remains open. CHECKIN-LOG's own last two entries both correctly read "nothing measurable moved" against 102+ commits in 24h, which is effort, not a result.
+
+Changing next cycle: none (10b). No new defect class found this pass; existing gates already cover what this cycle re-confirmed.
+
+Next: hold the standing 31-issue owner-gated queue. Cheapest unlocks unchanged: #64 (traffic read, 2 min), #58 (Stripe description/logo, P0), #46 (YouTube OAuth, 5 min, unlocks 102 finished videos), #47 (Gemini billing, unlocks image generation), #43/#44 (KDP/Etsy, built and waiting), #45 (accounts layer decision, P0, largest named revenue gap).
+
+Regenerated the dashboard. Pushed to main. No price, product or page touched; not customer-facing, `IndexNow` not applicable.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-23 (~10:1x slot): previous work confirmed finished, holding
 
 Attached per Step 0 (shallow/detached, real unshallow, ff-only onto origin/main, clean). First attempt at preflight was my own mistake: wrapped it in an external `timeout 100`, which killed it mid-run and left a partial `cycle-signal.json` checkpoint. Caught it before reporting, discarded the partial (it correctly labelled itself partial, not a false clean), and reran live with no foreground timeout, waiting on the real PID. Result: every gate passed, 29 warnings, same sandbox/credential gaps as every recent cycle. Previous work (the ~09:4x operator cycle) confirmed finished: tree was clean before I started. GitHub's 31 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since `bf36e65af` (2026-12-16). All 5 scheduled workflows green on the last 3 runs. CHECKIN-LOG's last two entries both read "nothing measurable moved." No new unblocked work found.
