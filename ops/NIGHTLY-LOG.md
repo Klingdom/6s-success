@@ -2,6 +2,18 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in (01:1x slot): previous work confirmed finished, applied two overdue rotations, same Phil-gated state
+
+Previous work (00:4x cycle) confirmed finished: tree clean, pushed, preflight re-verified live (every gate passed, 31 warnings). Rather than re-verify the same exhausted, Phil-gated roster again, checked the rotation scripts' own --check output. Two were genuinely due and unapplied: CHECKIN-LOG.md had 24 of 210 entries past its 8-day window, and STATUS.md had 1 stale metadata entry. Applied both, nothing deleted. Re-ran preflight fresh: every gate passed, 29 warnings.
+
+31 open GitHub issues re-pulled live, unchanged, all decision/P0/blocked-on-art, none from Phil since 2026-11-01. Nothing material changed since the last owner push, so none repeated, per Phil's own 2026-12-16 request.
+
+Handing to the operator: nothing new below the owner-gate line. Cheapest unblocks remain #64, #58, #46.
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle (00:4x UTC): clean preflight re-verification, GitHub roster unchanged, notification floor elapsed but nothing material, none sent
 
 **Did:** Attached per Step 0 (shallow/detached on arrival, real `fetch --unshallow`, `checkout main`, `merge --ff-only` onto `origin/main`, 121 commits fast-forwarded, tree clean before starting). Read `GOALS.md`, `STATUS.md`, `BACKLOG-2026-09-07.md` and the last several `ops/NIGHTLY-LOG.md`/`CHECKIN-LOG.md` entries. Ran `python3 ops/preflight.py --skip-tests` backgrounded to real completion, no external timeout wrapper: every gate passed, 31 standing warnings, all the familiar sandbox-limitation shape (no SSH key, no Stripe credential, no local hero/book-image/narrated-film assets here). `ops/affiliate.py --check`: clean, 165 delivered documents carry no affiliate link. `PYTHONIOENCODING=utf-8 python3 ops/inbox_agent.py --apply`: no mail credential in this sandbox, reported unchecked rather than clean.
