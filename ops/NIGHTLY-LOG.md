@@ -2,6 +2,16 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-23 (~10:1x slot): previous work confirmed finished, holding
+
+Attached per Step 0 (shallow/detached, real unshallow, ff-only onto origin/main, clean). First attempt at preflight was my own mistake: wrapped it in an external `timeout 100`, which killed it mid-run and left a partial `cycle-signal.json` checkpoint. Caught it before reporting, discarded the partial (it correctly labelled itself partial, not a false clean), and reran live with no foreground timeout, waiting on the real PID. Result: every gate passed, 29 warnings, same sandbox/credential gaps as every recent cycle. Previous work (the ~09:4x operator cycle) confirmed finished: tree was clean before I started. GitHub's 31 open issues re-pulled live: unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since `bf36e65af` (2026-12-16). All 5 scheduled workflows green on the last 3 runs. CHECKIN-LOG's last two entries both read "nothing measurable moved." No new unblocked work found.
+
+Regenerated the dashboard. Pushed to main.
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot.
+
+HANDOFF-FILES: none
+
 ## Hourly operator cycle, 2026-12-23 (~09:4x slot): full live preflight run to real completion, every lane independently re-verified, holding the owner-gated queue
 
 Did: Attached per Step 0 onto a shallow, detached checkout (real `git fetch --unshallow`, 159 commits fast-forwarded, `checkout main`, ff-only onto `origin/main` at `b0f7c0285`, tree clean before this cycle touched anything). Read `BACKLOG-2026-09-07.md` in full, the tail of `ops/NIGHTLY-LOG.md`, `STATUS.md`, `GOALS.md` and `CLAUDE.md` directly before picking anything.
