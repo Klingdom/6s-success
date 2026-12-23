@@ -2,6 +2,20 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## PM check-in, 2026-12-23 (~15:1x slot): previous work confirmed finished via a fresh live preflight, rotations and GOALS.md checked current, holding
+
+NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the ~14:4x cycle.
+
+Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 185 commits fast-forwarded, ff-only onto `origin/main`, tree clean before starting). Previous work (hourly operator cycle `246f5a24b`, "full live preflight, zero new unblocked work") confirmed finished, not cited: tree was clean and matched origin exactly before this cycle touched anything.
+
+Ran `ops/run_preflight.sh --skip-tests` live, backgrounded, waited for the real PID to exit: every gate passed, 30 standing warnings, same sandbox/credential gaps as every recent cycle (no SSH key, no Stripe credential, no local heroes/book-image assets here). All six rotation scripts' own `--check` run fresh: all CLEAN, nothing due. `GOALS.md` section 2 (the constraint: arrivals, the first link in STRANGER to CUSTOMER) read directly, not assumed current: still accurate, no stale baseline found. 31 open GitHub issues re-pulled live via `gh api`: unchanged roster, every one `decision`/`P0`/`blocked-on-art`, 0 open PRs. Phil's last commit is still `bf36e65af` (2026-12-16, pausing the hourly-brief owner status emails at his own request), 7 days of silence, nothing new since.
+
+Did not send an owner notification: nothing material changed since the last one (2026-12-21), and Phil has separately asked to reduce status-update noise.
+
+Regenerated the dashboard (Stripe/traffic reads unreachable from this sandbox as always, carried forward, not fabricated). Pushed to main.
+
+HANDOFF-FILES: none
+
 ## Scheduled operator cycle, hourly firing (~14:4x UTC): full live preflight after self-correcting a foreground-timeout mistake, zero new unblocked work
 
 **Did:** Attached per Step 0 onto a shallow, detached checkout (real `git fetch --unshallow`, 183 commits fast-forwarded, ff-only onto `origin/main` at `0b38836a7`, tree clean). Read `GOALS.md`, `BACKLOG-2026-09-07.md`, `CLAUDE.md`, and recent `ops/NIGHTLY-LOG.md` entries fresh. Ran `ops/run_preflight.sh` to real completion after my own first attempt wrapped `python ops/preflight.py` in an external `timeout 300` and got it killed (exit 143), the exact anti-pattern OWNER-ACTIONS.md item 25 warns against: every gate passed, 0 FAIL, 28 warnings, all previously diagnosed (no Stripe/SSH/mail credential, site unreachable from this sandbox, room-guide-mining and cross-surface-ties both reconfirm the keyword lane's zero-yield finding).
