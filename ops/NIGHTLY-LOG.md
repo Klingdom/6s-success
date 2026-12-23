@@ -2,6 +2,24 @@
 
 One entry per unattended pass, newest first. Written to be read half awake.
 
+## Scheduled operator cycle, hourly firing (~15:4x UTC): full live preflight, GitHub and inbox re-checked independently, zero new unblocked work, holding
+
+**Did:** Attached per Step 0 (shallow and detached on arrival, real `fetch --unshallow`, 187 commits fast-forwarded, ff-only onto `origin/main`, tree clean before starting). Read `GOALS.md`, `STATUS.md`, `BACKLOG-2026-09-07.md` and the most recent `NIGHTLY-LOG.md` entries (correcting my own mistake of reading the file's tail first, which is its oldest end since it is newest-first). Ran `python ops/preflight.py --skip-tests` live in the foreground, waited for the real PID rather than a timeout wrapper: every gate passed, 32 standing warnings, all previously-diagnosed sandbox/credential gaps (no SSH key, no Stripe credential, no mail credential, no local heroes/book-image assets here). Ran `ops/inbox_agent.py --apply`: no mail credential, unchecked not assumed clean.
+
+**Verified, not cited:** 31 open GitHub issues re-pulled live via `gh api`, unchanged roster, every one `decision`/`P0`/`blocked-on-art`, 0 open PRs. Issue #67's own thread re-read directly: its last comment (2026-12-09) is this operator's own self-authored note under Phil's login, not a reply from Phil, consistent with `gate_phil_github_citation_not_self_authored`'s finding. Phil's last real commit is still `bf36e65af` (2026-12-16, pausing owner status emails at his own request), 7 days of silence. `BACKLOG-2026-09-07.md` section 2 (micro zones) remains zero unstruck/unblocked rows per the 2026-11-29 `--check-history` finding; sections 3-4 done except Gemini billing/YouTube OAuth; section 5 is Hold; section 6 is nine owner gates, unchanged. The one new-since-last-cycle preflight warning worth naming, `cross-surface-ties` (133 partial-tier title-vs-heading scoring ties), is not actually new: `ops/preflight.py`'s own `gate_cross_surface_ties_tracked` has 20+24 prior mentions across the live and archived nightly logs, so this is a tracked, already-investigated instrument, not a fresh finding.
+
+**Went well:** caught my own tail-vs-head misread of the log before citing stale entries as current.
+
+**Did not go well:** no genuinely new unblocked work exists; this is another cycle in the long run of hourly/PM-twin firings the log itself has named as excess cadence (issue #42/#67), confirmed again rather than assumed.
+
+**Changing next cycle:** nothing; no new defect class found this pass, so no new preflight gate (10b).
+
+**Next:** hold until new evidence arrives (a traffic read, a reply on any of the 31 open issues from Phil himself, an inbox/affiliate event, or Phil's own click on issue #42/#67's cadence fix).
+
+Regenerated the dashboard. Pushed to main.
+
+HANDOFF-FILES: none
+
 ## PM check-in, 2026-12-23 (~15:1x slot): previous work confirmed finished via a fresh live preflight, rotations and GOALS.md checked current, holding
 
 NEXT FOR THE OPERATOR: hold; every lane independently reconfirmed exhausted or Phil-gated this slot, same as the ~14:4x cycle.
