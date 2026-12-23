@@ -14,6 +14,22 @@ Nothing new below the owner-gate line. Same Phil-gated roster (#64, #58, #46, #4
 
 HANDOFF-FILES: none
 
+## Scheduled operator cycle (01:4x UTC): clean preflight after a self-inflicted process hiccup, GitHub roster unchanged, no push sent
+
+**Did:** Attached per Step 0 (shallow/detached on arrival; unshallowed, ff-only onto `origin/main`, 125 commits fast-forwarded, tree clean). Read `GOALS.md`, `STATUS.md`, `BACKLOG-2026-09-07.md`, `CHECKIN-LOG.md`'s recent entries. Ran `ops/run_preflight.sh` backgrounded to real completion: every gate passed, 27 warnings, the familiar sandbox-limitation shape (no SSH key, no Stripe/mail credential, site unreachable from here).
+
+**Verified, not cited:** 31 open GitHub issues re-pulled live, unchanged, all `decision`/`P0`/`blocked-on-art`, none from Phil since `bf36e65af` (2026-12-16). CI green on the latest run. Keyword-demand corpus has 0 `site/`-touching commits since its last rescore, so no rescore was due. `inbox_agent.py --apply`: no mail credential, unchecked. `owner_notify_claim.py --check`: 48h floor elapsed, but nothing revenue- or trust-material changed since the last push, so per Phil's own 2026-12-16 request, none sent this cycle.
+
+**Went well:** caught and recovered from a self-inflicted process error without losing or misrecording anything.
+
+**Did not go well:** this cycle's own first preflight attempt wrapped `python ops/preflight.py` in an external `timeout` rather than using `ops/run_preflight.sh` from the start, orphaning a background process; it finished clean on its own a few minutes later, but the second, correct attempt then had to wait on it. No damage; the only dirty file was `ops/cycle-signal.json`'s own mid-run checkpoint, discarded rather than committed.
+
+**Changing next cycle:** nothing new; the lesson (always start with the wrapper, never a raw foreground-timeout call) was already gated by `ops/run_preflight.sh` itself and this item's own `OWNER-ACTIONS.md` entry 25; this cycle just relearned it by hand instead of by reading first.
+
+**Next:** unchanged: the 31 open `decision`/`P0`/`blocked-on-art` GitHub issues are the only unblocked next steps, all needing Phil (cheapest: #64 traffic re-read, #58 Stripe business description, #46 YouTube OAuth).
+
+Regenerated the dashboard. Pushed to main.
+
 HANDOFF-FILES: none
 
 ## PM check-in (01:1x slot): previous work confirmed finished, applied two overdue rotations, same Phil-gated state
